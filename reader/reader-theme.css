@@ -251,3 +251,63 @@ details.full-curriculum[open] > summary { padding-left: 0; }
   body:not(.is-home) .app-container { padding-right: 252px; }
 }
 .module-group.open .module-header .module-name::before { transform: none; content: '▾'; }
+
+/* ===================== Release 3.6 refinements ===================== */
+/* quieter chrome */
+.module-header { font-weight: 500; }
+.module-group.open .module-header { font-weight: 600; }
+.bottom-nav { padding: 6px 20px; background: var(--bg); }
+.bottom-nav button { padding: 5px 12px; font-size: 0.84rem; font-weight: 500; background: none; border-color: transparent; color: var(--muted); }
+.bottom-nav button:not(:disabled):hover { background: var(--panel); border-color: var(--border); }
+#posIndicator { font-size: 0.8rem !important; }
+main.content-area { padding-bottom: 96px; }
+.progress-card.is-zero .progress-meter { display: none; }
+
+/* hero: text + milestone on the left, the architecture on the right */
+.dash-hero { padding: 12px 0 32px; gap: 40px; align-items: start; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); }
+.dash-title { font-size: clamp(1.9rem, 3vw, 2.55rem); margin-bottom: 14px; }
+.dash-lede { margin-bottom: 22px; }
+.dash-block { margin-top: 40px; }
+.milestone { margin-top: 26px; padding-left: 14px; border-left: 3px solid var(--amber); max-width: 56ch; }
+.milestone-title { font-weight: 600; }
+.milestone-text, .milestone-stats { margin: 4px 0 0 !important; color: var(--muted); font-size: 0.9rem !important; }
+.milestone .meter { margin-top: 10px; max-width: 320px; }
+
+.arch { margin: 0; }
+.arch-cap { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
+.arch-grid { display: grid; grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 6px; }
+.arch-stack { display: flex; flex-direction: column; gap: 6px; }
+.arch-layer, .arch-side {
+  font-family: var(--font); color: var(--ink); background: var(--panel); cursor: pointer;
+  border: 1px solid var(--border); border-radius: 5px; text-align: left;
+}
+.arch-layer { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 11px; border-left: 3px solid var(--accent); }
+.arch-side { writing-mode: vertical-rl; transform: rotate(180deg); display: flex; justify-content: center; align-items: center; gap: 10px; padding: 8px 0; border-left: 3px solid var(--border-strong); }
+.arch-right { transform: none; border-left: 1px solid var(--border); border-right: 3px solid var(--border-strong); }
+.arch-name { font-size: 0.84rem; font-weight: 500; line-height: 1.3; }
+.arch-chs { font-size: 0.76rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.arch-layer:hover, .arch-side:hover { border-color: var(--accent); }
+.arch-layer:hover .arch-name, .arch-side:hover .arch-name { color: var(--accent); }
+.arch-layer.done { border-left-color: var(--amber); }
+.arch-side.done { border-left-color: var(--amber); }
+.arch-right.done { border-left-color: var(--border); border-right-color: var(--amber); }
+
+/* chapter header: outcome + jump links */
+.chapter-glance { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); padding: 16px 18px; margin: 0 0 28px; }
+.glance-outcome { margin: 0 0 12px !important; font-size: 0.98rem; line-height: 1.6; max-width: none !important; }
+.glance-outcome strong { font-weight: 600; }
+.glance-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.glance-links button { font-family: var(--font); font-size: 0.82rem; font-weight: 500; padding: 5px 11px; border-radius: 5px; border: 1px solid var(--border-strong); background: none; color: var(--ink); cursor: pointer; }
+.glance-links button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* end of chapter */
+.up-next { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin: 48px 0 8px; padding: 20px 22px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--panel); }
+.up-next-label { font-size: 0.8rem; color: var(--muted); }
+.up-next-title { font-weight: 600; font-size: 1.05rem; margin: 2px 0; }
+.up-next-module { font-size: 0.86rem; color: var(--accent); }
+
+@media (max-width: 760px) {
+  .dash-hero { grid-template-columns: 1fr; }
+  .arch-grid { grid-template-columns: 30px minmax(0, 1fr) 30px; }
+  .arch-chs { display: none; }
+}

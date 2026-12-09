@@ -171,6 +171,15 @@ function updateProgressUI() {
     cb.textContent = done ? '✓' : '';
   });
 
+  const upBtn = secs[cur].querySelector('.up-next-btn');
+  if (upBtn) upBtn.textContent = isDone(cur) ? 'Next chapter' : 'Mark complete and continue';
+  const card = document.querySelector('.progress-card');
+  const zero = known === 0 && labSet.size === 0 && readySet.size === 0;
+  card.classList.toggle('is-zero', zero);
+  if (zero) {
+    document.getElementById('progressPercent').textContent = '';
+    document.getElementById('progressSub').textContent = 'Not started. First milestone: the Primer.';
+  }
   const toggleBtn = document.getElementById('toggleCompleteBtn');
   toggleBtn.textContent = isDone(cur) ? 'Completed ✓' : 'Mark complete';
   toggleBtn.classList.toggle('on', isDone(cur));
@@ -413,6 +422,61 @@ secs.forEach((sec, i) => {
   mod.textContent = m.module.replace(' — ', ': ');
   crumb.append(mod);
   h1.parentNode.insertBefore(crumb, h1);
+
+  const glance = document.createElement('div');
+  glance.className = 'chapter-glance';
+  const outLi = [...sec.querySelectorAll('.section-path li')].find(li => /You will be able to/.test(li.textContent));
+  if (outLi) {
+    const p = document.createElement('p');
+    p.className = 'glance-outcome';
+    const lead = document.createElement('strong');
+    lead.textContent = 'After this chapter you can ';
+    p.append(lead, document.createTextNode(outLi.textContent.replace(/^\s*You will be able to:?\s*/, '')));
+    glance.appendChild(p);
+  }
+  const qN = [...sec.querySelectorAll('.section-qa p > strong:first-child')].filter(s => /^Q\d/.test(s.textContent)).length;
+  const figN = sec.querySelectorAll('.svg-figure').length;
+  const jumps = [
+    ['.svg-figure', figN > 1 ? figN + ' diagrams' : 'Architecture diagram'],
+    ['.section-worked', 'Worked example'],
+    ['.section-failure', 'Failure story'],
+    ['.section-lab', 'Hands-on lab'],
+    ['.section-qa', qN ? qN + ' interview questions' : 'Interview questions'],
+  ];
+  const nav = document.createElement('nav');
+  nav.className = 'glance-links';
+  nav.setAttribute('aria-label', 'Jump to');
+  jumps.forEach(([sel, label]) => {
+    const target = sec.querySelector(sel);
+    if (!target) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.onclick = () => {
+      const blk = target.closest('.track-block');
+      if (blk) blk.classList.remove('track-collapsed');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    nav.appendChild(b);
+  });
+  if (nav.children.length) glance.appendChild(nav);
+  if (glance.children.length) h1.after(glance);
+
+  const nxt = META[i + 1];
+  if (nxt) {
+    const card = document.createElement('div');
+    card.className = 'up-next';
+    const txt = document.createElement('div');
+    const k = document.createElement('div'); k.className = 'up-next-label'; k.textContent = 'Up next';
+    const t = document.createElement('div'); t.className = 'up-next-title'; t.textContent = nxt.label + ' — ' + nxt.title;
+    const mm = document.createElement('div'); mm.className = 'up-next-module'; mm.textContent = nxt.module.replace(' — ', ': ');
+    txt.append(k, t, mm);
+    const go = document.createElement('button');
+    go.type = 'button'; go.className = 'btn-primary up-next-btn';
+    go.onclick = () => { if (!isDone(i)) toggleComplete(i); show(i + 1); };
+    card.append(txt, go);
+    sec.appendChild(card);
+  }
 });
 
 // ---- On this page ----
@@ -420,7 +484,7 @@ const toc = document.getElementById('pageToc');
 function buildToc() {
   toc.innerHTML = '';
   const sec = secs[cur];
-  const heads = [...sec.querySelectorAll('h2')].filter(h => !h.closest('.dashboard') && !h.closest('details:not([open])'));
+  const heads = [...sec.querySelectorAll('h2, .section-card-title')].filter(h => !h.closest('.dashboard') && !h.closest('details:not([open])') && !h.closest('.up-next'));
   if (cur === 0 || heads.length < 4) { toc.hidden = true; return; }
   toc.hidden = false;
   const title = document.createElement('div');
@@ -463,6 +527,77 @@ function nextUnread(ids) {
   const list = ids || META.map(m => m.id).filter(id => META[idxOf(id)].label.startsWith('Ch '));
   return list.find(id => !completedSet.has(id)) || null;
 }
+function readMinutes(i) {
+  const words = (secs[i].innerText || secs[i].textContent || '').split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+function milestone(doneN, labsN, readyN, total, nextId) {
+  const box = el('div', 'milestone');
+  if (doneN === 0) {
+    box.appendChild(el('div', 'milestone-title', 'Your learning journey starts here'));
+    const i = idxOf('ch00');
+    box.appendChild(el('p', 'milestone-text', 'First milestone: finish Ch 0, the Primer — about ' + readMinutes(i) + ' minutes. Progress is saved in this browser only.'));
+    return box;
+  }
+  const g = nextId ? modGroups[META[idxOf(nextId)].module] : null;
+  if (g) {
+    const left = g.idxs.filter(k => !isDone(k)).length;
+    box.appendChild(el('div', 'milestone-title', 'Next milestone: finish ' + META[g.idxs[0]].module.replace(' — ', ': ')));
+    box.appendChild(el('p', 'milestone-text', left + (left === 1 ? ' chapter' : ' chapters') + ' left in this module.'));
+  } else {
+    box.appendChild(el('div', 'milestone-title', 'Every chapter read'));
+  }
+  const bar = el('div', 'meter'); const fill = el('div', 'meter-fill');
+  fill.style.width = Math.round(doneN / total * 100) + '%'; bar.appendChild(fill); box.appendChild(bar);
+  box.appendChild(el('p', 'milestone-stats', doneN + ' of ' + total + ' chapters read, ' + labsN + (labsN === 1 ? ' lab' : ' labs') + ' done, ' + readyN + ' interview-ready. Saved in this browser only.'));
+  return box;
+}
+const ARCH = {
+  sides: [
+    ['Governance and security', ['ch19', 'ch20', 'ch37']],
+    ['Observability, evals and SRE', ['ch16', 'ch17', 'ch18', 'ch29']],
+  ],
+  layers: [
+    ['Channels: chat, voice, documents', ['ch34', 'ch35']],
+    ['Tools and protocols: MCP, A2A', ['ch13', 'ch14']],
+    ['Agents and orchestration', ['ch02', 'ch03', 'ch04', 'ch05', 'ch15']],
+    ['Models and inference', ['ch24', 'ch32']],
+    ['Knowledge: context, memory, RAG, graphs', ['ch08', 'ch09', 'ch10', 'ch11', 'ch12']],
+    ['Platform: backend, deployment, control plane, cost', ['ch06', 'ch07', 'ch36', 'ch38']],
+  ],
+};
+function chRange(ids) {
+  const n = ids.map(id => parseInt(id.slice(2), 10)).sort((x, y) => x - y);
+  const out = [];
+  for (let k = 0; k < n.length; k++) {
+    let j = k;
+    while (j + 1 < n.length && n[j + 1] === n[j] + 1) j++;
+    out.push(j > k + 1 ? n[k] + '–' + n[j] : (j === k + 1 ? n[k] + ', ' + n[j] : String(n[k])));
+    k = j;
+  }
+  return 'Ch ' + out.join(', ');
+}
+function archBlock(cls, name, ids) {
+  const b = el('button', cls); b.type = 'button';
+  const all = ids.every(id => completedSet.has(id));
+  if (all) b.classList.add('done');
+  b.append(el('span', 'arch-name', name), el('span', 'arch-chs', chRange(ids)));
+  b.title = 'Open ' + chRange(ids).replace(/, (?=[^,]*$)/, ' and ');
+  b.onclick = () => show(idxOf(ids.find(id => !completedSet.has(id)) || ids[0]));
+  return b;
+}
+function archVisual() {
+  const fig = el('figure', 'arch');
+  fig.appendChild(el('figcaption', 'arch-cap', 'The system you will design: an AI platform for a regulated bank. Each layer opens the chapters that teach it.'));
+  const grid = el('div', 'arch-grid');
+  grid.appendChild(archBlock('arch-side arch-left', ARCH.sides[0][0], ARCH.sides[0][1]));
+  const stack = el('div', 'arch-stack');
+  ARCH.layers.forEach(([n, ids]) => stack.appendChild(archBlock('arch-layer', n, ids)));
+  grid.appendChild(stack);
+  grid.appendChild(archBlock('arch-side arch-right', ARCH.sides[1][0], ARCH.sides[1][1]));
+  fig.appendChild(grid);
+  return fig;
+}
 function renderDashboard() {
   const root = document.getElementById('dashboard');
   if (!root) return;
@@ -490,17 +625,8 @@ function renderDashboard() {
     const b = el('button', 'btn-primary', 'Continue: ' + META[i].label + ' — ' + META[i].title); b.type = 'button'; b.onclick = () => show(i); ctas.appendChild(b);
   }
   heroText.appendChild(ctas);
-  const stats = el('div', 'dash-progress');
-  stats.appendChild(el('div', 'dash-progress-title', 'Your progress'));
-  [['Chapters read', doneN], ['Labs and deliverables', labsN], ['Interview-ready', readyN]].forEach(([lab, n]) => {
-    const row = el('div', 'meter-row');
-    const top = el('div', 'meter-label');
-    top.append(el('span', null, lab), el('span', 'meter-num', n + ' of ' + chapters.length));
-    const bar = el('div', 'meter'); const fill = el('div', 'meter-fill');
-    fill.style.width = Math.round(n / chapters.length * 100) + '%'; bar.appendChild(fill);
-    row.append(top, bar); stats.appendChild(row);
-  });
-  stats.appendChild(el('p', 'dash-note', 'Saved in this browser only.'));
+  heroText.appendChild(milestone(doneN, labsN, readyN, chapters.length, nextId));
+  const stats = archVisual();
   hero.append(heroText, stats);
   root.appendChild(hero);
 

@@ -1085,6 +1085,66 @@ details.full-curriculum[open] > summary { padding-left: 0; }
 }
 .module-group.open .module-header .module-name::before { transform: none; content: '▾'; }
 
+/* ===================== Release 3.6 refinements ===================== */
+/* quieter chrome */
+.module-header { font-weight: 500; }
+.module-group.open .module-header { font-weight: 600; }
+.bottom-nav { padding: 6px 20px; background: var(--bg); }
+.bottom-nav button { padding: 5px 12px; font-size: 0.84rem; font-weight: 500; background: none; border-color: transparent; color: var(--muted); }
+.bottom-nav button:not(:disabled):hover { background: var(--panel); border-color: var(--border); }
+#posIndicator { font-size: 0.8rem !important; }
+main.content-area { padding-bottom: 96px; }
+.progress-card.is-zero .progress-meter { display: none; }
+
+/* hero: text + milestone on the left, the architecture on the right */
+.dash-hero { padding: 12px 0 32px; gap: 40px; align-items: start; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); }
+.dash-title { font-size: clamp(1.9rem, 3vw, 2.55rem); margin-bottom: 14px; }
+.dash-lede { margin-bottom: 22px; }
+.dash-block { margin-top: 40px; }
+.milestone { margin-top: 26px; padding-left: 14px; border-left: 3px solid var(--amber); max-width: 56ch; }
+.milestone-title { font-weight: 600; }
+.milestone-text, .milestone-stats { margin: 4px 0 0 !important; color: var(--muted); font-size: 0.9rem !important; }
+.milestone .meter { margin-top: 10px; max-width: 320px; }
+
+.arch { margin: 0; }
+.arch-cap { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
+.arch-grid { display: grid; grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 6px; }
+.arch-stack { display: flex; flex-direction: column; gap: 6px; }
+.arch-layer, .arch-side {
+  font-family: var(--font); color: var(--ink); background: var(--panel); cursor: pointer;
+  border: 1px solid var(--border); border-radius: 5px; text-align: left;
+}
+.arch-layer { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 11px; border-left: 3px solid var(--accent); }
+.arch-side { writing-mode: vertical-rl; transform: rotate(180deg); display: flex; justify-content: center; align-items: center; gap: 10px; padding: 8px 0; border-left: 3px solid var(--border-strong); }
+.arch-right { transform: none; border-left: 1px solid var(--border); border-right: 3px solid var(--border-strong); }
+.arch-name { font-size: 0.84rem; font-weight: 500; line-height: 1.3; }
+.arch-chs { font-size: 0.76rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.arch-layer:hover, .arch-side:hover { border-color: var(--accent); }
+.arch-layer:hover .arch-name, .arch-side:hover .arch-name { color: var(--accent); }
+.arch-layer.done { border-left-color: var(--amber); }
+.arch-side.done { border-left-color: var(--amber); }
+.arch-right.done { border-left-color: var(--border); border-right-color: var(--amber); }
+
+/* chapter header: outcome + jump links */
+.chapter-glance { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); padding: 16px 18px; margin: 0 0 28px; }
+.glance-outcome { margin: 0 0 12px !important; font-size: 0.98rem; line-height: 1.6; max-width: none !important; }
+.glance-outcome strong { font-weight: 600; }
+.glance-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.glance-links button { font-family: var(--font); font-size: 0.82rem; font-weight: 500; padding: 5px 11px; border-radius: 5px; border: 1px solid var(--border-strong); background: none; color: var(--ink); cursor: pointer; }
+.glance-links button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* end of chapter */
+.up-next { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin: 48px 0 8px; padding: 20px 22px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--panel); }
+.up-next-label { font-size: 0.8rem; color: var(--muted); }
+.up-next-title { font-weight: 600; font-size: 1.05rem; margin: 2px 0; }
+.up-next-module { font-size: 0.86rem; color: var(--accent); }
+
+@media (max-width: 760px) {
+  .dash-hero { grid-template-columns: 1fr; }
+  .arch-grid { grid-template-columns: 30px minmax(0, 1fr) 30px; }
+  .arch-chs { display: none; }
+}
+
 </style>
 </head>
 <body>
@@ -1498,7 +1558,17 @@ details.full-curriculum[open] > summary { padding-left: 0; }
 <li><strong>Last verified</strong> — facts re-checked against current sources on that date.</li>
 <li><strong>Last reviewed</strong> — chapter last edited then; double-check named products and figures.</li>
 </ul>
-</div></div><div class="track-block" data-title="December 2026 — Release 3.5: The course, as a system" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.5: The course, as a system</h2>
+</div></div><div class="track-block" data-title="December 2026 — Release 3.6: Reading experience" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.6: Reading experience</h2>
+<p>A second visual pass, from a review of Release 3.5. Still no chapter content changes.</p>
+<ul>
+<li><strong>Every chapter now opens with an at-a-glance panel</strong>: what you will be able to do afterwards (taken from the chapter's own outcomes) and buttons that jump straight to the architecture diagram, worked example, failure story, hands-on lab and interview questions.</li>
+<li><strong>Every chapter now ends with "Up next"</strong>: the next chapter and its module, with one button to mark this chapter complete and continue.</li>
+<li><strong>"On this page" now lists every section</strong>, including the lab, worked example and interview Q&amp;A cards.</li>
+<li><strong>The homepage shows the system you will design</strong> — a compact reference architecture of the bank's AI platform: channels, tools, agents, models, knowledge and platform, with governance and observability running alongside. Each layer opens the chapters that teach it, and turns amber when you have finished them.</li>
+<li><strong>Milestones instead of empty progress bars.</strong> A new reader sees "Your learning journey starts here" and the first milestone (the Primer). After that, the homepage names the next milestone — the module you are in and how many chapters are left.</li>
+<li><strong>Quieter chrome</strong>: lighter module labels in the sidebar and a slimmer previous/next bar.</li>
+</ul>
+</div><div class="track-block" data-title="December 2026 — Release 3.5: The course, as a system" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.5: The course, as a system</h2>
 <p>A visual release. <strong>No chapter content changed and the 44-chapter structure is the same</strong> — this release changes how the course is presented and navigated.</p>
 <ul>
 <li><strong>The homepage is now a learning dashboard.</strong> It opens with what the course teaches, a continue button that takes you to your next unread chapter on your path, and your progress (chapters read, labs and deliverables, interview-ready).</li>
@@ -16237,6 +16307,15 @@ function updateProgressUI() {
     cb.textContent = done ? '✓' : '';
   });
 
+  const upBtn = secs[cur].querySelector('.up-next-btn');
+  if (upBtn) upBtn.textContent = isDone(cur) ? 'Next chapter' : 'Mark complete and continue';
+  const card = document.querySelector('.progress-card');
+  const zero = known === 0 && labSet.size === 0 && readySet.size === 0;
+  card.classList.toggle('is-zero', zero);
+  if (zero) {
+    document.getElementById('progressPercent').textContent = '';
+    document.getElementById('progressSub').textContent = 'Not started. First milestone: the Primer.';
+  }
   const toggleBtn = document.getElementById('toggleCompleteBtn');
   toggleBtn.textContent = isDone(cur) ? 'Completed ✓' : 'Mark complete';
   toggleBtn.classList.toggle('on', isDone(cur));
@@ -16482,6 +16561,61 @@ secs.forEach((sec, i) => {
   mod.textContent = m.module.replace(' — ', ': ');
   crumb.append(mod);
   h1.parentNode.insertBefore(crumb, h1);
+
+  const glance = document.createElement('div');
+  glance.className = 'chapter-glance';
+  const outLi = [...sec.querySelectorAll('.section-path li')].find(li => /You will be able to/.test(li.textContent));
+  if (outLi) {
+    const p = document.createElement('p');
+    p.className = 'glance-outcome';
+    const lead = document.createElement('strong');
+    lead.textContent = 'After this chapter you can ';
+    p.append(lead, document.createTextNode(outLi.textContent.replace(/^\s*You will be able to:?\s*/, '')));
+    glance.appendChild(p);
+  }
+  const qN = [...sec.querySelectorAll('.section-qa p > strong:first-child')].filter(s => /^Q\d/.test(s.textContent)).length;
+  const figN = sec.querySelectorAll('.svg-figure').length;
+  const jumps = [
+    ['.svg-figure', figN > 1 ? figN + ' diagrams' : 'Architecture diagram'],
+    ['.section-worked', 'Worked example'],
+    ['.section-failure', 'Failure story'],
+    ['.section-lab', 'Hands-on lab'],
+    ['.section-qa', qN ? qN + ' interview questions' : 'Interview questions'],
+  ];
+  const nav = document.createElement('nav');
+  nav.className = 'glance-links';
+  nav.setAttribute('aria-label', 'Jump to');
+  jumps.forEach(([sel, label]) => {
+    const target = sec.querySelector(sel);
+    if (!target) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.onclick = () => {
+      const blk = target.closest('.track-block');
+      if (blk) blk.classList.remove('track-collapsed');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    nav.appendChild(b);
+  });
+  if (nav.children.length) glance.appendChild(nav);
+  if (glance.children.length) h1.after(glance);
+
+  const nxt = META[i + 1];
+  if (nxt) {
+    const card = document.createElement('div');
+    card.className = 'up-next';
+    const txt = document.createElement('div');
+    const k = document.createElement('div'); k.className = 'up-next-label'; k.textContent = 'Up next';
+    const t = document.createElement('div'); t.className = 'up-next-title'; t.textContent = nxt.label + ' — ' + nxt.title;
+    const mm = document.createElement('div'); mm.className = 'up-next-module'; mm.textContent = nxt.module.replace(' — ', ': ');
+    txt.append(k, t, mm);
+    const go = document.createElement('button');
+    go.type = 'button'; go.className = 'btn-primary up-next-btn';
+    go.onclick = () => { if (!isDone(i)) toggleComplete(i); show(i + 1); };
+    card.append(txt, go);
+    sec.appendChild(card);
+  }
 });
 
 // ---- On this page ----
@@ -16489,7 +16623,7 @@ const toc = document.getElementById('pageToc');
 function buildToc() {
   toc.innerHTML = '';
   const sec = secs[cur];
-  const heads = [...sec.querySelectorAll('h2')].filter(h => !h.closest('.dashboard') && !h.closest('details:not([open])'));
+  const heads = [...sec.querySelectorAll('h2, .section-card-title')].filter(h => !h.closest('.dashboard') && !h.closest('details:not([open])') && !h.closest('.up-next'));
   if (cur === 0 || heads.length < 4) { toc.hidden = true; return; }
   toc.hidden = false;
   const title = document.createElement('div');
@@ -16532,6 +16666,77 @@ function nextUnread(ids) {
   const list = ids || META.map(m => m.id).filter(id => META[idxOf(id)].label.startsWith('Ch '));
   return list.find(id => !completedSet.has(id)) || null;
 }
+function readMinutes(i) {
+  const words = (secs[i].innerText || secs[i].textContent || '').split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+function milestone(doneN, labsN, readyN, total, nextId) {
+  const box = el('div', 'milestone');
+  if (doneN === 0) {
+    box.appendChild(el('div', 'milestone-title', 'Your learning journey starts here'));
+    const i = idxOf('ch00');
+    box.appendChild(el('p', 'milestone-text', 'First milestone: finish Ch 0, the Primer — about ' + readMinutes(i) + ' minutes. Progress is saved in this browser only.'));
+    return box;
+  }
+  const g = nextId ? modGroups[META[idxOf(nextId)].module] : null;
+  if (g) {
+    const left = g.idxs.filter(k => !isDone(k)).length;
+    box.appendChild(el('div', 'milestone-title', 'Next milestone: finish ' + META[g.idxs[0]].module.replace(' — ', ': ')));
+    box.appendChild(el('p', 'milestone-text', left + (left === 1 ? ' chapter' : ' chapters') + ' left in this module.'));
+  } else {
+    box.appendChild(el('div', 'milestone-title', 'Every chapter read'));
+  }
+  const bar = el('div', 'meter'); const fill = el('div', 'meter-fill');
+  fill.style.width = Math.round(doneN / total * 100) + '%'; bar.appendChild(fill); box.appendChild(bar);
+  box.appendChild(el('p', 'milestone-stats', doneN + ' of ' + total + ' chapters read, ' + labsN + (labsN === 1 ? ' lab' : ' labs') + ' done, ' + readyN + ' interview-ready. Saved in this browser only.'));
+  return box;
+}
+const ARCH = {
+  sides: [
+    ['Governance and security', ['ch19', 'ch20', 'ch37']],
+    ['Observability, evals and SRE', ['ch16', 'ch17', 'ch18', 'ch29']],
+  ],
+  layers: [
+    ['Channels: chat, voice, documents', ['ch34', 'ch35']],
+    ['Tools and protocols: MCP, A2A', ['ch13', 'ch14']],
+    ['Agents and orchestration', ['ch02', 'ch03', 'ch04', 'ch05', 'ch15']],
+    ['Models and inference', ['ch24', 'ch32']],
+    ['Knowledge: context, memory, RAG, graphs', ['ch08', 'ch09', 'ch10', 'ch11', 'ch12']],
+    ['Platform: backend, deployment, control plane, cost', ['ch06', 'ch07', 'ch36', 'ch38']],
+  ],
+};
+function chRange(ids) {
+  const n = ids.map(id => parseInt(id.slice(2), 10)).sort((x, y) => x - y);
+  const out = [];
+  for (let k = 0; k < n.length; k++) {
+    let j = k;
+    while (j + 1 < n.length && n[j + 1] === n[j] + 1) j++;
+    out.push(j > k + 1 ? n[k] + '–' + n[j] : (j === k + 1 ? n[k] + ', ' + n[j] : String(n[k])));
+    k = j;
+  }
+  return 'Ch ' + out.join(', ');
+}
+function archBlock(cls, name, ids) {
+  const b = el('button', cls); b.type = 'button';
+  const all = ids.every(id => completedSet.has(id));
+  if (all) b.classList.add('done');
+  b.append(el('span', 'arch-name', name), el('span', 'arch-chs', chRange(ids)));
+  b.title = 'Open ' + chRange(ids).replace(/, (?=[^,]*$)/, ' and ');
+  b.onclick = () => show(idxOf(ids.find(id => !completedSet.has(id)) || ids[0]));
+  return b;
+}
+function archVisual() {
+  const fig = el('figure', 'arch');
+  fig.appendChild(el('figcaption', 'arch-cap', 'The system you will design: an AI platform for a regulated bank. Each layer opens the chapters that teach it.'));
+  const grid = el('div', 'arch-grid');
+  grid.appendChild(archBlock('arch-side arch-left', ARCH.sides[0][0], ARCH.sides[0][1]));
+  const stack = el('div', 'arch-stack');
+  ARCH.layers.forEach(([n, ids]) => stack.appendChild(archBlock('arch-layer', n, ids)));
+  grid.appendChild(stack);
+  grid.appendChild(archBlock('arch-side arch-right', ARCH.sides[1][0], ARCH.sides[1][1]));
+  fig.appendChild(grid);
+  return fig;
+}
 function renderDashboard() {
   const root = document.getElementById('dashboard');
   if (!root) return;
@@ -16559,17 +16764,8 @@ function renderDashboard() {
     const b = el('button', 'btn-primary', 'Continue: ' + META[i].label + ' — ' + META[i].title); b.type = 'button'; b.onclick = () => show(i); ctas.appendChild(b);
   }
   heroText.appendChild(ctas);
-  const stats = el('div', 'dash-progress');
-  stats.appendChild(el('div', 'dash-progress-title', 'Your progress'));
-  [['Chapters read', doneN], ['Labs and deliverables', labsN], ['Interview-ready', readyN]].forEach(([lab, n]) => {
-    const row = el('div', 'meter-row');
-    const top = el('div', 'meter-label');
-    top.append(el('span', null, lab), el('span', 'meter-num', n + ' of ' + chapters.length));
-    const bar = el('div', 'meter'); const fill = el('div', 'meter-fill');
-    fill.style.width = Math.round(n / chapters.length * 100) + '%'; bar.appendChild(fill);
-    row.append(top, bar); stats.appendChild(row);
-  });
-  stats.appendChild(el('p', 'dash-note', 'Saved in this browser only.'));
+  heroText.appendChild(milestone(doneN, labsN, readyN, chapters.length, nextId));
+  const stats = archVisual();
   hero.append(heroText, stats);
   root.appendChild(hero);
 

@@ -13,6 +13,17 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.6: Reading experience
+
+A second visual pass, from a review of Release 3.5. Still no chapter content changes.
+
+- **Every chapter now opens with an at-a-glance panel**: what you will be able to do afterwards (taken from the chapter's own outcomes) and buttons that jump straight to the architecture diagram, worked example, failure story, hands-on lab and interview questions.
+- **Every chapter now ends with "Up next"**: the next chapter and its module, with one button to mark this chapter complete and continue.
+- **"On this page" now lists every section**, including the lab, worked example and interview Q&A cards.
+- **The homepage shows the system you will design** — a compact reference architecture of the bank's AI platform: channels, tools, agents, models, knowledge and platform, with governance and observability running alongside. Each layer opens the chapters that teach it, and turns amber when you have finished them.
+- **Milestones instead of empty progress bars.** A new reader sees "Your learning journey starts here" and the first milestone (the Primer). After that, the homepage names the next milestone — the module you are in and how many chapters are left.
+- **Quieter chrome**: lighter module labels in the sidebar and a slimmer previous/next bar.
+
 ## December 2026 — Release 3.5: The course, as a system
 
 A visual release. **No chapter content changed and the 44-chapter structure is the same** — this release changes how the course is presented and navigated.
