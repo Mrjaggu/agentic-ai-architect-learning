@@ -702,15 +702,19 @@ spec("ch40-design-framework",
      notes=[{"x": 380, "y": 238, "text": "Decision first, then the reason, then what you rejected — and how it fails."}])
 
 spec("ch41-case-map",
-     title="Four case studies and what they exercise",
-     w=760, h=240,
-     nodes=[{"id": f"k{k}", "x": 10 + k * 187, "y": 45, "w": 172, "h": 150, "label": lab, "sub": sub, "kind": kind}
+     title="Eight case studies and what they exercise",
+     w=760, h=350,
+     nodes=[{"id": f"k{k}", "x": 10 + (k % 4) * 187, "y": 45 + (k // 4) * 140, "w": 172, "h": 120, "label": lab, "sub": sub, "kind": kind}
             for k, (lab, sub, kind) in enumerate([
-                ("Customer service", "10M customers\n5,000 sessions\n\nplatform · autonomy\nsizing · security", "accent"),
-                ("Knowledge platform", "10M documents\npermission-aware\n\nretrieval · graph\nSQL · evaluation", "teal"),
-                ("Real-time voice", "1,500 calls\nHindi-English\n\nlatency · GPUs\nstreaming · cost", "amber"),
-                ("Financial operations", "autonomous ops\nwith approvals\n\nstate machine\nsagas · audit", "purple")])],
-     notes=[{"x": 380, "y": 222, "text": "Design first, then compare with the reference solution, then answer the follow-ups out loud."}])
+                ("1 Customer service", "10M customers\n5,000 sessions\nplatform · autonomy\nsizing · security", "accent"),
+                ("2 Knowledge platform", "10M documents\npermission-aware\nretrieval · graph\nSQL · evaluation", "teal"),
+                ("3 Real-time voice", "1,500 calls\nHindi-English\nlatency · GPUs\nstreaming · cost", "amber"),
+                ("4 Financial ops", "autonomous ops\nwith approvals\nstate machine\nsagas · audit", "purple"),
+                ("5 Healthcare", "prior authorization\nclinical safety\ncitations · PHI\nclinician sign-off", "sky"),
+                ("6 Retail", "sale-day peak 20×\nlive price + stock\ncapacity · cost\ndegradation", "sky"),
+                ("7 Telecom NOC", "live network\nblast radius\ntopology graph\nrunbook actions", "sky"),
+                ("8 Capstone", "the complete AI\nplatform for a bank\nall eight areas\n90-minute mock", "green")])],
+     notes=[{"x": 380, "y": 335, "text": "Banking cases on top, cross-industry below, then the capstone — design first, then compare."}])
 
 spec("ch42-decision-loop",
      title="The decision lab loop",
@@ -737,3 +741,67 @@ spec("ch43-portfolio",
      edges=[{"from": "uc", "to": "v"}, {"from": "uc", "to": "f"}, {"from": "uc", "to": "r"},
             {"from": "v", "to": "rm"}, {"from": "f", "to": "rm"}, {"from": "r", "to": "rm"}, {"from": "rm", "to": "vt"}],
      notes=[{"x": 380, "y": 235, "text": "The first use case pays for the platform; the portfolio pays back."}])
+
+# ---------------------------------------------------------------- Release 3.2
+spec("ch10-data-platform",
+     title="Data platform for AI",
+     w=760, h=390,
+     groups=[{"x": 286, "y": 36, "w": 466, "h": 112, "label": "Lakehouse — Iceberg / Delta", "kind": "teal"}],
+     nodes=[
+         {"id": "src", "x": 10, "y": 62, "w": 120, "h": 76, "label": "15 sources", "sub": "core · CRM\ncards · docs", "kind": "neutral"},
+         {"id": "ing", "x": 146, "y": 62, "w": 126, "h": 76, "label": "Ingestion", "sub": "CDC · events\nbatch\n+ data contracts", "kind": "amber"},
+         {"id": "br", "x": 300, "y": 62, "w": 128, "h": 76, "label": "Bronze", "sub": "raw, as landed", "kind": "teal"},
+         {"id": "si", "x": 456, "y": 62, "w": 128, "h": 76, "label": "Silver", "sub": "clean · conformed\none customer ID", "kind": "teal"},
+         {"id": "go", "x": 612, "y": 62, "w": 128, "h": 76, "label": "Gold", "sub": "metrics · curated\ndocument sets", "kind": "teal"},
+         {"id": "api", "x": 10, "y": 196, "w": 262, "h": 60, "label": "Live APIs", "sub": "balances, limits — exact now", "kind": "neutral"},
+         {"id": "sem", "x": 300, "y": 196, "w": 140, "h": 60, "label": "Semantic layer", "sub": "metrics + RLS", "kind": "sky"},
+         {"id": "fs", "x": 456, "y": 196, "w": 128, "h": 60, "label": "Feature store", "sub": "online + offline", "kind": "sky"},
+         {"id": "idx", "x": 600, "y": 196, "w": 150, "h": 60, "label": "Indexes", "sub": "ACL metadata", "kind": "sky"},
+         {"id": "ag", "x": 10, "y": 300, "w": 740, "h": 50, "label": "Agents and models", "sub": "permission-aware retrieval — entitlements checked at query time", "kind": "accent"},
+     ],
+     edges=chain(["src", "ing", "br", "si", "go"]) + [
+         {"from": "src", "to": "api", "sides": ("b", "t"), "start": (70, 138), "end": (70, 196)},
+         {"from": "go", "to": "sem", "start": (650, 138), "via": [(650, 172), (370, 172)], "end": (370, 196)},
+         {"from": "go", "to": "fs", "start": (676, 138), "via": [(676, 180), (520, 180)], "end": (520, 196)},
+         {"from": "go", "to": "idx", "start": (700, 138), "end": (700, 196)},
+         {"from": "api", "to": "ag", "start": (141, 256), "end": (141, 300)},
+         {"from": "sem", "to": "ag", "start": (370, 256), "end": (370, 300)},
+         {"from": "fs", "to": "ag", "start": (520, 256), "end": (520, 300)},
+         {"from": "idx", "to": "ag", "start": (675, 256), "end": (675, 300)},
+     ],
+     notes=[{"x": 380, "y": 372, "text": "Quality gates, lineage and freshness SLOs run at every layer. Copy to search and join; call live what must be exact."}])
+
+_rel = [("Release manifest", "model · prompt\nconfig · tools/MCP\nindex · policy", "purple"),
+        ("Offline eval gate", "regression suite\npass^k · safety\ncost · latency", "sky"),
+        ("Shadow", "real inputs\noutputs compared\nno side effects", "teal"),
+        ("Canary", "1% → 5% → 25%\nauto-rollback on\nguardrail metrics", "amber"),
+        ("Full rollout", "monitor business\noutcomes", "green")]
+spec("ch07-ai-release",
+     title="Releasing a change to a running AI system",
+     w=760, h=300,
+     nodes=[{"id": f"r{k}", "x": 10 + k * 150, "y": 50, "w": 136, "h": 96, "label": lab, "sub": sub, "kind": kind}
+            for k, (lab, sub, kind) in enumerate(_rel)]
+     + [{"id": "rb", "x": 460, "y": 186, "w": 136, "h": 50, "label": "Rollback", "sub": "previous manifest", "kind": "red"},
+        {"id": "led", "x": 10, "y": 186, "w": 430, "h": 50, "label": "Change ledger", "sub": "manifest ID on every trace and decision record", "kind": "neutral"}],
+     edges=chain([f"r{k}" for k in range(5)]) + [
+         {"from": "r3", "to": "rb", "sides": ("b", "t"), "dashed": True, "kind": "red"}],
+     notes=[{"x": 380, "y": 270, "text": "Change one thing per release. A model upgrade never ships with a prompt or index change."}])
+
+spec("ch37-delegation-chain",
+     title="Delegation across an agent chain",
+     w=760, h=360,
+     nodes=row(["cu", "ba", "la", "gw", "cb"], 50, 60, x0=10, w=136, gap=14,
+               kinds=["neutral", "accent", "accent", "amber", "green"],
+               labels=["Customer", "Banking agent", "Loan agent", "Tool gateway", "Credit bureau"],
+               subs=["logs in (OIDC)", "own workload ID", "own workload ID", "policy check", "external"])
+     + row(["t1", "t2", "t3", "t4", "t5"], 160, 110, x0=10, w=136, gap=14,
+           kinds=["sky", "sky", "sky", "amber", "green"],
+           labels=["Session token", "Token A", "Token B", "Verifies", "Called with"],
+           subs=["sub = customer\nscope: accounts,\nloans", "sub = customer\nact = banking\nscope: loans\naud = loan-svc",
+                 "sub = customer\nact = loan ← bank\nscope: bureau.pull\naud = tool-gw",
+                 "sub · full chain\naud · scope\nexpiry · consent", "bank's own\ncredential;\nchain logged"]),
+     edges=chain(["cu", "ba", "la", "gw", "cb"]) + [
+         {"from": f"{a}", "to": f"{b}", "sides": ("b", "t"), "dashed": True} for a, b in
+         [("cu", "t1"), ("ba", "t2"), ("la", "t3"), ("gw", "t4"), ("cb", "t5")]],
+     notes=[{"x": 380, "y": 305, "text": "Each hop is a token exchange (RFC 8693, delegation): scope only shrinks, audience is bound, tokens live minutes."},
+            {"x": 380, "y": 330, "text": "Data access is authorized against the customer (sub), never the agent's own privileges."}])

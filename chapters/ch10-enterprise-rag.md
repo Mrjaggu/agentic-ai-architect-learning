@@ -2,7 +2,7 @@
 
 > RAG didn't die when agents arrived — it became one knowledge source among several, and the bar for doing it well went up.
 
-> Last reviewed: Sep 2026 · Ages fastest: embedding models, rerankers and vector database products. The concepts are stable; check named products and figures against current sources.
+> Last verified: 9 Dec 2026 · Ages fastest: embedding models, rerankers and vector database products. The concepts are stable; check named products and figures against current sources.
 
 ## 🟢 Start here: an open-book exam
 
@@ -16,7 +16,7 @@ The chapter's failure story shows why this matters: a policy clause split in hal
 ## 🎯 Prerequisites, outcomes and assessment
 
 - **Prerequisites:** Ch 8.
-- **You will be able to:** choose chunking, hybrid search, reranking and metadata filters; keep indexes fresh and permission-aware; evaluate retrieval separately from generation.
+- **You will be able to:** choose chunking, hybrid search, reranking and metadata filters; keep indexes fresh and permission-aware; evaluate retrieval separately from generation; design the data platform underneath — ingestion, contracts, lakehouse, feature store and row-level security.
 - **Assessment:** build the policy-document leg with structure-aware chunking and report recall@5 before and after.
 
 ## 1. The architecture
@@ -84,6 +84,72 @@ For weeks, `check_policy` retrieved Chunk A, reasoned correctly over what it saw
 **The chunking-strategy landscape has converged on a handful of named techniques**, worth knowing by name because they show up in vendor docs and interviews alike: fixed-size (fast, structure-blind), recursive (splits by a prioritized separator list — paragraphs, then sentences, then words — a solid default for unstructured text), document-based (splits at the document's own structural boundaries), semantic chunking (groups sentences by embedding similarity and cuts where the topic shifts, rather than by any fixed rule), LLM-based chunking (a model reads the document and proposes meaning-preserving boundaries directly), agentic chunking (an agent selects — or combines — whichever of the above fits a given document's structure and content), hierarchical chunking (multiple linked granularities, per §3), and late chunking (per §6, embed-the-whole-document-first). None of these is universally "best" — §3's decision process, not a leaderboard, is what picks one.
 
 **The mature stack** is object store → parsing service → chunker → dual index (vector + keyword) → retrieval API with filters + reranker — exposed to agents *as a tool* with a clean schema (Ch13). Managed services (Bedrock Knowledge Bases, Azure AI Search, Vertex AI Search) give you the skeleton; the differentiating work — chunking policy, metadata schema, eval set, freshness pipeline — is never in the box, which is exactly why §4's incident is a chunking-policy failure and not a vendor failure: the vendor gave the team a chunker, not a chunking *decision*.
+
+## 7b. The data underneath — enterprise data architecture for AI
+
+RAG quality is capped by the data feeding it. Most "the agent gave a wrong answer" incidents in a bank trace back to data: a stale copy, a schema that changed silently, two systems disagreeing about the same customer, or a permission that didn't travel with the data. An architect who can design agents but not the data platform under them will struggle on any large AI programme.
+
+![Data platform for AI: source systems feed batch, CDC and streaming ingestion governed by data contracts into a lakehouse with bronze, silver and gold layers; quality checks and lineage run alongside; the gold layer serves the semantic layer, the feature store and the document and vector indexes, which agents reach through permission-aware retrieval.](../assets/diagrams/ch10-data-platform.svg)
+
+### Ingestion: four ways data arrives
+
+| Pattern | How it works | Use it for | Watch out for |
+|---|---|---|---|
+| **Batch** | Scheduled extracts (nightly, hourly) | Reference data, historical analytics, document corpora that change slowly | Staleness — the agent answers from yesterday |
+| **CDC (change data capture)** | Read the source database's transaction log (e.g. Debezium on Kafka) and stream every insert, update and delete | Keeping a copy of core-banking or CRM tables near-real-time without loading the source | Deletes and schema changes must flow too; ordering per key |
+| **Streaming / event-driven** | Applications publish business events ("payment initiated", "card blocked") to a log or bus | Real-time features, triggers for agents, audit trails | Events are facts about the past — design them as such, versioned |
+| **API on demand** | Call the system of record at question time | Current balance, live status — anything that must be exact *now* | Latency, rate limits, availability of the source (Ch 12 routes these) |
+
+Rule of thumb: copy what you need to search, join or aggregate; call live what must be exact at this moment. A balance in a nightly copy is a wrong answer waiting to happen.
+
+### Data contracts and schema evolution
+
+A **data contract** is an agreement, owned by the producing team, that states a dataset's schema, meaning of each field, freshness, quality guarantees and how changes will be announced. It is enforced in CI and at ingestion, not in a wiki. Schema evolution follows compatibility rules: adding an optional field is safe; renaming, retyping or changing a field's *meaning* (amounts now in paise instead of rupees) is a breaking change that needs a new version and a migration window. Schema registries (Avro, Protobuf, JSON Schema) enforce this for streams. For AI the failure is quiet: a renamed column doesn't crash the agent — it makes it confidently wrong. That's why contracts belong in the change ledger (Ch 16) next to prompts and models.
+
+### Quality, lineage and provenance
+
+- **Quality checks** at each layer: completeness, uniqueness, valid ranges, referential integrity, freshness. Failing checks quarantine the batch rather than publishing it (tools such as Great Expectations, Soda, dbt tests).
+- **Lineage** answers "where did this number come from?" — column-level lineage from source tables through transformations to the feature, the chunk or the answer (OpenLineage is the common open standard).
+- **Provenance** for AI goes one step further: every chunk, feature and extracted value carries its source document or record, version and extraction method (Ch 35), so a citation can be traced to an exact source version.
+
+### The lakehouse: one copy, many uses
+
+A lakehouse stores data as open files in object storage with a **table format** on top that adds transactions, schema enforcement, time travel and efficient updates — **Apache Iceberg** and **Delta Lake** are the two dominant formats, with engines such as Spark, Trino, Snowflake and Databricks reading them. The common layout is **bronze** (raw, as ingested), **silver** (cleaned, conformed, deduplicated — the customer resolved across systems) and **gold** (business-ready tables, metrics and curated document sets). AI consumes gold. Time travel matters for AI specifically: it lets you reproduce exactly the data an agent or model saw on a given date, which is what audit and incident replay (Ch 29) need.
+
+### Feature stores: the same number online and offline
+
+A feature store manages the computed inputs that models and agents use — "transactions in the last 24 hours", "days past due". It has an **offline store** (history, for training and evaluation, with **point-in-time correctness** so training never sees the future) and an **online store** (low-latency lookups at inference, typically a key-value store). Its job is to guarantee the feature means the same thing in training and in production. Training–serving skew — the model trained on one definition and served another — is one of the classic ML failures (Ch 24 §7b). Feast is the open-source reference; cloud platforms and Databricks/Tecton offer managed versions.
+
+### Semantic layer and data mesh
+
+The **semantic layer** defines business metrics, joins and row-level security once, so agents query "net interest margin by branch" instead of guessing joins over raw tables (Ch 12 §3). **Data mesh** is the organizational counterpart: domains (cards, loans, payments) own their data as products with contracts and SLAs, while a central platform provides the lakehouse, catalog and policy tooling. For AI this is useful because the domain that owns the data also owns its meaning — which is exactly what an agent needs to get right. It fails when "domain ownership" becomes an excuse for 15 incompatible customer definitions; a small set of shared, conformed entities (customer, account, product) must stay central.
+
+### Freshness and consistency
+
+Every source an agent uses should have a stated freshness (how old can it be?) and the agent should know it — "as of 09:00 today" is an honest answer; a silent nightly copy is not. When two systems disagree (CRM says one address, core banking another), designate a **system of record per attribute** and resolve in the silver layer, not in the prompt. For multi-source answers, record which version of each source was used (snapshot IDs, index versions) so the answer can be reproduced.
+
+### Permission-aware retrieval and row-level security
+
+Permissions must travel with data through every copy. Practical rules:
+
+1. **Carry entitlements as metadata** on every chunk and row (classification, owning entity, customer ID, branch) from ingestion.
+2. **Enforce at query time** against the requesting user's identity — document ACL filters in the vector store, row- and column-level security in the warehouse and semantic layer, masking for sensitive columns (Ch 12, Ch 37 §6b).
+3. **Sync permission changes fast.** A revoked entitlement that takes a week to reach the index is a week of exposure — treat ACL changes like data changes, via CDC.
+4. **Test it.** Keep a suite of "should not see" queries per role in the eval set and run it on every index rebuild.
+
+### Worked answer — 15 systems, one reliable knowledge platform
+
+*"Your bank has customer information distributed across 15 systems, with inconsistent schemas and different update frequencies. How would you build an AI knowledge platform that provides reliable, permission-aware information?"*
+
+1. **Inventory and classify** the 15 systems: owner, data domains, sensitivity, update frequency, whether it's a system of record for any attribute.
+2. **Decide per attribute**: copy (searchable, joinable, aggregate) vs live call (must be exact now). Balances and limits stay live; history, profiles and documents are copied.
+3. **Ingest by the right pattern**: CDC from the core databases, events from modern services, batch for the legacy file drops; every feed under a data contract.
+4. **Conform in a lakehouse**: bronze → silver with entity resolution (one customer ID across 15 systems, with a match-confidence score) → gold tables and curated document sets, with quality gates that quarantine bad batches.
+5. **Serve through governed interfaces**: a semantic layer with row-level security for structured questions, permission-filtered indexes for documents, a feature store for model features, and APIs for live values — never raw tables to the agent.
+6. **Make freshness and lineage visible**: every answer carries source, as-of time and citation; lineage from source to answer.
+7. **Prove it**: entitlement tests per role, freshness SLOs with alerts, reconciliation reports between copies and systems of record, and a data-incident runbook alongside the agent runbook.
+
+The trade-off to name: a central conformed layer costs time up front (entity resolution across 15 systems is months, not weeks), but without it every agent re-solves "which customer is this" differently, and that inconsistency becomes the bank's AI risk.
 
 ## 8. Hands-on lab
 

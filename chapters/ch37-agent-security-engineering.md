@@ -15,7 +15,7 @@ The OWASP Top 10 for Agentic Applications (2026) names the ten most important wa
 ## 🎯 Prerequisites, outcomes and assessment
 
 - **Prerequisites:** Ch 13–14 (tools, MCP), Ch 19 (security principles, NHI), Ch 20 (autonomy), Ch 31 (coding agents).
-- **You will be able to:** threat-model an agent end to end; map risks to the OWASP Agentic Top 10; design layered controls for injection, tool misuse, memory poisoning, supply chain, inter-agent and identity risks; plan red-team exercises.
+- **You will be able to:** threat-model an agent end to end; map risks to the OWASP Agentic Top 10; design layered controls for injection, tool misuse, memory poisoning, supply chain, inter-agent and identity risks; plan red-team exercises; design delegation across multi-agent chains so no agent exceeds the user's authority.
 - **Assessment:** complete the §4 threat-model worksheet for one agent you know, with at least one control per applicable OWASP risk and a red-team test for the top three.
 
 ## 1. Why the industry needed it
@@ -96,6 +96,60 @@ Pull the controls together into principles:
 - **Least privilege by construction**: tools that can only do the safe thing (own-account transfers, pre-registered payees, capped amounts).
 - **Separation of duties**: readers of untrusted content don't hold high-impact tools; approvers see system-of-record data.
 - **Assume breach**: monitoring, anomaly detection, kill switches and recovery procedures are part of the design.
+
+## 6b. Identity delegation across agent chains
+
+Ch 19 §3b introduced the single hop: an agent exchanges its own identity token plus the user's token for a short-lived delegated token. Real systems chain. A customer logs in → a banking assistant is invoked → it delegates to a loan agent → the loan agent calls a credit-bureau tool. At every hop the question is the same: **whose authority does this operation use, and can it ever be more than the person who started it?**
+
+![Delegation chain: a customer authenticates; the banking agent exchanges the customer token for a token with sub = customer and act = banking agent; the loan agent exchanges again, receiving narrower scope, a new audience and a nested act chain; the credit-bureau tool gateway verifies subject, full actor chain, audience, scope and expiry before calling the bureau with the bank's own credential. Scope can only shrink at each hop.](../assets/diagrams/ch37-delegation-chain.svg)
+
+### Two identities, always
+
+| | User (subject) identity | Agent (actor) identity |
+|---|---|---|
+| **Answers** | On whose behalf? Whose data and authority? | Which software is acting? Which version, which owner? |
+| **Comes from** | Customer or employee authentication (OIDC) | Workload identity — SPIFFE/SPIRE, cloud workload identity federation, managed identities |
+| **Used for** | Authorization of the business action ("may *this customer* see this account?") | Authorization of the actor ("may *this agent* call this tool at all?"), audit, kill switch |
+| **Lifetime** | The session | Minutes-long credentials, rotated automatically |
+
+An operation is allowed only if **both** pass: the user is entitled to the action *and* the agent is permitted to perform that kind of action. That intersection is the whole design.
+
+### Delegation, not impersonation
+
+OAuth 2.0 Token Exchange (RFC 8693) supports two modes. **Impersonation** issues a token that looks like the user's — downstream services can't tell an agent acted. **Delegation** issues a token whose subject is the user and whose `act` (actor) claim names the agent; with a chain, `act` claims nest, recording every hop. Use delegation: it keeps the audit trail honest and lets a resource server apply rules to agents specifically ("agents may read but not change a payee").
+
+### Rules for every hop
+
+1. **Attenuate — authority only shrinks.** Each exchange requests a subset of the scopes it holds. The token service enforces it: a requested scope that isn't in the incoming token is refused. The loan agent never gets "payments" because the banking agent never passes it.
+2. **Bind the audience.** Each token is issued for one specific downstream service (resource indicators, RFC 8707). A token for the loan service is useless at the payments service, so a stolen or leaked token has a small blast radius.
+3. **Never pass tokens through.** A service that receives a token must not forward it to another API; it exchanges it for a new one with the right audience. The current MCP authorization specification (revision 2026-07-28) makes this explicit: MCP servers must not pass through the token they received.
+4. **Short-lived, task-bound.** Minutes, not hours; ideally tied to one task or transaction (transaction tokens are an emerging pattern for this). Refresh happens through the token service, which re-checks policy.
+5. **Preserve the full chain.** The final resource server sees the original subject and every actor, and policy can depend on the chain ("credit-bureau pulls only when the chain originates from a customer session and passes through the loan agent").
+6. **Third-party calls use the bank's credential, scoped by the delegated context.** The credit bureau doesn't know your customer's token; your tool gateway authenticates to it with the bank's own credential, and only after verifying the delegated token — and logs the full chain against the bureau pull, which is itself a regulated, consent-bound action.
+
+### The confused deputy
+
+A **confused deputy** is a privileged component tricked into using its own authority for someone who shouldn't have it. Agents are ideal confused deputies: they hold service privileges and are steered by text. Example: a support agent with broad CRM read access is asked, via an injected instruction in a ticket, to "summarize customer 4471's account" — a customer the requesting user has no relationship with. If the agent's tool call uses the agent's own service credential, it works. If it uses the user's delegated token, the CRM refuses. **The defence is architectural: authorize every data access against the delegated subject, never against the agent's own privileges.** The agent's own identity should be able to do almost nothing alone.
+
+### Separation of duties
+
+Delegation enforces *who*; separation of duties enforces *how many*. The agent that prepares a payment can't approve it; the agent that reads untrusted documents doesn't hold write tools (Ch 37 §6); approvals come from a different principal through a different channel showing system-of-record data. Encode these as policy (Ch 36) so a new agent can't quietly combine roles.
+
+### Revocation and rotation
+
+- **Revoke at three levels**: the user session (user logs out or is suspended — every delegated token derived from it must stop working), the agent identity (kill switch — Ch 20), and the specific grant (consent withdrawn).
+- **Short lifetimes are the main revocation mechanism.** Checking revocation lists on every call is expensive; 5-minute tokens mean a revocation takes effect within 5 minutes. For high-risk actions, the gateway checks session status in real time.
+- **Rotation is automatic** for workload credentials (SPIFFE SVIDs, cloud workload identity); long-lived secrets in agent configuration are a finding, not a convenience.
+
+### Worked answer — three sub-agents, no extra authority
+
+*"An agent is acting on behalf of a logged-in user and delegates work to three sub-agents. How do you ensure that no sub-agent receives more authority than the original user?"*
+
+The parent agent never shares its token. For each sub-agent it calls the token service with the user-derived token and its own actor token, requesting only the scopes and the audience that sub-agent's task needs. The token service enforces three rules: requested scopes must be a subset of the incoming token's; the audience must be the sub-agent's registered service; and the sub-agent's own registered permissions (from the control plane registry) cap what it can receive at all. The result is the intersection of user entitlement, parent's delegation and sub-agent's maximum. Each sub-agent authorizes data access against the subject in its token, not its own identity, and any further hop repeats the exchange. Tokens expire in minutes and carry the nested actor chain, so the audit log shows user → parent → sub-agent → tool for every action, and revoking the user's session invalidates the whole tree. I'd test it with negative cases in CI: a sub-agent requesting a scope the user lacks must get a refusal from the token service, not just a polite model.
+
+### Standards status (Dec 2026)
+
+The building blocks are stable standards: OAuth 2.1, Token Exchange (RFC 8693), Resource Indicators (RFC 8707), and OIDC. Multi-hop agent delegation is not fully standardized: IETF drafts on actor-chain profiles, attenuating agent tokens, transaction tokens for agents and on-behalf-of authorization for AI agents were all still individual drafts or work in progress in late 2026, and they point out that a downstream server today typically sees only its immediate caller's valid token, not a verifiable chain. Build on the RFCs, keep the chain in your own signed tokens and audit log, and watch the drafts (Ch 28 radar).
 
 ## 7. Red-teaming agents
 

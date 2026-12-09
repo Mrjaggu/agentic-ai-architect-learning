@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d">
+<title id="t">Releasing a change to a running AI system</title>
+<desc id="d">Releasing a change to a running AI system</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path class="dg-e" d="M 146.0 98.0 L 160.0 98.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 296.0 98.0 L 310.0 98.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 446.0 98.0 L 460.0 98.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 596.0 98.0 L 610.0 98.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 528.0 146.0 L 528.0 186.0" style="stroke:#ef4444" stroke-dasharray="5 4" marker-end="url(#ah-c)"/>
+<rect x="10" y="50" width="136" height="96" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="10" y="50" width="136" height="96" rx="8" style="fill:rgba(168,85,247,0.14);stroke:#a855f7" stroke-width="1.2"/>
+<text class="dg-t" x="78.0" y="73.5" text-anchor="middle" dominant-baseline="central">Release manifest</text>
+<text class="dg-s" x="78.0" y="93.5" text-anchor="middle" dominant-baseline="central">model · prompt</text>
+<text class="dg-s" x="78.0" y="108.5" text-anchor="middle" dominant-baseline="central">config · tools/MCP</text>
+<text class="dg-s" x="78.0" y="123.5" text-anchor="middle" dominant-baseline="central">index · policy</text>
+<rect x="160" y="50" width="136" height="96" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="160" y="50" width="136" height="96" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="228.0" y="73.5" text-anchor="middle" dominant-baseline="central">Offline eval gate</text>
+<text class="dg-s" x="228.0" y="93.5" text-anchor="middle" dominant-baseline="central">regression suite</text>
+<text class="dg-s" x="228.0" y="108.5" text-anchor="middle" dominant-baseline="central">pass^k · safety</text>
+<text class="dg-s" x="228.0" y="123.5" text-anchor="middle" dominant-baseline="central">cost · latency</text>
+<rect x="310" y="50" width="136" height="96" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="310" y="50" width="136" height="96" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="378.0" y="73.5" text-anchor="middle" dominant-baseline="central">Shadow</text>
+<text class="dg-s" x="378.0" y="93.5" text-anchor="middle" dominant-baseline="central">real inputs</text>
+<text class="dg-s" x="378.0" y="108.5" text-anchor="middle" dominant-baseline="central">outputs compared</text>
+<text class="dg-s" x="378.0" y="123.5" text-anchor="middle" dominant-baseline="central">no side effects</text>
+<rect x="460" y="50" width="136" height="96" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="460" y="50" width="136" height="96" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="528.0" y="73.5" text-anchor="middle" dominant-baseline="central">Canary</text>
+<text class="dg-s" x="528.0" y="93.5" text-anchor="middle" dominant-baseline="central">1% → 5% → 25%</text>
+<text class="dg-s" x="528.0" y="108.5" text-anchor="middle" dominant-baseline="central">auto-rollback on</text>
+<text class="dg-s" x="528.0" y="123.5" text-anchor="middle" dominant-baseline="central">guardrail metrics</text>
+<rect x="610" y="50" width="136" height="96" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="610" y="50" width="136" height="96" rx="8" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1.2"/>
+<text class="dg-t" x="678.0" y="81.0" text-anchor="middle" dominant-baseline="central">Full rollout</text>
+<text class="dg-s" x="678.0" y="101.0" text-anchor="middle" dominant-baseline="central">monitor business</text>
+<text class="dg-s" x="678.0" y="116.0" text-anchor="middle" dominant-baseline="central">outcomes</text>
+<rect x="460" y="186" width="136" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="460" y="186" width="136" height="50" rx="8" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1.2"/>
+<text class="dg-t" x="528.0" y="201.5" text-anchor="middle" dominant-baseline="central">Rollback</text>
+<text class="dg-s" x="528.0" y="221.5" text-anchor="middle" dominant-baseline="central">previous manifest</text>
+<rect x="10" y="186" width="430" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="10" y="186" width="430" height="50" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="225.0" y="201.5" text-anchor="middle" dominant-baseline="central">Change ledger</text>
+<text class="dg-s" x="225.0" y="221.5" text-anchor="middle" dominant-baseline="central">manifest ID on every trace and decision record</text>
+<text class="dg-s" x="380.0" y="270.0" text-anchor="middle" dominant-baseline="central">Change one thing per release. A model upgrade never ships with a prompt or index change.</text>
+</svg>

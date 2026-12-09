@@ -2,7 +2,7 @@
 
 > A green pipeline is not proof. Nothing before a real job ever calls the model.
 
-> Last reviewed: Sep 2026 · Ages fastest: AWS service names and Bedrock/AgentCore features. The concepts are stable; check named products and figures against current sources.
+> Last verified: 9 Dec 2026 · Ages fastest: AWS service names and Bedrock/AgentCore features. The concepts are stable; check named products and figures against current sources.
 
 ## 🟢 Start here: shipping safely, every time
 
@@ -14,7 +14,7 @@ Two lessons stand out. First, **identity is the security boundary**: give the ru
 ## 🎯 Prerequisites, outcomes and assessment
 
 - **Prerequisites:** Ch 6.
-- **You will be able to:** deploy with Terraform workspaces and CI/CD; use workload identity instead of keys; verify a deployment with a real end-to-end job.
+- **You will be able to:** deploy with Terraform workspaces and CI/CD; use workload identity instead of keys; verify a deployment with a real end-to-end job; map the design across AWS, Azure and GCP; release AI changes through manifests, shadow and canary with rollback.
 - **Assessment:** deploy the Ch 6 stack to two environments with a gated promotion and show one real job succeeding in each.
 
 ## 1. The deployment shape
@@ -117,6 +117,87 @@ Everything this chapter builds by hand, AWS now sells as managed services — **
 | Code Interpreter / Browser | Sandboxed execution | Ch5 |
 
 **The architect's build-vs-buy read:** AgentCore compresses months of Ch6–7 work into configuration and is framework-agnostic (LangGraph, CrewAI, LlamaIndex run inside it) — a strong default for teams already on AWS who want scale without platform engineering. The trade-offs to name in a design review: consumption pricing at scale vs owned infrastructure; region availability and data-residency fit (verify against RBI localisation for each service, not just the headline); portability (Gateway/Policy/Registry are AWS-shaped — keep your tool contracts MCP-standard so you can exit); and the newest services (Policy, Optimization, Payments) being young. The mature posture: *learn* the DIY stack (this chapter — it's what makes you able to evaluate AgentCore), *adopt* managed pieces where they clear governance, and keep the invariants (identity not keys, worker isolation, real-job verification) regardless of who runs the servers.
+
+## 8b. Cloud-neutral: the same architecture on AWS, Azure and GCP
+
+This chapter's reference implementation uses AWS because one concrete stack teaches more than three abstract ones. But architect roles are rarely single-cloud, and the design is portable: the layers stay the same, only the service names change.
+
+| Architecture capability | AWS | Azure | Google Cloud |
+|---|---|---|---|
+| Managed models and agent platform | Amazon Bedrock, Bedrock AgentCore, SageMaker | Microsoft Foundry (formerly Azure AI Foundry), Azure OpenAI in Foundry | Gemini Enterprise Agent Platform (formerly Vertex AI) |
+| Container runtime | ECS / Fargate, EKS | Azure Container Apps, AKS | Cloud Run, GKE |
+| Identity (people and workloads) | IAM, IAM Identity Center, IAM roles for workloads | Microsoft Entra ID, managed identities, workload identity federation | Cloud IAM, service accounts, Workload Identity Federation |
+| Secrets | Secrets Manager | Key Vault | Secret Manager |
+| Keys and encryption | KMS, CloudHSM | Key Vault (keys), Managed HSM | Cloud KMS, Cloud HSM |
+| Monitoring and tracing | CloudWatch, X-Ray, Application Signals | Azure Monitor, Application Insights | Cloud Monitoring, Cloud Trace |
+| Private networking | VPC, PrivateLink, VPC endpoints | VNet, Private Link, private endpoints | VPC, Private Service Connect |
+| Account structure | AWS Organizations, accounts, SCPs | Management groups, subscriptions, Azure Policy | Organization, folders, projects, Org Policy |
+| Event and streaming | EventBridge, SQS, Kinesis, MSK | Event Grid, Service Bus, Event Hubs | Eventarc, Pub/Sub |
+| Data and lakehouse | S3 + Iceberg, Glue, Redshift | OneLake / ADLS + Delta, Fabric, Synapse | Cloud Storage + Iceberg, BigQuery |
+
+> Product names in this table change often — Azure AI Foundry became Microsoft Foundry and Vertex AI became Gemini Enterprise Agent Platform within a year. Learn the capability column; look up the current names when you need them (verified Dec 2026).
+
+### What an architect must design regardless of cloud
+
+- **Private networking and private endpoints.** Model endpoints, vector stores and data services are reached through private endpoints from inside the network; no public internet path for regulated data. Check that the model service itself supports private connectivity in your region — not every model or feature does.
+- **Multi-account / subscription architecture (landing zone).** Separate accounts or subscriptions for production, non-production, shared services, security/logging and sandboxes; guardrail policies (SCPs, Azure Policy, Org Policy) applied centrally. Agents for different risk tiers can live in different accounts so a compromise has a bounded blast radius (Ch 36 cells).
+- **Disaster recovery and multi-region.** Decide recovery time and recovery point objectives per agent, then design: active-passive with replicated state stores and checkpoints, or active-active cells (Ch 36). Model capacity is the part teams forget — the DR region needs model quota and, for self-hosting, GPUs. Test failover; an untested DR plan is a hope.
+- **KMS and encryption boundaries.** Customer-managed keys for data at rest (stores, indexes, logs, traces), with key policies that separate who can use a key from who administers it. Where regulation requires, keys stay in an HSM the bank controls. Remember traces and prompt logs contain customer data and need the same keys and retention as the source data.
+- **GPU quotas and capacity.** GPU and model-throughput quotas are per region and often need weeks of lead time; reserved or provisioned throughput may be the only way to guarantee capacity at peak. Put quota in the capacity plan (Ch 38), not the launch-week checklist.
+- **Egress and data residency.** Default-deny egress with an allowlist; DLP on outbound paths; models deployed in-region (or in-country) with cross-region inference routing switched off where data must not leave India; logs and backups subject to the same residency rule as the data.
+
+### Worked answer — one platform across AWS and Azure, regulated data never leaves
+
+*"How would you deploy an enterprise agent platform across AWS and Azure while ensuring that regulated customer data never leaves the approved network boundary?"*
+
+1. **Define the boundary first**: which data is regulated, which regions and networks are approved, and what counts as "leaving" (including model inference, logs, traces and backups).
+2. **Keep the platform cloud-neutral at the top, native at the bottom**: the same control plane, policies, agent definitions and CI/CD (Terraform with per-cloud modules) deploy into both clouds; each cloud runs its own data plane cells. No cross-cloud calls on the request path.
+3. **Data stays home**: each cell uses models, stores and indexes in its own cloud and approved region via private endpoints; regulated data is processed only by cells in the approved boundary. Cross-cloud traffic carries only non-regulated metadata (registry, policy, aggregated metrics) over private interconnect.
+4. **Identity is federated, not duplicated**: one enterprise identity provider; workload identity federation into each cloud; agent identities registered once in the control plane (Ch 36) and mapped to native roles.
+5. **Policy enforced in three places**: cloud org policies (no public endpoints, allowed regions, no cross-region inference), the gateway (which data classes may reach which model), and egress controls with DLP.
+6. **Prove it continuously**: policy-as-code tests in CI, configuration scanning, egress logs reviewed, and a quarterly test that tries to send synthetic "regulated" data out and expects it to be blocked.
+
+Trade-off to name: two clouds doubles the platform team's surface (two sets of networking, IAM and quirks). Justify it — regulatory concentration risk, an acquisition, or a capability only one cloud has — or don't do it.
+
+## 8c. Changing a running AI system safely
+
+Incidents (Ch 29) mostly start with a change. Agent systems have more things that change than ordinary software, and several of them change *without a deploy*: a provider updates a model behind an alias, someone edits a prompt in a console, a document re-index shifts retrieval. Change management for AI starts with making every one of those a versioned, reviewed release.
+
+![AI release pipeline: a release manifest pins model, prompt, agent configuration, tool and MCP versions and index version; offline evaluation gates, then shadow traffic, then a canary with automatic rollback on guardrail metrics, then full rollout; every stage records to the change ledger and the previous manifest stays deployable for instant rollback.](../assets/diagrams/ch07-ai-release.svg)
+
+### Version everything that can change behaviour
+
+| Component | Pin it how | Common trap |
+|---|---|---|
+| **Model** | Exact model version / snapshot ID, never a floating alias like "latest" | Provider updates the alias; quality shifts with no change on your side (Ch 24 §4) |
+| **Prompts** | In git or a prompt registry, with version IDs referenced by the agent config | Hot-edited in a console, untracked |
+| **Agent configuration** | Graph definition, tool list, limits, temperature, routing rules — versioned as code | Config changed in production "just for this customer" |
+| **Tools and MCP servers** | Tool schema versions; MCP servers pinned by version and checksum | A server adds a parameter or changes a description and the model's tool use changes |
+| **Retrieval** | Index version, embedding model version, chunking config | Re-index with a new embedding model, everything "looks fine" |
+| **Data contracts** | Schema versions (Ch 10 §7b) | Upstream renames a field |
+| **Guardrails and policies** | Policy-as-code version | A filter threshold tweaked to reduce false positives |
+
+Bundle these into a **release manifest**: one immutable, versioned record of every component's version. The manifest is what gets evaluated, approved, deployed and — when needed — rolled back. Its ID goes on every trace (Ch 16) so any output can be tied to the exact configuration that produced it.
+
+### Release strategies
+
+- **Evaluation gate (offline)**: the candidate manifest runs the regression suite — task success, tool accuracy, safety tests, cost and latency — against the current champion, with the statistical tests from Ch 33. Fails block the release.
+- **Shadow traffic**: the candidate receives a copy of real production inputs, its outputs are recorded and compared but never acted on. Ideal for model upgrades; side-effecting tools must be stubbed in the shadow path.
+- **Canary**: a small share of real traffic (1% → 5% → 25%) goes to the candidate, with automatic rollback if guardrail metrics breach (error rate, escalation rate, groundedness, cost per task).
+- **A/B test**: two variants run long enough to compare business outcomes (resolution rate, CSAT) with statistical confidence — for product decisions, not safety checks.
+- **Blue-green**: two complete environments; switch traffic at once and switch back instantly. Simple rollback, double the cost while both run.
+
+### Rollback
+
+Rollback means redeploying the previous manifest — which only works if every component in it is still available. Keep previous model versions accessible (providers deprecate them; note retirement dates in the registry), keep old prompt versions and old indexes until the new release has been stable for an agreed period. In-flight tasks need a rule: finish on the version they started on (checkpoints carry the manifest ID) or restart safely.
+
+### Compatibility testing for tools and MCP servers
+
+Before upgrading a tool or MCP server: diff its schema and descriptions; run the tool-selection and argument-accuracy evals (Ch 33) with the new version; contract-test the server's responses; and pin by checksum so an unreviewed server change can't arrive silently. Treat a changed tool *description* as a behaviour change — the model reads it.
+
+### Reproducibility
+
+You can reproduce an agent run when you have: the manifest, the full trace with inputs, tool responses and retrieved content (Ch 16), the data snapshot or index version, and the sampling settings. Even then, model outputs are not perfectly deterministic — so reproduce the *conditions* and compare distributions over several runs rather than expecting identical text. Replay with recorded tool responses (Ch 29) isolates the model and prompt from the outside world.
 
 ## 9. Hands-on lab
 

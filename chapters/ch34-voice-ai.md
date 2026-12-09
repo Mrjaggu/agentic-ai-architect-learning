@@ -96,6 +96,8 @@ Techniques that win back time:
 | TTS | Streaming TTS at faster than real time, ~50–100 concurrent streams per GPU | ~10–20 GPUs |
 | Latency SLO | First audio p95 ≤ 1.0 s; barge-in stop ≤ 200 ms | Separate GPU pools per stage (Ch 32 §8) |
 
+**Sensitivity (Ch 32 §6b).** The estimate moves most with: the share of time callers and the agent are speaking (drives ASR and TTS stream counts directly), the turn rate (drives LLM load), how many turns a small model can handle (routing 90% vs 60% of turns to the small model changes the LLM pool several-fold), and streams per GPU *measured on your chosen ASR and TTS models with Hindi-English audio* — vendor figures are usually for English on clean audio. Size from a load test with recorded representative calls before buying hardware.
+
 **Reliability.** If the LLM pool degrades, fall back to a smaller model or a scripted flow; if ASR fails, transfer to a human with context (the transcript so far). Every call has a human-handoff path that carries the conversation summary, so customers never repeat themselves.
 
 ## 7. Real-time guardrails

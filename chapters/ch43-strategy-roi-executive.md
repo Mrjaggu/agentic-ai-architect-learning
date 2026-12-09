@@ -20,7 +20,7 @@ This chapter covers four things:
 ## 🎯 Prerequisites, outcomes and assessment
 
 - **Prerequisites:** Ch 36 (platform), Ch 38 (FinOps), Ch 39 (operating model).
-- **You will be able to:** prioritize a use-case portfolio; build an ROI model with honest assumptions; frame AI risk for a board; write a one-page executive memo; answer the standard executive questions.
+- **You will be able to:** prioritize a use-case portfolio; build an ROI model with honest assumptions; frame AI risk for a board; write a one-page executive memo; answer the standard executive questions; test whether an automation target is achievable and measure realized benefits.
 - **Assessment:** write the §6 one-page memo for a real or synthetic use case and have someone outside engineering explain it back to you.
 
 ## 1. Why the industry needed it
@@ -138,6 +138,79 @@ Rules: decision first; numbers with ranges; evidence before claims; risks with c
 - **Build** the parts that encode your differentiation and control: your platform's policies, registry, evaluation suites, domain tools and knowledge.
 - **Stay portable**: open standards (MCP, A2A, OTel) and a model gateway keep switching costs manageable.
 - **Revisit annually**: the build/buy line moves as vendors mature.
+
+## 8b. Agent product management and adoption
+
+Most AI programmes that fail don't fail technically: they automate the wrong thing, keep the old process around the new agent, measure model accuracy instead of business results, or meet resistance nobody planned for. The architect doesn't own all of this, but has to design for it — and is often the person in the room who can tell the business what's actually achievable.
+
+### Build, buy or partner — per use case
+
+| Option | Choose when | Watch for |
+|---|---|---|
+| **Buy** (SaaS agent, vendor product) | The process is common across the industry (IT helpdesk, HR queries, generic contact-centre QA); speed matters; you don't differentiate on it | Data residency, lock-in, whether the vendor's agent can use your identity and policy controls, pricing per conversation at your volume |
+| **Partner** (vendor platform + your team, or a systems integrator) | You need the capability soon but must own the domain logic and data; skills are thin internally | Knowledge transfer written into the contract; who owns the prompts, evals and IP |
+| **Build** (on your platform) | The process encodes your differentiation, risk appetite or proprietary data; volume makes unit cost decisive; regulators expect explainable control | Total cost of ownership including evals, operations and upgrades; time to first value |
+
+The same company usually does all three. The architect's contribution is making sure bought and partner agents still pass through *your* identity, gateway, logging and evaluation (Ch 36), so they can be governed like your own.
+
+### Redesign the process, don't decorate it
+
+Putting an agent into an unchanged process caps the benefit: if every agent output still goes through the same three approvals, cycle time barely moves. Map the current process, find the steps that exist only because information was hard to gather or check (which agents make cheap), and redesign — fewer handoffs, review by exception rather than by default, humans moved to the decisions that need judgment. Do it with the process owners, because they know the reasons behind steps that look redundant (often a regulatory one).
+
+### Productivity vs automation ROI
+
+Two different business cases that are often mixed up:
+
+- **Augmentation (productivity)**: the human stays in the loop and gets faster — an RM drafts letters in minutes, an analyst reviews a credit file in half the time. Value = time saved × what that time is used for. It's real only if the freed time is redeployed (more customers served, backlog cleared); otherwise it's an anecdote.
+- **Automation**: the agent completes the task without a human for some share of cases. Value = (cost per case before − cost per case after) × automated volume, where cost after includes residual review, exceptions and errors.
+
+Augmentation is lower risk and faster to deliver; automation has bigger savings and a much higher evidence bar. Most successful programmes start as augmentation and move cases to automation as evidence accumulates (Ch 39 §5).
+
+### The cost of errors
+
+Accuracy alone isn't a business metric. Price the errors: for each error type, estimate frequency × cost (refund, rework, complaint handling, regulatory exposure, customer churn). A 95%-accurate agent can be worth less than an 85% one if its 5% of errors are the expensive kind. This is also how you set autonomy: automate only the segments where expected error cost is below the saving, and send the rest to people.
+
+### Adoption and resistance
+
+People resist tools they think will replace them, can't trust, or that make their day harder. What works:
+
+- **Involve the users early** — frontline staff shape the design and spot failure cases nobody else sees.
+- **Be honest about jobs.** Saying "no impact" when the business case counts headcount reductions destroys trust fast. State what will change and what support exists.
+- **Make the agent easy to correct and override**, and show that corrections improve it — corrections are your best evaluation data (Ch 30).
+- **Train for the new job**, not just the tool: reviewing agent output well is a skill.
+- **Measure adoption directly** — active users, share of eligible cases going through the agent, override rate — because low usage hides behind good model metrics.
+
+### Ownership and accountability
+
+Every agent needs a **business owner** accountable for its outcomes and a **technical owner** accountable for its operation (Ch 39 §3). The business owner signs off the success metrics before build, accepts residual risk at go-live and decides retirement. Without one, the agent becomes an IT project with nobody to say whether it's working.
+
+### Product metrics vs model metrics
+
+| Layer | Examples | Who cares |
+|---|---|---|
+| **Model / component** | Groundedness, tool accuracy, retrieval recall, latency | Engineers |
+| **Task** | Task success rate, escalation rate, cost per successful task | Product and platform |
+| **Product** | Adoption, resolution without repeat contact, handling time, satisfaction | Product owner |
+| **Business** | Cost per case, revenue, losses, complaints, regulatory findings | Executives |
+
+Each layer should explain the next; when they disagree, believe the higher layer and investigate the lower — an eval at 98% with rising complaints means the eval set no longer reflects production (Ch 40 §6b).
+
+### Measuring realized benefits
+
+Agree the baseline and measurement method **before** launch; measure with a comparison group where possible (a pilot branch vs similar branches, or a randomized rollout); report realized vs planned benefits at 3, 6 and 12 months; and stop or redesign agents whose benefits don't appear. Benefits that are never measured after launch are, in practice, assumed.
+
+### Worked answer — "automate 80% of customer service"
+
+*"The business wants to automate 80% of customer-service operations using agents. How would you establish whether that target is technically and commercially achievable?"*
+
+1. **Decompose the 80%.** Pull a representative sample of contacts (several thousand, across channels and months) and classify them by intent, complexity, data needed, actions required and risk. "80% of operations" becomes a distribution: perhaps 35% simple information requests, 25% transactional with low risk, 20% transactional with higher risk or exceptions, 20% complaints, vulnerable customers and complex disputes.
+2. **Assess each segment** for agent-fit (Ch 3), data and tool availability (are the APIs there?), regulatory constraints (some actions need a person or explicit consent) and error cost.
+3. **Build the evidence, not a slide.** Prototype on the two largest segments with real (anonymized) historical cases; measure task success with pass^k (Ch 17), containment, escalation quality and cost per resolved contact.
+4. **Model the achievable range.** Automatable share = Σ segment volume × measured success rate × share where automation is allowed. Typically this lands well below 80% at first — and the honest answer may be "45–60% automated, plus faster handling for the rest, within 18 months".
+5. **Model commercials.** Cost per automated contact (models, platform, residual review, errors) vs current cost per contact; include the platform and change costs; show sensitivity to success rate and volume.
+6. **Recommend a path.** A phased target tied to evidence gates (Ch 39), with the remaining human work redesigned rather than left as the leftovers — and the risks of chasing 80% (customer harm in complex cases, complaint volume, regulatory scrutiny of vulnerable-customer handling) stated plainly.
+
+The answer to the business isn't "no" — it's "here's what's achievable, on what evidence, by when, and what it's worth."
 
 ## 9. A failure story — the business case that promised headcount
 

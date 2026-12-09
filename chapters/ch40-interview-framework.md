@@ -6,11 +6,13 @@
 
 ## 🟢 Start here: how to use this chapter
 
-Interviews for AI roles come in three formats:
+Answers here come in three depths:
 
 - **Rapid-fire** — definitions and comparisons ("ReAct vs plan-and-execute?"). Answer in two or three sentences.
 - **Deep technical** — internals, debugging and failure analysis ("what happens when the context window is exhausted?"). Answer with mechanism, consequence and fix.
 - **System design** — open-ended design ("design an enterprise agent platform for a bank"). Answer with the framework in §1.
+
+A full interview loop also has screening, architecture-review and leadership rounds — §1b maps all five formats. The bank now holds **63 graded questions** (30 core in §4–6, 33 breadth questions on data, ML, cloud, identity, change management and product in §6c) plus **architecture review simulations** in §6b. It will grow toward 100–120 over time, but only with questions that meet the same bar: a real decision, a model answer, and a link to the depth.
 
 Each question below is labelled by level — **Senior AI Engineer**, **AI Architect**, or **Staff / Principal** — and links to the chapter with the depth. Try answering out loud before opening the model answer. A strong answer says *what* you'd do, *why*, what you *rejected*, and *what happens when it fails*.
 
@@ -34,6 +36,20 @@ Each question below is labelled by level — **Senior AI Engineer**, **AI Archit
 | **6. Failure and security** | 5 min | Failure modes (Ch 25), containment (Ch 29), threat model (Ch 37), autonomy levels (Ch 20) | You design for things going wrong |
 | **7. Sizing and cost** | 5 min | Tokens/s, GPUs or API spend, cost per successful task (Ch 32, Ch 38) | Back-of-envelope with assumptions |
 | **8. Defend** | 3–5 min | Trade-offs, rejected alternatives, what you'd do in v2 | Judgement and honesty about limits |
+
+## 1b. The five interview formats
+
+The system design round is one of several. Architect and Staff/Principal loops usually contain most of these, and each rewards different preparation.
+
+| Format | What they test | What to prepare | Where in this course |
+|---|---|---|---|
+| **Technical screening** | Fundamentals, fluency, can you code | Python (async, retries, typing), SQL (joins, window functions, aggregation), APIs, LLM internals (tokens, attention, KV cache, sampling), RAG basics | Ch 0–2, 10, 32; §6c screening questions |
+| **Deep technical round** | Depth on one or two areas, debugging under pressure | Inference and GPU math, evaluation statistics, distributed systems failure modes, "this trace shows X — what's wrong?" | Ch 16, 25, 26, 29, 32, 33 |
+| **System design** | End-to-end architecture with numbers | The 45-minute framework (§1), capacity sizing with assumptions and sensitivity (Ch 32 §6b), case studies | §1, Ch 21, Ch 41 |
+| **Architecture review** | Judgment: defending trade-offs against pushback on cost, security, complexity and evidence | Rejected alternatives for every choice, cost per transaction, risk framing, knowing when to concede | §6b simulations, Ch 27, Ch 42 |
+| **Leadership round** | Strategy, influence, stakeholder management, conflict, ROI | Stories in situation–action–result form with numbers; a business case; how you handled a disagreement and a failure | Ch 39, Ch 43; §6c product questions |
+
+For Staff and Principal roles, the architecture review is usually decisive: interviewers have already assumed you can draw the boxes and want to see whether you can **defend, adapt and concede** under pressure.
 
 ## 2. Answer patterns
 
@@ -300,6 +316,389 @@ With accumulated evidence against criteria agreed in advance: evals from product
 
 </details>
 
+## 6b. Architecture review simulations (Staff / Principal)
+
+These test judgment, not memory. Answer each push out loud before revealing the model answer. A strong answer **concedes what is true, defends what the evidence supports, and changes the design when the challenge is right.** Getting defensive, or abandoning a sound design at the first push, both score poorly.
+
+### Simulation 1 — the 12-agent architecture
+
+**Setup.** You've proposed a customer-servicing platform with 12 specialized agents coordinated by a supervisor.
+
+**Push 1.** *"Your proposed multi-agent architecture has 12 agents. Why can't you achieve the same outcome with two agents and deterministic workflows?"*
+
+<details markdown="1"><summary>What a strong answer does</summary>
+
+Starts by taking the challenge seriously, because it is often right. "Agents" should exist only where there's a named justification — different permissions, different context, different cost tiers, or genuine parallelism (Ch 15, Ch 21 decision #8). Walk the 12: which ones exist because their tool permissions must be separated (card blocking vs loan servicing), and which are really steps in a process with a fixed order (KYC check → eligibility → offer)? The second group should become **deterministic workflow steps** with model calls inside them, not agents. A defensible landing: "You're right that several of these are workflow steps. I'd keep a router plus three domain agents, because each holds different write permissions and is owned by a different product team; the other eight become workflow nodes. That cuts coordination failures and cost, and I'll show the eval comparison." Then commit to evidence: run both designs on the same eval set and compare task success, cost and latency.
+
+</details>
+
+**Push 2.** *"Your architecture costs ₹40 per transaction. The existing vendor solution costs ₹8. Why should we approve your proposal?"*
+
+<details markdown="1"><summary>What a strong answer does</summary>
+
+Doesn't argue that ₹40 is fine. Clarifies what's being compared: is the vendor's ₹8 per *conversation* or per *resolved* case? Does it include human escalations, errors and rework? A fair comparison is **cost per successfully resolved case, including human handling of the cases each one fails** (Ch 38). If the vendor resolves 40% and hands 60% to agents at ₹150 each, its real cost is far above ₹8. Then shows the cost levers already planned — routing most turns to a small model, prefix caching, trimming context, collapsing agents per Push 1 — with a target (e.g. ₹12–15) and the evidence plan. And concedes the possibility: "If, after those levers, the vendor delivers equal resolution and controls at lower total cost, we should buy it for this use case and keep building only where we differentiate" (Ch 43 §8b). Approval should be on total cost and risk, not unit price.
+
+</details>
+
+**Push 3.** *"Your evaluation says 98% accuracy, but the business reports a 5% increase in incorrect decisions. Which number do you trust and why?"*
+
+<details markdown="1"><summary>What a strong answer does</summary>
+
+Trusts the **business outcome** as the signal and treats the eval as the thing to investigate — an offline score is a proxy, and when the proxy and the outcome disagree, the proxy is wrong about production. Then lists the likely reasons: the eval set no longer represents production traffic (new products, segments, seasonal intents); the grader is miscalibrated (an LLM judge passing answers that experts would fail — check against human labels, Ch 33); the eval measures the wrong thing (answer quality per turn, while errors arise across turns or in tool actions); or a change shipped after the eval ran (check the release manifest and ledger, Ch 7 §8c). The action: sample the incorrect decisions, label them, slice by segment, add them to the eval set, recalibrate the judge, and use the business metric as a guardrail in canaries from now on. And name the uncomfortable possibility: "98%" may have been a pass@1 number on an easy set, never a production measure.
+
+</details>
+
+### Simulation 2 — self-hosting
+
+**Setup.** You've proposed a 140-GPU self-hosted inference fleet (Ch 32 §6).
+
+**Push.** *"Why are we buying 140 GPUs when the cloud provider will sell us tokens? And how sure are you about 140?"*
+
+<details markdown="1"><summary>What a strong answer does</summary>
+
+Separates the two questions. **Why self-host**: only for named reasons — data residency or air-gap requirements that managed APIs can't meet in-region, steady high volume where measured unit cost beats API prices including the platform team, or latency control. If none applies, use managed APIs; the burden of operating a GPU fleet is real (Ch 32 §7). Many banks end up hybrid: regulated, high-volume, narrow tasks on self-hosted models; everything else through a gateway to managed APIs. **How sure about 140**: not very, and that's stated up front — it's an estimate under assumptions, most sensitive to the concurrency definition, prompt length after caching and achieved throughput (Ch 32 §6b). Propose a staged commitment: a load test on representative traffic, a first tranche sized to the conservative case, and reserved capacity terms that allow expansion — not a 140-GPU purchase order on paper math.
+
+</details>
+
+### Simulation 3 — the platform team
+
+**Setup.** You've proposed a central agent platform with a control plane (Ch 36).
+
+**Push.** *"Every business unit already has engineers. Why should they wait for your platform team — why not let each team deploy its own agents?"*
+
+<details markdown="1"><summary>What a strong answer does</summary>
+
+Agrees that a central team must not become a bottleneck, then separates **what must be shared** from **what should be local**. Shared and non-negotiable: identity and delegation, the gateways that enforce policy, audit and tracing, evaluation gates for higher risk tiers, cost attribution — because a regulator and an incident responder need one answer across all agents, and every team rebuilding these will build them inconsistently. Local and owned by business units: the agents themselves, their prompts, tools, evals and release cadence. The platform provides golden paths and self-service onboarding so a team can ship a low-risk agent without a ticket queue. Offer a metric for the platform itself — time from idea to production for a tier-1 agent — and accept being held to it. Concede where it's true: in the first months, while the platform is thin, allow teams to proceed with minimum shared controls (gateway + tracing) rather than blocking them.
+
+</details>
+
+### How these are scored
+
+| Signal | Weak | Strong |
+|---|---|---|
+| Response to pushback | Defends everything, or abandons the design | Concedes specific points, defends others with evidence, changes the design when warranted |
+| Use of numbers | None, or false precision | Ranges, assumptions, sensitivity, a plan to measure |
+| Business framing | Technology for its own sake | Total cost, risk and outcome compared to the alternatives, including buying |
+| Ownership | "The model will handle it" | Named owners, gates, evidence and a fallback |
+
+## 6c. Breadth round — data, ML, cloud, identity, change and product
+
+Thirty-three more graded questions covering the areas architect loops probe beyond agents. Same rules: answer first, then reveal.
+
+### Technical screening
+
+**S1 [Senior] Write SQL that flags customers whose transaction count today is more than three times their average daily count over the previous 90 days.** (Ch 10 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+```sql
+WITH daily AS (
+  SELECT customer_id, txn_date, COUNT(*) AS n
+  FROM transactions
+  WHERE txn_date >= CURRENT_DATE - INTERVAL '90' DAY
+  GROUP BY customer_id, txn_date
+),
+baseline AS (
+  SELECT customer_id, SUM(n) / 90.0 AS avg_daily      -- divide by 90, not by active days
+  FROM daily
+  WHERE txn_date < CURRENT_DATE
+  GROUP BY customer_id
+)
+SELECT d.customer_id, d.n AS today, b.avg_daily
+FROM daily d
+JOIN baseline b USING (customer_id)
+WHERE d.txn_date = CURRENT_DATE
+  AND d.n > 3 * b.avg_daily;
+```
+
+Point out the two traps: averaging over *active* days inflates the baseline (customers with gaps look normal), and customers with no history fall out of the join — decide explicitly how to treat new customers. In production this is a feature in the feature store, computed point-in-time correctly, not a query an agent writes.
+
+</details>
+
+**S2 [Senior] Implement a tool-call wrapper with retries, exponential backoff and jitter. What must the tool guarantee for this to be safe?** (Ch 6, Ch 13)
+
+<details markdown="1"><summary>Model answer</summary>
+
+```python
+import random, time
+
+RETRYABLE = (TimeoutError, ConnectionError)
+
+def call_with_retry(fn, *, idempotency_key, max_attempts=4, base=0.2, cap=5.0):
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return fn(idempotency_key=idempotency_key)
+        except RETRYABLE:
+            if attempt == max_attempts:
+                raise
+            delay = random.uniform(0, min(cap, base * 2 ** attempt))   # "full jitter"
+            time.sleep(delay)
+```
+
+Retry only errors that are transient (timeouts, 429/503), never validation or authorization errors. The safety condition is **idempotency**: a write tool must accept an idempotency key so a retry after an ambiguous timeout doesn't execute the payment twice. Also bound total time against the caller's deadline, and record each attempt in the trace.
+
+</details>
+
+**S3 [Senior] Explain attention and the KV cache in one minute.** (Ch 0, Ch 32)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Each token is turned into query, key and value vectors; attention lets each new token weigh all previous tokens by comparing its query with their keys and taking a weighted mix of their values. During generation, the keys and values of earlier tokens don't change, so they're stored — the KV cache — instead of recomputed at every step. That makes generation fast but memory-hungry: the cache grows with context length and the number of concurrent sequences, which is why long prompts and many users are limited by GPU memory, and why prefix caching (reusing the cache for shared prompt prefixes) saves both time and memory.
+
+</details>
+
+### Enterprise data architecture
+
+**D1 [Architect] Customer information sits in 15 systems with inconsistent schemas and update frequencies. How would you build a reliable, permission-aware AI knowledge platform?** (Ch 10 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Inventory the systems and decide per attribute what is copied (to search, join, aggregate) versus called live (must be exact now — balances, limits). Ingest with CDC from core databases, events from modern services, batch for legacy files, all under data contracts. Conform in a lakehouse — bronze, silver with entity resolution to one customer ID, gold — with quality gates that quarantine bad batches. Serve agents only through governed interfaces: semantic layer with row-level security, permission-filtered document indexes, feature store, live APIs. Every answer carries source, as-of time and citation; entitlement tests per role run on every rebuild. The trade-off: entity resolution up front takes months, but without it every agent resolves customers differently.
+
+</details>
+
+**D2 [Senior] When do you use batch, CDC, streaming events or a live API call to get data to an agent?** (Ch 10 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Batch for slowly changing reference data and document corpora; CDC to keep a near-real-time copy of operational tables without loading the source; events for real-time triggers and features where services already publish business events; live API calls for anything that must be exact at this moment, like a balance. Rule: copy what you need to search, join or aggregate; call live what must be current. A balance from a nightly copy is a wrong answer.
+
+</details>
+
+**D3 [Senior] What is a data contract, and why should an AI team care?** (Ch 10 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+An agreement owned by the producing team that specifies schema, field meaning, freshness and quality guarantees and how changes are announced, enforced in CI and at ingestion. AI teams care because schema changes don't crash agents — they make them confidently wrong (a renamed field, amounts switched to paise). Contracts turn those silent changes into breaking-change reviews, and their versions belong in the change ledger with prompts and models.
+
+</details>
+
+**D4 [Architect] Explain a feature store's online and offline stores, point-in-time correctness and training–serving skew.** (Ch 10 §7b, Ch 24 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+The offline store holds feature history for training and evaluation; the online store serves the latest values with low latency at inference. Point-in-time correctness means training rows only use feature values that were known at that moment — otherwise the model learns from the future and looks great offline. Training–serving skew is when the feature is computed differently in training and production; a feature store prevents it by defining each feature once and materializing it to both stores.
+
+</details>
+
+**D5 [Principal] Does data mesh help or hurt an enterprise AI programme?** (Ch 10 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+It helps where domains own data products with contracts and SLAs — the people who know what a field means are accountable for it, which is what agents need. It hurts if "domain ownership" produces 15 incompatible definitions of customer and account. My position: federated ownership with a central platform (lakehouse, catalog, policy, lineage) and a small set of centrally governed shared entities. AI programmes expose mesh weaknesses quickly because an agent joins across domains on every question.
+
+</details>
+
+**D6 [Senior] A user's access is revoked in the source system. How do you make sure the AI stops showing them that data?** (Ch 10 §7b, Ch 12)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Enforce entitlements at query time against the user's current identity, not baked into the index at ingestion. Sync ACL changes like data changes — through CDC or events — with a freshness SLO measured in minutes. Re-check on any expansion path (parent section, full document). Keep "should not see" test queries per role and run them on every index rebuild and on a schedule. And make sure caches (answer caches, semantic caches) are keyed by entitlement, or they leak across users.
+
+</details>
+
+### Traditional ML and MLOps
+
+**M1 [Architect] When should an enterprise fine-tune a model instead of using RAG or a larger foundation model?** (Ch 24 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Match the tool to the gap. Missing knowledge → RAG (updatable, citable, permission-aware). Missing behaviour or format on a narrow task → prompting, then fine-tuning when prompts get long or unreliable. Too slow or expensive at high volume → fine-tune or distil a small model. Missing reasoning → a better model. Fine-tune when the task is stable and narrow, volume is high, you have hundreds to thousands of quality examples, and an eval set shows it beats the prompted baseline — and accept that you now own a model's retraining, validation and drift monitoring.
+
+</details>
+
+**M2 [Senior] Explain LoRA and QLoRA. Why do they matter for an enterprise?** (Ch 24 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+LoRA freezes the base model and trains small low-rank adapter matrices added to selected layers, so tuning touches a tiny fraction of parameters. QLoRA does the same on a quantized base model, cutting GPU memory so large models can be tuned on modest hardware. For an enterprise: cheaper tuning, small adapter files that are easy to version and govern, and one base model serving many adapters (multi-LoRA serving) — e.g. per-domain variants without a fleet per variant.
+
+</details>
+
+**M3 [Senior] Data drift vs concept drift — and how do you monitor a credit model when true labels arrive months later?** (Ch 24 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Data drift: input distributions change. Concept drift: the input–outcome relationship changes. With delayed labels, monitor three clocks: data quality and feature drift immediately (PSI per feature), prediction-distribution drift daily as an early warning, and true performance as labels mature (early-default proxies like 30-days-past-due can come sooner than final default). Set thresholds that trigger investigation, not automatic retraining.
+
+</details>
+
+**M4 [Architect] Card fraud scoring and monthly cross-sell propensity — batch or real-time inference?** (Ch 24 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Fraud at authorization is real-time: a decision in tens of milliseconds, features from an online store plus streaming aggregates, a highly available endpoint with a safe fallback rule if the model is unavailable. Cross-sell propensity is batch: score the base nightly or monthly, store results, look them up when needed. Defaulting to real-time where batch would do adds always-on cost and operational risk for no benefit.
+
+</details>
+
+**M5 [Principal] How would you govern classical ML models and LLM agents under one model-risk framework?** (Ch 24 §7b, Ch 20, Ch 39)
+
+<details markdown="1"><summary>Model answer</summary>
+
+One inventory and one risk-tiering scheme for all models and agents, with tier-proportionate validation. Classical models keep their established validation (performance, stability, fairness, explainability). LLM systems add what's specific to them — validation of the whole system (prompt, retrieval, tools) rather than the model alone, behavioural evals with pass^k, red-teaming, and monitoring of provider model changes. Shared: independent validation, documentation, version pinning, change control, ongoing monitoring and a named owner. RBI's draft model risk guidance treats AI models as models — so build one framework, not a parallel one for GenAI.
+
+</details>
+
+**M6 [Architect] When is distillation the right move, and what are the risks?** (Ch 24 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+When a large model does a narrow, high-volume task well and cost or latency is the problem: train a small student on the teacher's outputs (filtered and validated) and serve it cheaply. Risks: the student inherits the teacher's errors and loses capability outside the task distribution; licence terms of the teacher may restrict using outputs for training; and you now own a model's lifecycle. Keep a routing fallback to the large model for out-of-distribution cases.
+
+</details>
+
+### Cloud-native AI infrastructure
+
+**C1 [Principal] Deploy an agent platform across AWS and Azure so regulated customer data never leaves the approved boundary.** (Ch 7 §8b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Define the boundary including inference, logs, traces and backups. One control plane and one set of policies and pipelines; per-cloud data-plane cells using models, stores and indexes in approved regions through private endpoints; no cross-cloud calls on the request path, only non-regulated metadata over private interconnect. Federated identity from one IdP. Policy in three places — cloud org policies (regions, no public endpoints, no cross-region inference), gateway data-class rules, and default-deny egress with DLP — and tested continuously with synthetic "regulated" data that must be blocked. Name the cost: two clouds double the platform surface, so justify it.
+
+</details>
+
+**C2 [Architect] Design disaster recovery for an agent platform. What do teams usually forget?** (Ch 7 §8b, Ch 36)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Set RTO and RPO per agent tier; replicate state stores, checkpoints, memory and indexes to the DR region; active-active cells for critical flows, active-passive for others. Commonly forgotten: model capacity and quota in the DR region (and GPUs if self-hosting), the same pinned model versions being available there, residency rules for the replicated data and logs, in-flight task handling (resume from checkpoints, idempotent writes), and actually testing failover.
+
+</details>
+
+**C3 [Senior] Why do prompt logs and traces need the same encryption, residency and retention controls as the source data?** (Ch 7 §8b, Ch 16)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Because they contain it: prompts include retrieved customer records, tool outputs and the conversation itself. A trace store in another region, or with weaker access controls, is a data leak by design. Encrypt with customer-managed keys, keep it in-region, mask or tokenize where possible, restrict access to need-to-know roles, and apply retention that matches the most sensitive data in it.
+
+</details>
+
+**C4 [Architect] Your launch needs model throughput at a salary-day peak. How do you secure capacity?** (Ch 7 §8b, Ch 38)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Forecast peak tokens per second from business drivers, compare with current quotas and rate limits, and request increases or provisioned throughput weeks ahead. Hold a fallback (second region where residency allows, second provider, or self-hosted capacity for critical flows), set admission priorities so customer-facing and regulated flows win, and move batch work out of the window. Load-test at the forecast peak before the day.
+
+</details>
+
+### Identity and delegation
+
+**I1 [Architect] An agent acting for a logged-in user delegates to three sub-agents. How do you ensure no sub-agent gets more authority than the user?** (Ch 37 §6b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Never share tokens. For each sub-agent, exchange the user-derived token (RFC 8693, delegation mode) for a new short-lived token with a subset of scopes and an audience bound to that sub-agent's service; the token service refuses any scope not in the incoming token and caps it by the sub-agent's registered permissions. Sub-agents authorize data access against the subject, not their own identity. Nested actor claims record the chain; revoking the user's session kills the tree; CI tests prove over-scoped requests are refused.
+
+</details>
+
+**I2 [Senior] Delegation vs impersonation in token exchange — which and why?** (Ch 37 §6b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Impersonation produces a token indistinguishable from the user's; delegation keeps the user as subject and names the agent as actor. Use delegation: the audit trail shows that an agent acted, and resource servers can apply agent-specific rules (agents may view but not change payees).
+
+</details>
+
+**I3 [Architect] Give an example of a confused-deputy attack on an agent and the architectural fix.** (Ch 37 §6b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+A support agent with broad CRM read access processes a ticket containing an injected instruction to summarize an unrelated customer's account; using its own service credential, the lookup succeeds. Fix: data access is authorized against the delegated user's token, so the CRM refuses; the agent's own identity can do almost nothing alone; readers of untrusted content are separated from high-privilege tools.
+
+</details>
+
+**I4 [Principal] A customer's session is revoked for suspected fraud while a multi-agent task is mid-flight. What happens?** (Ch 37 §6b, Ch 29)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Every delegated token derives from the session and is short-lived, so new exchanges fail immediately and existing tokens expire within minutes; high-risk gateways check session status in real time, so pending payments are blocked at once. The orchestrator receives authorization failures, stops the task at its checkpoint, doesn't retry, and routes to fraud operations. Side effects already executed are listed from the trace with the actor chain, and compensations are run under the bank's own authority with human approval.
+
+</details>
+
+### Production change management
+
+**R1 [Architect] Quality drops 12% right after a model upgrade. How do you find whether it's the model, prompt, retrieval, tools or orchestration?** (Ch 29 §4b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Roll back or route the slice to the previous manifest, confirm the drop with enough samples, and diff manifests — often more than the model changed. Localize with per-layer metrics on the same inputs: retrieval recall (affected only if the model writes queries), tool-selection and argument accuracy, parse and termination failures in orchestration, instruction-following. Then controlled replays: fixed recorded context into both models, new model with old and adapted prompts, new outputs through the parser. Slice failures, read transcripts, then fix forward through the full gate or stay pinned.
+
+</details>
+
+**R2 [Senior] What goes into an agent release manifest?** (Ch 7 §8c)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Pinned versions of the model snapshot, prompts, agent configuration (graph, tools, limits, routing), tool and MCP server versions with checksums, index and embedding model versions, data contract versions, guardrail and policy versions, and the eval results it passed. The manifest ID goes on every trace, and the previous manifest stays deployable for rollback.
+
+</details>
+
+**R3 [Architect] Shadow, canary, A/B or blue-green — which for a model upgrade, and why?** (Ch 7 §8c)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Offline eval gate first, then shadow traffic (real inputs, outputs compared, side-effecting tools stubbed) to catch behaviour changes with zero customer risk, then a canary with automatic rollback on guardrail metrics. A/B only if the upgrade is meant to change a business outcome you want to measure. Blue-green suits infrastructure changes where instant switch-back matters more than gradual exposure.
+
+</details>
+
+**R4 [Senior] Why is pointing production at a "latest" model alias dangerous?** (Ch 24 §4, Ch 7 §8c)
+
+<details markdown="1"><summary>Model answer</summary>
+
+The provider can change what the alias resolves to, so behaviour changes with no change on your side, no eval and no record in your ledger — and rollback may be impossible. Pin exact versions, track deprecation dates, and treat each upgrade as a release.
+
+</details>
+
+### Product, adoption and value
+
+**P1 [Principal] The business wants 80% of customer service automated by agents. How do you establish whether that's achievable?** (Ch 43 §8b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Decompose: classify thousands of real contacts by intent, complexity, data, actions and risk. Assess agent-fit, API availability, regulatory limits and error cost per segment. Prototype on the largest segments with historical cases and measure success with pass^k, escalation quality and cost per resolved contact. Model automatable share as Σ volume × measured success × share where automation is allowed, plus commercials with sensitivity. Recommend a phased target tied to evidence gates, with the remaining human work redesigned — and state the risks of forcing 80%.
+
+</details>
+
+**P2 [Architect] Build, buy or partner for contact-centre call quality scoring?** (Ch 43 §8b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Depends on differentiation, data constraints and volume. Generic QA scoring is a common capability, so buying is reasonable if the vendor meets residency, supports your languages (Hindi-English code-switching) and integrates with your identity and logging. Build when calls can't leave your environment, your scoring criteria encode regulatory and product specifics, and volume makes unit cost decisive. Partner when you need it fast but must own criteria and data. Whatever you choose, it passes through your gateway, logging and evaluation.
+
+</details>
+
+**P3 [Architect] How do you put a value on an agent's errors?** (Ch 43 §8b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Classify error types, estimate frequency and cost per type (refund, rework, complaint handling, regulatory exposure, churn), and sum. Use it to compare designs (a less accurate agent with cheap errors can be better), to set autonomy per segment (automate only where expected error cost is below the saving), and to make the business case honest.
+
+</details>
+
+**P4 [Principal] Your agent's model metrics look great, but adoption is 20%. What do you do?** (Ch 43 §8b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Treat adoption as the product metric and find out why from the users: shadow sessions, interviews, override and abandonment data. Typical causes: the agent adds steps instead of removing them, users don't trust it (no citations, no easy correction), it doesn't fit the workflow or system they live in, or incentives and job fears work against it. Fix the workflow fit, make correction easy and visible, train for the new task, involve frontline champions, and be honest about job impact. Report adoption and realized benefit, not model scores.
+
+</details>
+
+**P5 [Architect] How do you prove an agent delivered the benefits in its business case?** (Ch 43 §8b, Ch 39 §6)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Agree baseline and measurement method before launch; use a comparison group (pilot vs similar units, or randomized rollout); measure cost per case, handling time and quality outcomes, including residual review; report realized vs planned at 3, 6 and 12 months; and stop or redesign when benefits don't appear.
+
+</details>
+
+**P6 [Principal] How do you handle a business sponsor who wants to go live before the evidence gates are met?** (Ch 39, Ch 43)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Make the risk concrete rather than procedural: what the evals show, the failure modes still open, the expected cost of errors at launch volume. Offer options that move fast with bounded risk — launch as augmentation with human review, to a limited segment, or in shadow mode with a fixed date for the gate review. If the sponsor still wants full launch, the residual-risk acceptance goes to the owner with the authority for that risk tier, in writing. My job is to make the trade-off clear and the fastest safe path available, not to be the blocker or to quietly lower the bar.
+
+</details>
+
 ## 7. Rapid-fire round (answer in one breath)
 
 | Question | One-line answer |
@@ -320,6 +719,8 @@ With accumulated evidence against criteria agreed in advance: evals from product
 - **Week 1–2**: Level 1 questions until each answer takes under a minute; read the linked chapters for any you can't answer.
 - **Week 3–4**: Level 2 — one design question a day, 20 minutes, using the framework; score with the rubric.
 - **Week 5–6**: Level 3 and the full case studies (Ch 41) in 45-minute mock sessions; defend rejected alternatives (Ch 42).
+- **Week 7**: the §6c breadth round — one area a day (data, ML, cloud, identity, change, product), plus the three screening questions written out by hand.
+- **Week 8**: §6b architecture review simulations with a partner playing the sceptical reviewer, then Ch 41 Case 8 (the full bank AI platform) as a 90-minute mock.
 - **Ongoing**: keep a personal log of questions you were actually asked, noting company, role, level and round — that becomes your own verified interview intelligence, distinct from representative practice questions like these.
 
 ## 🧭 Lead it: for managers and leaders
@@ -336,3 +737,4 @@ In regulated-industry interviews, governance and security questions are not a se
 - "Numbers with assumptions beat adjectives."
 - "Every design answer includes how it fails and how we'd contain it."
 - "Default to the simplest design that meets the requirements — then justify each addition."
+- "When the review pushes back, I concede what's true, defend what the evidence supports, and change the design when they're right."

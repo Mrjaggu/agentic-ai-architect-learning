@@ -57,8 +57,8 @@ The environment around the agent that makes it reliable. Core principle: *put a 
 ### Chapter 6: Backend & System Design for Agent Services
 How agent workloads differ from web request workloads — long-running (90s+), asynchronous, iterative, expensive to retry — and why the naive synchronous `POST /agent → agent.run()` pattern fails six ways: held-open connections, jobs lost on client disconnect, expensive retries, spinner-with-no-feedback UX, no cancellation, no progress recovery. The production reference architecture: async job submission API, job queues, worker pools, streaming (SSE/WebSockets) for progress, structured output handling, session management, checkpointing for resume, cancellation, rate limiting and cost controls. Lab: convert a synchronous agent endpoint into a queue + worker + streaming architecture (FastAPI-style, framework-agnostic principles).
 
-### Chapter 7: Deploying Agent Systems — IaC, CI/CD & Cloud Runtime 🆕
-Taking the Chapter 6 architecture to the cloud. The fast-path/slow-path split as deployment shape: three containers (frontend / API / worker) where only the frontend is internet-reachable and the worker has no address at all — it only pulls from the queue; API and worker run the *same image* with different start commands so they can never drift; worker sized ~2x the API because it holds whole agent runs in memory. Infrastructure as Code: Terraform with workspaces (one config → isolated dev and prod stacks; never copy-paste environment folders — drift is found during incidents), remote state with locking, run-once bootstrap. CI/CD: GitHub Actions → AWS via OIDC (no long-lived cloud secrets anywhere; the environment-vs-branch token-subject trap), checks-then-deploy pipelines, approval gates as the entire promotion policy (`environment: prod` + required reviewer), tag-based prod promotion, never cancel a running deploy (state locks). Identity as the security boundary: execution role vs task role — "if it fails before the first log line, it's the execution role" — and the architect's line: *restricting an agent in the prompt is a request; restricting it in the task role is a fact.* Model access via workload identity (Bedrock-style, zero API keys); choosing models that *converge* in long tool-calling loops, not just emit valid tool calls. Production wiring: structured JSON logs → metric filters → alarms (an alarm on a pattern your logs don't emit can never fire), budget alarms because agent stacks spend quietly, tracing with spans + callbacks + explicit flush in background workers, and the verification rule — a green pipeline is not proof; run one real job end-to-end, because nothing before a real job ever calls the model. Testing agent apps in CI: don't test what the model says (non-deterministic → ignored suite); test the machinery — state transitions, result parsing, truncation — and that SDKs import inside the built image. Lab: deploy the Chapter 6 stack to ECS/Fargate with Terraform + GitHub Actions across dev and prod. Ties forward to Ch16 (tracing), Ch17 (evals vs CI testing), Ch19 (identity-based agent security).
+### Chapter 7: Deploying Agent Systems — IaC, CI/CD, Cloud Runtime & Change Management
+Taking the Chapter 6 architecture to the cloud. The fast-path/slow-path split as deployment shape: three containers (frontend / API / worker) where only the frontend is internet-reachable and the worker has no address at all — it only pulls from the queue; API and worker run the *same image* with different start commands so they can never drift; worker sized ~2x the API because it holds whole agent runs in memory. Infrastructure as Code: Terraform with workspaces (one config → isolated dev and prod stacks; never copy-paste environment folders — drift is found during incidents), remote state with locking, run-once bootstrap. CI/CD: GitHub Actions → AWS via OIDC (no long-lived cloud secrets anywhere; the environment-vs-branch token-subject trap), checks-then-deploy pipelines, approval gates as the entire promotion policy (`environment: prod` + required reviewer), tag-based prod promotion, never cancel a running deploy (state locks). Identity as the security boundary: execution role vs task role — "if it fails before the first log line, it's the execution role" — and the architect's line: *restricting an agent in the prompt is a request; restricting it in the task role is a fact.* Model access via workload identity (Bedrock-style, zero API keys); choosing models that *converge* in long tool-calling loops, not just emit valid tool calls. Production wiring: structured JSON logs → metric filters → alarms (an alarm on a pattern your logs don't emit can never fire), budget alarms because agent stacks spend quietly, tracing with spans + callbacks + explicit flush in background workers, and the verification rule — a green pipeline is not proof; run one real job end-to-end, because nothing before a real job ever calls the model. Testing agent apps in CI: don't test what the model says (non-deterministic → ignored suite); test the machinery — state transitions, result parsing, truncation — and that SDKs import inside the built image. Lab: deploy the Chapter 6 stack to ECS/Fargate with Terraform + GitHub Actions across dev and prod. Ties forward to Ch16 (tracing), Ch17 (evals vs CI testing), Ch19 (identity-based agent security). **Release 3.2:** a cloud-neutral AWS / Azure / GCP capability map with private networking, landing zones, DR, encryption boundaries, GPU quotas and residency (§8b), and production change management — release manifests, shadow, canary, A/B, blue-green, rollback, MCP compatibility testing and reproducibility (§8c).
 
 ### Chapter 8: Context Engineering
 The successor to prompt engineering: what should the agent see at this exact moment? Context selection, prioritization, compression, pruning, summarization, token budgets, long-context strategies, sub-agent context isolation. Lab: instrument a real agent's context window and optimize it.
@@ -71,7 +71,7 @@ Short-term, working, long-term, episodic, semantic memory — and when agents sh
 ## Module C — Knowledge Architecture (your named focus area)
 
 ### Chapter 10: Enterprise RAG, Properly
-Beyond naive RAG: chunking strategy as a design decision, hybrid search, reranking, metadata filtering, freshness, evaluation of retrieval quality, re-indexing without downtime. Where RAG sits as ONE knowledge source among several.
+Beyond naive RAG: chunking strategy as a design decision, hybrid search, reranking, metadata filtering, freshness, evaluation of retrieval quality, re-indexing without downtime. Where RAG sits as ONE knowledge source among several. **Release 3.2:** the data underneath — CDC, streaming and batch ingestion, data contracts and schema evolution, quality, lineage and provenance, lakehouse (Iceberg / Delta), feature stores, semantic layers, data mesh, freshness, and permission-aware retrieval with row-level security (§7b).
 
 ### Chapter 11: Knowledge Graphs & Graph RAG
 Ontologies, entity relationships, graph databases, when a graph beats a vector store, Graph RAG and hybrid vector+graph retrieval. How to structure graph knowledge efficiently: schema design, entity resolution, incremental graph construction, cost of maintenance. Lab: build a banking-domain graph (Customer–Account–Transaction–Loan–Collateral–Merchant) and run graph-augmented retrieval against pure vector retrieval.
@@ -118,6 +118,12 @@ The autonomy ladder (assist → suggest → execute-with-approval → autonomous
 ### Chapter 21: The Enterprise Agentic AI Reference Architecture
 The capstone. Layered architecture — Experience → Agent → Orchestration → Knowledge → Tools → Enterprise systems — with cross-cutting security, observability, evals, governance, and cost. Deliverable: a polished reference-architecture document + diagram set you can use in interviews and internal architecture forums. Extended with the Model Gateway, Agent Gateway, multi-tenancy, and agent lifecycle management as named platform capabilities, and an Agent Runtime layer diagram (Request → Context Builder → Policy Engine → Agent Runtime → Tool Execution → State Store → Checkpoint).
 
+### Chapter 22: Interview Q&A Bank — What They Actually Ask
+The short, say-it-first answers to the questions that recur across published 2026 interview banks, mapped to the chapters with the depth. The graded, level-labelled bank lives in Ch 40; this is the quick-recall companion.
+
+### Chapter 23: End-to-End Case Studies — System Design Interview + Real Industry Stack
+Part A walks one design question end to end the way you'd answer it live, with the probes interviewers push on; Part B maps a documented production system, element by element, to the course chapters.
+
 ---
 
 ## Module G — The Architect's Toolkit
@@ -125,7 +131,7 @@ The capstone. Layered architecture — Experience → Agent → Orchestration �
 Where Module F closes the build (the platform, governed), Module G is the reference material an architect reaches for once the platform exists: how to choose between models, how systems actually fail and what to do about it, how coordination scales past a handful of agents, how to defend a design choice, and how to read a fast-moving ecosystem without the course going stale.
 
 ### Chapter 24: Model Strategy & Multi-Model Architecture
-Models as a portfolio, not one interchangeable choice. Model routing, multi-model architecture, fallback models, small-vs-large and cost-vs-quality-vs-latency trade-offs, open-source vs closed, self-hosted vs API, and RBI data-residency implications for a regulated bank.
+Models as a portfolio, not one interchangeable choice. Model routing, multi-model architecture, fallback models, small-vs-large and cost-vs-quality-vs-latency trade-offs, open-source vs closed, self-hosted vs API, and RBI data-residency implications for a regulated bank. **Release 3.2:** traditional ML and MLOps — lifecycle, MLflow and registries, batch vs real-time inference, drift and retraining, model validation, prompting vs RAG vs fine-tuning, PEFT/LoRA, distillation and synthetic data (§7b).
 
 ### Chapter 25: How Agentic Systems Fail
 The unified failure taxonomy — reasoning, tool, context/memory, coordination, and infrastructure failures — indexing every failure story already told across Ch5/6/8/9/10/15/18 into one catalog with its mitigation pattern (retry, circuit breaker, timeout, fallback, graceful degradation, kill switch), plus the modes that don't have a home yet: wrong tool selection, agent disagreement, and cascading multi-agent failure.
@@ -161,7 +167,7 @@ Governing Claude Code, Codex, Copilot and peers as privileged actors in the soft
 The infrastructure and engineering behind production AI.
 
 ### Chapter 32: Inference Engineering & GPU Architecture
-Prefill vs decode, continuous batching, PagedAttention, KV-cache and prefix caching, quantization (FP8/INT8/INT4), speculative decoding, parallelism; TTFT/TPOT; GPU memory and throughput math; a worked sizing for 10,000 concurrent users on a 70B model; self-hosted vs managed economics.
+Prefill vs decode, continuous batching, PagedAttention, KV-cache and prefix caching, quantization (FP8/INT8/INT4), speculative decoding, parallelism; TTFT/TPOT; GPU memory and throughput math; a worked sizing for 10,000 concurrent users on a 70B model with its assumptions and a sensitivity table; self-hosted vs managed economics.
 
 ### Chapter 33: Advanced Evaluation & Reliability Engineering
 Metric catalogue per layer (task success, tool selection and argument accuracy, retrieval precision/recall, groundedness), judge calibration with kappa and cost-weighted false passes, pairwise and human evaluation, statistical confidence and sample sizes, offline vs online evals, dataset versioning.
@@ -182,7 +188,7 @@ Operating agents as an enterprise-wide platform.
 Registry, agent/model/tool gateways, runtime isolation, multi-tenancy, lifecycle, identity and secrets, policy as code, developer golden paths, billing — control plane vs data plane, cells and static stability so there's no single point of failure.
 
 ### Chapter 37: Agent Security Engineering — Threat Modelling
-A six-step threat-modelling method mapped to the OWASP Top 10 for Agentic Applications (2026), worked through an agent with a payment API; indirect injection, malicious RAG documents, MCP compromise, cross-agent escalation, memory poisoning, exfiltration; zero-trust agent architecture and red-teaming.
+A six-step threat-modelling method mapped to the OWASP Top 10 for Agentic Applications (2026), worked through an agent with a payment API; indirect injection, malicious RAG documents, MCP compromise, cross-agent escalation, memory poisoning, exfiltration; zero-trust agent architecture and red-teaming. **Release 3.2:** identity delegation across agent chains — user vs agent identity, delegation vs impersonation, token exchange with attenuation and audience binding, confused deputy, separation of duties, revocation (§6b).
 
 ### Chapter 38: AI FinOps, Capacity Planning & Optimization
 Cost per successful task and per business transaction, attribution, budgets and chargeback, ranked optimization levers, capacity planning for banking peaks, and diagnosing a 3× spend increase.
@@ -197,16 +203,16 @@ Inventory and risk tiers, roles and forums, lifecycle gates with evidence, shado
 Converting technical knowledge into architect-level decision-making.
 
 ### Chapter 40: The AI System Design Interview — Framework & Graded Question Bank
-A 45-minute design framework, scoring rubric, and 30 graded questions (Senior AI Engineer → AI Architect → Staff/Principal) with model answers to reveal after you try, plus a rapid-fire round and a practice plan.
+A 45-minute design framework, the five interview formats, a scoring rubric, and 63 graded questions (Senior AI Engineer → AI Architect → Staff/Principal) with model answers to reveal after you try — including a breadth round on data, ML, cloud, identity, change management and product — plus architecture review simulations, a rapid-fire round and a practice plan.
 
 ### Chapter 41: Enterprise Architecture Case Studies
-Four full design exercises — customer service at 10M customers, knowledge intelligence over 10M documents, real-time voice at 1,500 calls, autonomous financial operations — each with deliverables, a reference solution, rejected alternatives and follow-ups.
+Eight full design exercises — four in banking (customer service at 10M customers, knowledge intelligence over 10M documents, real-time voice at 1,500 calls, autonomous financial operations), three cross-industry (healthcare prior authorization, retail at sale-day peak, telecom network operations) and a capstone: the complete AI platform for a large bank — each with deliverables, a reference solution, rejected alternatives and follow-ups.
 
 ### Chapter 42: Architecture Decision Lab, ADRs & Technical Defence
 Nine decision challenges (requirements → alternatives → trade-offs → hidden recommendation → failure scenarios → follow-ups), the ADR template, and how to defend a design to a review board.
 
 ### Chapter 43: AI Strategy, ROI & Executive Communication
-Use-case prioritization, honest ROI models, board-level risk framing, the one-page executive memo, and the questions executives always ask.
+Use-case prioritization, honest ROI models, board-level risk framing, the one-page executive memo, and the questions executives always ask. **Release 3.2:** agent product management and adoption — build vs buy vs partner, process redesign, productivity vs automation ROI, cost of errors, resistance, product vs model metrics, realized benefits (§8b).
 
 ---
 
@@ -216,7 +222,7 @@ Use-case prioritization, honest ROI models, board-level risk framing, the one-pa
 Router + specialized agents (loan / account / card) with graph orchestration, RAG, MCP tool layer, memory, guardrails, observability, evals — served through the async queue + worker + streaming backend from Chapter 6, deployed with the IaC/CI-CD pipeline from Chapter 7. Starts in Module B, hardened in Modules E–F.
 
 **Project 2 — Knowledge Intelligence Agent**
-Agentic knowledge routing across Vector / Graph / SQL. Built in Module C — demonstrates Graph RAG, hybrid retrieval, and knowledge architecture (your named strength area).
+Routes each question to vector search, a knowledge graph or SQL. Built in Module C — demonstrates Graph RAG, hybrid retrieval, and knowledge architecture (your named strength area).
 
 **Project 3 — Agent Evaluation & Observability Platform**
 Answers: which agent failed, why, at which step, with which tool, at what cost — and which approved change made that output possible. Built in Module E (traces, change ledger, pass^k-gated eval suites), extended with Ch 33's metric catalogue and judge calibration, and exercised in Module H's game day.
@@ -241,12 +247,16 @@ Streaming ASR (Hindi-English), LLM inference with routing and prefix caching, st
 | CrewAI | Role-based multi-agent contrast | 15 |
 | MCP | Enterprise tool layer | 14, and Project 1 |
 | OpenTelemetry GenAI + Langfuse | Tracing, traceability and eval mining | 16, 17, Project 3 |
-| Coding agents (Claude Code, Codex) | Governed developer tooling | 30, 31 |
+| Coding agents (Claude Code, Codex) | Governed developer tooling (Ch 31); rescuing a struggling coding-agent rollout (Ch 30 §9) | 31, 30 |
 | vLLM / SGLang / TensorRT-LLM | Self-hosted inference and GPU sizing | 32, Project 5 |
 | Real-time voice frameworks (LiveKit Agents, Pipecat) + Indic ASR/TTS | Streaming voice agents | 34, Project 5 |
 | Cloud agent platforms (AgentCore, Google Agent Platform) vs open components | Platform build-vs-buy comparison | 36, Project 4 |
 
 ---
+
+## Curriculum freeze (from Release 3.2)
+
+The chapter list is now **frozen at 44 chapters (Ch 0–43) in 11 modules**. Further releases deepen existing chapters, grow the interview bank toward 100–120 quality questions, refresh current examples and the radar — and, above all, turn the five portfolio projects into working implementations. Depth of implementation and the ability to defend the architecture matter more than more chapters.
 
 ## Staying current
 

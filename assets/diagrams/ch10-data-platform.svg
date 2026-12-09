@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" role="img" aria-labelledby="t d">
+<title id="t">Data platform for AI</title>
+<desc id="d">Data platform for AI</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="286" y="36" width="466" height="112" rx="14" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1" stroke-dasharray="6 5" opacity="0.9"/>
+<text class="dg-g" x="300" y="54">LAKEHOUSE — ICEBERG / DELTA</text>
+<path class="dg-e" d="M 130.0 100.0 L 146.0 100.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 272.0 100.0 L 300.0 100.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 428.0 100.0 L 456.0 100.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 584.0 100.0 L 612.0 100.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 70.0 138.0 L 70.0 196.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 650.0 138.0 L 650.0 172.0 L 370.0 172.0 L 370.0 196.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 676.0 138.0 L 676.0 180.0 L 520.0 180.0 L 520.0 196.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 700.0 138.0 L 700.0 196.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 141.0 256.0 L 141.0 300.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 370.0 256.0 L 370.0 300.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 520.0 256.0 L 520.0 300.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 675.0 256.0 L 675.0 300.0" marker-end="url(#ah)"/>
+<rect x="10" y="62" width="120" height="76" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="10" y="62" width="120" height="76" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="70.0" y="83.0" text-anchor="middle" dominant-baseline="central">15 sources</text>
+<text class="dg-s" x="70.0" y="103.0" text-anchor="middle" dominant-baseline="central">core · CRM</text>
+<text class="dg-s" x="70.0" y="118.0" text-anchor="middle" dominant-baseline="central">cards · docs</text>
+<rect x="146" y="62" width="126" height="76" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="146" y="62" width="126" height="76" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="209.0" y="75.5" text-anchor="middle" dominant-baseline="central">Ingestion</text>
+<text class="dg-s" x="209.0" y="95.5" text-anchor="middle" dominant-baseline="central">CDC · events</text>
+<text class="dg-s" x="209.0" y="110.5" text-anchor="middle" dominant-baseline="central">batch</text>
+<text class="dg-s" x="209.0" y="125.5" text-anchor="middle" dominant-baseline="central">+ data contracts</text>
+<rect x="300" y="62" width="128" height="76" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="300" y="62" width="128" height="76" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="364.0" y="90.5" text-anchor="middle" dominant-baseline="central">Bronze</text>
+<text class="dg-s" x="364.0" y="110.5" text-anchor="middle" dominant-baseline="central">raw, as landed</text>
+<rect x="456" y="62" width="128" height="76" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="456" y="62" width="128" height="76" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="520.0" y="83.0" text-anchor="middle" dominant-baseline="central">Silver</text>
+<text class="dg-s" x="520.0" y="103.0" text-anchor="middle" dominant-baseline="central">clean · conformed</text>
+<text class="dg-s" x="520.0" y="118.0" text-anchor="middle" dominant-baseline="central">one customer ID</text>
+<rect x="612" y="62" width="128" height="76" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="612" y="62" width="128" height="76" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="676.0" y="83.0" text-anchor="middle" dominant-baseline="central">Gold</text>
+<text class="dg-s" x="676.0" y="103.0" text-anchor="middle" dominant-baseline="central">metrics · curated</text>
+<text class="dg-s" x="676.0" y="118.0" text-anchor="middle" dominant-baseline="central">document sets</text>
+<rect x="10" y="196" width="262" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="10" y="196" width="262" height="60" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="141.0" y="216.5" text-anchor="middle" dominant-baseline="central">Live APIs</text>
+<text class="dg-s" x="141.0" y="236.5" text-anchor="middle" dominant-baseline="central">balances, limits — exact now</text>
+<rect x="300" y="196" width="140" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="300" y="196" width="140" height="60" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="370.0" y="216.5" text-anchor="middle" dominant-baseline="central">Semantic layer</text>
+<text class="dg-s" x="370.0" y="236.5" text-anchor="middle" dominant-baseline="central">metrics + RLS</text>
+<rect x="456" y="196" width="128" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="456" y="196" width="128" height="60" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="520.0" y="216.5" text-anchor="middle" dominant-baseline="central">Feature store</text>
+<text class="dg-s" x="520.0" y="236.5" text-anchor="middle" dominant-baseline="central">online + offline</text>
+<rect x="600" y="196" width="150" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="600" y="196" width="150" height="60" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="675.0" y="216.5" text-anchor="middle" dominant-baseline="central">Indexes</text>
+<text class="dg-s" x="675.0" y="236.5" text-anchor="middle" dominant-baseline="central">ACL metadata</text>
+<rect x="10" y="300" width="740" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="10" y="300" width="740" height="50" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="380.0" y="315.5" text-anchor="middle" dominant-baseline="central">Agents and models</text>
+<text class="dg-s" x="380.0" y="335.5" text-anchor="middle" dominant-baseline="central">permission-aware retrieval — entitlements checked at query time</text>
+<text class="dg-s" x="380.0" y="372.0" text-anchor="middle" dominant-baseline="central">Quality gates, lineage and freshness SLOs run at every layer. Copy to search and join; call live what must be exact.</text>
+</svg>

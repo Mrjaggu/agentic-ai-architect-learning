@@ -22,7 +22,7 @@ Serving engines such as vLLM, SGLang and TensorRT-LLM exist to keep GPUs busy wi
 ## 🎯 Prerequisites, outcomes and assessment
 
 - **Prerequisites:** Ch 0 (tokens, context), Ch 18 (cost per task), Ch 24 (model portfolio).
-- **You will be able to:** estimate GPU memory, throughput and cost for a given model and load; choose between managed and self-hosted serving; explain batching, KV caching, quantization and speculative decoding to a review board.
+- **You will be able to:** estimate GPU memory, throughput and cost for a given model and load; choose between managed and self-hosted serving; explain batching, KV caching, quantization and speculative decoding to a review board; present a sizing with its assumptions and a sensitivity table.
 - **Assessment:** produce a one-page sizing sheet for the §6 scenario with your own assumptions, then defend which assumption, if wrong, would hurt the most.
 
 ## 1. Why the industry needed it
@@ -100,6 +100,50 @@ The lesson most teams miss: **concurrency is usually limited by KV-cache memory,
 | Cost | GPU-hour price *P* (varies widely by provider, contract and region) | 140 × 24 × 30 × *P* per month; at *P* = $2.50 ≈ **$250k/month** |
 
 Then do the comparison an architecture review will ask for: the same tokens through a managed API at its per-token price, and the sensitivity of each answer to the three assumptions most likely to be wrong — turn rate, prompt length and prefix-cache hit rate. Halving the prompt via context engineering (Ch 8) removes roughly a quarter of this fleet; routing easy turns to an 8B model (Ch 24) removes far more. **Sizing is the beginning of the optimization conversation, not the end.**
+
+## 6b. Assumptions and sensitivity — what actually decides the 140
+
+**The 140-GPU figure is an illustrative result under the stated assumptions, not a requirement for 10,000 users.** In an interview or an architecture review, people rarely challenge your arithmetic; they challenge your assumptions. So every sizing you present needs two more tables: the assumptions written down, and how the answer moves when each one is wrong.
+
+**The assumptions behind §6:**
+
+| Assumption | Value used | Where it came from |
+|---|---|---|
+| Model architecture | 70B dense, Llama-3-70B-class (80 layers, 8 KV heads, GQA) | §4 |
+| Quantization | FP8 weights and FP8 KV cache | §4 |
+| GPU and interconnect | H100-SXM-class, 80 GB, ~3.35 TB/s, NVLink within a 2-GPU tensor-parallel replica | §5 |
+| Concurrency | 10,000 users *simultaneously active*, one turn every 30 s | §6 — the business must confirm this |
+| Token distribution | 2,000 prompt tokens, 250 output tokens per turn (averages; real distributions have long tails) | §6 |
+| Prefix-cache hit rate | 50% of prompt tokens | §6 |
+| Latency targets | TPOT 10–15 ms; TTFT a few hundred ms at p95 | §5 |
+| Achieved vs theoretical throughput | Decode ~3,500 tokens/s per replica (≈55–60% of the ~6,000 ceiling); prefill at ~40% FLOPs utilization | §5 — *assumed, not measured* |
+| Headroom | 30% for peaks, zone failover and rolling deploys | §6 |
+
+**Sensitivity — change one assumption, keep the rest:**
+
+| If this is different… | …the estimate becomes | Why |
+|---|---|---|
+| Users take a turn every **60 s** (not 30) | **≈ 70 GPUs** | Everything scales with request rate |
+| Users take a turn every **15 s** | **≈ 280 GPUs** | Same, the other way |
+| **10,000 is registered users**, ~10% concurrently active | **≈ 15–20 GPUs** (redundancy sets the floor) | The most common sizing error — confirm the concurrency definition first |
+| Prompts are **4,000 tokens** (long history, big tool schemas) | **≈ 215 GPUs** | Prefill doubles |
+| Prompts trimmed to **1,000 tokens** (Ch 8) | **≈ 100 GPUs** | Prefill halves |
+| Prefix-cache hit rate **20%** | **≈ 185 GPUs** | Much more prefill |
+| Prefix-cache hit rate **80%** | **≈ 90 GPUs** | Much less prefill |
+| Outputs are **500 tokens** | **≈ 200 GPUs** | Decode doubles |
+| **Achieved throughput 40% lower** than assumed (measured on your stack) | **≈ 230 GPUs** | Benchmarks, papers and vendor numbers are best cases |
+| **Tighter TPOT target** (e.g. half) | roughly **≈ 180 GPUs** | Smaller batches per step → less throughput per replica |
+| **BF16 instead of FP8** | Roughly **1.5–2×** the fleet | Half the KV capacity per GPU, 4-GPU replicas, slower steps |
+| **50% headroom** instead of 30% (N+1 across three zones) | **≈ 160 GPUs** | Resilience policy is a cost decision |
+| Newer GPU generation (more bandwidth and FLOPs per GPU) | Fewer GPUs, but recompute — **don't scale by marketing ratios** | Measure tokens/s on your model and prompt mix |
+
+Three things to take from this table:
+
+1. **The definition of "concurrent users" swings the answer 15×.** Pin it down before you do any arithmetic.
+2. **Context engineering and caching are capacity levers.** Prompt length and cache hit rate together move the fleet by more than 2× in either direction — this is why Ch 8 belongs in a GPU conversation.
+3. **Theoretical throughput is not a plan.** Run a load test with your model, engine, quantization and a realistic distribution of prompt and output lengths, at your latency SLO, and replace §5's per-GPU numbers with measured ones before anyone signs a purchase order.
+
+How to present it: *"Under these assumptions it's about 140 GPUs. The three assumptions that matter most are concurrency, prompt length after caching, and achieved throughput on our stack — here's the range if each is off, and here's the load test that will settle them."* That answer survives the follow-up questions.
 
 ## 7. Self-hosted or managed?
 

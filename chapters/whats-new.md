@@ -13,6 +13,42 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.2: Depth, not more chapters
+
+**Theme:** a second external review found the remaining gaps were in breadth around the agents — enterprise data, classical ML, multi-cloud, identity delegation, change management and the business side. This release deepens existing chapters instead of adding new ones, and **freezes the chapter list at 44 (Ch 0–43)**.
+
+### At a glance
+
+| What | Chapter | Type |
+|---|---|---|
+| Enterprise data architecture for AI: ingestion, data contracts, lineage, lakehouse, feature stores, data mesh, permission-aware retrieval | Ch 10 §7b, Ch 21 §3c | 🆕 New section |
+| Traditional ML and MLOps: lifecycle, registries, drift, validation, fine-tuning vs RAG, LoRA, distillation | Ch 24 §7b | 🆕 New section |
+| Cloud-neutral AWS / Azure / GCP map; private networking, DR, KMS, GPU quotas, residency | Ch 7 §8b | 🆕 New section |
+| Production change management: release manifests, shadow, canary, A/B, blue-green, rollback, MCP compatibility | Ch 7 §8c | 🆕 New section |
+| Diagnosing a 12% quality drop after a model upgrade | Ch 29 §4b | 🆕 New section |
+| Identity delegation across agent chains; confused deputy; revocation | Ch 37 §6b | 🆕 New section |
+| Agent product management and adoption; the "automate 80%" question | Ch 43 §8b | 🆕 New section |
+| Assumptions and sensitivity table for GPU sizing (and sizing notes in Ch 34, Ch 41) | Ch 32 §6b | 🆕 New section |
+| Five interview formats; architecture review simulations; 33 new graded questions (bank now 63) | Ch 40 §1b, §6b, §6c | 🔄 Updated |
+| Cross-industry cases (healthcare, retail, telecom) and the capstone: the complete AI platform for a bank | Ch 41 Cases 5–8 | 🔄 Updated |
+| Ch 22 and Ch 23 now listed in the overview; Project 2 description and framework map fixed | Overview | 🔧 Fixed |
+| Four new or redrawn diagrams | Ch 7, 10, 37, 41 | 🆕 New |
+
+### Where to start, by role
+
+| You are… | Read first in this release |
+|---|---|
+| Beginner | Ch 10 §7b (the ingestion table) → Ch 24 §7b "Prompting, RAG or fine-tuning?" |
+| AI Engineer | Ch 24 §7b → Ch 7 §8c (release manifests) → Ch 40 §6c screening questions |
+| Senior AI Engineer | Ch 29 §4b (the 12% drop) → Ch 32 §6b → Ch 40 §6c |
+| Principal AI Engineer | Ch 37 §6b (delegation chains) → Ch 7 §8b → Ch 40 §6b simulations |
+| Architect | Ch 10 §7b → Ch 41 Case 8 (design it first!) |
+| Manager / Leader | Ch 43 §8b → Ch 40 §6b Simulation 1 |
+
+### Curriculum freeze
+
+From here the chapter count stays at 44. Future releases deepen chapters, grow the interview bank toward 100–120 quality questions, refresh the radar and current examples, and build out the five portfolio projects.
+
 ## December 2026 — Release 3.1: Enterprise AI Architect
 
 **Theme:** from an agentic-AI curriculum to an enterprise AI architect programme — platform, inference, security, economics, and interview and leadership practice.

@@ -2,7 +2,7 @@
 
 > The capstone. Twenty chapters collapse into one picture you can draw from memory, defend layer by layer, and reuse in interviews, leadership forums, and design reviews.
 
-> Last reviewed: Sep 2026 · Ages fastest: the frontier watchlist and named platform products. The concepts are stable; check named products and figures against current sources.
+> Last verified: 9 Dec 2026 · Ages fastest: the frontier watchlist and named platform products. The concepts are stable; check named products and figures against current sources.
 
 ## 🟢 Start here: the whole platform on one page
 
@@ -99,6 +99,15 @@ flowchart LR
 - **Checkpoint** is Ch4's durability layer again, from the other side: state persists after every node so a crash or an interrupt (Ch20's human-in-the-loop) resumes exactly where it left off instead of re-running side effects that already happened — Ch6's idempotency is what makes that resumed retry safe rather than a duplicate action.
 
 None of these seven stages is new work — that is the point of drawing them as one runtime instead of leaving them as seven separate chapters. What's new is the composition. **Worker isolation and concurrency** (Ch6): the worker pool, sized independently of the API tier and holding one run per worker in memory, is what lets the Agent Gateway fan a burst of requests out across many simultaneous Agent Runtime instances without one tenant's spike starving another's — Ch6's per-tenant fair-share scheduling, now visible as a runtime property rather than a queueing detail. **Cancellation** (Ch6) is a flag the runtime checks between nodes, not a kill signal mid-tool-call, so a cancelled run never leaves a half-executed side effect at the Tool Execution stage. **Execution environments** span a spectrum the Agent Runtime stage has to route into deliberately: a stateless container for a short synchronous step, a sandboxed subprocess with no default network for untrusted-content processing (Ch19), and a durable, resumable process for a run that waits hours or days on an external event (Ch4 §4's durable-execution pattern). Draw this diagram next to section 1's layer diagram in an interview, and "where does an individual request actually go" stops being an abstract question.
+
+## 3c. Beneath the knowledge layer — the data and model platform
+
+The layer diagram in §1 stops at "Knowledge layer" and "Enterprise systems", but an enterprise AI platform depends on two more foundations that are easy to leave off the slide and impossible to leave out of the programme:
+
+- **The data platform** (Ch 10 §7b): ingestion by CDC, events, batch and live APIs under data contracts; a lakehouse with quality gates, lineage and entity resolution; a semantic layer with row-level security; permission-aware indexes; freshness SLOs. Every knowledge-layer answer is only as good as this.
+- **The model platform** (Ch 24 §7b): one registry for classical models, fine-tuned LLMs and prompts; a feature store shared by ML models and agents; training, validation and drift monitoring; classical credit, fraud and propensity models exposed to agents as governed tools.
+
+Draw them as the floor under the knowledge layer. In interviews for "Enterprise AI Architect" (rather than "Agentic AI engineer"), expect at least one question that lives entirely on this floor — Ch 41 Case 8 shows how they fit into a full bank platform design.
 
 ## 4. Build order (the pragmatic sequencing)
 

@@ -124,6 +124,9 @@ TRACK_MAP = {
     "qa": "engineer senior principal architect",
 }
 
+# Core teaching sections that leaders should also see on the Manager path
+MANAGER_CORE = re.compile(r"five interview formats|architecture review simulations|capstone|beyond banking")
+
 # (keyword-in-h2-text, css-class-suffix, icon, card-title-override-or-None)
 SECTION_RULES = [
     (r"prerequisites, outcomes", "path", "🎯", "Prerequisites, outcomes and assessment"),
@@ -261,6 +264,8 @@ def wrap_section_cards(soup, all_tracks=False):
             node = nxt
 
         tracks = ALL_TRACKS if all_tracks else TRACK_MAP.get(cls or "core", ALL_TRACKS)
+        if not cls and not all_tracks and MANAGER_CORE.search(h2.get_text().lower()):
+            tracks = ALL_TRACKS
         title_text = title_override if title_override else h2.get_text()
         if cls:  # the card header shows its own icon; drop a duplicate emoji from the heading
             title_text = re.sub(r"^[^\w(]+", "", title_text).strip()
@@ -357,7 +362,8 @@ def style_freshness(soup):
 
 
 # Orientation pages: every section is for every reader.
-ALL_TRACK_PAGES = {"overview", "whats-new", "ch00"}
+# Chapters written for every reader, managers included
+ALL_TRACK_PAGES = {"overview", "whats-new", "ch00", "ch39", "ch43"}
 
 
 def chapter_to_html(md_path, extra_prefix_html=None, all_tracks=False):

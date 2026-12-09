@@ -2,7 +2,7 @@
 
 > Ask an engineering team which model their agent uses and you'll usually get one name. Ask a mature one and you'll get a routing table — because "which model" was never a single decision made once at kickoff, it's a portfolio position that has to be rebalanced every time a request's stakes change, a price list updates, or a provider has a bad night.
 
-> Last reviewed: Sep 2026 · Ages fastest: model names, prices and benchmark standings. The concepts are stable; check named products and figures against current sources.
+> Last verified: 9 Dec 2026 · Ages fastest: model names, prices and benchmark standings. The concepts are stable; check named products and figures against current sources.
 
 ## 🟢 Start here: a portfolio of models, not one
 
@@ -14,7 +14,7 @@ The chapter's failure story is subtle: a model **alias** (a name like "latest") 
 ## 🎯 Prerequisites, outcomes and assessment
 
 - **Prerequisites:** Ch 18.
-- **You will be able to:** design model routing and fallback; weigh open vs closed, self-hosted vs API; pin versions and detect alias drift.
+- **You will be able to:** design model routing and fallback; weigh open vs closed, self-hosted vs API; pin versions and detect alias drift; decide between prompting, RAG and fine-tuning; explain the classical ML lifecycle, drift monitoring and model validation.
 - **Assessment:** build a routing table for two agents and show the cost and quality effect on your eval suite.
 
 ## 1. The model layer isn't one decision, it's a portfolio
@@ -113,6 +113,66 @@ The clearest public evidence that model routing works, not just as a cost story 
 The gateway layer this chapter and Ch18 both point to has become its own product category rather than a DIY component most teams still build from scratch — commercial and open-source AI gateways in this space converge on the same handful of production patterns: keep the hot-path routing decision (auth, rate limits, load balancing) fast and in-memory while pushing logs and metrics to an async path so the routing overhead doesn't erase the savings routing exists to capture; treat failure modes differently by type rather than uniformly, the same typed-error discipline Ch18 §1 applies to retries — a hard 5xx triggers immediate fallback, a 429 backs off using the provider's own retry-after signal, rising latency proactively shifts *new* traffic before the dependency fully fails, and a content-filter rejection routes to policy remediation rather than a blind retry that will just get rejected again; and semantic caching ahead of the router entirely, since a meaningful share of real traffic turns out to be semantically repetitive even when no two requests are worded identically — one vendor's own reported case put savings from this layer as high as 73% on high-repetition workloads, a number worth treating as a ceiling for the right traffic shape rather than a typical result. None of this replaces the eval-gated, version-pinned discipline §4 and §5 argue for — a fast, well-cached gateway routing traffic to a model whose identity silently drifted underneath it is still §4's incident, just delivered more efficiently.
 
 On the residency side, RBI's actual rule — clarified in 2019 and still the operative guidance — is narrower than "all data must never leave India": payment systems data must be stored in India as the default, with a specific, time-bounded exception for data genuinely being processed overseas (stored abroad *only for the duration of that processing*, not indefinitely) and a further allowance for the foreign-leg components of a cross-border transaction where operational necessity requires it. That precision matters for a model-routing table specifically because "call an API" is not automatically a violation and "self-host everything" is not automatically required — what the rule actually demands is that an architect can point at each route in the table and state, correctly, where that specific model's inference happens, for how long any data related to it is retained there, and why. That's a due-diligence exercise per model and per vendor SKU, not a policy you can satisfy once at the platform level and stop checking.
+
+## 7b. Beyond LLMs — traditional ML architecture and MLOps
+
+An Enterprise AI Architect is accountable for more than LLMs. A bank already runs credit scoring, fraud detection, propensity and collections models, and these will outnumber agents for years. Increasingly they work together: an agent calls a fraud model as a tool, or a classical model decides which cases an agent sees. This section is the compact version of what you need to design and govern them.
+
+### The model lifecycle
+
+**Problem framing** (what decision, what metric, what does an error cost?) → **data and features** (Ch 10 §7b feature store, point-in-time correct) → **training and tuning** (experiments tracked) → **validation** (performance, stability, fairness, explainability — by people independent of the builders) → **registration** (a versioned artifact with lineage to data, code and parameters) → **deployment** (batch or real-time) → **monitoring** (drift, performance, data quality) → **retraining or retirement**. The same lifecycle-with-gates idea as Ch 39, older and more formalized.
+
+### Experiment tracking and model registries
+
+**MLflow** is the open-source reference: tracking logs every run's parameters, metrics, data version and artifacts; the **model registry** holds versioned models with stages or aliases (e.g. *champion* and *challenger*), approvals and lineage. Managed equivalents exist in each cloud (SageMaker Model Registry, the Microsoft Foundry / Azure ML registry, the Gemini Enterprise Agent Platform model registry — formerly Vertex AI) and in Databricks. MLflow 3 also tracks GenAI prompts, traces and evaluations, which is a sign of where things are going: one registry for classical models, fine-tuned LLMs and prompts. The architectural point is the same as Ch 24 §4's alias story: **production references a pinned version, and promotion is a recorded decision**.
+
+### Batch vs real-time inference
+
+| | Batch | Real-time (online) | Streaming |
+|---|---|---|---|
+| **When** | Scores needed on a schedule (nightly propensity, monthly risk) | Decision at the moment of a request (card authorization fraud) | Decision on events as they flow (transaction monitoring) |
+| **Latency** | Minutes to hours | Tens of milliseconds | Seconds |
+| **Features** | Offline store | Online store, precomputed | Computed on the stream |
+| **Cost and ops** | Cheapest, simplest | Always-on endpoints, autoscaling, SLOs | Stream processing (Flink, Kafka Streams) |
+
+Default to batch; go real-time only when the decision genuinely can't wait. Many "real-time" requirements are satisfied by a fresh batch score looked up at request time.
+
+### Drift, monitoring and retraining
+
+- **Data drift**: input distributions change (a new customer segment, a new product). Measure with population stability index (PSI) or distribution distances per feature.
+- **Concept drift**: the relationship between inputs and outcome changes (fraud patterns adapt). Visible only when labels arrive — often weeks later for credit.
+- **Prediction drift**: output distribution shifts — the early warning when labels are slow.
+- **Monitoring** therefore runs on three clocks: data quality (immediately), prediction distribution (daily), true performance (when labels mature).
+- **Retraining** is triggered by schedule, by drift thresholds, or by performance decay — and every retrained model goes back through validation. Automatic retraining without a gate is how a model quietly learns from a data bug.
+
+### Model governance and validation
+
+In banking, model risk management predates GenAI: independent validation, documentation, a model inventory with risk tiers, ongoing monitoring and periodic revalidation. The Federal Reserve's SR 11-7 shaped global practice; in India, RBI's 2026 draft model risk management guidance applies to all models, AI included (Ch 20). The practical consequence for an architect: design so that validation is possible — reproducible training, versioned data, explainability outputs (e.g. SHAP values for credit decisions where reasons must be given), and a challenger process.
+
+### Prompting, RAG or fine-tuning?
+
+*"When should an enterprise fine-tune a model instead of using RAG or a larger foundation model?"* The decision depends on the gap you're trying to close:
+
+| The gap | Best first tool | Why |
+|---|---|---|
+| Model lacks **knowledge** (policies, products, today's facts) | **RAG** | Knowledge changes; retrieval updates instantly, cites sources and respects permissions. Fine-tuning bakes in facts you then can't update, cite or revoke |
+| Model lacks **behaviour or format** (tone, output schema, domain style, a classification scheme) | **Prompting** first, then **fine-tuning** | Fine-tuning shines at consistent behaviour on a narrow task when prompts get too long or unreliable |
+| Model is **too expensive or slow** for a high-volume narrow task | **Fine-tune or distil a small model** | A tuned 8B model can match a large model on one task at a fraction of the cost and latency (Ch 32) |
+| Model lacks **reasoning capability** for the task | **Larger or better model** | Fine-tuning rarely adds general reasoning |
+| Must run **on-prem / air-gapped** with quality close to a frontier model | **Fine-tuned open model** + RAG | Residency constraints make the open-weights path necessary; tuning closes part of the gap |
+
+The usual order: prompt → RAG → better model → fine-tune → distil. Fine-tuning is justified when you have (a) a stable, narrow task, (b) high volume where cost matters, (c) at least hundreds to thousands of high-quality labelled examples, and (d) an eval set to prove it beats the prompted baseline. You then own a model: its retraining, validation, drift monitoring and governance.
+
+### Techniques you should be able to explain
+
+- **PEFT (parameter-efficient fine-tuning)**: train a small number of added parameters instead of the whole model. **LoRA** adds low-rank adapter matrices to attention layers; **QLoRA** does this on a quantized base model so a large model can be tuned on modest GPUs. Adapters are small, so one base model can serve many tuned variants (multi-LoRA serving in vLLM).
+- **Distillation**: train a small "student" model on the outputs of a large "teacher" for a specific task — the standard way to cut cost for high-volume narrow workloads. Check the teacher model's licence terms permit it.
+- **Synthetic data**: generate training or evaluation examples with a model, then filter and validate them. Useful for rare cases and for privacy (no real customer data), dangerous when it's unvalidated — models trained on unfiltered model outputs amplify their errors.
+- **Preference tuning** (DPO and similar): tune toward preferred outputs from pairwise comparisons — relevant once you have human preference data from reviewers.
+
+### How classical ML and agents meet
+
+Classical models become **tools** for agents (a fraud score, a churn propensity, a credit-limit model) — the agent explains and acts, the validated model decides the number. This keeps regulated decisions on validated, explainable models while the agent handles conversation and orchestration. The reverse also holds: a classifier often decides which cases are routed to an agent at all.
 
 ## 8. Hands-on lab
 

@@ -22,7 +22,7 @@ The drill in this chapter has seven steps. The first three are about stopping ha
 ## 🎯 Prerequisites, outcomes and assessment
 
 - **Prerequisites:** Ch 16, Ch 17, Ch 20, Ch 25.
-- **You will be able to:** run the seven-step agent incident playbook; contain with the autonomy ladder and gateway freezes; bisect the change ledger and verify fixes.
+- **You will be able to:** run the seven-step agent incident playbook; contain with the autonomy ladder and gateway freezes; bisect the change ledger and verify fixes; localize a post-upgrade quality drop to model, prompt, retrieval, tools or orchestration.
 - **Assessment:** run the game day from the lab and report time to detect, contain, root-cause and recover for each incident.
 
 ## 1. What makes agent incidents different
@@ -124,6 +124,37 @@ Technique, in order: (1) **line up the ledger against symptom onset** per slice 
 ### Step 8 — Learn
 
 Run a blameless postmortem within a week. Map the root cause to Ch25's taxonomy, and require four artifacts before the incident can close: **(1) new eval cases**, **(2) a new or tightened guardrail, hook or permission**, **(3) a new or tuned alert**, **(4) a process or ledger change** if a change escaped review. Then ask the taxonomy question: *where else in our agent estate does this failure shape already exist?*
+
+## 4b. Worked diagnosis — quality drops 12% after a model upgrade
+
+*"Your agent's quality drops by 12% immediately after a model upgrade. How would you identify whether the problem is the model, prompt, retrieval, tool integration or orchestration?"*
+
+The trap is assuming the model is guilty because it changed last. A model upgrade changes how the model interacts with everything else — the prompt written for the old model, the tool descriptions, the retrieved context, the orchestration's parsing. The method is to **localize the drop to a layer with per-layer metrics, then confirm with controlled replays**.
+
+**1. Contain and confirm.** Roll the canary back (or route the affected slice to the previous manifest — Ch 7 §8c) so customers stop paying for the investigation. Confirm the drop is real: same eval set, enough trials, confidence intervals (Ch 33) — a 12% drop on 50 cases may be noise; on 2,000 cases it isn't.
+
+**2. Confirm only the model changed.** Diff the release manifests. Teams are routinely surprised to find a prompt tweak, a tool version or an index rebuild in the same release. If more than one thing changed, bisect them first.
+
+**3. Localize with per-layer metrics** from traces of old vs new on the same inputs:
+
+| Layer | Metric that moves if it's the culprit | Typical upgrade-related cause |
+|---|---|---|
+| **Retrieval** | Retrieval recall/precision unchanged (retrieval doesn't use the generating model) — *unless* the model writes the search queries | New model phrases queries differently, retrieving worse chunks |
+| **Tool integration** | Tool-selection accuracy, argument accuracy, schema-validation errors | New model formats arguments differently, ignores an optional field, or reads a tool description differently |
+| **Orchestration** | Parse failures, unexpected terminations, loops, step counts, stop-reason distribution | Output format changed slightly and a parser or routing condition breaks; new model calls tools in parallel where the graph expected sequence |
+| **Prompt** | Instruction-following failures on specific rules; format violations | Prompt tuned for the old model's quirks; new model weighs instructions differently or is more literal |
+| **Model reasoning** | Failures persist with correct retrieval, correct tool results and a clean prompt | Genuine capability regression on this task |
+
+**4. Run controlled replays (one variable at a time).**
+
+- **Hold context fixed**: replay recorded traces with recorded retrieved chunks and tool responses into both models. If the new model fails with *identical* inputs, the problem is the model–prompt pair, not retrieval or tools.
+- **Swap prompts**: new model with the old prompt, then with a prompt adapted to the new model's guidance. Large recovery means prompt fit, not capability.
+- **Check the parser**: run the new model's raw outputs through the orchestration — any increase in parse or routing failures points to orchestration fragility.
+- **Slice the failures**: by intent, tool, language, conversation length. A drop concentrated in one tool or intent points to a specific integration, not a global regression.
+
+**5. Read 30–50 failing transcripts** and label the failure (Ch 30 error analysis). Aggregates tell you where; transcripts tell you why.
+
+**6. Decide.** Fix forward (adapt prompt, tighten schemas, harden the parser) and re-run the full gate — or stay on the old pinned model, schedule the migration with its deprecation date in mind, and add the failure cases to the regression suite. Either way, the lasting fix is a **model-upgrade playbook**: shadow traffic on every new model, per-layer metrics in the comparison, and an upgrade never shipped in the same release as any other change.
 
 ## 5. A worked example — the fee-waiver agent after an index rebuild
 
