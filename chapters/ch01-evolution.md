@@ -2,6 +2,15 @@
 
 > Each generation of AI system exists because of a specific **architectural failure** of the previous one. Name the failure and you understand the generation.
 
+> Last reviewed: Sep 2026 · Ages fastest: dates and product names on the timeline. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: five generations, five broken promises
+
+Think of how phones evolved: each new generation existed because the previous one hit a wall — you couldn't browse on a pager, couldn't install apps on a feature phone. AI systems evolved the same way. A plain chatbot (an **LLM application**) couldn't see your company's documents, so **RAG** added search. RAG could answer but couldn't *do* anything, so **agents** added tools and a loop. Free-running agents were unpredictable, so **agentic systems** put them inside controlled workflows. And many teams building agents separately created chaos, so **enterprise agent platforms** gave them shared infrastructure.
+
+The lesson for every reader: newer is not automatically better. A question that only needs a document lookup should be RAG, not an agent. This chapter teaches you to place each use case on the right rung.
+
+
 ## 1. The framing
 
 ```mermaid
@@ -159,6 +168,15 @@ Take one question — *"Compare our home-loan prepayment rules for 2023 vs today
 ## 10. Architect's take: the banking read
 
 Your differentiation at AVP level is not knowing the ladder — everyone knows the ladder. It's three behaviors: placing use cases on it *with the justification sentence* ("control flow owned by X because Y, costing Z"); resisting rung inflation from both directions ("agents everywhere" is exactly as wrong as "agents are unreliable, avoid them"); and recognizing that in a bank, the ladder is also a *risk* ladder — each rung up is a governance conversation, and proposing the rung without proposing its controls (bounds, checkpoints, approval gates) is proposing a rejection. The architect who brings the control story in the same breath as the capability story is the one whose designs ship.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask about any AI proposal:**
+1. Which rung is this — chatbot, RAG, agent, agentic workflow, or platform capability — and why not the rung below?
+2. What does it need to *do* (change records, move money) versus just *answer*?
+3. If it's an agent, which steps could be fixed workflow instead?
+
+**Why it matters for budgets:** each rung up adds cost, latency and governance work. The cheapest correct rung is usually the best investment; reserve agents for work whose next step genuinely depends on what was found.
 
 ## Governance & security lens
 

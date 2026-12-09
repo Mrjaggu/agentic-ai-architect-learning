@@ -2,6 +2,15 @@
 
 > Put a frontier model into a badly designed agent system and you get a more articulate failure. The harness — not the model — is where reliability lives.
 
+> Last reviewed: Sep 2026 · Ages fastest: vendor case-study details (OpenAI, Anthropic harness posts). The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: the car around the engine
+
+A powerful engine in a car with no brakes, steering or seatbelts is dangerous, not fast. The model is the engine; the **harness** is the rest of the car: what information the model is given (context), which tools it may use and with what permissions, limits on steps, time and cost, retries when something fails, a sandbox so actions can't escape, memory, and logging.
+
+This chapter's central claim — confirmed again and again in real incidents — is that **reliability lives in the harness, not the model**. A better model in a badly built harness simply fails more eloquently. Most production problems are fixed by improving tools, limits and context rather than by switching models.
+
+
 ## 1. The architecture
 
 ```mermaid
@@ -144,6 +153,15 @@ Deliverable: a one-page incident report, written as if each break actually happe
 ## 9. Architect's take: the banking read
 
 In a bank the harness is where policy becomes enforcement. "The agent won't do X" is a hope if X is merely discouraged by prompt wording, and a control if X is prevented by the harness — no tool grant exists, no network path exists, the budget cap halts the run. Frame every harness component as a named control — bounds, grants, sandbox, audit trail — and your agent platform inherits the vocabulary your risk and audit functions already speak: a "bound" is a limit control, a "grant" is an access control, a "trace" is an audit log. This framing alone differentiates an architect's presentation from an engineer's demo, and it's the difference between a risk committee asking "how do we know it won't do that" and being handed an answer versus being handed reassurance.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. What limits stop this agent from looping, overspending or acting outside its scope?
+2. When quality drops, does the team investigate the harness (tools, context, limits) before blaming or replacing the model?
+3. Who owns harness changes, and are they reviewed and tested like code (Ch 16 §5, Ch 17 §11)?
+
+**Investment cue:** spending on harness engineering usually returns more reliability per rupee than upgrading to a more expensive model.
 
 ## Governance & security lens
 

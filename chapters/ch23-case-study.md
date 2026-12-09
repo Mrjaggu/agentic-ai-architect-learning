@@ -2,6 +2,13 @@
 
 > Two case studies. Part A is the *interview*: one question walked end-to-end the way you'd answer it live, with the probes interviewers actually push on. Part B is the *industry*: a documented production system using the full modern stack, mapped element-by-element to our chapters.
 
+> Last reviewed: Sep 2026 · Ages fastest: the external case studies' published details. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: watching the whole thing work
+
+Case studies show every concept from the course working together in one system. Part A walks through a system-design interview question step by step — clarify, place on the ladder, sketch the architecture, then go deep where the interviewer pushes. Part B maps real, documented industry systems onto this course's chapters. Read them after a few modules, and again at the end: each time, you'll recognize more of the decisions and their trade-offs.
+
+
 ---
 
 # Part A — The Interview Case
@@ -138,6 +145,10 @@ Unlike the banking case above, this one is externally documented, not assembled 
 ## The meta-pattern across every case
 
 Read the six cases together and one shape repeats: **classify → route → deterministic where possible → agentic where necessary → graph/semantic layer for structure and explainability → cache the head of the distribution → bound and observe everything.** That is precisely the reference architecture of Ch21 — which is the point: the curriculum isn't a theory of how this *should* work; it's a description of how the systems that work *do*.
+
+## 🧭 Lead it: for managers and leaders
+
+**How to use this chapter as a leader:** use Part A's structure — clarify, place on the ladder, architecture, deep dives — as the template for reviewing your own teams' agent proposals. A proposal that can't answer those steps is not ready for funding.
 
 ## Lab (capstone-level)
 

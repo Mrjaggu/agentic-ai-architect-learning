@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" role="img" aria-labelledby="t d">
+<title id="t">Bisecting the change ledger</title>
+<desc id="d">Five change lanes on a timeline with two symptom onsets in different slices; replaying traces with each change reverted shows two independent causes.</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<line x1="100" y1="63" x2="745" y2="63" class="dg-e" stroke-dasharray="2 5" opacity="0.45"/>
+<line x1="100" y1="101" x2="745" y2="101" class="dg-e" stroke-dasharray="2 5" opacity="0.45"/>
+<line x1="100" y1="139" x2="745" y2="139" class="dg-e" stroke-dasharray="2 5" opacity="0.45"/>
+<line x1="100" y1="177" x2="745" y2="177" class="dg-e" stroke-dasharray="2 5" opacity="0.45"/>
+<line x1="100" y1="215" x2="745" y2="215" class="dg-e" stroke-dasharray="2 5" opacity="0.45"/>
+<line x1="488" y1="40" x2="488" y2="240" style="stroke:#ef4444" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="722" y1="40" x2="722" y2="240" style="stroke:#ef4444" stroke-width="1.8" stroke-dasharray="6 4"/>
+<rect x="118" y="50" width="124" height="26" rx="13" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="118" y="50" width="124" height="26" rx="13" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-s" x="180.0" y="63.0" text-anchor="middle" dominant-baseline="central">model pinned</text>
+<rect x="228" y="164" width="124" height="26" rx="13" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="228" y="164" width="124" height="26" rx="13" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-s" x="290.0" y="177.0" text-anchor="middle" dominant-baseline="central">CHG-14 schema</text>
+<rect x="348" y="126" width="124" height="26" rx="13" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="348" y="126" width="124" height="26" rx="13" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-s" x="410.0" y="139.0" text-anchor="middle" dominant-baseline="central">CHG-16 effort</text>
+<rect x="500" y="88" width="124" height="26" rx="13" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="500" y="88" width="124" height="26" rx="13" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-s" x="562.0" y="101.0" text-anchor="middle" dominant-baseline="central">CHG-17 tone line</text>
+<rect x="588" y="202" width="124" height="26" rx="13" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="588" y="202" width="124" height="26" rx="13" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-s" x="650.0" y="215.0" text-anchor="middle" dominant-baseline="central">index rebuild</text>
+<rect x="15" y="275" width="235" height="52" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="15" y="275" width="235" height="52" rx="8" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1.2"/>
+<text class="dg-t" x="132.5" y="291.5" text-anchor="middle" dominant-baseline="central">Revert CHG-16</text>
+<text class="dg-s" x="132.5" y="311.5" text-anchor="middle" dominant-baseline="central">slice A restored, 5 of 5 trials</text>
+<rect x="262" y="275" width="235" height="52" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="262" y="275" width="235" height="52" rx="8" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1.2"/>
+<text class="dg-t" x="379.5" y="291.5" text-anchor="middle" dominant-baseline="central">Revert index</text>
+<text class="dg-s" x="379.5" y="311.5" text-anchor="middle" dominant-baseline="central">slice B restored, 5 of 5 trials</text>
+<rect x="509" y="275" width="235" height="52" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="509" y="275" width="235" height="52" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="626.5" y="291.5" text-anchor="middle" dominant-baseline="central">Revert CHG-17</text>
+<text class="dg-s" x="626.5" y="311.5" text-anchor="middle" dominant-baseline="central">no change → not the cause</text>
+<text class="dg-t" x="20.0" y="62.0" text-anchor="start" dominant-baseline="central">Model</text>
+<text class="dg-t" x="20.0" y="100.0" text-anchor="start" dominant-baseline="central">Prompt</text>
+<text class="dg-t" x="20.0" y="138.0" text-anchor="start" dominant-baseline="central">Harness</text>
+<text class="dg-t" x="20.0" y="176.0" text-anchor="start" dominant-baseline="central">Tools</text>
+<text class="dg-t" x="20.0" y="214.0" text-anchor="start" dominant-baseline="central">Data</text>
+<text class="dg-s" x="488.0" y="254.0" text-anchor="middle" dominant-baseline="central">slice A worse</text>
+<text class="dg-s" x="705.0" y="254.0" text-anchor="middle" dominant-baseline="central">slice B worse</text>
+</svg>

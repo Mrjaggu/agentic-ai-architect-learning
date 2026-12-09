@@ -2,6 +2,15 @@
 
 > RAG didn't die when agents arrived — it became one knowledge source among several, and the bar for doing it well went up.
 
+> Last reviewed: Sep 2026 · Ages fastest: embedding models, rerankers and vector database products. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: an open-book exam
+
+**RAG (retrieval-augmented generation)** turns the model's answer into an open-book exam: before answering, the system searches your documents for the relevant passages and puts them in front of the model. Doing it well is mostly about the books: how documents are split into searchable pieces (**chunking**), how search finds the right piece (**hybrid search** combining keywords and meaning, **reranking** the top results), filtering by metadata (product, date, region), and keeping the library **fresh**.
+
+The chapter's failure story shows why this matters: a policy clause split in half by careless chunking produced a confident, wrong answer. RAG is now one knowledge source among several (Ch 11–12) — but it's still the one most enterprise assistants depend on.
+
+
 > **Want to go deeper on RAG specifically?** This chapter covers what a banking-grade agent architect needs to know about retrieval — but if you want a focused, from-first-principles-to-production track purely on Retrieval-Augmented Generation, see **[The RAG Architect's Handbook](https://mrjaggu.github.io/RAG-learning/)** — 27 free lessons covering chunking, retrieval, and evaluation through to production architecture and interview prep.
 
 ## 1. The architecture
@@ -85,6 +94,15 @@ Build the policy-document leg for the banking agent, then prove the chunking cho
 ## 9. Architect's take: the banking read
 
 In a bank, RAG's differentiators are governance-shaped: retrieval must respect document classification and the *user's* entitlements (filter at query time by ACL, not by hoping the corpus is clean); citations must point to the authoritative version of the policy, because "the bot said X" incidents end with "which document version said X?"; and effective-dating is not optional when regulations change quarterly. §4 adds a specific, underrated fourth: the citation itself must be *complete* — a citation to a real, correctly-classified, current document version is still a liability if the retrieved chunk silently omits the clause's own condition. Bad RAG in a bank isn't just unhelpful — it's an incorrect-disclosure risk, and a chunking policy chosen without an eval set is how that risk gets introduced invisibly.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. How do we know retrieval finds the right document — is retrieval quality measured separately from answer quality?
+2. How quickly do policy updates reach the index, and how are superseded documents removed?
+3. Can every answer cite the document and version it used?
+
+**Quality cue:** most "the AI gave a wrong answer" complaints in document assistants trace back to retrieval or stale documents, not the model.
 
 ## Governance & security lens
 

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d">
+<title id="t">From N×M integrations to N+M through a gateway</title>
+<desc id="d">From N×M integrations to N+M through a gateway</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="8" y="38" width="315" height="230" rx="14" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1" stroke-dasharray="6 5" opacity="0.9"/>
+<text class="dg-g" x="22" y="56">WITHOUT A PROTOCOL</text>
+<rect x="333" y="38" width="420" height="230" rx="14" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1" stroke-dasharray="6 5" opacity="0.9"/>
+<text class="dg-g" x="347" y="56">MCP BEHIND A GATEWAY</text>
+<path class="dg-e" d="M 120.0 96.0 L 190.0 96.0"/>
+<path class="dg-e" d="M 120.0 96.0 L 190.0 161.0"/>
+<path class="dg-e" d="M 120.0 96.0 L 190.0 226.0"/>
+<path class="dg-e" d="M 120.0 161.0 L 190.0 96.0"/>
+<path class="dg-e" d="M 120.0 161.0 L 190.0 161.0"/>
+<path class="dg-e" d="M 120.0 161.0 L 190.0 226.0"/>
+<path class="dg-e" d="M 120.0 226.0 L 190.0 96.0"/>
+<path class="dg-e" d="M 120.0 226.0 L 190.0 161.0"/>
+<path class="dg-e" d="M 120.0 226.0 L 190.0 226.0"/>
+<path class="dg-e" d="M 440.0 96.0 L 480.0 161.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 440.0 161.0 L 480.0 161.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 440.0 226.0 L 480.0 161.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 590.0 161.0 L 625.0 96.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 590.0 161.0 L 625.0 161.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 590.0 161.0 L 625.0 226.0" marker-end="url(#ah)"/>
+<rect x="25" y="75" width="95" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="25" y="75" width="95" height="42" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="72.5" y="96.0" text-anchor="middle" dominant-baseline="central">Agent 1</text>
+<rect x="345" y="75" width="95" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="345" y="75" width="95" height="42" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="392.5" y="96.0" text-anchor="middle" dominant-baseline="central">Agent 1</text>
+<rect x="25" y="140" width="95" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="25" y="140" width="95" height="42" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="72.5" y="161.0" text-anchor="middle" dominant-baseline="central">Agent 2</text>
+<rect x="345" y="140" width="95" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="345" y="140" width="95" height="42" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="392.5" y="161.0" text-anchor="middle" dominant-baseline="central">Agent 2</text>
+<rect x="25" y="205" width="95" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="25" y="205" width="95" height="42" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="72.5" y="226.0" text-anchor="middle" dominant-baseline="central">Agent 3</text>
+<rect x="345" y="205" width="95" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="345" y="205" width="95" height="42" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="392.5" y="226.0" text-anchor="middle" dominant-baseline="central">Agent 3</text>
+<rect x="190" y="75" width="120" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="190" y="75" width="120" height="42" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-s" x="250.0" y="96.0" text-anchor="middle" dominant-baseline="central">Core banking</text>
+<rect x="625" y="75" width="120" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="625" y="75" width="120" height="42" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-s" x="685.0" y="96.0" text-anchor="middle" dominant-baseline="central">Core banking</text>
+<rect x="190" y="140" width="120" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="190" y="140" width="120" height="42" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-s" x="250.0" y="161.0" text-anchor="middle" dominant-baseline="central">CRM</text>
+<rect x="625" y="140" width="120" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="625" y="140" width="120" height="42" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-s" x="685.0" y="161.0" text-anchor="middle" dominant-baseline="central">CRM</text>
+<rect x="190" y="205" width="120" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="190" y="205" width="120" height="42" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-s" x="250.0" y="226.0" text-anchor="middle" dominant-baseline="central">Data platform</text>
+<rect x="625" y="205" width="120" height="42" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="625" y="205" width="120" height="42" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-s" x="685.0" y="226.0" text-anchor="middle" dominant-baseline="central">Data platform</text>
+<rect x="480" y="75" width="110" height="172" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="480" y="75" width="110" height="172" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="535.0" y="135.5" text-anchor="middle" dominant-baseline="central">MCP</text>
+<text class="dg-t" x="535.0" y="152.5" text-anchor="middle" dominant-baseline="central">gateway</text>
+<text class="dg-s" x="535.0" y="172.5" text-anchor="middle" dominant-baseline="central">authn · authz</text>
+<text class="dg-s" x="535.0" y="187.5" text-anchor="middle" dominant-baseline="central">audit · limits</text>
+<text class="dg-s" x="165.0" y="286.0" text-anchor="middle" dominant-baseline="central">N × M custom integrations</text>
+<text class="dg-s" x="543.0" y="286.0" text-anchor="middle" dominant-baseline="central">N + M, every call checked and logged</text>
+</svg>

@@ -2,6 +2,15 @@
 
 > Prompt engineering asks "how do I phrase this?" Context engineering asks "what should the model see at this exact moment?" The second question is an architecture question.
 
+> Last reviewed: Sep 2026 · Ages fastest: context-window sizes and model-specific limits. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: what's on the desk right now
+
+Every time the model is called it sees only what's on its "desk" — the **context window**: instructions, the task, relevant documents, conversation history, tool results. **Context engineering** is deciding what goes on that desk for *this* call: what to include, in what order, how compressed, within what budget.
+
+More isn't better. A desk buried in papers slows anyone down, and models reason worse over large amounts of irrelevant text ("lost in the middle"). Context also costs money on every call, and one outdated document on the desk can mislead every decision that follows — the chapter's failure story is a fee waiver approved against a stale policy. Good context engineering keeps the desk small, current and relevant.
+
+
 ## 1. The architecture
 
 Every model call is a context assembly decision:
@@ -80,6 +89,15 @@ Instrument your Ch6 worker to log, for every model call: total tokens, tokens pe
 ## 9. Architect's take: the banking read
 
 Context assembly is also a *data-governance* control point: it is exactly where you enforce "the model may see this customer's data only for this session's purpose" — masking PII fields not needed for the task, watermarking retrieved documents with their classification, and logging what was shown (you cannot answer a DPDP data-access question if you don't know what entered the window). §2's incident adds a second banking-specific reason to take this seriously: a stale policy document silently steering a compliance-relevant decision (a fee waiver, in that example) is not just a quality bug — it's a documented instance of the system acting on outdated policy, which is exactly the kind of finding an internal audit or an RBI examination is built to surface. In a bank, the context assembler is a compliance component and deserves a design review as one, with freshness and provenance treated as controls, not conveniences.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. How does the system decide which documents and history the model sees, and how does it know they're current?
+2. Is there a token budget per call, and is cost per call tracked?
+3. When an answer is wrong, can we see exactly what the model was shown (Ch 16)?
+
+**Cost cue:** unmanaged context grows cost with every turn of a conversation; budgets and compression are among the cheapest optimizations available.
 
 ## Governance & security lens
 

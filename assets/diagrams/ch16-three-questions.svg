@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="t d">
+<title id="t">Monitoring vs observability vs traceability</title>
+<desc id="d">Monitoring vs observability vs traceability</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path class="dg-e" d="M 230.0 110.0 L 275.0 110.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 485.0 110.0 L 530.0 110.0" marker-end="url(#ah)"/>
+<rect x="20" y="50" width="210" height="120" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="20" y="50" width="210" height="120" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="125.0" y="93.0" text-anchor="middle" dominant-baseline="central">Monitoring</text>
+<text class="dg-s" x="125.0" y="113.0" text-anchor="middle" dominant-baseline="central">Is it healthy right now?</text>
+<text class="dg-s" x="125.0" y="128.0" text-anchor="middle" dominant-baseline="central">uptime · latency · errors</text>
+<rect x="275" y="50" width="210" height="120" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="275" y="50" width="210" height="120" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="380.0" y="93.0" text-anchor="middle" dominant-baseline="central">Observability</text>
+<text class="dg-s" x="380.0" y="113.0" text-anchor="middle" dominant-baseline="central">What did the agent do?</text>
+<text class="dg-s" x="380.0" y="128.0" text-anchor="middle" dominant-baseline="central">traces · spans · trajectory</text>
+<rect x="530" y="50" width="210" height="120" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="530" y="50" width="210" height="120" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="635.0" y="85.5" text-anchor="middle" dominant-baseline="central">Traceability</text>
+<text class="dg-s" x="635.0" y="105.5" text-anchor="middle" dominant-baseline="central">Why does this output exist,</text>
+<text class="dg-s" x="635.0" y="120.5" text-anchor="middle" dominant-baseline="central">and who is accountable?</text>
+<text class="dg-s" x="635.0" y="135.5" text-anchor="middle" dominant-baseline="central">change ledger · decision records</text>
+<text class="dg-s" x="125.0" y="200.0" text-anchor="middle" dominant-baseline="central">Like a cockpit dashboard</text>
+<text class="dg-s" x="380.0" y="200.0" text-anchor="middle" dominant-baseline="central">Like a flight recorder</text>
+<text class="dg-s" x="635.0" y="200.0" text-anchor="middle" dominant-baseline="central">Like a maintenance logbook</text>
+<text class="dg-s" x="380.0" y="232.0" text-anchor="middle" dominant-baseline="central">An agent can be healthy on the left and still wrong on the right.</text>
+</svg>

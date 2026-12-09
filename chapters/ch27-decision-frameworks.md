@@ -2,6 +2,15 @@
 
 > Developer roadmaps teach how to build components. Architect roadmaps teach which to choose, and why — and being able to say why, in one sentence, with a named cross-reference, is the actual interview skill this chapter packages.
 
+> Last reviewed: Sep 2026 · Ages fastest: named tools in the decision tables. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: a menu of decisions, each with a verdict
+
+Architects are judged less on knowing every component than on choosing between them and explaining why. This chapter collects the nine choices that come up in almost every agent design — workflow or agent, one agent or many, documents or graph, vector database or knowledge graph, SQL or vector search, MCP or direct API, synchronous or asynchronous, stateless or stateful, short- or long-term memory — each with a short table, a recommendation, and a pointer to the chapter that explains the reasoning. Beginners can use it as a map of the course; architects can use it to defend a design in one sentence.
+
+![The nine architecture decisions arranged by layer: orchestration (workflow vs agent, single vs multi-agent, sync vs async), knowledge (RAG vs GraphRAG, vector DB vs knowledge graph, SQL vs vector), integration (MCP vs API) and state (stateless vs stateful, short- vs long-term memory).](../assets/diagrams/ch27-decision-map.svg)
+
+
 ## 1. Why a decision index
 
 Every chapter in this course already argues for or against a choice. Chapter 1 argues for workflows over agents on fixed-sequence compliance paths, and for agents over workflows the moment a path is genuinely unknowable. Chapter 11 argues for knowledge graphs over vector stores exactly where questions decompose into joins, not similarity. Chapter 15 sets a strict bar — five named justifications, nothing else — before a single agent becomes several. None of that reasoning is new here. This chapter does not re-derive it; it collects the verdicts the rest of the course already reached, compresses each into a scannable table and a committed default, and cross-links back to the chapter where the full argument — the worked example, the failure story, the trade-off table — actually lives.
@@ -157,6 +166,10 @@ Then go deep in the cited chapter for whichever decision the design actually tur
 The differentiator at AVP level was never knowing any one of these nine trade-offs cold — plenty of engineers can. It's holding all nine simultaneously, correctly, under the specific pressure of a live design review where a VP asks "why not just use a graph for everything" or "why does this need to be async" and expects a one-breath answer with a reason, not a essay. This chapter is that rehearsal. A candidate who can walk a whiteboard through workflow-vs-agent, then single-vs-multi-agent, then sync-vs-async, each with a one-sentence verdict and a "why," in under two minutes, has just demonstrated the actual job — not agent-building, but architecture governance under time pressure, which is what an AVP is hired to do in a room full of people who don't have this course's twenty-six chapters memorized.
 
 The second, quieter differentiator: every verdict in §2 comes with an explicit *default* and an explicit *flip condition* — never a bare "it depends." "It depends" is what a junior engineer says when they haven't done the work of deciding; "the default is X, and it flips to Y when Z is true" is what an architect says because they have. Practice giving the second answer, not the first, until it's reflexive.
+
+## 🧭 Lead it: for managers and leaders
+
+**How to use it in reviews:** ask teams to state, for each of the nine decisions, which side they chose and the one-line reason. Gaps and hand-waving show up quickly, and the cross-references tell you which chapter the team should revisit.
 
 ## Governance & security lens
 

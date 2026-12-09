@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d">
+<title id="t">The recovery loop for a broken agentic system</title>
+<desc id="d">Detect, contain, preserve evidence, diagnose, remediate, verify, learn — then back to detection with a harder system.</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path class="dg-e" d="M 175.0 83.0 L 205.0 83.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 365.0 83.0 L 395.0 83.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 555.0 83.0 L 585.0 83.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 665.0 116.0 L 665.0 180.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 585.0 213.0 L 555.0 213.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 395.0 213.0 L 365.0 213.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 205.0 213.0 L 95.0 213.0 L 95.0 116.0" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="15" y="50" width="160" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="15" y="50" width="160" height="66" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="95.0" y="73.5" text-anchor="middle" dominant-baseline="central">1 · Detect</text>
+<text class="dg-s" x="95.0" y="93.5" text-anchor="middle" dominant-baseline="central">signals fire</text>
+<rect x="205" y="50" width="160" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="205" y="50" width="160" height="66" rx="8" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1.2"/>
+<text class="dg-t" x="285.0" y="73.5" text-anchor="middle" dominant-baseline="central">2 · Contain</text>
+<text class="dg-s" x="285.0" y="93.5" text-anchor="middle" dominant-baseline="central">lower autonomy</text>
+<rect x="395" y="50" width="160" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="395" y="50" width="160" height="66" rx="8" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1.2"/>
+<text class="dg-t" x="475.0" y="73.5" text-anchor="middle" dominant-baseline="central">3 · Preserve</text>
+<text class="dg-s" x="475.0" y="93.5" text-anchor="middle" dominant-baseline="central">freeze evidence</text>
+<rect x="585" y="50" width="160" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="585" y="50" width="160" height="66" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="665.0" y="73.5" text-anchor="middle" dominant-baseline="central">4 · Diagnose</text>
+<text class="dg-s" x="665.0" y="93.5" text-anchor="middle" dominant-baseline="central">bisect changes</text>
+<rect x="585" y="180" width="160" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="585" y="180" width="160" height="66" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="665.0" y="203.5" text-anchor="middle" dominant-baseline="central">5 · Remediate</text>
+<text class="dg-s" x="665.0" y="223.5" text-anchor="middle" dominant-baseline="central">roll back, repair</text>
+<rect x="395" y="180" width="160" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="395" y="180" width="160" height="66" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="475.0" y="203.5" text-anchor="middle" dominant-baseline="central">6 · Verify</text>
+<text class="dg-s" x="475.0" y="223.5" text-anchor="middle" dominant-baseline="central">replay + evals</text>
+<rect x="205" y="180" width="160" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="205" y="180" width="160" height="66" rx="8" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1.2"/>
+<text class="dg-t" x="285.0" y="203.5" text-anchor="middle" dominant-baseline="central">7 · Learn</text>
+<text class="dg-s" x="285.0" y="223.5" text-anchor="middle" dominant-baseline="central">new eval + guardrail</text>
+<text class="dg-s" x="60.0" y="152.0" text-anchor="middle" dominant-baseline="central">harder</text>
+<text class="dg-s" x="60.0" y="168.0" text-anchor="middle" dominant-baseline="central">system</text>
+<rect x="120" y="290" width="14" height="14" rx="3" style="fill:rgba(239,68,68,0.14);stroke:#ef4444"/>
+<text class="dg-s" x="140" y="297" dominant-baseline="central">Stabilize first — never let the agent fix itself</text>
+<rect x="470" y="290" width="14" height="14" rx="3" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6"/>
+<text class="dg-s" x="490" y="297" dominant-baseline="central">Then repair, prove, harden</text>
+</svg>

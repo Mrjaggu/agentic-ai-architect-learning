@@ -2,6 +2,15 @@
 
 > The goal of this chapter: an agent an SRE team will accept in production and a CFO will keep paying for. In production those turn out to be the same problem — a wasted retry that burns tokens and a wasted hour that burns a customer's trust are both just waste, caught by the same discipline.
 
+> Last reviewed: Sep 2026 · Ages fastest: model prices and the Uber case-study figures. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: an agent the SRE team and the CFO will both accept
+
+Reliability and cost turn out to be the same discipline: a wasted retry burns tokens *and* user patience. The core tools are familiar from any production system — **timeouts**, **retries** (only for the right kinds of errors), **fallback models** when a provider fails, **circuit breakers** that stop calling a failing service, **validation** of outputs, and **graceful degradation** (an honest partial answer instead of a confident wrong one).
+
+On cost: route easy work to smaller, cheaper models; **cache** repeated content; cap tokens and steps; and track **cost per successful task**, not just the monthly bill. The chapter's warning story: a fallback model that kept the system "up" while quietly making different policy decisions for fifty minutes — a fallback must pass the same quality checks as the primary.
+
+
 ## 1. The architecture
 
 ```mermaid
@@ -128,6 +137,15 @@ Deliverable: a one-page before/after report in the same style as §7's numbers �
 ## 9. Architect's take: the banking read
 
 A risk committee doesn't need to hear "we optimized costs" — it needs to hear the shape §7 makes explicit: which layer a workload runs at, what benchmark justified its model, and what eval gate every path that can reach a decision (primary *and* fallback) had to clear before it went live. That reframes a cost conversation into a control conversation, which is the register a bank's leadership already thinks in. The "software factory" framing is also a useful maturity story to tell upward: most banking AI programs start entirely at Layer 1 (engineers chatting with an assistant) and the real platform win — the one worth a roadmap slide — is a deliberate migration of specific, benchmarked workloads up to Layer 3 and 4, the same journey Ch21's reference architecture describes for the platform as a whole. Cost attribution per business unit (showback, ideally chargeback) is what lets this survive its second budget cycle, and §4's incident is the argument for why "reliability owns this" and "compliance owns that" can't be two separate sign-offs on the same fallback chain.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. What is our cost per successful task, and how is it trending?
+2. When the primary model fails, what takes over — and was that fallback tested to the same standard?
+3. What service levels (availability, latency, quality) have we committed to, and who is paged when they're missed?
+
+**Budget cue:** per-team and per-agent budgets with alerts prevent the surprise bill; model routing typically cuts cost substantially without hurting quality on easy requests.
 
 ## Governance & security lens
 

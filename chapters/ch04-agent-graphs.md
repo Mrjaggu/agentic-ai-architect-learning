@@ -2,6 +2,15 @@
 
 > The central design question: should intelligence control the workflow, or should deterministic software control the workflow? Graphs are how you answer "both, precisely."
 
+> Last reviewed: Sep 2026 · Ages fastest: LangGraph/OpenAI Agents SDK/CrewAI API details. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: a map with guard-rails, not a free roam
+
+Letting an agent run freely in a loop is like giving a new employee a goal and no process: sometimes brilliant, often unpredictable, impossible to audit. An **agent graph** is a flowchart the software enforces: **nodes** do work (call the model, run a tool, run plain code), **edges** define which step may follow which, and **conditional edges** choose the path — sometimes by a fixed rule, sometimes by the model. A shared **state** object carries the task's facts between steps.
+
+Graphs let you decide, step by step, where the model has freedom and where the process is fixed. Add **checkpoints** (saving state after each step) and the system can pause for human approval, survive a crash, and resume where it left off.
+
+
 ## 1. The architecture
 
 ```mermaid
@@ -111,6 +120,15 @@ Build the dispute-investigation graph from §3 as a LangGraph: five nodes, the c
 ## 10. Architect's take: the banking read
 
 The graph *is* the compliance story, and this is worth internalizing as a literal presentation technique: when you show a risk committee "here are the states, here are the legal transitions, here is where a human must approve, here is the checkpoint log of what actually happened for run #4471" — that is a document risk can approve, because it's the same shape as a flowchart-and-controls document for any other regulated process. An unbounded loop has no equivalent document to offer; "the model figures it out" is not an answer a risk review accepts, and shouldn't be. Design graphs so the picture you'd draw on a whiteboard for the regulator and the code that actually runs are *the same artifact* — in LangGraph this is nearly free, since the graph definition **is** both the executable code and the diagram (most tooling can render it directly). That equivalence — approved design equals deployed code — is worth calling out explicitly in any design review; it's rarer than it should be and it's exactly the kind of detail that separates an architect's presentation from an engineer's.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. Which decisions in this flow are made by the model, and which by fixed rules? Is that split deliberate?
+2. If the system crashes halfway, does it resume or start again (and possibly repeat actions)?
+3. Where can a human approve or stop the flow?
+
+**Why it matters:** graphs make agent behavior reviewable and auditable — the property risk and audit teams need before approving anything that acts on customer data.
 
 ## Governance & security lens
 

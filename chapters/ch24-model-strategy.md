@@ -2,6 +2,15 @@
 
 > Ask an engineering team which model their agent uses and you'll usually get one name. Ask a mature one and you'll get a routing table — because "which model" was never a single decision made once at kickoff, it's a portfolio position that has to be rebalanced every time a request's stakes change, a price list updates, or a provider has a bad night.
 
+> Last reviewed: Sep 2026 · Ages fastest: model names, prices and benchmark standings. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: a portfolio of models, not one
+
+Choosing "the model" is like choosing "the vehicle" for a logistics company: you need scooters, vans and trucks. Some requests are simple and need a small, cheap, fast model; some are hard and need the strongest one; some involve data that must stay inside the bank and need a self-hosted open model. **Model routing** sends each request to the right one, with **fallbacks** when a provider fails.
+
+The chapter's failure story is subtle: a model **alias** (a name like "latest") silently started pointing to a newer model, changing behavior with no deployment and no alert. Pin versions, record which model actually answered (Ch 16), and treat a model change like any other change that needs evals (Ch 17).
+
+
 ## 1. The model layer isn't one decision, it's a portfolio
 
 ```mermaid
@@ -118,6 +127,16 @@ Deliverable: a one-page routing policy document — table plus the five one-sent
 ## 9. Architect's take: the banking read
 
 A risk committee doesn't want to hear "we use GPT-X" any more than Ch18's committee wanted to hear "we optimized costs" — it wants the routing table, the version pinned on every path that reaches a decision, the eval result that justified each tier assignment, and a named owner for the residency answer on each route. That reframes "which model" from a technology preference into exactly the kind of control question a bank's leadership already knows how to evaluate, the same shift Ch18 §9 describes for cost. The uncomfortable part worth saying out loud in that room is that §4's incident cost nothing to prevent and everything to discover late: the fix was never a smarter model, it was refusing to let "the current best model" be an unreviewed, unpinned, un-audited moving target on any path that touches a customer's limit or a customer's dispute. Model strategy, done properly, is a small number of pinned, benchmarked, residency-verified routes reviewed on a schedule — not a leaderboard chase repeated every time a vendor ships a press release.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. Which models do we use for which tasks, and why?
+2. Are model versions pinned, and is every change evaluated before rollout?
+3. Which data may go to external providers, and which must stay on self-hosted models (residency, RBI localization)?
+4. What is our exit plan if a provider changes terms, prices or availability?
+
+**Budget cue:** routing easy work to smaller models is one of the largest cost levers available.
 
 ## Governance & security lens
 

@@ -2,6 +2,15 @@
 
 > The design question is not "how do agents remember?" — it's "what should be remembered, for how long, visible to whom, and forgettable on demand?"
 
+> Last reviewed: Sep 2026 · Ages fastest: the memory-framework landscape (Mem0, Letta, Zep, LangMem, Cognee). The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: what should an assistant remember?
+
+A good relationship manager remembers that you prefer Hindi and recently took a home loan — and forgets idle gossip. Agents need the same judgement. **Short-term memory** is the current conversation; **long-term memory** keeps facts (**semantic**), past events (**episodic**) and learned procedures (**procedural**) for future conversations.
+
+The hard question isn't *how* to remember but *what*, *for how long*, *visible to whom*, and *how to forget on request*. Bad memory is worse than no memory: the chapter's failure story is an unconfirmed "fraud risk" note that kept affecting a customer for eight months. Memory needs rules — what may be stored, where each fact came from, and when it expires.
+
+
 ## 1. The taxonomy
 
 | Memory type | Contains | Lifetime | Example |
@@ -109,6 +118,15 @@ Deliverable: a short write-up tracing §2's incident through your Stage 1 system
 ## 11. Architect's take: the banking read
 
 RBI/DPDP framing turns memory design into three enforceable statements: (1) purpose limitation — memories are stored under a named purpose and retrieved only for it; (2) minimization — the extraction policy is an allowlist, reviewed like any data-collection form; (3) erasure — deletion cascades to embeddings and summaries, demonstrable in audit. §2's incident is what happens when a fourth, implicit statement is missing — *reconsideration*: any stored inference that influenced a customer-facing decision needs a path back to being challenged, corrected, or expired, not just a path to eventual deletion on request. An agent memory system you cannot make these statements about is not deployable in an Indian bank, whatever its recall benchmarks say.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. What exactly does the agent store about customers, and who approved that list?
+2. Does every stored fact have a source and an expiry?
+3. Can we delete a customer's memories on request, and prove it (DPDP)?
+
+**Risk cue:** memory turns one conversation's mistake into a permanent one. Treat memory design as a privacy and conduct decision, not a technical detail.
 
 ## Governance & security lens
 

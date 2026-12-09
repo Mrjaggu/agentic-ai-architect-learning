@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-labelledby="t d">
+<title id="t">Layered defense for agents</title>
+<desc id="d">Layered defense for agents</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path class="dg-e" d="M 141.0 146.0 L 163.0 146.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 293.0 146.0 L 315.0 146.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 445.0 146.0 L 467.0 146.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 597.0 146.0 L 619.0 146.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 228.0 70.0 L 228.0 110.0" style="stroke:#ef4444" stroke-dasharray="5 4" marker-end="url(#ah-c)"/>
+<rect x="11" y="110" width="130" height="72" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="11" y="110" width="130" height="72" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="76.0" y="136.5" text-anchor="middle" dominant-baseline="central">Input checks</text>
+<text class="dg-s" x="76.0" y="156.5" text-anchor="middle" dominant-baseline="central">injection, PII</text>
+<rect x="163" y="110" width="130" height="72" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="163" y="110" width="130" height="72" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="228.0" y="129.0" text-anchor="middle" dominant-baseline="central">Agent</text>
+<text class="dg-s" x="228.0" y="149.0" text-anchor="middle" dominant-baseline="central">own identity,</text>
+<text class="dg-s" x="228.0" y="164.0" text-anchor="middle" dominant-baseline="central">least privilege</text>
+<rect x="315" y="110" width="130" height="72" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="315" y="110" width="130" height="72" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="380.0" y="129.0" text-anchor="middle" dominant-baseline="central">Policy check</text>
+<text class="dg-s" x="380.0" y="149.0" text-anchor="middle" dominant-baseline="central">every tool call,</text>
+<text class="dg-s" x="380.0" y="164.0" text-anchor="middle" dominant-baseline="central">outside the model</text>
+<rect x="467" y="110" width="130" height="72" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="467" y="110" width="130" height="72" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="532.0" y="129.0" text-anchor="middle" dominant-baseline="central">Scoped tools</text>
+<text class="dg-s" x="532.0" y="149.0" text-anchor="middle" dominant-baseline="central">narrow systems</text>
+<text class="dg-s" x="532.0" y="164.0" text-anchor="middle" dominant-baseline="central">access</text>
+<rect x="619" y="110" width="130" height="72" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="619" y="110" width="130" height="72" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="684.0" y="136.5" text-anchor="middle" dominant-baseline="central">Output checks</text>
+<text class="dg-s" x="684.0" y="156.5" text-anchor="middle" dominant-baseline="central">leakage, policy</text>
+<rect x="138" y="30" width="180" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="138" y="30" width="180" height="40" rx="8" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1.2"/>
+<text class="dg-s" x="228.0" y="50.0" text-anchor="middle" dominant-baseline="central">untrusted web, docs, email</text>
+<rect x="11" y="218" width="738" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="11" y="218" width="738" height="40" rx="8" style="fill:rgba(168,85,247,0.14);stroke:#a855f7" stroke-width="1.2"/>
+<text class="dg-t" x="380.0" y="238.0" text-anchor="middle" dominant-baseline="central">Logging and audit across every layer</text>
+<text class="dg-s" x="380.0" y="280.0" text-anchor="middle" dominant-baseline="central">No single layer stops prompt injection — limit what a fooled agent can do.</text>
+</svg>

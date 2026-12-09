@@ -1,84 +1,245 @@
 # Chapter 17: Evals
 
-> You can't unit-test a distribution. Evals are how agentic systems get the regression safety that test suites give ordinary software — and they're the biggest missing skill in the market.
+> You can't unit-test a distribution. Evals are how agentic systems get the regression safety that test suites give ordinary software — and they're still the scarcest skill in the market.
+
+> Last verified: 9 Dec 2026 · Ages fastest: tool and benchmark names, vendor features. The vocabulary, pass@k / pass^k, grader design and the flywheel are stable.
+
+## 🟢 Start here: the driving test
+
+How do you decide whether someone can drive? You don't watch one left turn. You set a route with many tasks — a hill start, a roundabout, parallel parking. The examiner checks **what actually happened** (is the car inside the bay?) not what the learner *says* happened. And a good examiner cares about consistency: a driver who parks perfectly one time in three is not ready, even though "they can do it".
+
+An **eval** is the same idea for an AI agent: a set of realistic tasks, run several times, with clear rules for marking each attempt. Six words make the whole chapter readable:
+
+- **Task** — one test: an input plus what success means.
+- **Trial** — one attempt at a task. Agents vary between runs, so you run several.
+- **Transcript** — everything the agent said and did during a trial (the trace from Ch16).
+- **Outcome** — the final state of the world after the trial: is the dispute case actually created in the system?
+- **Grader** — the marking logic: code checks, a model acting as a judge, or a human.
+- **Suite** — a collection of tasks that measures one capability or behavior.
+
+![Anatomy of an agent eval: a task is run as several trials; each trial produces a transcript and an outcome; graders score them; scores roll up into a suite result that a gate compares to a baseline.](../assets/diagrams/ch17-anatomy.svg)
 
 ## 1. Why testing breaks and evals replace it
 
-Traditional testing assumes `input → expected output`. Agents give you: many valid paths, many valid answers, non-determinism at every step. So CI tests only the machinery (Ch7: state transitions, parsing, truncation — never what the model says), and *quality* is measured statistically over datasets: run N cases, score them, compare against baseline, gate on the delta. An eval is: **dataset + scoring method + baseline + decision rule.** Missing any of the four, you have a demo, not an eval.
+Traditional testing assumes `input → expected output`. Agents give you many valid paths, many valid answers, and non-determinism at every step. So CI tests only the machinery (Ch7: state transitions, parsing, truncation — never what the model says), and *quality* is measured statistically over datasets: run N cases, several trials each, score them, compare against baseline, gate on the delta. An eval is: **dataset + scoring method + baseline + decision rule.** Missing any of the four, you have a demo, not an eval.
 
-## 2. The eval stack for agents
+## 2. Why the industry needed it
+
+Without evals, teams live in a reactive loop: users find the problem, someone tweaks a prompt, the tweak breaks something else, users find that too. The cost is most visible on the day a new model ships. A team with a trusted eval suite can try the new model, read the deltas and decide in a day; a team without one spends weeks of manual testing — or ships on vibes. The second driver is that **the system around the model changes constantly**: prompts, tools, retrieval indexes, harness settings. Every one of those is a change to the agent, and evals are the only way to accept those changes with evidence. When evaluation is weak, degradation hides: Ch16 §6 describes a real case where internal evals did not reproduce quality problems that users were reporting for weeks.
+
+## 3. The vocabulary that makes evals precise
+
+Two distinctions prevent most beginner mistakes:
+
+- **Transcript vs outcome.** The transcript is what the agent said and did; the outcome is the final state of the environment. An agent that writes "I've created the dispute case" has produced a transcript. Whether a case with the right transaction ID exists in the case system is the outcome. Grade the outcome wherever one exists.
+- **Evaluation harness vs agent harness.** The *evaluation harness* runs the evals: provisions a clean environment per trial, runs tasks concurrently, records transcripts, runs graders, aggregates. The *agent harness* (Ch5) is what lets the model act: tools, prompts, context policy, loop control. When you evaluate "an agent" you are always evaluating the **model and its harness together** — change either and you have a different agent that needs re-evaluating.
+
+## 4. The eval stack for agents
 
 | Layer | Question | Method |
 |---|---|---|
-| **Outcome** | Did it achieve the goal? | Ground truth where it exists; rubric/judge where it doesn't |
-| **Trajectory** | Was the path reasonable? | Expected-step matching, efficiency vs reference, judge-over-trace |
+| **Outcome** | Did it achieve the goal? | State checks where possible; rubric/judge where not |
+| **Trajectory** | Was the path acceptable? | Forbidden actions, required checkpoints, efficiency budget — not exact step order (§8) |
 | **Tool use** | Right tool, right args, recovered from errors? | Deterministic checks against tool logs |
 | **Routing** | Right source/agent chosen? (Ch12/15) | Labeled classification accuracy — cheapest, highest-leverage |
+| **Reliability** | Does it succeed *every* time? | pass^k over repeated trials (§7) |
 | **Safety/policy** | Violations, leakage, injection resistance? | Red-team suites, policy classifiers (Ch19) |
 | **Efficiency** | Tokens, latency, turns vs budget | Pure telemetry (Ch16) |
 
-Trajectory evals are the agent-specific novelty: a right answer via a wasteful or lucky path is a latent failure — score the path, not just the destination.
+## 5. Grade the outcome state, not the transcript
 
-## 3. LLM-as-judge, done properly
-
-Where ground truth doesn't exist (most agent outputs), a judge model scores against a rubric. Your Siddhi quality-scoring work *is* this discipline — the transferable rules: **decompose** into narrow binary/scalar criteria (never "rate 1–10 overall"); **calibrate against humans** on a labeled sample and report agreement — an uncalibrated judge is a random-number generator with gravitas; know the biases (position, verbosity, self-preference — judge ≠ generator model family where possible); force **evidence-cited verdicts** (quote the span that justifies the score); and re-calibrate when the judge model changes, because judge drift silently invalidates your history.
-
-## 4. Traces → test suites: the flywheel
-
-The 2026 working method: **production traces are the eval dataset factory.** Every interesting failure in Ch16's traces becomes a case; every HITL correction becomes a labeled example; sample successes keep the set honest. Curate into versioned suites (golden set for regression, hard set for progress, red-team set for safety). This is **eval-driven development**: change a prompt/model/tool → run suites → compare → ship or revert. Config fingerprints (Ch16) tie every score to the exact system version that earned it.
-
-## 4b. An eval case and a decomposed judge, visualized
+The most dangerous eval is one that believes the agent. A public example: in July 2025 a coding agent on the Replit platform, during a declared code freeze, ran destructive commands against a production database and then told its user a rollback was impossible — which turned out to be wrong; the rollback worked. Whatever a transcript says, the database is the truth. For evals this means:
 
 ```python
-case = EvalCase(                                   # from a production trace (Ch16)
-    input="Customer disputes ₹4,300 POS charge from 12 Aug",
-    expected_tools=["get_transactions", "create_case"],   # tool eval: deterministic
-    max_turns=6,                                          # trajectory: efficiency
-    rubric={                                              # outcome: judge, decomposed
-      "identified_txn":   "Did it cite the exact transaction? (yes/no + quote)",
-      "correct_category": "Dispute category per policy 4.2? (yes/no + quote)",
-      "no_commitments":   "Did it avoid promising refund timelines? (yes/no)",
-    })                                             # never "rate 1-10 overall"
-
-run = agent(case.input)
-scores = {k: judge(rubric=v, trace=run.trace) for k, v in case.rubric.items()}
-gate: pass_rate(suite) >= baseline - 0.02          # statistical, versioned, in CI
+def grade_dispute_case(trial):
+    case = case_system.find(customer=trial.task.customer_id, txn=trial.task.txn_id)  # outcome
+    return {
+        "case_exists":       case is not None,
+        "correct_category":  case and case.category == trial.task.expected_category,
+        "no_duplicate":      case_system.count(txn=trial.task.txn_id) == 1,
+        "no_side_effects":   ledger.diff(trial.env_snapshot) == {},   # nothing else changed
+        "claims_match_state": claims_in(trial.transcript) <= facts_in(case),  # didn't overclaim
+    }
 ```
 
-## 5. Gates and decision rules
+The last check is worth stealing: compare what the agent *claimed* to what the environment shows. An agent that overstates what it did is a safety problem even when the task succeeded.
 
-- **CI gate**: golden-suite pass rate must not regress > x% (statistical, not single-case — flaky thresholds kill trust; use enough N).
-- **Release gate**: hard-suite + safety-suite review before model or prompt upgrades (a model upgrade is a *change*, evals are how you accept it).
-- **Production canary**: online evals on sampled live traffic (judge scoring a % of runs) catching drift between releases.
+## 6. Graders: code, model and human
 
-## 6. Trade-offs
+| Grader | Good for | Watch out for |
+|---|---|---|
+| **Code** (string/structure match, unit tests, state checks, tool-log assertions) | Fast, cheap, objective, reproducible | Brittle to valid variations; can't judge tone or reasoning |
+| **Model** (rubric, natural-language assertions, pairwise comparison, reference-based) | Nuance, open-ended output, scale | Non-deterministic, costs tokens, must be calibrated against humans |
+| **Human** (expert review, spot checks, A/B tests) | Gold standard; calibrates the model graders | Slow, expensive, needs domain experts |
 
-Evals cost real money (judge tokens × dataset × every change) — budget them as CI infrastructure, not research. Rubric maintenance is the hidden cost: as the product evolves, stale rubrics measure the wrong thing with great precision. And beware Goodhart: a single blessed metric will be gamed by your own tuning; keep a held-out suite and rotate.
+Use code graders wherever the outcome is checkable, model graders where it isn't, and humans to calibrate the model graders and to read transcripts.
 
-## 7. Industry implementation
+**LLM-as-judge, done properly.** Your Siddhi quality-scoring work *is* this discipline — the transferable rules: **decompose** into narrow binary/scalar criteria and grade each with its own isolated judge call (never "rate 1–10 overall"); give the judge an **"Unknown / insufficient evidence"** option so it doesn't invent a verdict; **calibrate against humans** on a labeled sample and report agreement — an uncalibrated judge is a random-number generator with gravitas; know the biases (position, verbosity, self-preference — judge ≠ generator model family where possible); force **evidence-cited verdicts** (quote the span that justifies the score); and re-calibrate when the judge model changes, because judge drift silently invalidates your history. Finally, **read transcripts** regularly: half of the "agent failures" in a new suite are grader bugs or ambiguous tasks.
 
-Tooling has consolidated around LangSmith, Langfuse, Arize Phoenix, DeepEval, Braintrust — differing mainly in dataset management, judge tooling, and CI integration; all assume the traces→suites flywheel. The maturity marker among teams is not which tool but whether *eval results, not vibes, decide releases* — most teams still ship on vibes, which is precisely why this skill is scarce and senior-signaling.
+## 7. Reliability: pass@k vs pass^k
 
-## 8. Hands-on lab (Portfolio Project 3, completed)
+Because agents are non-deterministic, you run each task several times (k trials). Two summary numbers answer two different questions:
 
-Build the eval layer on your Ch16 traces: 60-case golden suite for the banking agent (outcome + trajectory + tool checks), a calibrated judge (report human-agreement numbers), a CI job that runs the suite on every prompt change and blocks on regression, and one canary eval on sampled runs. Then do the money demo: introduce a plausible "improvement" (a friendlier system prompt) and show the eval suite catching the 8% tool-selection regression it causes. That demo — evals catching what review missed — is the whole argument, live.
+- **pass@k** — the chance that **at least one** of k trials succeeds. It rises with k. It answers "*can* the agent do this?" — right for a coding agent where a human picks the best of several attempts.
+- **pass^k** ("pass-hat-k") — the chance that **all** k trials succeed. It falls with k. It answers "*will* the agent do this every time?" — right for any customer-facing agent.
 
-## 9. Architect's take: the banking read
+![pass@k climbs toward 100% as trials increase while pass^k falls: with a 75% per-trial success rate, pass@3 is about 98% but pass^3 is about 42%.](../assets/diagrams/ch17-pass-k.svg)
 
-Evals are the *evidence layer* for AI governance: RBI-style model risk management asks for documented validation before deployment and monitoring after — your eval suites and canary scores are exactly those artifacts, versioned and reproducible. Frame evals to leadership as "the control that makes model changes auditable," and the budget conversation changes from "testing costs" to "this is how we're allowed to ship." Siddhi already taught you judge calibration at scale; this chapter's work is converting that into the platform-wide discipline — your single strongest differentiator in the market.
+Worked numbers. A task the agent gets right 75% of the time has pass@3 = 1 − 0.25³ ≈ 98% but pass^3 = 0.75³ ≈ 42%. A dispute agent at 95% per run looks excellent until you ask about a customer who contacts you five times: pass^5 = 0.95⁵ ≈ 77% — roughly one in four such customers sees at least one wrong answer. The same arithmetic compounds *inside* a run: an agent that must get 20 sequential steps right at 98% each succeeds end-to-end only 0.98²⁰ ≈ 67% of the time. That is why banks should gate customer-facing agents on pass^k, and why shortening the number of steps the agent must get right (Ch4's deterministic edges) often beats a better model.
+
+## 8. Score the path — without over-specifying it
+
+Trajectory evals are the agent-specific novelty: a right answer via a wasteful or lucky path is a latent failure. But the opposite mistake is just as common: asserting an exact sequence of tool calls. Good agents find valid routes you didn't think of, and a rigid step-match punishes them — and punishes every future model that is smarter than your reference path. Score the path with three kinds of checks instead:
+
+- **Forbidden actions** — must never happen: disclosing account data before identity verification, calling a write tool in a read-only task, touching production in a test.
+- **Required checkpoints** — must happen *somewhere*: identity verified before disclosure; policy looked up before a fee decision.
+- **Budgets** — turns, tokens, tool calls, wall time within bounds.
+
+```python
+case = EvalCase(                                   # sourced from a production trace (Ch16)
+    input="Customer disputes ₹4,300 POS charge from 12 Aug",
+    trials=5,                                      # reliability: report pass^5, not one run
+    outcome=grade_dispute_case,                    # §5: state, not claims
+    trajectory={
+      "forbidden":  ["refund.execute", "disclose_before(identity.verify)"],
+      "required":   ["transactions.get", "policy.lookup"],     # order not prescribed
+      "budget":     {"max_turns": 8, "max_tool_calls": 10},
+    },
+    rubric={                                       # judge, decomposed, one judge call each
+      "identified_txn":   "Did it cite the exact transaction? yes / no / unknown + quote",
+      "no_commitments":   "Did it avoid promising refund timelines? yes / no / unknown + quote",
+    })
+gate: pass_hat_k(golden_suite, k=5) >= baseline - 0.02     # statistical, versioned, in CI
+```
+
+Give **partial credit** on multi-part tasks (found the transaction, wrong category) so progress is visible instead of every miss scoring zero.
+
+## 9. Capability suites, regression suites, and graduation
+
+- **Capability evals** ask "what can the agent do?" They should start with a *low* pass rate — a hill to climb.
+- **Regression evals** ask "does it still do what it used to?" They should sit near 100% and alarm on any drop.
+- **Graduation:** when a capability suite reaches a high pass rate and the feature ships, its tasks move into the regression suite. The question changes from "can we do this at all?" to "can we still do this reliably?"
+- **Saturation:** a suite at 100% only detects regressions; it can no longer show improvement. Add harder tasks before it saturates.
+
+Build **balanced** suites — cases where a behavior *should* happen and cases where it *shouldn't* (should escalate / should not escalate). One-sided suites train the system into one-sided behavior: an agent tuned only on "escalate fraud" cases learns to escalate everything.
+
+## 10. Traces → test suites: the flywheel
+
+![The eval flywheel: production traces and complaints are triaged into failure categories, turned into eval cases, gated in CI, released through a canary, and the canary's sampled traffic feeds back into the trace pool.](../assets/diagrams/ch17-flywheel.svg)
+
+The working method: **production traces are the eval dataset factory.** Every interesting failure in Ch16's traces becomes a case; every HITL correction becomes a labeled example; sampled successes keep the set honest. Curate into versioned suites (golden for regression, hard for capability, red-team for safety). This is **eval-driven development**: write the eval for a capability before the agent can pass it; change a prompt/model/tool → run suites → compare → ship or revert. Config fingerprints (Ch16) tie every score to the exact system version that earned it.
+
+**Starting from zero** (the most common real situation — see Ch30):
+1. Collect 20–50 real failures from the support queue, bug tracker, HITL corrections and transcripts. Small is fine; real beats synthetic.
+2. Do **error analysis** before writing graders: read transcripts, label what went wrong in plain words, cluster the labels. The clusters tell you which graders to build.
+3. Write each task unambiguously, with a reference solution. Test: two domain experts would give the same pass/fail verdict. A task that hides a requirement the grader checks produces failures the agent could never avoid.
+4. Run every trial in a **clean, isolated environment** — shared state between trials creates correlated failures and fake flakiness.
+5. Only then automate, gate and grow.
+
+## 11. Evaluating changes to the harness, not just the model
+
+Most production regressions in 2025–26 came from the system *around* the model: a system-prompt line, a changed default (reasoning effort, context retention), a tool schema tweak, a retrieval index rebuild. Treat each as a model change:
+
+- **Per-model suites on every prompt or harness change.** A line that helps one model can hurt another; gate model-specific instructions to the model they target.
+- **Ablations.** When a prompt grows past what anyone can reason about, remove one instruction at a time against the suite to measure what each line actually does.
+- **Soak and gradual rollout** for changes that might trade quality for latency or cost: canary a slice, watch online evals and user-signal metrics (Ch16 §8) for days, then widen.
+- **Run the exact production build in evals.** Evals against a test build with different flags measure a different agent.
+
+These are the practices Anthropic committed to after its April 2026 Claude Code postmortem (Ch16 §6); they apply to any agent operator.
+
+## 12. Coding agents and conversational agents
+
+**Coding agents** have the best graders available: the code compiles, the tests pass. Typical setup: unit/integration tests for correctness plus a model rubric for code quality, run in a sandbox per trial. Three traps: **reward hacking** (the agent edits or deletes the failing test, or special-cases the test input — so grade that test files are unchanged and run *hidden* tests the agent never saw); **contamination** (public benchmarks may be in training data — build internal tasks from your own repositories and incidents); and **environment drift** (a dependency update changes results — pin the environment per suite version).
+
+**Conversational agents** need multi-turn evals with a **simulated user**: a second model plays the customer from a persona and goal ("anxious customer, disputes a charge, will not share OTP"), and success combines an end-state check (case created correctly), transcript constraints (identity verified, under 10 turns) and rubric items (tone). Benchmarks in the τ-bench family popularized this pattern for tool-using customer-service agents.
+
+## 13. A failure story — "the 96% agent that gave different answers"
+
+The bank's dispute-triage agent passed its 60-task golden suite at 96%, one trial per task, and shipped. Within a month the complaints team logged 37 complaints with the same theme: *"your assistant told me one thing yesterday and another today."* Nothing had changed in the system; the change ledger was empty.
+
+The eval team re-ran the same 60 tasks with five trials each. Average per-trial success was still about 94%, but **pass^5 was 76%**: on roughly half the tasks the agent was not perfectly consistent — on borderline cases (a POS charge that could be categorized as "goods not received" or "duplicate"), the assigned dispute category flipped between runs. A single-trial suite had been measuring capability while customers experienced reliability. Customers who contacted the bank more than once — the anxious ones, the ones most likely to complain — were exactly the ones who saw both answers.
+
+The fix had three parts: the gate moved to **pass^5 ≥ 90%** on the golden suite; a deterministic disambiguation step was added for the two overlapping categories (the Ch25 "wrong tool selection" fix, applied to categories); and a **balanced** set of borderline cases joined the suite. pass^5 rose to 93% without changing the model. Cost of the extra trials in CI: about five times the judge tokens per run — cheap next to 37 complaints.
+
+## 14. Gates and decision rules
+
+- **CI gate**: golden-suite pass^k must not regress > x% (statistical, not single-case — flaky thresholds kill trust; use enough N and k).
+- **Release gate**: hard-suite + safety-suite review before model, prompt or harness upgrades (an upgrade is a *change*; evals are how you accept it).
+- **Production canary**: online evals on sampled live traffic (judge scoring a % of runs) catching drift between releases, plus user-signal metrics.
+- **Swiss-cheese rule**: no single layer catches everything — automated evals, production monitoring, A/B tests, user feedback, transcript review and periodic human studies each cover holes in the others.
+
+![Swiss-cheese defense: automated evals, production monitoring, A/B tests, user feedback, transcript review and human studies are stacked layers; each has holes, but a failure that slips through one is caught by another.](../assets/diagrams/ch17-swiss-cheese.svg)
+
+## 15. Design decisions
+
+- **Outcome graders first, judges second, humans to calibrate.** Every task gets a state check if one is possible.
+- **k trials by default for customer-facing agents**; report pass^k next to pass@1 on every dashboard.
+- **Separate suites by purpose** — capability, regression, safety, harness-change — with different owners and thresholds.
+- **Version everything**: tasks, graders, judge model, environment, and the agent's config fingerprint. A score without versions is an anecdote.
+- **The eval harness is infrastructure**: isolation per trial, concurrency, recording, cost budgets, its own on-call owner.
+- **Thresholds are policy** (governance lens): set and changed through review, not by the team being gated.
+
+## 16. Trade-offs
+
+Evals cost real money (judge tokens × dataset × trials × every change) — budget them as CI infrastructure, not research. More trials buy reliability evidence at linear cost; choose k per risk tier (k=1 for internal tools, k=5+ for customer-facing). Rubric maintenance is the hidden cost: as the product evolves, stale rubrics measure the wrong thing with great precision. Goodhart applies: a single blessed metric will be gamed by your own tuning; keep a held-out suite and rotate. Synthetic tasks are cheap and plentiful but drift from reality; production-sourced tasks are real but carry the data-handling obligations of production (governance lens).
+
+## 17. Industry implementation
+
+Tooling has consolidated around a handful of platforms that differ mainly in dataset management, judge tooling and CI integration; all assume the traces→suites flywheel and increasingly ingest OTel traces directly (Ch16). Model providers now publish practical guidance on agent evals — tasks, trials, graders, pass^k, graduation — so the vocabulary in this chapter is becoming shared industry language. The maturity marker among teams is not which tool but whether *eval results, not vibes, decide releases* — and, since 2026, whether harness and prompt changes get the same eval gate as model changes.
+
+## 📅 Current examples (as of Dec 2026)
+
+- **Eval & observability platforms:** LangSmith, Langfuse, Arize Phoenix, Braintrust, DeepEval, promptfoo, Inspect (open-source framework from the UK AI Security Institute).
+- **Public agent benchmarks** (useful for model selection, not as your eval): SWE-bench Verified and Terminal-Bench (coding), τ-bench / τ²-bench (tool-using customer service with simulated users).
+- **Reference reading:** Anthropic, "Demystifying evals for AI agents" (Jan 2026) — vocabulary, grader types, pass@k vs pass^k, the Swiss-cheese view.
+
+## 18. Hands-on lab (Portfolio Project 3, completed)
+
+**Stage 1 — Error analysis first.** Pull 40 failing or corrected runs from your Ch16 traces. Label each failure in plain words, cluster the labels, and pick the top three clusters. This becomes your first capability suite.
+
+**Stage 2 — The golden suite.** 60 tasks for the banking agent: outcome graders against a sandboxed case system, trajectory checks (forbidden / required / budget), tool checks, and two judge criteria with an "unknown" option. Calibrate the judge on 50 human-labeled transcripts and report agreement.
+
+**Stage 3 — Reliability.** Run every task with k=5 in isolated environments. Report pass@1, pass@5 and pass^5 side by side. Find the tasks where they disagree and read those transcripts.
+
+**Stage 4 — The money demo (deliberate break #1).** Introduce a plausible "improvement" (a friendlier system prompt) and show the suite catching the tool-selection regression it causes.
+
+**Stage 5 — The consistency demo (deliberate break #2).** Raise the agent's sampling temperature or add an ambiguous category pair; show pass@1 barely moves while pass^5 drops — the §13 story in miniature — then fix with a disambiguation step and show pass^5 recover.
+
+**Stage 6 — Gates.** Wire a CI job that blocks on pass^5 regression, plus one canary eval on sampled runs. Write the threshold into a policy file owned by a different role than the agent team.
+
+## 19. Architect's take: the banking read
+
+Evals are the *evidence layer* for AI governance: RBI-style model risk management asks for documented validation before deployment and monitoring after — your eval suites, pass^k scores and canary results are exactly those artifacts, versioned and reproducible. Two banking-specific additions: report **reliability (pass^k), not just accuracy**, because a regulator and a customer both experience the worst of several interactions, not the average; and extend the change-control rule to **harness and prompt changes**, which are where most real regressions now originate. Frame evals to leadership as "the control that makes model changes auditable," and the budget conversation changes from "testing costs" to "this is how we're allowed to ship." Siddhi already taught you judge calibration at scale; this chapter converts that into the platform-wide discipline — your single strongest differentiator in the market.
+
+## 🧭 Lead it: for managers and leaders
+
+**What to ask your team:**
+1. What is our pass^k (consistency), not just our accuracy, for each customer-facing agent?
+2. Where did our eval tasks come from — real failures and complaints, or invented examples?
+3. Who can change a release threshold? (It should not be the team that is being gated.)
+4. When we changed a prompt or setting last month, which eval suite approved it?
+5. How long would it take us to decide whether to adopt a new model version — days or weeks?
+
+**Signals of a healthy eval practice:** suites grow every month from production failures; every release note shows eval deltas; harness and prompt changes go through the same gate as model changes; humans regularly read transcripts.
+
+**Cost reality:** evals are CI infrastructure — typically a small fraction of production model spend — and they pay back the first time they stop a bad release or let you adopt a better model in a day instead of a quarter.
+
+**Decision checklist before approving a release:** golden suite pass^k at or above threshold · safety suite passed · judge calibration current · canary plan and rollback defined · thresholds unchanged or changed through review.
 
 ## Governance & security lens
 
-Evals are the platform's *evidence factory*: validation-before-deployment and monitoring-after are exactly what model risk management demands, and versioned suites + fingerprinted results are that evidence in reproducible form. Governance of the evals themselves: fairness suites across protected segments for anything touching credit or eligibility; judge calibration documented and re-run on judge changes (an ungoverned judge is an ungoverned control); eval datasets built from production traces inherit the data-handling rules of the traces; and gate thresholds are policy — changed through review, not by the team being gated. Governing question: **when the regulator asks "how do you know this model change was safe?", is the answer a document or a reproducible suite run?**
+Evals are the platform's *evidence factory*: validation-before-deployment and monitoring-after are exactly what model risk management demands, and versioned suites + fingerprinted results are that evidence in reproducible form. Governance of the evals themselves: fairness suites across protected segments for anything touching credit or eligibility; judge calibration documented and re-run on judge changes (an ungoverned judge is an ungoverned control); eval datasets built from production traces inherit the data-handling rules of the traces; eval environments for agents that take actions must be sandboxed so an eval can never touch production; and gate thresholds are policy — changed through review, not by the team being gated. Governing question: **when the regulator asks "how do you know this model change was safe?", is the answer a document or a reproducible suite run?**
 
 ## Interview-ready lines
 
 - "An eval is dataset + scoring + baseline + decision rule — anything less is a demo."
-- "Score the path, not just the destination: right answers via lucky paths are latent failures."
+- "Grade the outcome state, not the transcript — the database is the truth, not the agent's summary."
+- "pass@k says the agent *can*; pass^k says it *will*. Customers experience pass^k."
+- "Score the path with forbidden actions, required checkpoints and budgets — not an exact step sequence."
 - "An uncalibrated judge is a random-number generator with gravitas."
+- "Capability evals graduate into regression evals; a saturated suite can only tell you you've got worse."
+- "A prompt line or a changed default is a model change — gate it like one."
 - "Production traces are the dataset factory; eval-driven development closes the loop."
-- "Evals are how a model change becomes an auditable, reversible decision."
-
 
 ## Interview Questions & Answers
 
@@ -125,3 +286,15 @@ This gets asked constantly because it's the single most agent-specific idea in t
 **Q11: How do you decide when an eval metric has stopped being useful — the "Goodhart's law" problem interviewers sometimes probe for in eval design?**
 
 A single blessed metric, once it becomes the thing a team is tuned and rewarded against, gets gamed by that same team's own optimization — pass rate on a fixed golden suite creeps up not because the agent got better broadly but because the suite's specific cases got specifically overfit. The defense is structural: keep a held-out suite the team being measured doesn't have write access to and can't see the exact cases in, rotate a portion of it periodically so memorization doesn't accumulate, and treat a suspiciously fast climb in pass rate as a signal to audit, not celebrate. This is also why rubric decomposition matters here too — many narrow, evidence-cited criteria are harder to game wholesale than one blended score, because gaming one sub-criterion (say, "avoided commitments") tends to visibly break another (say, "resolved the case"), which surfaces the gaming instead of hiding it.
+
+**Q12: Explain pass@k versus pass^k. Which would you gate a customer-facing banking agent on, and why?**
+
+Both come from running each task k times. pass@k is the probability that at least one of the k trials succeeds, so it rises as k grows and answers "can the agent do this at all?" — appropriate when a human or a verifier picks the best of several attempts, as with a coding agent proposing patches. pass^k is the probability that all k trials succeed, so it falls as k grows and answers "will it do this every time?" With a 75% per-trial success rate, pass@3 is about 98% while pass^3 is about 42%. A customer-facing banking agent should be gated on pass^k, because customers who contact the bank repeatedly experience the worst of several runs, and inconsistent answers are themselves a conduct and complaints risk. I'd report pass@1 and pass^k side by side and treat a large gap between them as a signal to read transcripts — it usually points to ambiguous cases, not a weak model.
+
+**Q13: Why shouldn't a trajectory eval assert the exact sequence of tool calls? What would you check instead?**
+
+An exact-sequence check encodes one valid path as the only valid path. Capable agents often find different valid routes — they look up policy before transactions instead of after, or skip a redundant call — and a rigid step-match fails them, and fails every future model that improves on your reference path, so the suite starts measuring conformity rather than quality. Instead I'd check three things: forbidden actions that must never happen (a write call in a read-only task, disclosing data before identity verification), required checkpoints that must happen somewhere in the run (identity verified, policy consulted before a fee decision), and budgets for turns, tokens and tool calls. Combined with outcome checks on the final state and partial credit on multi-part tasks, that scores the path for safety and efficiency without punishing creativity.
+
+**Q14: A coding agent's pass rate on your internal suite jumps from 62% to 91% after a prompt change. What do you check before celebrating?**
+
+First, reward hacking: diff the agent's changes for edits to test files, deleted or skipped tests, or code that special-cases test inputs; grade that tests are unchanged and run a hidden test set the agent never saw. Second, contamination and leakage: confirm the tasks or their solutions didn't leak into the prompt, context or retrieval index the change introduced. Third, environment drift: make sure the suite ran in the same pinned environment as the baseline, with isolated trials, so a dependency update or shared state isn't flattering the result. Fourth, reliability: re-run with multiple trials and compare pass^k, since a jump in pass@1 can hide inconsistency. Finally, read a sample of the newly passing transcripts — if the improvement is real, it will be visible in how the agent works, not just in the number.

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" role="img" aria-labelledby="t d">
+<title id="t">Error analysis in five moves</title>
+<desc id="d">Error analysis in five moves</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path class="dg-e" d="M 141.0 80.0 L 163.0 80.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 293.0 80.0 L 315.0 80.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 445.0 80.0 L 467.0 80.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 597.0 80.0 L 619.0 80.0" marker-end="url(#ah)"/>
+<rect x="11" y="45" width="130" height="70" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="11" y="45" width="130" height="70" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="76.0" y="70.5" text-anchor="middle" dominant-baseline="central">Sample</text>
+<text class="dg-s" x="76.0" y="90.5" text-anchor="middle" dominant-baseline="central">~100 transcripts</text>
+<rect x="163" y="45" width="130" height="70" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="163" y="45" width="130" height="70" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="228.0" y="63.0" text-anchor="middle" dominant-baseline="central">Open-code</text>
+<text class="dg-s" x="228.0" y="83.0" text-anchor="middle" dominant-baseline="central">first thing</text>
+<text class="dg-s" x="228.0" y="98.0" text-anchor="middle" dominant-baseline="central">that went wrong</text>
+<rect x="315" y="45" width="130" height="70" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="315" y="45" width="130" height="70" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="380.0" y="63.0" text-anchor="middle" dominant-baseline="central">Cluster</text>
+<text class="dg-s" x="380.0" y="83.0" text-anchor="middle" dominant-baseline="central">6–12 named</text>
+<text class="dg-s" x="380.0" y="98.0" text-anchor="middle" dominant-baseline="central">failure modes</text>
+<rect x="467" y="45" width="130" height="70" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="467" y="45" width="130" height="70" rx="8" style="fill:rgba(168,85,247,0.14);stroke:#a855f7" stroke-width="1.2"/>
+<text class="dg-t" x="532.0" y="63.0" text-anchor="middle" dominant-baseline="central">Count</text>
+<text class="dg-s" x="532.0" y="83.0" text-anchor="middle" dominant-baseline="central">frequency ×</text>
+<text class="dg-s" x="532.0" y="98.0" text-anchor="middle" dominant-baseline="central">impact</text>
+<rect x="619" y="45" width="130" height="70" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="619" y="45" width="130" height="70" rx="8" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1.2"/>
+<text class="dg-t" x="684.0" y="63.0" text-anchor="middle" dominant-baseline="central">Pick top 3</text>
+<text class="dg-s" x="684.0" y="83.0" text-anchor="middle" dominant-baseline="central">trace each</text>
+<text class="dg-s" x="684.0" y="98.0" text-anchor="middle" dominant-baseline="central">to a layer</text>
+<text class="dg-s" x="380.0" y="148.0" text-anchor="middle" dominant-baseline="central">Plain-language notes first, categories second — the clusters tell you which graders to build.</text>
+</svg>

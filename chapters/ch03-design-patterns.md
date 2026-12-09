@@ -2,6 +2,17 @@
 
 > Knowing patterns is easy. Knowing when not to use multi-agent architecture is architect-level knowledge.
 
+> Last reviewed: Sep 2026 · Ages fastest: framework-specific names for the patterns. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: recipes, and when not to cook
+
+Design patterns are reusable recipes. **ReAct** thinks and acts one step at a time. **Plan-and-execute** writes a plan first, then follows it. **Reflection** has the agent review its own draft. A **router** sends each request to the right specialist; a **supervisor** coordinates several agents. **Human-in-the-loop** pauses for a person to approve.
+
+The most valuable lesson here is restraint: one good agent with good tools beats an elaborate team of agents for most problems. Extra agents add cost, delay and new ways to fail (two agents misunderstanding each other). Pick the simplest pattern that solves the problem and add complexity only when measurement shows it helps.
+
+![Choosing a pattern: start with a fixed workflow; add a single agent with tools only if the path depends on what's found; plan-and-execute when the plan should be reviewable; multiple agents only when one agent measurably fails.](../assets/diagrams/ch03-pattern-picker.svg)
+
+
 ## 1. Why patterns, and how to hold them
 
 Design patterns in agentic AI play the same role the GoF patterns played in software: shared vocabulary for recurring solutions, so teams stop reinventing and start naming. But there's a trap the GoF era also taught: **pattern-hoarding** — reaching for the fanciest pattern because you know it, not because the problem asks for it. So hold this catalog the way an architect holds any catalog: every pattern is a trade, and the selection framework in §3 matters more than any single entry.
@@ -102,6 +113,15 @@ Implement one task — "given a customer complaint email, produce a categorized 
 ## 8. Architect's take: the banking read
 
 Pattern choice in a bank is *risk allocation*. Plan-and-Execute gives you a reviewable artifact per run — often worth its staleness tax for that alone. Router + specialists maps cleanly onto the bank's permission topology: the card agent holds card-system credentials, the loan agent holds LOS credentials, no agent holds both — pattern design *is* least-privilege design (Ch19), and presenting it that way ("the architecture enforces separation of duties") is what gets multi-agent designs approved rather than questioned. And keep §4's story loaded: when someone proposes a newsroom of agents, you want the 8×-cost, same-quality, one-day-debugging version told in ninety seconds.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. Why this pattern — and what would the simplest alternative (one agent + tools, or a fixed workflow) cost and achieve?
+2. If it's multi-agent, what specifically fails with one agent?
+3. Where are humans in the loop, and is that placement based on risk?
+
+**Budget cue:** multi-agent designs typically multiply model calls and integration work. Ask for a measured comparison against a single-agent baseline before approving one.
 
 ## Governance & security lens
 

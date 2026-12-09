@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="t d">
+<title id="t">Vector search vs graph traversal</title>
+<desc id="d">Vector search vs graph traversal</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="8" y="38" width="300" height="250" rx="14" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1" stroke-dasharray="6 5" opacity="0.9"/>
+<text class="dg-g" x="22" y="56">VECTOR SEARCH: SIMILAR TEXT</text>
+<rect x="325" y="38" width="427" height="250" rx="14" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1" stroke-dasharray="6 5" opacity="0.9"/>
+<text class="dg-g" x="339" y="56">GRAPH: CONNECTED FACTS</text>
+<path class="dg-e" d="M 158.0 110.0 L 158.0 140.0" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 495.0 104.0 L 585.0 104.0" marker-end="url(#ah)"/>
+<text class="dg-el" x="540.0" y="96.0" text-anchor="middle">has director</text>
+<path class="dg-e" d="M 660.0 128.0 L 660.0 205.0" marker-end="url(#ah)"/>
+<text class="dg-el" x="630.0" y="170.0" text-anchor="middle">directs</text>
+<path class="dg-e" d="M 585.0 229.0 L 495.0 229.0" marker-end="url(#ah)"/>
+<text class="dg-el" x="540.0" y="221.0" text-anchor="middle">holds</text>
+<rect x="28" y="70" width="260" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="28" y="70" width="260" height="40" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="158.0" y="90.0" text-anchor="middle" dominant-baseline="central">&quot;director conflicts?&quot;</text>
+<rect x="28" y="140" width="260" height="36" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="28" y="140" width="260" height="36" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-s" x="158.0" y="158.0" text-anchor="middle" dominant-baseline="central">policy §4.2 on related parties</text>
+<rect x="28" y="186" width="260" height="36" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="28" y="186" width="260" height="36" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-s" x="158.0" y="204.0" text-anchor="middle" dominant-baseline="central">news: director appointed</text>
+<rect x="28" y="232" width="260" height="36" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="28" y="232" width="260" height="36" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-s" x="158.0" y="250.0" text-anchor="middle" dominant-baseline="central">FAQ: conflict of interest</text>
+<rect x="345" y="80" width="150" height="48" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="345" y="80" width="150" height="48" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="420.0" y="104.0" text-anchor="middle" dominant-baseline="central">Borrower A</text>
+<rect x="585" y="80" width="150" height="48" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="585" y="80" width="150" height="48" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="660.0" y="104.0" text-anchor="middle" dominant-baseline="central">Director X</text>
+<rect x="585" y="205" width="150" height="48" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="585" y="205" width="150" height="48" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="660.0" y="229.0" text-anchor="middle" dominant-baseline="central">Company B</text>
+<rect x="345" y="205" width="150" height="48" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="345" y="205" width="150" height="48" rx="8" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1.2"/>
+<text class="dg-t" x="420.0" y="219.5" text-anchor="middle" dominant-baseline="central">Account 77</text>
+<text class="dg-s" x="420.0" y="239.5" text-anchor="middle" dominant-baseline="central">NPA</text>
+<text class="dg-s" x="160.0" y="305.0" text-anchor="middle" dominant-baseline="central">returns passages that sound related</text>
+<text class="dg-s" x="540.0" y="305.0" text-anchor="middle" dominant-baseline="central">two hops: a shared director with a defaulted account</text>
+</svg>

@@ -2,6 +2,17 @@
 
 > Tool design is API design for a consumer that reads documentation perfectly, reasons well, and has no common sense you didn't give it.
 
+> Last reviewed: Sep 2026 · Ages fastest: provider function-calling formats and Agent Skills tooling. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: designing buttons a model can press
+
+Tools are how agents act: functions such as `get_transactions` or `create_case` that the model can ask the software to run. Designing them is like designing an API for a colleague who reads every word of the documentation, reasons well, but has no common sense you didn't write down. Clear names, one job per tool, precise descriptions, and strict input formats make the agent's choices better.
+
+The often-forgotten half is the **result**: what the tool sends back. Returning a huge raw dump wastes context and hides the important part; returning a clear, compact answer with explicit errors helps the model decide the next step. **Skills** (packaged instructions plus resources, loaded only when needed) complement tools: tools connect the agent to systems, skills teach it how to do a task well.
+
+![Anatomy of a well-designed tool: a clear name and one job, a precise description, strictly typed inputs, an idempotency key for writes, and a compact result with explicit errors — validated at the boundary before the model sees it.](../assets/diagrams/ch13-tool-anatomy.svg)
+
+
 ## 1. The mechanics, quickly
 
 The model never executes anything. It emits a structured request — `{name, arguments}` conforming to a declared JSON schema — and the harness validates, authorizes, executes, and returns a result into context (Ch2/Ch5). Everything interesting is in the design of the schemas and the results.
@@ -90,6 +101,15 @@ Build 6 tools for the banking agent (get_customer, get_accounts, get_transaction
 ## 8. Architect's take: the banking read
 
 Every tool is a *capability grant* and should be treated like an API product in a bank: owner, version, entitlement mapping (which agent/user/purpose may call it), rate class, and audit logging of arguments and results (with PII masking in the log pipeline). The tool registry becomes the bank's inventory of "what agents can actually do" — the first artifact risk asks for, and the one that makes Ch19's least-privilege real rather than aspirational.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. How many tools does this agent have, and do any overlap? (Overlap causes wrong tool choices.)
+2. Which tools can change data or money, and are those calls safe to retry?
+3. Who reviews and approves new tools and skills before agents can use them?
+
+**Risk cue:** every tool is a capability granted to an AI; govern the tool list the way you govern user entitlements.
 
 ## Governance & security lens
 

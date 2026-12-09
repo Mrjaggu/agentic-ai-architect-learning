@@ -41,7 +41,20 @@ const META = [
 
 const secs = document.querySelectorAll('.chapter');
 let cur = 0;
-let completedSet = new Set(JSON.parse(localStorage.getItem('completed_chapters') || '[]'));
+// Progress is keyed by stable chapter id. Older builds stored array indices
+// ('completed_chapters'); migrate those once using the legacy order.
+function loadCompleted() {
+  try {
+    const ids = localStorage.getItem('completed_ids');
+    if (ids) return new Set(JSON.parse(ids));
+    const legacy = JSON.parse(localStorage.getItem('completed_chapters') || '[]');
+    const migrated = legacy.map(i => (typeof LEGACY_IDS !== 'undefined' ? LEGACY_IDS[i] : null)).filter(Boolean);
+    localStorage.setItem('completed_ids', JSON.stringify(migrated));
+    return new Set(migrated);
+  } catch (e) { return new Set(); }
+}
+let completedSet = loadCompleted();
+const isDone = (i) => completedSet.has(META[i].id);
 
 // Theme Toggle
 const themeToggle = document.getElementById('themeToggle');
@@ -72,15 +85,15 @@ META.forEach((m, i) => {
   link.dataset.index = i;
 
   const cb = document.createElement('div');
-  cb.className = 'nav-checkbox' + (completedSet.has(i) ? ' checked' : '');
-  cb.textContent = completedSet.has(i) ? '✓' : '';
+  cb.className = 'nav-checkbox' + (isDone(i) ? ' checked' : '');
+  cb.textContent = isDone(i) ? '✓' : '';
   cb.onclick = (e) => {
     e.stopPropagation();
     toggleComplete(i);
   };
 
   const label = document.createElement('span');
-  label.textContent = (m.label === 'Overview' ? 'Overview' : m.label + ' — ' + m.title);
+  label.textContent = (m.label.startsWith('Ch ') ? m.label + ' — ' + m.title : m.label);
 
   link.appendChild(cb);
   link.appendChild(label);
@@ -90,18 +103,19 @@ META.forEach((m, i) => {
 });
 
 function updateProgressUI() {
-  const pct = Math.round((completedSet.size / META.length) * 100);
+  const known = META.filter(m => completedSet.has(m.id)).length;
+  const pct = Math.round((known / META.length) * 100);
   document.getElementById('progressPercent').textContent = pct + '%';
   document.getElementById('progressMeterFill').style.width = pct + '%';
   
   document.querySelectorAll('.nav-checkbox').forEach((cb, idx) => {
-    const isDone = completedSet.has(idx);
-    cb.classList.toggle('checked', isDone);
-    cb.textContent = isDone ? '✓' : '';
+    const done = isDone(idx);
+    cb.classList.toggle('checked', done);
+    cb.textContent = done ? '✓' : '';
   });
 
   const toggleBtn = document.getElementById('toggleCompleteBtn');
-  if (completedSet.has(cur)) {
+  if (isDone(cur)) {
     toggleBtn.textContent = 'Completed ✓';
     toggleBtn.style.background = 'var(--success)';
     toggleBtn.style.color = '#fff';
@@ -115,9 +129,10 @@ function updateProgressUI() {
 }
 
 function toggleComplete(idx) {
-  if (completedSet.has(idx)) completedSet.delete(idx);
-  else completedSet.add(idx);
-  localStorage.setItem('completed_chapters', JSON.stringify([...completedSet]));
+  const id = META[idx].id;
+  if (completedSet.has(id)) completedSet.delete(id);
+  else completedSet.add(id);
+  try { localStorage.setItem('completed_ids', JSON.stringify([...completedSet])); } catch (e) {}
   updateProgressUI();
 }
 
@@ -132,7 +147,7 @@ function show(i, push) {
     l.classList.toggle('active', idx === cur);
   });
 
-  document.getElementById('posIndicator').textContent = (cur === 0 ? 'Overview' : META[cur].label) + ' / ' + (META.length - 1);
+  document.getElementById('posIndicator').textContent = META[cur].label;
   document.getElementById('prevBtn').disabled = cur === 0;
   document.getElementById('nextBtn').disabled = cur === META.length - 1;
 
@@ -145,7 +160,8 @@ function show(i, push) {
 
   updateProgressUI();
 
-  if (push !== false) location.hash = cur === 0 ? 'overview' : 'ch' + String(cur).padStart(2, '0');
+  applyTrack();
+  if (push !== false) location.hash = META[cur].id;
   window.scrollTo(0, 0);
 
   // Re-run Mermaid rendering for current visible section
@@ -161,9 +177,54 @@ function show(i, push) {
 
 function fromHash() {
   const h = location.hash.replace('#', '');
-  if (h === 'overview') return 0;
-  const m = h.match(/^ch(\d+)$/);
-  return m ? parseInt(m[1], 10) : 0;
+  const i = META.findIndex(m => m.id === h);
+  return i >= 0 ? i : 0;
+}
+
+// ---- Audience reading paths ----
+const trackSelect = document.getElementById('trackSelect');
+let curTrack = 'all';
+try { curTrack = localStorage.getItem('pref_track') || 'all'; } catch (e) {}
+TRACKS.forEach(t => {
+  const o = document.createElement('option');
+  o.value = t.id; o.textContent = t.label;
+  trackSelect.appendChild(o);
+});
+if (!TRACKS.some(t => t.id === curTrack)) curTrack = 'all';
+trackSelect.value = curTrack;
+trackSelect.onchange = () => {
+  curTrack = trackSelect.value;
+  try { localStorage.setItem('pref_track', curTrack); } catch (e) {}
+  applyTrack();
+};
+
+document.querySelectorAll('.track-block').forEach(block => {
+  const peek = document.createElement('button');
+  peek.className = 'track-peek';
+  peek.type = 'button';
+  peek.textContent = '▸ ' + (block.dataset.title || 'Section') + ' — outside your path (tap to open)';
+  peek.onclick = () => block.classList.remove('track-collapsed');
+  block.insertBefore(peek, block.firstChild);
+});
+
+function applyTrack() {
+  const sec = secs[cur];
+  const blocks = sec.querySelectorAll('.track-block');
+  const banner = document.getElementById('trackBanner');
+  let shown = 0;
+  blocks.forEach(b => {
+    const on = curTrack === 'all' || (b.dataset.tracks || '').split(' ').includes(curTrack);
+    b.classList.toggle('track-collapsed', !on);
+    if (on) shown++;
+  });
+  if (curTrack === 'all' || blocks.length === 0) {
+    banner.hidden = true;
+  } else {
+    const label = TRACKS.find(t => t.id === curTrack).label;
+    banner.hidden = false;
+    banner.innerHTML = '<strong>' + label + ' path:</strong> ' + shown + ' of ' + blocks.length +
+      ' sections shown. Others are folded, not removed — tap any to open, or choose "Everything".';
+  }
 }
 
 document.getElementById('prevBtn').onclick = () => show(cur - 1);

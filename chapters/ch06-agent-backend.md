@@ -2,6 +2,15 @@
 
 > A web app answers in milliseconds. An agent thinks for minutes. That one difference drives the entire backend design.
 
+> Last reviewed: Sep 2026 · Ages fastest: specific queue/streaming product choices. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: why you can't wait on the phone for an agent
+
+A normal website answers in a fraction of a second, so the browser simply waits. An agent can work for minutes. Waiting on an open connection that long fails in predictable ways: the connection times out, the user's app retries and starts a *second* copy of the work, and nobody can see progress or cancel.
+
+The fix is the same as a restaurant's: take the order, give the customer a ticket, cook in the kitchen, and call them when it's ready. In software: an API **accepts the job** and returns a job ID; a **queue** holds it; **workers** run the agent; **streaming** sends progress updates; **checkpoints** let a crashed job resume; and an **idempotency key** makes sure a retried request doesn't do the work twice — the chapter's story is a refund paid twice for exactly this reason.
+
+
 ## 1. The anti-pattern everyone writes first
 
 ```python
@@ -112,6 +121,15 @@ Deliverable: a short incident report for the Stage 1 bug you reproduced, written
 ## 10. Architect's take: the banking read
 
 Bank infrastructure reviews will ask exactly these questions — timeout behavior, retry semantics, idempotency, backpressure, DR — because they're the same questions asked of any transaction system, agentic or not. Answering them fluently for agents is how you establish that agentic AI is an engineering discipline, not an experiment. Extra banking notes: idempotency is non-negotiable where a duplicated job could duplicate a customer action, per §2's refund incident; per-tenant fairness matters when one branch's batch upload must not starve the contact center, per §4's queue-starvation scenario; and the queue is an audit point — every job's submission, ownership, and outcome is a record you can hand to an auditor asking "show me everything this agent did for this customer, in order, with timestamps."
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. What happens if the user's app retries a request while the first one is still running — could an action happen twice?
+2. Can a running job be cancelled and its progress seen?
+3. If a worker crashes halfway, is the work resumed, restarted, or lost?
+
+**Risk cue:** duplicate actions (double refunds, duplicate cases) are a backend design issue, not a model issue — and they are cheap to prevent before launch, expensive after.
 
 ## Governance & security lens
 

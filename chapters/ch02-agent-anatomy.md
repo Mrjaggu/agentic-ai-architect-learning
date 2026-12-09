@@ -2,6 +2,15 @@
 
 > An LLM generates intelligence. An agent uses intelligence to act. Everything in this chapter is the machinery of "uses."
 
+> Last reviewed: Sep 2026 · Ages fastest: framework names in the cross-framework comparison. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: what actually happens on every turn
+
+An agent is a loop: **reason** about the goal, **plan** the next step, **pick a tool**, **act**, **observe** the result, and **reflect** on whether it's done. The model only ever *suggests* the next action as structured text; the surrounding software (the **harness**) actually runs it. That split — model decides, software executes — is the most important idea in agent design, because it is where you put safety checks, limits and logging.
+
+Two terms to keep straight: **state** is the scratchpad for the current task (thrown away afterwards); **memory** is what's kept for future tasks. Confusing them causes a whole class of bugs. The hardest step is the last one — knowing when to **stop** — which is why good agents have explicit stop conditions and step limits. If you're new, read the primer (Ch 0) first; this chapter is the same loop under a microscope.
+
+
 ## 1. The architecture
 
 ```mermaid
@@ -122,6 +131,15 @@ Six lines of logic — everything else in this curriculum is engineering wrapped
 ## 10. Architect's take: the banking read
 
 In a bank, the loop's deterministic bounds are governance surface: iteration caps, budgets, and tool grants are things you put in a design document and defend in a risk review; "the model decides" is not. Design so every intelligent decision is bracketed by a deterministic bound you can name, and present it that way — the §6 table, walked aloud, is the review. And the worked trace from §2 is your template for what an *auditable* agent interaction looks like: every turn attributable, every decision evidenced, every action through a granted tool. If a proposed agent can't produce that trace shape, it isn't ready for a bank.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. Where does the agent's loop stop, and what happens if it never decides to?
+2. Which parts are the model's judgement and which are our software's rules?
+3. What can each step change in the real world, and is every action logged?
+
+**Signal of a mature team:** they can draw the loop for their agent from memory and point to where every guardrail lives. If they can't, the agent's behavior is not yet under engineering control.
 
 ## Governance & security lens
 

@@ -2,6 +2,17 @@
 
 > Seven incidents in this course so far — a $9k SMS bill, a refund paid twice, a policy waiver approved against a stale document, a fraud flag that outlived its own evidence by eight months, a clause cut in half, a phone call to someone who'd already left, a fallback model that quietly changed policy for fifty minutes — were each investigated as if they were the first of their kind. They weren't. They're seven instances of a small, nameable set of ways agentic systems fail. This chapter is the taxonomy that makes the eighth incident recognizable before it becomes a postmortem.
 
+> Last reviewed: Sep 2026 · Ages fastest: research statistics (MAST percentages) and adoption forecasts. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: the same few ways, over and over
+
+Agent failures look endlessly varied, but they fall into a small set of families: **reasoning** failures (wrong tool, endless loops), **tool** failures (timeouts, half-finished actions, tools returning wrong data), **context and memory** failures (stale or overloaded information), **coordination** failures between agents, and **infrastructure** failures underneath. Research on more than 1,600 real multi-agent traces found the same thing: a small number of recurring failure modes.
+
+Naming the families lets you check every agent against the list *before* an incident, instead of discovering each failure fresh. Ch 29 covers what to do when one happens; Ch 30 covers fixing systems that fail chronically.
+
+![Five families of agent failure with example modes: reasoning (wrong tool, infinite loop), tool (timeout, partial failure, bad tool output), context and memory (overflow, bad retrieval, stale memory), coordination (disagreement, cascading failure) and infrastructure (outages, fallback behavior).](../assets/diagrams/ch25-taxonomy.svg)
+
+
 ## 1. The taxonomy
 
 "The model was wrong" is never the root cause of an agent incident, in the same way "the query was slow" was never the root cause of a database incident — it's the symptom that starts the investigation, not the finding that ends it. Every failure story cited above, read carefully, traces back past the model's output to a specific, nameable gap in the system around it: a missing rate limit (Ch5), a missing idempotency key (Ch6), a missing freshness check (Ch8), a missing expiry policy (Ch9), a chunk boundary that didn't match a clause boundary (Ch10), a delegation message missing one field (Ch15), a fallback path that never cleared the eval gate the primary did (Ch18). In every case the model reasoned coherently over what it was given — the failure lived in the scaffolding, not the reasoning, which is exactly Ch5's founding claim about harness design turned into a diagnostic habit: when an agent produces a wrong-but-fluent answer, the question isn't "why did the model think that" — it's "what did the system hand the model, or let the model do, that made that answer look right."
@@ -109,6 +120,15 @@ Deliverable: the matrix from Step 1, annotated with pass/fail results from Step 
 ## 9. Architect's take: the banking read
 
 A risk committee that hears "we've had seven incidents and fixed all seven" has heard seven data points. A risk committee that hears "we maintain one taxonomy of ten failure modes, every incident maps to a named mode with a named mitigation and a named owner, and here's the matrix showing which of our production agents have been audited against all ten" has heard a control framework — the same shift Ch18's §9 argues for cost, applied here to reliability itself. The MRM inventory Ch20 already requires (every agent, its purpose, its owner, its autonomy level) extends naturally into this taxonomy: for every inventoried agent, which of the ten modes has been evaluated and mitigated, and which haven't yet, is a single additional column that turns "we think our agents are reliable" into a defensible, auditable claim. §4's cascading-failure story is the argument for why this can't stop at single-agent review: as pipelines and multi-agent topologies multiply across the bank's agent estate, the failure modes that matter most are increasingly the ones that only exist *between* agents, and a per-agent audit checklist alone will miss every one of them.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. For each production agent, which of the ten failure modes has been checked and mitigated, and which haven't?
+2. After an incident, did we check other agents for the same failure shape?
+3. Do we monitor pipelines of agents as a whole, not just each agent individually?
+
+**Governance cue:** a failure-mode matrix per agent turns "we think it's reliable" into an auditable claim for risk committees.
 
 ## Governance & security lens
 

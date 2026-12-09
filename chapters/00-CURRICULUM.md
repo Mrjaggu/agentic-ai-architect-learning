@@ -2,6 +2,10 @@
 
 **Positioning goal:** Enterprise Agentic AI / AI Platform Architect — someone who designs the complete ecosystem (agents, orchestration, knowledge, tools, governance, evals, observability, security, production deployment), not another framework developer.
 
+**Who it's for (since Dec 2026):** six readers share one course — **Beginner, AI Engineer, Senior AI Engineer, Principal AI Engineer, Architect, and Manager / Leader**. Every chapter opens with a plain-language **🟢 Start here** and closes with a **🧭 Lead it** section for decision-makers; the **Reading path** selector at the top of each chapter folds away sections outside your path (nothing is removed). New to the field? Start with **Ch 0 — the Primer**.
+
+> Last verified: 9 Dec 2026 · Ages fastest: chapter list and module scope as new chapters are added — see **What's New** for the changelog.
+
 **Running thread:** every chapter adds a layer to one evolving design — **"An Enterprise Agentic AI Platform for a Bank"** — so by the end there is both deep conceptual confidence and a reference architecture you can defend in interviews, leadership discussions, and on LinkedIn.
 
 **How we work each chapter (agreed):**
@@ -11,7 +15,17 @@
 4. No fixed timeline — the progress tracker below tracks where we are
 
 **Per-chapter format:**
-Concept → Why the industry needed it → Architecture → Design decisions → Trade-offs → How companies actually implement it → Hands-on lab → **Architect's take: how would you design this for a regulated bank?** → **Governance & security lens** — every chapter, not just Module F, closes by asking what can go wrong at this layer, which controls apply, and what question a risk review would ask — so governance and security are design-time habits, weighed in the same breath as scaling. Chapters stay architect-level but each core concept carries a small code/config snippet to visualize it; full runnable implementations live in the labs (specs in each chapter) and in Gulli's book (see Reference Shelf).
+🟢 Start here (plain language, for every reader) → Concept → Why the industry needed it → Architecture → Design decisions → Trade-offs → How companies actually implement it → Hands-on lab → **Architect's take: how would you design this for a regulated bank?** → **Governance & security lens** — every chapter, not just Module F, closes by asking what can go wrong at this layer, which controls apply, and what question a risk review would ask — so governance and security are design-time habits, weighed in the same breath as scaling → **🧭 Lead it** (questions, metrics and decisions for managers). Every chapter carries a **freshness stamp** (*Last verified* = facts re-checked on that date; *Last reviewed* = last edited) and fast-ageing product names live in dated **📅 Current examples** boxes, so the concepts stay stable while the examples are refreshed quarterly. Chapters stay architect-level but each core concept carries a small code/config snippet to visualize it; full runnable implementations live in the labs (specs in each chapter) and in Gulli's book (see Reference Shelf).
+
+---
+
+## Start Here
+
+### What's New
+The changelog: what changed in each release and how the course is kept current (quarterly Radar review, freshness stamps, Current-examples boxes).
+
+### Chapter 0: Primer — Agentic AI From Zero
+Seven ideas in plain language — model, token, context, prompt, tool, loop, evaluation — a worked end-to-end example, a glossary, and a reading plan for each of the six audiences.
 
 ---
 
@@ -78,11 +92,11 @@ Supervisor, specialization, delegation, shared state, communication, conflict re
 
 ## Module E — Production AI (the credibility module)
 
-### Chapter 16: Agent Observability
-Beyond logs/metrics/tracing: agent trajectories, spans across LLM calls and tool calls, token/cost/latency accounting, tool failure tracking, hallucination surfacing. Logs say a job ran; traces say what the agent actually did — a bad answer without an error looks like success in the logs. Lab: instrument the banking agent with OpenTelemetry-style tracing and a LangSmith/Langfuse-class tool.
+### Chapter 16: Agent Observability & Traceability
+Beyond logs/metrics/tracing: agent trajectories, spans across model calls, tool calls and sub-agents, token/cost/latency accounting, convergence and cache metrics. OpenTelemetry GenAI conventions as they actually stand (still Development status — pin versions). **Traceability**: the chain from an output back through context, sources, config version, the change that introduced it and its approver — built on a change ledger, decision records, replayable traces and tamper-evident storage. Observing agents you didn't build (coding agents' native telemetry, gateways, hooks). Slice-shaped regressions and the April 2026 Claude Code postmortem as a failure story. Lab: instrument the banking agent, build the change ledger, and catch a regression that only appears in long-idle sessions.
 
 ### Chapter 17: Evals
-The biggest missing skill in the market. Outcome evals, trajectory evals, tool-selection evals, safety evals, cost and latency evals; LLM-as-judge design and its failure modes; building eval datasets from production traces (traces → test suites) and eval-driven development as a working method; the 2026 tool landscape (LangSmith, Langfuse, Arize Phoenix, DeepEval, Braintrust) as an architect's comparison; regression gates in CI. Directly extends what you already built for Siddhi's quality scoring — this chapter converts that experience into portfolio language.
+The biggest missing skill in the market. Task / trial / transcript / outcome / grader vocabulary; grading the outcome state, not the transcript; code, model and human graders and LLM-as-judge calibration; **pass@k vs pass^k** (capability vs consistency); trajectory checks without over-specifying the path; capability suites graduating into regression suites; building suites from real failures and error analysis; evaluating harness and prompt changes per model; coding-agent and conversational (simulated-user) evals; CI, release and canary gates. Directly extends what you already built for Siddhi's quality scoring.
 
 ### Chapter 18: Reliability & Cost Engineering
 Deterministic boundaries, structured output validation, retries, fallback models, circuit breakers, idempotency, error recovery, graceful degradation, model routing for cost, caching, prompt caching economics. Making an agent something an SRE team will accept in production.
@@ -118,8 +132,23 @@ What changes when agents span independently-deployed services and teams instead 
 ### Chapter 27: Architecture Decision Frameworks
 The architect-vs-developer distinction, made explicit: nine "when do I use X vs Y" decisions (Workflow vs Agent, Single vs Multi-Agent, RAG vs GraphRAG, Vector DB vs Knowledge Graph, SQL vs Vector Retrieval, MCP vs API, Sync vs Async, Stateless vs Stateful, Short- vs Long-term Memory), each a table and a committed verdict cross-linked to where the full reasoning already lives — plus a Reference Architecture Pattern Gallery indexing the eight architecture diagrams already drawn across the course.
 
-### Chapter 28: The 2026 Agentic AI Ecosystem
-A consolidated technology-landscape map — orchestration, multi-agent frameworks, observability, evals, knowledge/retrieval, and protocol tooling — explicitly framed as the fastest-aging chapter in the course: technologies are examples, the concepts taught everywhere else are what's permanent.
+### Chapter 28: The Agentic AI Ecosystem & Radar
+A consolidated technology-landscape map — orchestration, multi-agent frameworks, observability, evals, knowledge/retrieval, protocols and coding agents — plus the quarterly **Radar** (Adopt / Trial / Assess / Hold) for a regulated bank. Explicitly the fastest-aging chapter: technologies are examples, the concepts taught everywhere else are what's permanent.
+
+---
+
+## Module H — Operate & Recover
+
+What to do once agents are live — when one breaks suddenly, when one underperforms chronically, and when the agents in question are the coding agents your engineers already use.
+
+### Chapter 29: Agent Incident Response
+The playbook for a running agent system that breaks: detect → contain → preserve evidence → assess blast radius → diagnose → remediate → verify → learn. The containment ladder (autonomy downgrade, queue pauses, write-tool freezes, credential revocation), the seven change surfaces and change-ledger bisection, trace replay, compensating actions, stepwise re-enablement, a runbook template, and Indian regulatory reporting clocks. Failure story: the July 2025 production-database deletion by a coding agent during a code freeze.
+
+### Chapter 30: Rescuing a Broken Agentic System
+The 90-day rescue for chronically underperforming agents: triage, *see it* (instrument, baseline, error analysis), *fix what matters* (eval suite, top three failure modes via the fix ladder, simplify), *make it operable* (gates, runbook, ownership), then keep / rebuild / retire. Includes the smell checklist and how to rescue a struggling coding-agent rollout.
+
+### Chapter 31: Coding Agents in the Enterprise
+Governing Claude Code, Codex, Copilot and peers as privileged actors in the software supply chain: threat model, seven control layers (managed policy, permission modes, sandboxing, hooks, git review, CI gates, deployment gates), environment separation, prompt injection, quality at scale, telemetry, and a phased bank rollout.
 
 ---
 
@@ -132,7 +161,7 @@ Router + specialized agents (loan / account / card) with graph orchestration, RA
 Agentic knowledge routing across Vector / Graph / SQL. Built in Module C — demonstrates Graph RAG, hybrid retrieval, and knowledge architecture (your named strength area).
 
 **Project 3 — Agent Evaluation & Observability Mini-Platform**
-Answers: which agent failed, why, at which step, with which tool, at what cost. Built in Module E — the rarest and most senior-signaling of the three.
+Answers: which agent failed, why, at which step, with which tool, at what cost — and which approved change made that output possible. Built in Module E (traces, change ledger, pass^k-gated eval suites) and exercised in Module H's game day — the rarest and most senior-signaling of the three.
 
 ---
 
@@ -147,6 +176,8 @@ Answers: which agent failed, why, at which step, with which tool, at what cost. 
 | OpenAI Agents SDK | Orchestration-philosophy contrast | 4, 15 |
 | CrewAI | Role-based multi-agent contrast | 15 |
 | MCP | Enterprise tool layer | 14, and Project 1 |
+| OpenTelemetry GenAI + Langfuse | Tracing, traceability and eval mining | 16, 17, Project 3 |
+| Coding agents (Claude Code, Codex) | Governed developer tooling | 30, 31 |
 
 ---
 

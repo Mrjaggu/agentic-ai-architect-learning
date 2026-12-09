@@ -2,6 +2,15 @@
 
 > The capstone. Twenty chapters collapse into one picture you can draw from memory, defend layer by layer, and reuse in interviews, leadership forums, and design reviews.
 
+> Last reviewed: Sep 2026 · Ages fastest: the frontier watchlist and named platform products. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: the whole platform on one page
+
+This chapter assembles everything into one picture: users reach agents through an **experience layer**; agents run inside an **orchestration** layer; they draw on a **knowledge** layer (documents, graphs, databases) and a **tools** layer (via MCP and a gateway) to reach **enterprise systems**. Running across every layer are security, observability, evals, governance and cost control.
+
+The value of a reference architecture is shared vocabulary and shared infrastructure: each new agent reuses the same gateway, identity model, telemetry pipeline and eval harness instead of rebuilding them. If you read only one chapter to understand how the pieces fit, read this one — then go deeper wherever your role needs.
+
+
 ## 1. The architecture
 
 ```text
@@ -106,6 +115,15 @@ Topics to track without coupling the platform to them: **computer-use / GUI agen
 ## 6. Architect's take: using this artifact
 
 In interviews: draw layers left-to-right in ninety seconds, then let the interviewer pick a box — every box has a chapter behind it. In leadership forums: lead with the cross-cutting bar and the autonomy matrix; executives buy governance and cost posture, not graph frameworks. On LinkedIn: publish the diagram + ten decisions as a series. Internally: use it as the review template — every new agent proposal answers "where does this sit, and which of the ten decisions does it stress?"
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. Which platform capabilities (gateway, identity, telemetry, evals, model routing) are shared, and which is each team rebuilding?
+2. Who owns the platform, and how do product teams onboard a new agent?
+3. Which layers are mature today and which are gaps on our roadmap?
+
+**Investment cue:** the platform is what makes the tenth agent cheap and safe; fund it as shared infrastructure, not as part of the first use case's budget.
 
 ## Governance & security lens — the roll-up
 

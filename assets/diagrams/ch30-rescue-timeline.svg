@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="t d">
+<title id="t">The 90-day rescue</title>
+<desc id="d">The 90-day rescue</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path class="dg-e" d="M 118.0 125.0 L 136.0 125.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 291.0 125.0 L 309.0 125.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 464.0 125.0 L 482.0 125.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 637.0 125.0 L 655.0 125.0" marker-end="url(#ah)"/>
+<rect x="8" y="45" width="110" height="160" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="8" y="45" width="110" height="160" rx="8" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1.2"/>
+<text class="dg-t" x="63.0" y="93.0" text-anchor="middle" dominant-baseline="central">Triage</text>
+<text class="dg-s" x="63.0" y="113.0" text-anchor="middle" dominant-baseline="central">week 0</text>
+<text class="dg-s" x="63.0" y="128.0" text-anchor="middle" dominant-baseline="central">contain if needed</text>
+<text class="dg-s" x="63.0" y="143.0" text-anchor="middle" dominant-baseline="central">freeze features</text>
+<text class="dg-s" x="63.0" y="158.0" text-anchor="middle" dominant-baseline="central">name an owner</text>
+<rect x="136" y="45" width="155" height="160" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="136" y="45" width="155" height="160" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="213.5" y="85.5" text-anchor="middle" dominant-baseline="central">See it</text>
+<text class="dg-s" x="213.5" y="105.5" text-anchor="middle" dominant-baseline="central">days 1–30</text>
+<text class="dg-s" x="213.5" y="120.5" text-anchor="middle" dominant-baseline="central">instrument + ledger</text>
+<text class="dg-s" x="213.5" y="135.5" text-anchor="middle" dominant-baseline="central">baseline 3 numbers</text>
+<text class="dg-s" x="213.5" y="150.5" text-anchor="middle" dominant-baseline="central">50–100 failures</text>
+<text class="dg-s" x="213.5" y="165.5" text-anchor="middle" dominant-baseline="central">error analysis</text>
+<rect x="309" y="45" width="155" height="160" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="309" y="45" width="155" height="160" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="386.5" y="85.5" text-anchor="middle" dominant-baseline="central">Fix what matters</text>
+<text class="dg-s" x="386.5" y="105.5" text-anchor="middle" dominant-baseline="central">days 31–60</text>
+<text class="dg-s" x="386.5" y="120.5" text-anchor="middle" dominant-baseline="central">eval suite from failures</text>
+<text class="dg-s" x="386.5" y="135.5" text-anchor="middle" dominant-baseline="central">top 3 failure modes</text>
+<text class="dg-s" x="386.5" y="150.5" text-anchor="middle" dominant-baseline="central">simplify</text>
+<text class="dg-s" x="386.5" y="165.5" text-anchor="middle" dominant-baseline="central">re-baseline</text>
+<rect x="482" y="45" width="155" height="160" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="482" y="45" width="155" height="160" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="559.5" y="93.0" text-anchor="middle" dominant-baseline="central">Make it operable</text>
+<text class="dg-s" x="559.5" y="113.0" text-anchor="middle" dominant-baseline="central">days 61–90</text>
+<text class="dg-s" x="559.5" y="128.0" text-anchor="middle" dominant-baseline="central">CI gates + canary</text>
+<text class="dg-s" x="559.5" y="143.0" text-anchor="middle" dominant-baseline="central">runbook + kill switch</text>
+<text class="dg-s" x="559.5" y="158.0" text-anchor="middle" dominant-baseline="central">on-call owner</text>
+<rect x="655" y="75" width="97" height="100" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="655" y="75" width="97" height="100" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="703.5" y="100.5" text-anchor="middle" dominant-baseline="central">Decide</text>
+<text class="dg-s" x="703.5" y="120.5" text-anchor="middle" dominant-baseline="central">keep</text>
+<text class="dg-s" x="703.5" y="135.5" text-anchor="middle" dominant-baseline="central">rebuild</text>
+<text class="dg-s" x="703.5" y="150.5" text-anchor="middle" dominant-baseline="central">retire</text>
+<text class="dg-s" x="380.0" y="232.0" text-anchor="middle" dominant-baseline="central">No fix ships without an eval run before and after it.</text>
+</svg>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-labelledby="t d">
+<title id="t">The containment ladder</title>
+<desc id="d">The containment ladder</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="470" y="40" width="278" height="262" rx="14" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1" stroke-dasharray="6 5" opacity="0.9"/>
+<text class="dg-g" x="484" y="58">SIDE CONTROLS — ANY RUNG</text>
+<path class="dg-e" d="M 50.0 105.0 L 50.0 150.0 L 83.0 150.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 115.0 175.0 L 115.0 220.0 L 148.0 220.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 180.0 245.0 L 180.0 290.0 L 213.0 290.0" marker-end="url(#ah)"/>
+<rect x="20" y="55" width="210" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="20" y="55" width="210" height="50" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="125.0" y="70.5" text-anchor="middle" dominant-baseline="central">L3 · Autonomous</text>
+<text class="dg-s" x="125.0" y="90.5" text-anchor="middle" dominant-baseline="central">acts on its own</text>
+<rect x="85" y="125" width="210" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="85" y="125" width="210" height="50" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="190.0" y="140.5" text-anchor="middle" dominant-baseline="central">L2 · Act with approval</text>
+<text class="dg-s" x="190.0" y="160.5" text-anchor="middle" dominant-baseline="central">human approves each</text>
+<rect x="150" y="195" width="210" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="150" y="195" width="210" height="50" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="255.0" y="210.5" text-anchor="middle" dominant-baseline="central">L1 · Suggest only</text>
+<text class="dg-s" x="255.0" y="230.5" text-anchor="middle" dominant-baseline="central">no actions</text>
+<rect x="215" y="265" width="210" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="215" y="265" width="210" height="50" rx="8" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1.2"/>
+<text class="dg-t" x="320.0" y="280.5" text-anchor="middle" dominant-baseline="central">L0 · Stopped</text>
+<text class="dg-s" x="320.0" y="300.5" text-anchor="middle" dominant-baseline="central">fallback serves</text>
+<rect x="490" y="70" width="238" height="44" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="490" y="70" width="238" height="44" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="609.0" y="92.0" text-anchor="middle" dominant-baseline="central">Pause action queues</text>
+<rect x="490" y="126" width="238" height="44" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="490" y="126" width="238" height="44" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="609.0" y="148.0" text-anchor="middle" dominant-baseline="central">Freeze write tools at gateway</text>
+<rect x="490" y="182" width="238" height="44" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="490" y="182" width="238" height="44" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="609.0" y="204.0" text-anchor="middle" dominant-baseline="central">Revoke agent credentials</text>
+<rect x="490" y="238" width="238" height="44" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="490" y="238" width="238" height="44" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="609.0" y="260.0" text-anchor="middle" dominant-baseline="central">Route slice to fallback</text>
+<text class="dg-s" x="245.0" y="80.0" text-anchor="start" dominant-baseline="central">step down before diagnosing</text>
+<text class="dg-s" x="20.0" y="334.0" text-anchor="start" dominant-baseline="central">Recovery climbs back one rung at a time, with a named approver at each rung.</text>
+</svg>

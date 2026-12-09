@@ -2,6 +2,17 @@
 
 > Vector search answers "what is similar to this?" A graph answers "what is connected to this, and how?" Enterprise questions are mostly the second kind.
 
+> Last reviewed: Sep 2026 · Ages fastest: graph database and Graph RAG tooling. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: a map of who is connected to what
+
+Search over documents answers "what text is similar to this?" Many banking questions are about connections instead: *which accounts share a director with this borrower? Which merchants do these disputed transactions have in common?* A **knowledge graph** stores things (customers, accounts, loans, merchants) as **nodes** and their relationships as **edges**, so the system can follow connections hop by hop.
+
+**Graph RAG** combines the two: use the graph to find connected facts, use documents for the detailed text. Graphs cost effort to build and keep accurate — matching the same customer across systems (**entity resolution**) is the hard part — so use them where relationships really drive the answer.
+
+![Vector search finds similar text; a graph follows connections. The question 'which accounts share a director with this borrower?' is a two-hop traversal from borrower to director to other companies' accounts.](../assets/diagrams/ch11-graph-vs-vector.svg)
+
+
 ## 1. Concept
 
 ```text
@@ -64,6 +75,15 @@ Build the banking graph: ontology (Customer, Account, Transaction, Loan, Collate
 ## 8. Architect's take: the banking read
 
 Fraud, AML, and credit exposure are *graph-native domains* — rings, layering, and connected-party exposure are literally path queries. An agent with graph tools can explain its suspicion as a path ("A→shared device→B→merchant M flagged twice"), which is exactly the explainability regulators ask of AI systems and vector similarity can never provide. Position the graph as the explainability substrate of the platform, not just another index.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. Which of our questions depend on relationships across records (exposure, fraud rings, group lending) rather than on finding a document?
+2. Who keeps the graph accurate as source systems change, and how is entity matching validated?
+3. What does the graph enable that our existing data warehouse can't?
+
+**Investment cue:** a graph is a data product with ongoing maintenance cost — justify it with specific high-value relationship questions.
 
 ## Governance & security lens
 

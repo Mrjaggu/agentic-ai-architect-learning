@@ -2,6 +2,17 @@
 
 > Before protocols: N agents × M systems = N×M custom integrations. After: N + M. That arithmetic is the entire reason this chapter exists.
 
+> Last reviewed: Sep 2026 · Ages fastest: the protocol landscape (MCP/A2A versions, AG-UI, newer protocols). The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: the universal adapter
+
+Before universal chargers, every phone needed its own cable. Before **MCP (Model Context Protocol)**, every agent needed a custom integration for every system — N agents times M systems. MCP is a standard plug: a system exposes its tools and data once through an **MCP server**, and any MCP-capable agent can use them. **A2A (Agent-to-Agent)** is the equivalent standard for agents talking to other agents.
+
+For an enterprise, the key pattern is the **MCP gateway**: one controlled entry point in front of core banking, CRM and data platforms, where every agent's access is authenticated, authorized and logged. Standards reduce integration cost; the gateway keeps that convenience from becoming a security hole.
+
+![Without a protocol every agent integrates with every system; with MCP behind a gateway, agents connect once to the gateway, which authenticates, authorizes and audits each call to core banking, CRM and data platforms.](../assets/diagrams/ch14-gateway.svg)
+
+
 ## 1. MCP — the tool-side standard
 
 The Model Context Protocol standardizes how an agent host connects to capability providers:
@@ -76,6 +87,15 @@ Build an MCP server for the mock core-banking API from Ch13 (tools + a couple of
 ## 8. Architect's take: the banking read
 
 For a bank, MCP's win is *governance uniformity*: every system an agent can touch goes through one protocol, one gateway, one audit format — auditors get a single answer to "how do agents access systems?" The gateway is also where RBI-style requirements land naturally (access logging, purpose limitation, kill switch per integration — Ch20). Treat A2A as the future shape of bank↔fintech-partner integration and design your task lifecycles to be A2A-compatible, but let identity and liability frameworks mature before crossing organizational boundaries with it.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. Which internal systems are exposed to agents through MCP, and does all access pass through a gateway with authentication and audit?
+2. Who approves new MCP servers — including third-party ones?
+3. Which protocols are we standardizing on, and which are we deliberately waiting on?
+
+**Investment cue:** a shared gateway turns each new system integration into a one-time cost for every agent; without it, integration and security work repeats per team.
 
 ## Governance & security lens
 

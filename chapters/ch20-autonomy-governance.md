@@ -2,6 +2,17 @@
 
 > Autonomy is not a property of the agent. It is a property you assign, per action class, and can defend in writing.
 
+> Last reviewed: Sep 2026 · Ages fastest: RBI FREE-AI and MRM guidance status, EU AI Act timelines. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: how much should the agent decide on its own?
+
+Autonomy isn't on or off; it's a ladder you set for each kind of action. **Assist**: the agent helps a person who does the work. **Suggest**: it proposes, a person decides. **Execute with approval**: it acts after a person approves. **Autonomous**: it acts on its own. Reading a customer's data, drafting a recommendation and moving money deserve different rungs.
+
+**Human-in-the-loop (HITL)** only works if the human gets the right information and enough time, and if approvals are not so frequent that they become rubber stamps. Governance adds the machinery around the ladder — an inventory of agents, owners, audit trails, model risk management, kill switches — anchored in regulation such as RBI's FREE-AI framework and model-risk guidance.
+
+![The autonomy ladder assigned per action: reading customer data can be autonomous, drafting a recommendation needs suggestion-level oversight, and moving money requires execute-with-approval — each level signed off and adjustable at runtime.](../assets/diagrams/ch20-ladder.svg)
+
+
 ## 1. The autonomy ladder
 
 ```text
@@ -73,6 +84,16 @@ Write the autonomy matrix for the banking agent platform (10 action classes × t
 ## 8. Architect's take: the banking read
 
 This chapter is your home turf as an AVP: you already know how banks govern; the work is translating agents into that machinery. The strongest positioning move in your portfolio is the one-page autonomy matrix + FREE-AI mapping — no framework tutorial teaches it, almost no candidate has it, and every Indian bank building agents needs it. Governance-as-platform-feature is the difference between an AI architect and an AI enthusiast.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. For each action this agent can take, what autonomy level is assigned and who signed it off?
+2. Are human approvers given enough context to make a real decision, and how often do they override?
+3. Is the agent in our model inventory with an owner, purpose and validation record?
+4. Can we stop it immediately, and has that been tested (Ch 29)?
+
+**Governance cue:** autonomy should be earned with evidence (evals, incident history), and it should be adjustable at runtime — not hard-coded.
 
 ## Interview-ready lines
 

@@ -2,6 +2,15 @@
 
 > Chapter 6 made one service survive a slow tool call. Chapter 15 made three agents survive an ambiguous handoff. Neither chapter prepares you for the moment the dispute agent, the collections agent, and the fraud agent are owned by three different teams, deployed on three different Tuesdays, and none of them can safely call each other directly anymore.
 
+> Last reviewed: Sep 2026 · Ages fastest: event-streaming and durable-execution product names. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: many teams, many agents, one bank
+
+When agents belong to different teams and are deployed at different times, they can't safely call each other directly — one team's change would break another's. **Distributed agent systems** coordinate through **events**: an agent publishes "dispute resolved" to an event bus, and any other agent that cares (collections, notifications) reacts.
+
+This decoupling brings its own challenges. Information arrives with a delay (**eventual consistency**), so the chapter's failure story is a collections call that arrived after a refund had already been issued. Multi-step processes spanning services use **sagas** — sequences where each step has a defined compensating action if a later step fails.
+
+
 ## 1. The architecture — from one service to an estate
 
 Chapter 6 solved a single-service problem: one API, one queue, one worker pool, one state store, all deployed together, all owned by one team. The fix was a fast path and a slow path inside one deployable boundary — and it's still the right answer whenever an agent workload lives inside one team's service. Chapter 15 solved a coordination problem sitting *on top of* that: a supervisor or pipeline of a small, named set of agents, talking through typed delegation contracts, usually still deployed and released together, or close enough that a direct function call or a synchronous API call between them is a reasonable choice.
@@ -143,6 +152,15 @@ Deliverable: the event schema document, a diagram of the choreography (happy pat
 ## 9. Architect's take: the banking read
 
 This is what Ch21's reference architecture actually looks like eighteen months after it ships: not three or four agents any one architect can hold in their head, but an estate where card services, collections, fraud, and comms each run their own agents on their own release trains, and the event bus is the one piece of shared infrastructure every team's audit and risk function actually has to understand. That reframes a question a bank's infrastructure review will ask differently than it asks Ch6's version of it — not "what happens if this one service goes down," but "when the collections team's consumer falls behind for forty minutes, what does every other team's agent see, and does anything downstream treat a stale local view as truth." §4's incident is small in dollar terms and large in what it reveals: an architecture can be individually correct at every step — every agent did exactly what its own inputs told it to do — and still produce a customer-facing failure, because the failure lived in an assumption about freshness that nobody had written down. The event log itself becomes an audit artifact that spans team boundaries the way Ch6's per-service queue never could — "show me every fact that was true about this customer's dispute, in the order it became true, regardless of which team's agent asserted it" is a question this architecture can answer and a collection of independently-logging microservices usually cannot.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. Which agents depend on other teams' agents, and how do they communicate?
+2. How long can information take to propagate, and could a customer be contacted on stale information?
+3. For cross-team processes, what undoes a step if a later one fails?
+
+**Operating cue:** in an agent estate, ownership of events and contracts between teams matters as much as any single agent's quality.
 
 ## Governance & security lens
 

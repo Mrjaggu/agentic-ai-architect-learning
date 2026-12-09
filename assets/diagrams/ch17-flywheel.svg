@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-labelledby="t d">
+<title id="t">The eval flywheel</title>
+<desc id="d">The eval flywheel</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path class="dg-e" d="M 225.0 83.0 L 275.0 83.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 485.0 83.0 L 535.0 83.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 640.0 116.0 L 640.0 180.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 535.0 213.0 L 485.0 213.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 275.0 213.0 L 120.0 213.0 L 120.0 116.0" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="15" y="50" width="210" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="15" y="50" width="210" height="66" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="120.0" y="73.5" text-anchor="middle" dominant-baseline="central">Production traces</text>
+<text class="dg-s" x="120.0" y="93.5" text-anchor="middle" dominant-baseline="central">failures, complaints, HITL fixes</text>
+<rect x="275" y="50" width="210" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="275" y="50" width="210" height="66" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="380.0" y="73.5" text-anchor="middle" dominant-baseline="central">Error analysis</text>
+<text class="dg-s" x="380.0" y="93.5" text-anchor="middle" dominant-baseline="central">read, label, cluster</text>
+<rect x="535" y="50" width="210" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="535" y="50" width="210" height="66" rx="8" style="fill:rgba(168,85,247,0.14);stroke:#a855f7" stroke-width="1.2"/>
+<text class="dg-t" x="640.0" y="73.5" text-anchor="middle" dominant-baseline="central">Eval cases</text>
+<text class="dg-s" x="640.0" y="93.5" text-anchor="middle" dominant-baseline="central">golden · hard · red-team</text>
+<rect x="535" y="180" width="210" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="535" y="180" width="210" height="66" rx="8" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1.2"/>
+<text class="dg-t" x="640.0" y="203.5" text-anchor="middle" dominant-baseline="central">CI gate</text>
+<text class="dg-s" x="640.0" y="223.5" text-anchor="middle" dominant-baseline="central">pass^k vs baseline</text>
+<rect x="275" y="180" width="210" height="66" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="275" y="180" width="210" height="66" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="380.0" y="203.5" text-anchor="middle" dominant-baseline="central">Canary release</text>
+<text class="dg-s" x="380.0" y="223.5" text-anchor="middle" dominant-baseline="central">online evals on a slice</text>
+<text class="dg-s" x="80.0" y="142.0" text-anchor="middle" dominant-baseline="central">new traffic,</text>
+<text class="dg-s" x="80.0" y="158.0" text-anchor="middle" dominant-baseline="central">new traces</text>
+</svg>

@@ -37,40 +37,86 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 CHAPTERS_DIR = os.path.join(REPO_ROOT, "chapters")
 
+# (file, nav label, title, module, stable-id). The stable id is the URL hash
+# and the key for saved progress, so inserting chapters never breaks links.
 CHAPTER_ORDER = [
-    ("00-CURRICULUM.md", "Overview", "Curriculum Overview", "Foundations"),
-    ("ch01-evolution.md", "Ch 1", "The Evolution of AI Systems", "Module A — Foundations"),
-    ("ch02-agent-anatomy.md", "Ch 2", "Anatomy of an AI Agent", "Module A — Foundations"),
-    ("ch03-design-patterns.md", "Ch 3", "Agent Design Patterns", "Module A — Foundations"),
-    ("ch04-agent-graphs.md", "Ch 4", "Agent Graphs & State Machines", "Module B — Orchestration & Harness"),
-    ("ch05-agent-harness.md", "Ch 5", "Agent Harness Engineering", "Module B — Orchestration & Harness"),
-    ("ch06-agent-backend.md", "Ch 6", "Backend & System Design for Agent Services", "Module B — Orchestration & Harness"),
-    ("ch07-deployment.md", "Ch 7", "Deploying Agent Systems", "Module B — Orchestration & Harness"),
-    ("ch08-context-engineering.md", "Ch 8", "Context Engineering", "Module B — Orchestration & Harness"),
-    ("ch09-memory-architecture.md", "Ch 9", "Memory Architecture", "Module B — Orchestration & Harness"),
-    ("ch10-enterprise-rag.md", "Ch 10", "Enterprise RAG, Properly", "Module C — Knowledge Architecture"),
-    ("ch11-knowledge-graphs.md", "Ch 11", "Knowledge Graphs & Graph RAG", "Module C — Knowledge Architecture"),
-    ("ch12-knowledge-routing.md", "Ch 12", "Agentic Retrieval & Knowledge Routing", "Module C — Knowledge Architecture"),
-    ("ch13-tools-function-calling.md", "Ch 13", "Tools & Function Calling", "Module D — Tools, MCP & Multi-Agent"),
-    ("ch14-mcp-protocol-stack.md", "Ch 14", "MCP, A2A & Protocol Stack", "Module D — Tools, MCP & Multi-Agent"),
-    ("ch15-multi-agent.md", "Ch 15", "Multi-Agent Systems", "Module D — Tools, MCP & Multi-Agent"),
-    ("ch16-observability.md", "Ch 16", "Agent Observability", "Module E — Production AI"),
-    ("ch17-evals.md", "Ch 17", "Evals", "Module E — Production AI"),
-    ("ch18-reliability-cost.md", "Ch 18", "Reliability & Cost Engineering", "Module E — Production AI"),
-    ("ch19-security-guardrails.md", "Ch 19", "Security & Guardrails", "Module F — Governance & Platform"),
-    ("ch20-autonomy-governance.md", "Ch 20", "Autonomy Levels & Governance", "Module F — Governance & Platform"),
-    ("ch21-reference-architecture.md", "Ch 21", "Enterprise Reference Architecture", "Module F — Governance & Platform"),
-    ("ch22-interview-qa.md", "Ch 22", "Interview Q&A Bank", "Module F — Governance & Platform"),
-    ("ch23-case-study.md", "Ch 23", "End-to-End Case Studies", "Module F — Governance & Platform"),
-    ("ch24-model-strategy.md", "Ch 24", "Model Strategy & Multi-Model Architecture", "Module G — The Architect's Toolkit"),
-    ("ch25-failure-engineering.md", "Ch 25", "How Agentic Systems Fail", "Module G — The Architect's Toolkit"),
-    ("ch26-distributed-agent-systems.md", "Ch 26", "Distributed Agent Systems", "Module G — The Architect's Toolkit"),
-    ("ch27-decision-frameworks.md", "Ch 27", "Architecture Decision Frameworks", "Module G — The Architect's Toolkit"),
-    ("ch28-ecosystem-landscape.md", "Ch 28", "The 2026 Agentic AI Ecosystem", "Module G — The Architect's Toolkit"),
+    ("00-CURRICULUM.md", "Overview", "Curriculum Overview", "Start Here", "overview"),
+    ("whats-new.md", "What's New", "What's New in the Course", "Start Here", "whats-new"),
+    ("ch00-primer.md", "Ch 0", "Primer: Agentic AI From Zero", "Start Here", "ch00"),
+    ("ch01-evolution.md", "Ch 1", "The Evolution of AI Systems", "Module A — Foundations", "ch01"),
+    ("ch02-agent-anatomy.md", "Ch 2", "Anatomy of an AI Agent", "Module A — Foundations", "ch02"),
+    ("ch03-design-patterns.md", "Ch 3", "Agent Design Patterns", "Module A — Foundations", "ch03"),
+    ("ch04-agent-graphs.md", "Ch 4", "Agent Graphs & State Machines", "Module B — Orchestration & Harness", "ch04"),
+    ("ch05-agent-harness.md", "Ch 5", "Agent Harness Engineering", "Module B — Orchestration & Harness", "ch05"),
+    ("ch06-agent-backend.md", "Ch 6", "Backend & System Design for Agent Services", "Module B — Orchestration & Harness", "ch06"),
+    ("ch07-deployment.md", "Ch 7", "Deploying Agent Systems", "Module B — Orchestration & Harness", "ch07"),
+    ("ch08-context-engineering.md", "Ch 8", "Context Engineering", "Module B — Orchestration & Harness", "ch08"),
+    ("ch09-memory-architecture.md", "Ch 9", "Memory Architecture", "Module B — Orchestration & Harness", "ch09"),
+    ("ch10-enterprise-rag.md", "Ch 10", "Enterprise RAG, Properly", "Module C — Knowledge Architecture", "ch10"),
+    ("ch11-knowledge-graphs.md", "Ch 11", "Knowledge Graphs & Graph RAG", "Module C — Knowledge Architecture", "ch11"),
+    ("ch12-knowledge-routing.md", "Ch 12", "Agentic Retrieval & Knowledge Routing", "Module C — Knowledge Architecture", "ch12"),
+    ("ch13-tools-function-calling.md", "Ch 13", "Tools & Function Calling", "Module D — Tools, MCP & Multi-Agent", "ch13"),
+    ("ch14-mcp-protocol-stack.md", "Ch 14", "MCP, A2A & Protocol Stack", "Module D — Tools, MCP & Multi-Agent", "ch14"),
+    ("ch15-multi-agent.md", "Ch 15", "Multi-Agent Systems", "Module D — Tools, MCP & Multi-Agent", "ch15"),
+    ("ch16-observability.md", "Ch 16", "Agent Observability & Traceability", "Module E — Production AI", "ch16"),
+    ("ch17-evals.md", "Ch 17", "Evals", "Module E — Production AI", "ch17"),
+    ("ch18-reliability-cost.md", "Ch 18", "Reliability & Cost Engineering", "Module E — Production AI", "ch18"),
+    ("ch19-security-guardrails.md", "Ch 19", "Security & Guardrails", "Module F — Governance & Platform", "ch19"),
+    ("ch20-autonomy-governance.md", "Ch 20", "Autonomy Levels & Governance", "Module F — Governance & Platform", "ch20"),
+    ("ch21-reference-architecture.md", "Ch 21", "Enterprise Reference Architecture", "Module F — Governance & Platform", "ch21"),
+    ("ch22-interview-qa.md", "Ch 22", "Interview Q&A Bank", "Module F — Governance & Platform", "ch22"),
+    ("ch23-case-study.md", "Ch 23", "End-to-End Case Studies", "Module F — Governance & Platform", "ch23"),
+    ("ch24-model-strategy.md", "Ch 24", "Model Strategy & Multi-Model Architecture", "Module G — The Architect's Toolkit", "ch24"),
+    ("ch25-failure-engineering.md", "Ch 25", "How Agentic Systems Fail", "Module G — The Architect's Toolkit", "ch25"),
+    ("ch26-distributed-agent-systems.md", "Ch 26", "Distributed Agent Systems", "Module G — The Architect's Toolkit", "ch26"),
+    ("ch27-decision-frameworks.md", "Ch 27", "Architecture Decision Frameworks", "Module G — The Architect's Toolkit", "ch27"),
+    ("ch28-ecosystem-landscape.md", "Ch 28", "The Agentic AI Ecosystem & Radar", "Module G — The Architect's Toolkit", "ch28"),
+    ("ch29-incident-response.md", "Ch 29", "Agent Incident Response", "Module H — Operate & Recover", "ch29"),
+    ("ch30-rescue-playbook.md", "Ch 30", "Rescuing a Broken Agentic System", "Module H — Operate & Recover", "ch30"),
+    ("ch31-coding-agents.md", "Ch 31", "Coding Agents in the Enterprise", "Module H — Operate & Recover", "ch31"),
 ]
+
+# Hash/order used before stable ids existed (index == position). Used once by
+# the reader to migrate saved progress from index-keyed to id-keyed storage.
+LEGACY_IDS = ["overview"] + ["ch%02d" % n for n in range(1, 29)]
+
+# Audience reading paths. Each section card class maps to the paths it belongs
+# to; "core" is any unclassified H2 (the chapter's main teaching sections).
+TRACKS = [
+    ("all", "Everything"),
+    ("beginner", "Beginner"),
+    ("engineer", "AI Engineer"),
+    ("senior", "Senior AI Engineer"),
+    ("principal", "Principal AI Engineer"),
+    ("architect", "Architect"),
+    ("manager", "Manager / Leader"),
+]
+ALL_TRACKS = "beginner engineer senior principal architect manager"
+TRACK_MAP = {
+    "start": ALL_TRACKS,
+    "lead": "manager principal architect",
+    "why": ALL_TRACKS,
+    "worked": "beginner engineer senior principal architect",
+    "failure": ALL_TRACKS,
+    "core": "beginner engineer senior principal architect",
+    "design": "senior principal architect",
+    "tradeoffs": "senior principal architect manager",
+    "industry": "principal architect manager",
+    "current": ALL_TRACKS,
+    "radar": "principal architect manager",
+    "lab": "engineer senior",
+    "architect": "principal architect",
+    "governance": "principal architect manager",
+    "interview": "engineer senior principal architect",
+    "qa": "engineer senior principal architect",
+}
 
 # (keyword-in-h2-text, css-class-suffix, icon, card-title-override-or-None)
 SECTION_RULES = [
+    (r"\bstart here\b", "start", "🟢", None),
+    (r"\blead it\b|for managers and leaders", "lead", "🧭", None),
+    (r"current examples", "current", "📅", None),
+    (r"\bradar\b", "radar", "📡", None),
     (r"governance\s*&?\s*security lens", "governance", "🛡️", "Governance & Security Lens"),
     (r"interview questions\s*&?\s*answers", "qa", "🎤", "Interview Questions & Answers"),
     (r"interview-ready lines", "interview", "💬", "Interview-Ready Lines"),
@@ -154,18 +200,17 @@ def classify_h2(text):
     return None, None, None
 
 
-def wrap_section_cards(soup):
-    """Wrap each classified H2 (and its following siblings up to the next
-    H2/H1/HR) into a styled callout <div>."""
+def wrap_section_cards(soup, all_tracks=False):
+    """Wrap every H2 (and its following siblings up to the next H2/H1/HR) in a
+    block tagged with the audience reading paths it belongs to. Classified
+    H2s become styled callout cards; unclassified ones are the chapter's core
+    teaching sections and stay plain."""
     body_children = list(soup.contents)
     h2s = [el for el in body_children if getattr(el, "name", None) == "h2"]
 
     for h2 in h2s:
         cls, icon, title_override = classify_h2(h2.get_text())
-        if not cls:
-            continue
 
-        # collect following siblings until next h1/h2/hr
         siblings = []
         node = h2.next_sibling
         while node is not None:
@@ -175,7 +220,24 @@ def wrap_section_cards(soup):
             siblings.append(node)
             node = nxt
 
-        wrapper = soup.new_tag("div", **{"class": f"section-card section-{cls}"})
+        tracks = ALL_TRACKS if all_tracks else TRACK_MAP.get(cls or "core", ALL_TRACKS)
+        title_text = title_override if title_override else h2.get_text()
+        if cls:  # the card header shows its own icon; drop a duplicate emoji from the heading
+            title_text = re.sub(r"^[^\w(]+", "", title_text).strip()
+
+        if not cls:
+            wrapper = soup.new_tag("div", **{"class": "track-block",
+                                             "data-tracks": tracks,
+                                             "data-title": title_text})
+            h2.insert_before(wrapper)
+            wrapper.append(h2.extract())
+            for sib in siblings:
+                wrapper.append(sib.extract())
+            continue
+
+        wrapper = soup.new_tag("div", **{"class": f"track-block section-card section-{cls}",
+                                         "data-tracks": tracks,
+                                         "data-title": title_text})
         h2.insert_before(wrapper)
         h2.extract()
 
@@ -183,7 +245,7 @@ def wrap_section_cards(soup):
         icon_span = soup.new_tag("span", **{"class": "section-card-icon"})
         icon_span.string = icon
         title_span = soup.new_tag("span", **{"class": "section-card-title"})
-        title_span.string = title_override if title_override else h2.get_text()
+        title_span.string = title_text
         header.append(icon_span)
         header.append(title_span)
         wrapper.append(header)
@@ -193,7 +255,6 @@ def wrap_section_cards(soup):
             body.append(sib.extract())
         wrapper.append(body)
 
-        # Interview-ready lines: style the <ul> as quote chips
         if cls == "interview":
             ul = body.find("ul")
             if ul:
@@ -202,12 +263,71 @@ def wrap_section_cards(soup):
     return soup
 
 
-def chapter_to_html(md_path, extra_prefix_html=None):
+_svg_counter = [0]
+
+
+def embed_svg_diagrams(soup):
+    """Replace <img src=".../assets/diagrams/X.svg"> with the inline SVG so the
+    reader stays a single self-contained file (works offline) and the diagram
+    picks up the reader's light/dark theme variables. IDs are namespaced per
+    embed so markers in different diagrams never collide."""
+    for img in soup.find_all("img"):
+        src = img.get("src", "")
+        if "assets/diagrams/" not in src or not src.endswith(".svg"):
+            continue
+        path = os.path.join(REPO_ROOT, "assets", "diagrams", os.path.basename(src))
+        if not os.path.exists(path):
+            raise SystemExit(f"Missing diagram: {path}")
+        with open(path, "r", encoding="utf-8") as f:
+            svg = f.read()
+        svg = re.sub(r"<\?xml[^>]*>\s*", "", svg)
+        _svg_counter[0] += 1
+        ns = f"d{_svg_counter[0]}-"
+        svg = re.sub(r'id="([^"]+)"', lambda m: f'id="{ns}{m.group(1)}"', svg)
+        svg = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{ns}{m.group(1)})", svg)
+        alt = img.get("alt", "")
+        fig = BeautifulSoup(
+            '<figure class="svg-figure"><span class="diagram-badge">VISUAL</span>'
+            + svg + "<figcaption></figcaption></figure>", "html.parser")
+        fig.figcaption.string = alt
+        target = img.parent if img.parent.name == "p" and len(img.parent.contents) == 1 else img
+        target.replace_with(fig)
+    return soup
+
+
+FRESH_PREFIXES = ("last verified", "last reviewed")
+
+
+def style_freshness(soup):
+    """A quote paragraph starting with 'Last verified' / 'Last reviewed' becomes
+    the freshness badge. Markdown merges consecutive '>' blocks into one
+    blockquote, so the stamp is split out of the opening quote if needed."""
+    for bq in list(soup.find_all("blockquote")):
+        paras = bq.find_all("p", recursive=False)
+        for para in paras:
+            if para.get_text().strip().lower().startswith(FRESH_PREFIXES):
+                if len(paras) == 1:
+                    bq["class"] = bq.get("class", []) + ["freshness"]
+                else:
+                    new_bq = soup.new_tag("blockquote", **{"class": "freshness"})
+                    new_bq.append(para.extract())
+                    bq.insert_after(new_bq)
+                break
+    return soup
+
+
+# Orientation pages: every section is for every reader.
+ALL_TRACK_PAGES = {"overview", "whats-new", "ch00"}
+
+
+def chapter_to_html(md_path, extra_prefix_html=None, all_tracks=False):
     with open(md_path, "r", encoding="utf-8") as f:
         text = f.read()
     soup = md_to_soup(text)
     soup = transform_mermaid_and_diagrams(soup)
-    soup = wrap_section_cards(soup)
+    soup = embed_svg_diagrams(soup)
+    soup = style_freshness(soup)
+    soup = wrap_section_cards(soup, all_tracks=all_tracks)
     body_html = "".join(str(c) for c in soup.contents)
     if extra_prefix_html:
         body_html = extra_prefix_html + body_html
@@ -215,6 +335,12 @@ def chapter_to_html(md_path, extra_prefix_html=None):
 
 
 def build():
+    # Render the SVG diagrams from their specs first, so the reader always
+    # embeds the current version (reader/diagram_specs.py is the source).
+    import sys
+    sys.path.insert(0, SCRIPT_DIR)
+    import diagrams
+    print("Rendered", diagrams.build_all(), "diagrams")
     with open(f"{SCRIPT_DIR}/reader-base.css", "r", encoding="utf-8") as f:
         orig_css = f.read()
     orig_css_body = orig_css.split("\n", 1)[1]  # drop leading "<style>" line
@@ -354,7 +480,53 @@ ul.interview-list li::before {
 .visual-diagram-card svg { max-width: 100%; height: auto; }
 
 /* De-duplicated single meta bar spacing */
-.chapter-meta-bar { margin-bottom: 20px; }
+.chapter-meta-bar { margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+
+/* ============ v3: audience layers, visuals, freshness ============ */
+.section-start { border-left-color: #22c55e; background: linear-gradient(135deg, var(--card-bg), rgba(34,197,94,0.06)); }
+.section-lead  { border-left-color: #0ea5e9; background: linear-gradient(135deg, var(--card-bg), rgba(14,165,233,0.06)); }
+.section-current { border-left-color: #eab308; }
+.section-radar { border-left-color: #8b5cf6; }
+
+.track-picker { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+.track-picker select {
+  background: var(--panel); color: var(--ink); border: 1px solid var(--panel-border);
+  border-radius: 6px; padding: 4px 8px; font: inherit; font-size: 0.85rem; max-width: 170px;
+}
+.track-banner {
+  font-size: 0.88rem; color: var(--muted); background: var(--accent-light);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; margin: -8px 0 18px;
+}
+.track-banner strong { color: var(--ink); }
+.track-peek {
+  display: none; width: 100%; text-align: left; cursor: pointer;
+  background: transparent; border: 1px dashed var(--panel-border); border-radius: 8px;
+  color: var(--muted); font: inherit; font-size: 0.86rem; padding: 8px 12px; margin: 10px 0;
+}
+.track-peek:hover { color: var(--ink); border-color: var(--accent); }
+.track-block.track-collapsed { border: none; background: none; padding: 0; margin: 0; }
+.track-block.track-collapsed > *:not(.track-peek) { display: none; }
+.track-block.track-collapsed > .track-peek { display: block; }
+
+.svg-figure {
+  position: relative; margin: 26px 0; padding: 28px 16px 12px;
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+  overflow-x: auto;
+}
+.svg-figure svg { display: block; width: 100%; height: auto; min-width: 520px; }
+.svg-figure figcaption { font-size: 0.84rem; color: var(--muted); text-align: center; margin-top: 10px; }
+.svg-figure .diagram-badge { position: absolute; top: 10px; left: 14px; }
+
+blockquote.freshness {
+  border-left: 3px solid var(--warning); background: var(--accent-light);
+  font-size: 0.86rem; color: var(--muted); padding: 8px 14px; margin: 8px 0 22px; border-radius: 0 8px 8px 0;
+}
+blockquote.freshness p { margin: 0; }
+
+@media (max-width: 520px) {
+  .track-picker-label { display: none; }
+  .track-picker select { max-width: 130px; }
+}
 """
 
     full_css = "<style>\n" + orig_css_body.rstrip() + "\n" + extra_css + "\n</style>"
@@ -363,18 +535,19 @@ ul.interview-list li::before {
     meta_entries = []
     sections_html_parts = []
 
-    for i, (fname, label, title, module) in enumerate(CHAPTER_ORDER):
+    for i, (fname, label, title, module, cid) in enumerate(CHAPTER_ORDER):
         path = find_chapter_file(fname)
         if not path:
             raise SystemExit(f"Missing chapter file: {fname}")
         prefix = BIO_CARD if i == 0 else None
-        body_html = chapter_to_html(path, extra_prefix_html=prefix)
+        body_html = chapter_to_html(path, extra_prefix_html=prefix, all_tracks=cid in ALL_TRACK_PAGES)
         sections_html_parts.append(
             f'<section class="chapter" id="c{i}" hidden>\n{body_html}\n</section>'
         )
         meta_entries.append(
-            '  {"label": %s, "title": %s, "module": %s}'
+            '  {"id": %s, "label": %s, "title": %s, "module": %s}'
             % (
+                json.dumps(cid, ensure_ascii=False),
                 json.dumps(label, ensure_ascii=False),
                 json.dumps(title, ensure_ascii=False),
                 json.dumps(module, ensure_ascii=False),
@@ -382,7 +555,11 @@ ul.interview-list li::before {
         )
 
     sections_html = "\n\n".join(sections_html_parts)
-    meta_js = "const META = [\n" + ",\n".join(meta_entries) + "\n];\n\n"
+    meta_js = (
+        "const META = [\n" + ",\n".join(meta_entries) + "\n];\n"
+        + "const LEGACY_IDS = " + json.dumps(LEGACY_IDS) + ";\n"
+        + "const TRACKS = " + json.dumps([{"id": t, "label": l} for t, l in TRACKS], ensure_ascii=False) + ";\n\n"
+    )
 
     # splice META into the script (replace the old META block)
     # NOTE: repl is a function (not the raw string) so backslash sequences
@@ -396,6 +573,7 @@ ul.interview-list li::before {
         flags=re.DOTALL,
     )
 
+    n_chapters = sum(1 for c in CHAPTER_ORDER if c[1].startswith("Ch "))
     doc = f"""<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -446,8 +624,12 @@ ul.interview-list li::before {
   <main class="content-area">
     <div class="chapter-meta-bar" id="chapterMetaBar">
       <span id="readTime">⏱️ ~5 min read</span>
+      <label class="track-picker" for="trackSelect">🧭 <span class="track-picker-label">Reading path</span>
+        <select id="trackSelect" aria-label="Reading path"></select>
+      </label>
       <button id="toggleCompleteBtn">Mark as Completed</button>
     </div>
+    <div class="track-banner" id="trackBanner" hidden></div>
 {sections_html}
   </main>
 </div>
@@ -464,7 +646,7 @@ ul.interview-list li::before {
       🔍 <input type="text" id="searchInput" placeholder="Search chapters, topics, tools (e.g. MCP, LangGraph)..." autofocus />
     </div>
     <div class="search-results" id="searchResults">
-      <div style="padding:20px;text-align:center;color:var(--muted);font-size:0.9rem;">Type to start searching across all 28 chapters...</div>
+      <div style="padding:20px;text-align:center;color:var(--muted);font-size:0.9rem;">Type to start searching across all {n_chapters} chapters...</div>
     </div>
   </div>
 </div>

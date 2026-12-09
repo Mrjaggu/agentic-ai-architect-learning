@@ -18,7 +18,7 @@ An **AI Architect** with **7+ years of experience** across Artificial Intelligen
 
 # 📚 Agentic AI Architect Curriculum
 
-Welcome to the **Agentic AI Architect Curriculum**! This repository features a comprehensive, 28-chapter learning program designed to train Enterprise Agentic AI and AI Platform Architects.
+Welcome to the **Agentic AI Architect Curriculum**! This repository features a comprehensive, 31-chapter learning program (plus a beginner primer) designed to train Enterprise Agentic AI and AI Platform Architects — and, since Dec 2026, written for six readers: **Beginner, AI Engineer, Senior AI Engineer, Principal AI Engineer, Architect, and Manager / Leader**. Every chapter opens with a plain-language 🟢 *Start here* and closes with a 🧭 *Lead it* section for decision-makers; the reader's **Reading path** selector folds away sections outside your path. See **What's New** in the reader for the changelog.
 
 ---
 
@@ -34,13 +34,18 @@ Throughout the chapters, we build and refine one evolving design: **"An Enterpri
 ```
 index.html                # Built reader -- what GitHub Pages serves
 Agentic-AI-Reader.html    # Identical copy, for opening locally/offline
-chapters/                 # All 28 chapters + the curriculum index (source of truth, plain Markdown)
+chapters/                 # All chapters + curriculum index + What's New (source of truth, plain Markdown)
   00-CURRICULUM.md
+  whats-new.md
+  ch00-primer.md
   ch01-evolution.md
   ...
-  ch28-ecosystem-landscape.md
+  ch31-coding-agents.md
+assets/diagrams/          # SVG visuals, generated from reader/diagram_specs.py
 reader/                   # Build tooling for the interactive reader
-  build_reader_v2.py      # python3 reader/build_reader_v2.py regenerates index.html
+  build_reader_v2.py      # python3 reader/build_reader_v2.py regenerates diagrams + index.html
+  diagrams.py             # SVG renderer (one shared visual style)
+  diagram_specs.py        # every diagram, described as editable data
   reader-base.css
   reader-shell.js
 .github/workflows/        # Auto-deploys index.html to GitHub Pages on push to main
@@ -51,6 +56,10 @@ Read the chapters as plain Markdown right here on GitHub, or open the built read
 ---
 
 ## 📚 Curriculum Modules
+
+### 🟢 Start Here
+* **What's New** – The changelog and how the course is kept current (quarterly Radar review, freshness stamps on every chapter).
+* **Chapter 0: Primer — Agentic AI From Zero** – Seven core ideas in plain language, a glossary, and a reading plan for each role.
 
 ### 🧱 Module A — Foundations & Agent Design
 * **Chapter 1: The Evolution of AI Systems** – GenAI, LLM apps, RAG, and the rise of Agentic Workflows.
@@ -76,8 +85,8 @@ Read the chapters as plain Markdown right here on GitHub, or open the built read
 * **Chapter 15: Multi-Agent Systems** – Specialization, collaboration, state management, and framework comparisons.
 
 ### 📈 Module E — Production AI
-* **Chapter 16: Agent Observability** – Trajectory tracing, token/cost tracking, and OpenTelemetry instrumentation.
-* **Chapter 17: Evals** – Outcome vs. trajectory evaluations, LLM-as-judge design, regression gating, and evaluation datasets.
+* **Chapter 16: Agent Observability & Traceability** – Trajectory tracing, OpenTelemetry GenAI conventions, the change ledger and traceability chain, and observing coding agents you didn't build.
+* **Chapter 17: Evals** – Tasks, trials and outcome-state grading, pass@k vs pass^k, LLM-as-judge design, evaluating harness changes, and regression gating.
 * **Chapter 18: Reliability & Cost Engineering** – Output validation, model routing, caching economics, SRE metrics, and fail-closed circuits.
 
 ### 🛡️ Module F — Governance, Security & the Platform
@@ -92,4 +101,9 @@ Read the chapters as plain Markdown right here on GitHub, or open the built read
 * **Chapter 25: How Agentic Systems Fail** – A unified failure taxonomy indexing every failure story in the curriculum, plus the mitigation pattern for each.
 * **Chapter 26: Distributed Agent Systems** – Event-driven coordination, distributed state, message queues, saga patterns, and eventual consistency across services.
 * **Chapter 27: Architecture Decision Frameworks** – Nine "when do I use X vs. Y" decisions, plus a reference-architecture pattern gallery.
-* **Chapter 28: The 2026 Agentic AI Ecosystem** – A technology-landscape map, explicitly framed as the fastest-aging chapter in the course.
+* **Chapter 28: The Agentic AI Ecosystem & Radar** – A technology-landscape map plus a quarterly Adopt / Trial / Assess / Hold Radar, explicitly the fastest-aging chapter in the course.
+
+### 🚑 Module H — Operate & Recover
+* **Chapter 29: Agent Incident Response** – Detect, contain, preserve, diagnose, remediate, verify, learn: the playbook for a running agent system that breaks.
+* **Chapter 30: Rescuing a Broken Agentic System** – A 90-day rescue plan: error analysis, the fix ladder, and keep / rebuild / retire.
+* **Chapter 31: Coding Agents in the Enterprise** – Governing Claude Code, Codex and Copilot: control layers, environment separation, and a phased rollout.

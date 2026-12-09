@@ -2,6 +2,13 @@
 
 > Compiled from published 2026 interview banks, system-design interview guides, and community discussions, mapped to our chapters. Answers are deliberately short — the 30-second version you say first; every chapter has the depth behind it. The published banks are strong on basics and weak on memory, MCP/A2A, context engineering, and structured system design — which is exactly where you'll differentiate.
 
+> Last reviewed: Sep 2026 · Ages fastest: which topics interviewers emphasize this year. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: how to use this bank
+
+These are short, interview-length answers — the 30-second version you say first — mapped to the chapters where the full reasoning lives. Beginners can use them as a quick self-check after each chapter; engineers and architects can rehearse them out loud before interviews or design reviews. If an answer here feels thin, that's deliberate: follow the chapter link and practise expanding it with a concrete example from the course's banking scenarios.
+
+
 ---
 
 ## Ch 1 — Evolution & Fundamentals

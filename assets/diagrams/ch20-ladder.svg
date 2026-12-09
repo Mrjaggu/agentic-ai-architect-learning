@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d">
+<title id="t">The autonomy ladder, assigned per action</title>
+<desc id="d">The autonomy ladder, assigned per action</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="15" y="150" width="170" height="70" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="15" y="150" width="170" height="70" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="100.0" y="168.0" text-anchor="middle" dominant-baseline="central">Assist</text>
+<text class="dg-s" x="100.0" y="188.0" text-anchor="middle" dominant-baseline="central">agent helps,</text>
+<text class="dg-s" x="100.0" y="203.0" text-anchor="middle" dominant-baseline="central">person does</text>
+<rect x="201" y="120" width="170" height="100" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="201" y="120" width="170" height="100" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="286.0" y="153.0" text-anchor="middle" dominant-baseline="central">Suggest</text>
+<text class="dg-s" x="286.0" y="173.0" text-anchor="middle" dominant-baseline="central">agent proposes,</text>
+<text class="dg-s" x="286.0" y="188.0" text-anchor="middle" dominant-baseline="central">person decides</text>
+<rect x="387" y="90" width="170" height="130" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="387" y="90" width="170" height="130" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="472.0" y="138.0" text-anchor="middle" dominant-baseline="central">Execute with approval</text>
+<text class="dg-s" x="472.0" y="158.0" text-anchor="middle" dominant-baseline="central">acts after</text>
+<text class="dg-s" x="472.0" y="173.0" text-anchor="middle" dominant-baseline="central">approval</text>
+<rect x="573" y="60" width="170" height="160" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="573" y="60" width="170" height="160" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="658.0" y="123.0" text-anchor="middle" dominant-baseline="central">Autonomous</text>
+<text class="dg-s" x="658.0" y="143.0" text-anchor="middle" dominant-baseline="central">acts alone,</text>
+<text class="dg-s" x="658.0" y="158.0" text-anchor="middle" dominant-baseline="central">audited</text>
+<rect x="201" y="245" width="170" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="201" y="245" width="170" height="40" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-s" x="286.0" y="265.0" text-anchor="middle" dominant-baseline="central">draft a recommendation</text>
+<rect x="387" y="245" width="170" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="387" y="245" width="170" height="40" rx="8" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1.2"/>
+<text class="dg-s" x="472.0" y="265.0" text-anchor="middle" dominant-baseline="central">move money</text>
+<rect x="573" y="245" width="170" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="573" y="245" width="170" height="40" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-s" x="658.0" y="265.0" text-anchor="middle" dominant-baseline="central">read &amp; summarize</text>
+<text class="dg-s" x="100.0" y="265.0" text-anchor="middle" dominant-baseline="central">example actions →</text>
+<text class="dg-t" x="380.0" y="40.0" text-anchor="middle" dominant-baseline="central">more autonomy →</text>
+</svg>

@@ -2,6 +2,15 @@
 
 > A green pipeline is not proof. Nothing before a real job ever calls the model.
 
+> Last reviewed: Sep 2026 · Ages fastest: AWS service names and Bedrock/AgentCore features. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: shipping safely, every time
+
+Deploying an agent means packaging it, creating the cloud infrastructure it runs on, and updating it repeatedly without breaking anything. **Infrastructure as code** (Terraform) describes that infrastructure in files, so development and production are built identically. **CI/CD** pipelines (GitHub Actions) test and deploy every change automatically, with approval gates before production.
+
+Two lessons stand out. First, **identity is the security boundary**: give the running agent an identity with only the permissions it needs, rather than long-lived keys — "restricting an agent in the prompt is a request; restricting it in the cloud role is a fact." Second, **a green pipeline isn't proof**: until a real job runs end to end and calls the model, you haven't verified the deployment.
+
+
 ## 1. The deployment shape
 
 The Ch6 fast-path/slow-path split, made physical — three containers on ECS/Fargate behind a load balancer:
@@ -118,6 +127,16 @@ Deploy the Ch6 stack in stages, each ending in a deliberate break so the educati
 ## 10. Architect's take: the banking read
 
 Every pattern here has a bank-grade name your infra teams already use: OIDC = federated workload identity; task role = least privilege; approval gate = change management; budget alarm = cost governance; teardown order = state management discipline. Presenting agent deployment in this vocabulary — rather than as "AI magic" — is what gets it through a bank's change advisory board. On-prem/private-cloud variants (your world, given data residency): the shape survives intact — swap Fargate for K8s, Bedrock for on-prem serving, Secrets Manager for Vault; the *invariants* (worker unreachable, one image, identity not keys, real-job verification) are the architecture, not the specific AWS service names. When a risk reviewer asks "what stops a compromised container from reading data it shouldn't," §5's task-role walkthrough is the answer, told with a specific bucket and a specific IAM policy rather than in the abstract.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. Are development and production built from the same code, with no manual differences?
+2. Does anything hold long-lived secrets or API keys, or is access tied to workload identity?
+3. Who approves production deployments, and is that approval recorded?
+4. After each deploy, does someone run a real end-to-end job?
+
+**Cost cue:** set budget alarms from day one — agent infrastructure spends quietly.
 
 ## Governance & security lens
 

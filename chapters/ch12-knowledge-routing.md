@@ -2,6 +2,17 @@
 
 > The question is no longer "how do I retrieve?" but "which knowledge source should answer this, and who decides?"
 
+> Last reviewed: Sep 2026 · Ages fastest: router and semantic-layer product names. The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: asking the right librarian
+
+A bank's knowledge lives in different places: policy documents (searched with RAG), relationships (a knowledge graph), numbers (SQL databases and dashboards) and live systems (APIs). **Knowledge routing** is the agent deciding which source should answer each question — or which combination, in which order.
+
+"What is the late-fee policy?" belongs to documents. "What's this customer's total exposure?" belongs to SQL. "Which of their companies share a director with a defaulted borrower?" belongs to the graph. Good routers start with cheap, predictable rules and use the model only for ambiguous cases, and they check their own results — if a search comes back empty or contradictory, they try another source.
+
+![A knowledge router sends each question to the right source: policy questions to document search, relationship questions to the knowledge graph, numbers to SQL, live status to APIs — with a self-check that retries another source when results are empty or contradictory.](../assets/diagrams/ch12-router.svg)
+
+
 ## 1. Concept
 
 ```text
@@ -75,6 +86,15 @@ Build the Knowledge Intelligence Agent: the Ch10 vector leg, the Ch11 graph, a s
 ## 8. Architect's take: the banking read
 
 Routing is also an *entitlement* boundary: the same question from a teller and a credit officer should route to the same sources with different row-level access — enforce entitlements inside each source (semantic layer RLS, graph filters, document ACLs), never in the router's prompt. And the "insufficient evidence" path is a compliance feature: a banking agent that answers anyway is generating unauthorized advice; one that says "I need the credit bureau result, which I can't access for you" is behaving exactly as a regulated institution requires.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. For our assistant, which questions go to which data source — and how often is the routing wrong?
+2. Are numeric answers computed from systems of record (SQL/APIs) rather than generated from documents?
+3. When sources disagree, which one wins and who decided?
+
+**Quality cue:** routing accuracy is one of the cheapest things to measure and one of the highest-leverage things to improve.
 
 ## Governance & security lens
 

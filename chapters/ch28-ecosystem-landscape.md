@@ -1,6 +1,15 @@
-# Chapter 28: The 2026 Agentic AI Ecosystem
+# Chapter 28: The Agentic AI Ecosystem & Radar
 
 > Technologies are examples, concepts are permanent. Every tool named in this chapter is one implementation of a pattern taught earlier in this course — the harness, the gateway, the loop, the eval gate. The tool names will be wrong within eighteen months; the patterns underneath them are what you were actually hired to design.
+
+> Last verified: 9 Dec 2026 for §2.3, §2.7 and the Radar (§3b); other tables last reviewed Sep 2026 · Ages fastest: everything here — that's why the Radar is refreshed quarterly.
+
+## 🟢 Start here: a map of the tools, and how to read it
+
+There are hundreds of agent frameworks, databases and tools, and the list changes every quarter. This chapter organizes them by the job they do — orchestration, multi-agent frameworks, observability, evals, knowledge and retrieval, protocols — so you can place any new tool in seconds: "this is another eval platform" or "this is an orchestration framework". The **Radar** at the end records our current stance on each (adopt, trial, assess, hold) and is updated every quarter. Names will change; the jobs they do are the stable part.
+
+![The ecosystem map by job: orchestration frameworks, multi-agent frameworks, observability and tracing, evals, knowledge and retrieval, protocols and gateways, coding agents, and model providers and gateways.](../assets/diagrams/ch28-landscape.svg)
+
 
 ## 1. Why a landscape map, and how to read it
 
@@ -43,9 +52,10 @@ The one genuine change worth flagging against earlier chapters: **AutoGen and Se
 | Langfuse | Self-hostable LLM-native tracing backend — relevant when data residency rules out SaaS | Ch16 |
 | LangSmith | LangChain-native tracing, monitoring, and dataset management | Ch16 |
 | Arize Phoenix | Open-source, OTel-native LLM observability | Ch16 |
-| OpenTelemetry GenAI semantic conventions | The wire format underneath all three — how spans are shaped, not where they're stored | Ch16 §6 |
+| OpenTelemetry GenAI semantic conventions | The wire format underneath all three — how spans are shaped, not where they're stored. Still "Development" status; moved to its own repo in June 2026 — pin versions | Ch16 §3b |
+| APM vendors with GenAI support (Datadog, Dynatrace and peers) | Ingest `gen_ai.*` spans next to ordinary service traces; ready-made coding-agent dashboards | Ch16 §7 |
 
-This category consolidated early and has stayed consolidated: OTel GenAI conventions won as the wire format, and the three backends above differ mainly in hosting model and dataset tooling, not in what they capture. Ch16 already makes the point worth repeating here — the differentiator among mature teams was never which of these three you picked, it was whether you actually closed the loop from trace to eval (Ch16 §4).
+This category consolidated early and has stayed consolidated: OTel GenAI conventions won as the wire format (even though, as of Dec 2026, they are still formally in Development status), and the three backends above differ mainly in hosting model and dataset tooling, not in what they capture. Ch16 already makes the point worth repeating here — the differentiator among mature teams was never which of these three you picked, it was whether you actually closed the loop from trace to eval (Ch16 §4).
 
 ### 2.4 Evals
 
@@ -83,6 +93,17 @@ This is the least consolidated category on the map, and worth calling out for th
 
 The one concrete update here since Ch14 was written: MCP and A2A now share a governance home under the Linux Foundation's Agentic AI Foundation, rather than sitting as two separately-stewarded specs. That's a reason for more confidence in both, not less — it's exactly the kind of shape-level stability Ch14's closing advice already told you to depend on ("depend on protocol shapes — discovery, task lifecycle, capability manifests — not on spec details"), and it held up.
 
+### 2.7 Coding agents (added Dec 2026)
+
+| Tool | What it's for | Where this course covers the concept |
+|---|---|---|
+| Claude Code | Terminal/IDE/cloud coding agent; permission modes, sandboxed commands, managed settings, hooks, OTel telemetry | Ch31 |
+| OpenAI Codex | CLI/IDE/cloud coding agent; read-only / workspace-write / full-access sandbox modes with approval policies | Ch31 |
+| GitHub Copilot coding agent | Agent that works on issues and opens PRs inside GitHub | Ch31 |
+| Cursor, Gemini CLI and peers | IDE- and terminal-based coding agents | Ch31 |
+
+The newest and fastest-moving category on the map — and the one most enterprises already run at scale, often before any agent they built themselves. The governance questions don't depend on the product: what can the agent's environment reach, which settings are centrally managed, and does every agent change pass the same review and CI gates as a human's (Ch31 §4)?
+
 ## 3. What doesn't change
 
 Strip away every name in §2 and this is what's left — the material the rest of this course actually teaches, and the reason a tool churning out from under you shouldn't cost you your architecture:
@@ -93,6 +114,33 @@ Strip away every name in §2 and this is what's left — the material the rest o
 - **State vs. memory (Ch2 §5, Ch9).** Every "memory" product in §2.5 is an implementation of a distinction this course teaches you to make yourself, with or without the product.
 - **The eval gate and typed-retry discipline (Ch17, Ch18).** Whatever framework routes your calls, a fallback path still needs the same eval clearance as the primary before it reaches a production decision.
 - **The cost equation (Ch18 §1).** Calls × context × price × retries doesn't change shape because you changed orchestration frameworks — only the levers you pull to shrink it do.
+
+## 3b. The Radar — Q4 2026
+
+The map above says *what exists*. The Radar says *what this course recommends a regulated bank do about it right now*, in four rings: **Adopt** (default choice — use it), **Trial** (use on a real but contained workload), **Assess** (explore and prototype; not for production yet), **Hold** (don't start new work with it). It is an opinion, dated, and revisited every quarter; each move between rings is logged in the What's New page.
+
+| Ring | Item | Why |
+|---|---|---|
+| **Adopt** | OpenTelemetry GenAI instrumentation, version-pinned | Vendor-neutral traces; pinning absorbs convention churn (Ch16 §3b) |
+| **Adopt** | MCP behind a policy-enforcing gateway | One governed entry point to enterprise systems (Ch14) |
+| **Adopt** | Self-hosted LLM trace store for regulated data | Data residency; masked-by-default traces (Ch16) |
+| **Adopt** | pass^k gating for customer-facing agents | Customers experience consistency, not average accuracy (Ch17 §7) |
+| **Adopt** | Change ledger covering prompts and harness settings | Most 2025–26 regressions came from outside the model (Ch16 §5) |
+| **Adopt** | Managed settings + sandboxing for coding agents | Environment, not prompt, is the boundary (Ch31) |
+| **Trial** | A2A for cross-team agent communication | Promising standard; prove it on one internal integration first (Ch14) |
+| **Trial** | Online LLM-judge evals on sampled production traffic | Catches drift between releases; needs judge calibration (Ch17) |
+| **Trial** | Coding agents in CI with propose-only identities | High value for tests and upkeep; contain with PR-only tokens (Ch31) |
+| **Trial** | Durable-execution engines for long-running agents | Crash-safe multi-step work (Ch6, Ch26) |
+| **Assess** | Microsoft Agent Framework, Google ADK | Credible alternatives to the LangGraph reference stack (§2.1) |
+| **Assess** | Classifier-reviewed ("auto") permission modes for coding agents | Reduces approval fatigue; validate against your own policy first (Ch31 §12) |
+| **Assess** | WebMCP, AG-UI | Early; watch adoption before building on them (Ch14 §4) |
+| **Assess** | Managed agent-memory products | Useful, but memory governance must come first (Ch9) |
+| **Hold** | AutoGen for new builds | Maintenance mode; successor is the Microsoft Agent Framework (§2.1) |
+| **Hold** | Unpinned model aliases in production | Silent model changes (Ch24 §4) |
+| **Hold** | Uninstrumented agents in production | Undiagnosable by design (Ch16, Ch30) |
+| **Hold** | Fully autonomous (L3) agents that move money | Approval-gated execution until evidence supports more (Ch20) |
+
+**How the Radar is maintained:** each quarter, review the sources the course tracks (OpenTelemetry GenAI releases, major model-provider and framework engineering blogs and postmortems, OWASP agentic guidance, RBI and CERT-In circulars), propose ring moves with a one-line reason, update the affected chapters' "Current examples" boxes and freshness stamps, and log the changes on the What's New page.
 
 ## 4. Architect's take: the banking read
 
@@ -105,6 +153,15 @@ You will be asked, repeatedly and for the rest of your career, "should we adopt 
 5. **Would you present this exactly the same way to a risk committee regardless of which vendor built it?** If the pitch only works because of the brand name, it isn't ready.
 
 None of those five questions has a shelf life. That's the point of building the evaluation this way instead of maintaining a running scorecard of which framework currently "wins."
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask about any new tool a team proposes:**
+1. Which job on this map does it do, and what do we already use for that job?
+2. Is it open source, self-hostable, and compatible with our residency rules?
+3. What is the exit cost if it fades or changes terms?
+
+**Governance cue:** maintain one radar for the organization, reviewed quarterly, so tool choices are deliberate rather than accidental.
 
 ## Governance & security lens
 

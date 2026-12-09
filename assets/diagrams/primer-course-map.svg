@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 332" role="img" aria-labelledby="t d">
+<title id="t">Course map</title>
+<desc id="d">Course map</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path class="dg-e" d="M 380.0 101.0 L 380.0 118.0 L 100.0 118.0 L 100.0 135.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 185.0 165.0 L 202.0 165.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 372.0 165.0 L 389.0 165.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 559.0 165.0 L 576.0 165.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 661.0 195.0 L 661.0 215.0 L 100.0 215.0 L 100.0 235.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 185.0 265.0 L 202.0 265.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 372.0 265.0 L 389.0 265.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 559.0 265.0 L 576.0 265.0" marker-end="url(#ah)"/>
+<rect x="255" y="45" width="250" height="56" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="255" y="45" width="250" height="56" rx="8" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1.2"/>
+<text class="dg-t" x="380.0" y="63.5" text-anchor="middle" dominant-baseline="central">Start here</text>
+<text class="dg-s" x="380.0" y="83.5" text-anchor="middle" dominant-baseline="central">Overview · What&#x27;s new · Ch 0</text>
+<rect x="15" y="135" width="170" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="15" y="135" width="170" height="60" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="100.0" y="155.5" text-anchor="middle" dominant-baseline="central">A · Foundations</text>
+<text class="dg-s" x="100.0" y="175.5" text-anchor="middle" dominant-baseline="central">Ch 1–3</text>
+<rect x="202" y="135" width="170" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="202" y="135" width="170" height="60" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="287.0" y="155.5" text-anchor="middle" dominant-baseline="central">B · Orchestration</text>
+<text class="dg-s" x="287.0" y="175.5" text-anchor="middle" dominant-baseline="central">Ch 4–9</text>
+<rect x="389" y="135" width="170" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="389" y="135" width="170" height="60" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="474.0" y="155.5" text-anchor="middle" dominant-baseline="central">C · Knowledge</text>
+<text class="dg-s" x="474.0" y="175.5" text-anchor="middle" dominant-baseline="central">Ch 10–12</text>
+<rect x="576" y="135" width="170" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="576" y="135" width="170" height="60" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="661.0" y="155.5" text-anchor="middle" dominant-baseline="central">D · Tools &amp; MCP</text>
+<text class="dg-s" x="661.0" y="175.5" text-anchor="middle" dominant-baseline="central">Ch 13–15</text>
+<rect x="15" y="235" width="170" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="15" y="235" width="170" height="60" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="100.0" y="255.5" text-anchor="middle" dominant-baseline="central">E · Production AI</text>
+<text class="dg-s" x="100.0" y="275.5" text-anchor="middle" dominant-baseline="central">Ch 16–18</text>
+<rect x="202" y="235" width="170" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="202" y="235" width="170" height="60" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="287.0" y="255.5" text-anchor="middle" dominant-baseline="central">F · Governance</text>
+<text class="dg-s" x="287.0" y="275.5" text-anchor="middle" dominant-baseline="central">Ch 19–23</text>
+<rect x="389" y="235" width="170" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="389" y="235" width="170" height="60" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="474.0" y="255.5" text-anchor="middle" dominant-baseline="central">G · Toolkit</text>
+<text class="dg-s" x="474.0" y="275.5" text-anchor="middle" dominant-baseline="central">Ch 24–28</text>
+<rect x="576" y="235" width="170" height="60" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="576" y="235" width="170" height="60" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="661.0" y="255.5" text-anchor="middle" dominant-baseline="central">H · Operate &amp; recover</text>
+<text class="dg-s" x="661.0" y="275.5" text-anchor="middle" dominant-baseline="central">Ch 29–31 · new</text>
+<text class="dg-s" x="380.0" y="318.0" text-anchor="middle" dominant-baseline="central">Every module adds a layer to one running design: an enterprise agentic AI platform for a bank.</text>
+</svg>

@@ -2,6 +2,15 @@
 
 > First question in every multi-agent design review: do you actually need multiple agents? Usually the honest answer is "not yet."
 
+> Last reviewed: Sep 2026 · Ages fastest: framework comparison details (LangGraph, CrewAI, OpenAI Agents SDK). The concepts are stable; check named products and figures against current sources.
+
+## 🟢 Start here: when a team is better than a soloist — and when it isn't
+
+A **multi-agent system** splits work among specialists: one agent gathers data, another analyzes risk, another drafts a recommendation, often coordinated by a **supervisor**. It can help when tasks genuinely need different tools, permissions or expertise, or can run in parallel.
+
+But every handoff between agents is a chance to lose information. The chapter's failure story is an outreach call to a CFO who had already left the company, because one agent passed a name without the role and date that would have flagged it. Multi-agent systems need **typed handoff contracts**, shared state, rules for resolving disagreements, and limits on how much damage one agent's mistake can cause downstream.
+
+
 ## 1. The architecture
 
 ```mermaid
@@ -110,6 +119,15 @@ Deliverable: a before/after table (like §4/§5's fix) plus the cost-multiplier 
 ## 9. Architect's take: the banking read
 
 In a bank, the permission-boundary justification usually *is* the architecture: agents map to systems-of-record entitlements, no single agent holds both external-discovery and internal-lookup credentials, and every delegation is an auditable record between named identities (Ch19's NHI). §3's pipeline is a clean illustration because the boundary isn't incidental — Agent 1 (external signal) and Agent 2 (internal counterparty data) *must* stay separate, because merging their credentials would mean one compromised or misconfigured agent could pivot from public news scanning straight into KYC-cleared internal records. There's a banking-specific angle §2's generic "join problem" framing doesn't have to consider: any pipeline that turns public signals into outreach touches marketing-consent and relationship-disclosure rules that a generic sales tool never has to think about — "we saw your CFO change in the news, so we called" is a very different compliance conversation for a bank than for a SaaS vendor's sales team, and that conversation needs to happen before the pipeline ships, not after a relationship manager makes the first call.
+
+## 🧭 Lead it: for managers and leaders
+
+**Questions to ask:**
+1. Why multiple agents — what measurably fails with one?
+2. What information passes between agents, and is it structured and validated?
+3. When two agents disagree, who or what decides?
+
+**Cost cue:** multi-agent designs multiply model calls and coordination failures; require a single-agent baseline comparison before funding one.
 
 ## Governance & security lens
 
