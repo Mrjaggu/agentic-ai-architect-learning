@@ -18,6 +18,12 @@ Three words to carry through the rest of the chapter:
 
 ![Monitoring answers "is it healthy?", observability answers "what did it do?", traceability answers "why does this output exist, and who is accountable?"](../assets/diagrams/ch16-three-questions.svg)
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 6, Ch 7.
+- **You will be able to:** instrument agents with OTel GenAI spans and fingerprints; build traceability with a change ledger; observe agents you didn't build; find slice-shaped regressions.
+- **Assessment:** complete the lab's two-minute drill and catch the long-idle-session regression from telemetry alone.
+
 ## 1. Why traditional observability isn't enough
 
 Logs, metrics and APM answer "is the service healthy?" Agents add a failure class those tools cannot see: *the service was healthy and the answer was wrong* — wrong tool, garbage retrieval faithfully summarized, a loop that converged on the wrong goal. You need visibility into the **decision sequence**, not just the request.

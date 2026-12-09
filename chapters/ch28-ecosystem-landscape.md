@@ -11,6 +11,12 @@ There are hundreds of agent frameworks, databases and tools, and the list change
 ![The ecosystem map by job: orchestration frameworks, multi-agent frameworks, observability and tracing, evals, knowledge and retrieval, protocols and gateways, coding agents, and model providers and gateways.](../assets/diagrams/ch28-landscape.svg)
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** any two modules.
+- **You will be able to:** place any tool by the job it does; read and contribute to the quarterly Radar.
+- **Assessment:** propose one Radar move with evidence and a one-line reason.
+
 ## 1. Why a landscape map, and how to read it
 
 This chapter is different from the other twenty-seven. Everywhere else, the goal was to teach you a pattern deeply enough that you could defend it in a design review. Here, the goal is narrower: to give you a labeled map of the tooling ecosystem as it stood in September 2026, so a newcomer to the field can walk into a vendor conversation, a bake-off, or an internal platform debate without feeling lost.
@@ -139,6 +145,8 @@ The map above says *what exists*. The Radar says *what this course recommends a 
 | **Hold** | Unpinned model aliases in production | Silent model changes (Ch24 §4) |
 | **Hold** | Uninstrumented agents in production | Undiagnosable by design (Ch16, Ch30) |
 | **Hold** | Fully autonomous (L3) agents that move money | Approval-gated execution until evidence supports more (Ch20) |
+
+**Between Radar reviews**, the What's New page carries a monthly *What's Changing in AI Architecture* review with a watchlist and five questions per development; items graduate to the Radar only with evidence.
 
 **How the Radar is maintained:** each quarter, review the sources the course tracks (OpenTelemetry GenAI releases, major model-provider and framework engineering blogs and postmortems, OWASP agentic guidance, RBI and CERT-In circulars), propose ring moves with a one-line reason, update the affected chapters' "Current examples" boxes and freshness stamps, and log the changes on the What's New page.
 

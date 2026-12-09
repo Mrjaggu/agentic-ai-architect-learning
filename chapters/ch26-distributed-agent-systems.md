@@ -11,6 +11,12 @@ When agents belong to different teams and are deployed at different times, they 
 This decoupling brings its own challenges. Information arrives with a delay (**eventual consistency**), so the chapter's failure story is a collections call that arrived after a refund had already been issued. Multi-step processes spanning services use **sagas** — sequences where each step has a defined compensating action if a later step fails.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 6, Ch 15.
+- **You will be able to:** design event-driven coordination across teams; use sagas, outbox and idempotency; reason about eventual consistency.
+- **Assessment:** implement a two-service saga with compensation and show recovery from a mid-flow failure.
+
 ## 1. The architecture — from one service to an estate
 
 Chapter 6 solved a single-service problem: one API, one queue, one worker pool, one state store, all deployed together, all owned by one team. The fix was a fast path and a slow path inside one deployable boundary — and it's still the right answer whenever an agent workload lives inside one team's service. Chapter 15 solved a coordination problem sitting *on top of* that: a supervisor or pipeline of a small, named set of agents, talking through typed delegation contracts, usually still deployed and released together, or close enough that a direct function call or a synchronous API call between them is a reasonable choice.

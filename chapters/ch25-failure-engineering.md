@@ -13,6 +13,12 @@ Naming the families lets you check every agent against the list *before* an inci
 ![Five families of agent failure with example modes: reasoning (wrong tool, infinite loop), tool (timeout, partial failure, bad tool output), context and memory (overflow, bad retrieval, stale memory), coordination (disagreement, cascading failure) and infrastructure (outages, fallback behavior).](../assets/diagrams/ch25-taxonomy.svg)
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 5, Ch 6, Ch 15, Ch 18.
+- **You will be able to:** classify failures into five families; pick mitigations per failure mode; audit an agent against the taxonomy.
+- **Assessment:** complete the failure-mode matrix for one agent and inject three failures from different families.
+
 ## 1. The taxonomy
 
 "The model was wrong" is never the root cause of an agent incident, in the same way "the query was slow" was never the root cause of a database incident — it's the symptom that starts the investigation, not the finding that ends it. Every failure story cited above, read carefully, traces back past the model's output to a specific, nameable gap in the system around it: a missing rate limit (Ch5), a missing idempotency key (Ch6), a missing freshness check (Ch8), a missing expiry policy (Ch9), a chunk boundary that didn't match a clause boundary (Ch10), a delegation message missing one field (Ch15), a fallback path that never cleared the eval gate the primary did (Ch18). In every case the model reasoned coherently over what it was given — the failure lived in the scaffolding, not the reasoning, which is exactly Ch5's founding claim about harness design turned into a diagnostic habit: when an agent produces a wrong-but-fluent answer, the question isn't "why did the model think that" — it's "what did the system hand the model, or let the model do, that made that answer look right."

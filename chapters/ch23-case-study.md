@@ -11,6 +11,12 @@ Case studies show every concept from the course working together in one system. 
 
 ---
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Modules A–F.
+- **You will be able to:** walk a system-design question end to end; map a production system onto the course's chapters.
+- **Assessment:** do Part A as a timed 45-minute mock interview before reading the walkthrough (see also Ch 41).
+
 # Part A — The Interview Case
 
 ## The question

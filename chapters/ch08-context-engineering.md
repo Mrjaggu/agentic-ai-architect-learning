@@ -11,6 +11,12 @@ Every time the model is called it sees only what's on its "desk" — the **conte
 More isn't better. A desk buried in papers slows anyone down, and models reason worse over large amounts of irrelevant text ("lost in the middle"). Context also costs money on every call, and one outdated document on the desk can mislead every decision that follows — the chapter's failure story is a fee waiver approved against a stale policy. Good context engineering keeps the desk small, current and relevant.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 2, Ch 5.
+- **You will be able to:** design context sections and token budgets; apply compression, pruning and summarization; detect and prevent context poisoning.
+- **Assessment:** instrument an agent's context window, cut its average input tokens by 40% and show quality unchanged on an eval set.
+
 ## 1. The architecture
 
 Every model call is a context assembly decision:

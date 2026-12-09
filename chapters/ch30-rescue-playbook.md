@@ -20,6 +20,12 @@ The rescue takes about ninety days and has three phases: **see it**, **fix what 
 
 ![The 90-day rescue: Week 0 triage; days 1–30 see it (instrument, baseline, collect failures, error analysis); days 31–60 fix what matters (eval suite, top three failure modes, simplify); days 61–90 make it operable (gates, runbook, ownership) and decide keep, rebuild or retire.](../assets/diagrams/ch30-rescue-timeline.svg)
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 16, Ch 17, Ch 25.
+- **You will be able to:** run a 90-day rescue; do error analysis on real transcripts; apply the fix ladder and decide keep, rebuild or retire.
+- **Assessment:** do the compressed three-day rescue from the lab and present the before/after chart.
+
 ## 1. What "broken" looks like
 
 Chronic agent problems have different symptoms from acute incidents:

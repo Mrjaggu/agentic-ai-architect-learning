@@ -19,6 +19,12 @@ An **eval** is the same idea for an AI agent: a set of realistic tasks, run seve
 
 ![Anatomy of an agent eval: a task is run as several trials; each trial produces a transcript and an outcome; graders score them; scores roll up into a suite result that a gate compares to a baseline.](../assets/diagrams/ch17-anatomy.svg)
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 16.
+- **You will be able to:** build tasks, trials, graders and suites; grade outcome state; report pass@k and pass^k; gate releases, including harness and prompt changes.
+- **Assessment:** build a 60-task suite with k=5 trials and show it catching a deliberately introduced consistency regression.
+
 ## 1. Why testing breaks and evals replace it
 
 Traditional testing assumes `input → expected output`. Agents give you many valid paths, many valid answers, and non-determinism at every step. So CI tests only the machinery (Ch7: state transitions, parsing, truncation — never what the model says), and *quality* is measured statistically over datasets: run N cases, several trials each, score them, compare against baseline, gate on the delta. An eval is: **dataset + scoring method + baseline + decision rule.** Missing any of the four, you have a demo, not an eval.

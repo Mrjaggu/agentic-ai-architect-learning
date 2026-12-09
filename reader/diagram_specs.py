@@ -551,3 +551,189 @@ spec("ch28-landscape",
      nodes=[{"id": f"j{k}", "x": 10 + (k % 4) * 187, "y": 45 + (k // 4) * 100, "w": 175, "h": 88,
              "label": name, "sub": sub, "kind": kind} for k, (name, sub, kind) in enumerate(_jobs)],
      notes=[{"x": 380, "y": 262, "text": "Names change every quarter — place any new tool by the job it does; the Radar records our stance."}])
+
+# ================================================================ Modules I–K (Dec 2026, release 3.1)
+spec("ch32-inference-anatomy",
+     title="Anatomy of an inference request",
+     w=760, h=300,
+     nodes=[
+         {"id": "q", "x": 10, "y": 60, "w": 120, "h": 60, "label": "Queue", "sub": "admission control", "kind": "neutral"},
+         {"id": "pf", "x": 160, "y": 60, "w": 170, "h": 60, "label": "Prefill", "sub": "compute-bound · fills KV", "kind": "amber"},
+         {"id": "kv", "x": 160, "y": 170, "w": 170, "h": 60, "label": "KV cache", "sub": "paged · prefix-shared", "kind": "purple"},
+         {"id": "dc", "x": 360, "y": 60, "w": 190, "h": 60, "label": "Decode steps", "sub": "bandwidth-bound · 1 token/seq", "kind": "sky"},
+         {"id": "sch", "x": 360, "y": 170, "w": 190, "h": 60, "label": "Scheduler", "sub": "continuous batching", "kind": "teal"},
+         {"id": "out", "x": 580, "y": 60, "w": 170, "h": 60, "label": "Streamed tokens", "sub": "to the user", "kind": "green"},
+     ],
+     edges=[{"from": "q", "to": "pf"}, {"from": "pf", "to": "dc"}, {"from": "dc", "to": "out"},
+            {"from": "pf", "to": "kv", "sides": ("b", "t"), "dashed": True},
+            {"from": "kv", "to": "sch", "dashed": True},
+            {"from": "sch", "to": "dc", "start": (500, 170), "end": (500, 120)}],
+     raw=['<path d="M 10 140 L 330 140" style="stroke:#f59e0b" stroke-width="3" fill="none"/>',
+          '<path d="M 360 140 L 750 140" style="stroke:#0ea5e9" stroke-width="3" fill="none"/>'],
+     notes=[{"x": 170, "y": 155, "text": "TTFT = queue + prefill"},
+            {"x": 640, "y": 155, "text": "TPOT = one decode step"},
+            {"x": 380, "y": 275, "text": "Batching amortizes each read of the weights over every sequence in the step."}])
+
+_layers33 = [("Business outcome", "disputes resolved correctly, rework", "green"),
+             ("Outcome correctness", "final state matches expected · pass^k", "teal"),
+             ("Groundedness", "claims supported by sources · citations", "accent"),
+             ("Retrieval", "precision@k · recall@k · freshness · permissions", "sky"),
+             ("Tool selection & arguments", "right tool · right parameters", "purple"),
+             ("Execution success", "no crash, valid output — health only", "neutral")]
+spec("ch33-eval-stack",
+     title="The evaluation stack",
+     w=760, h=330,
+     nodes=[{"id": f"e{k}", "x": 15 + k * 14, "y": 40 + k * 44, "w": 470 - k * 28, "h": 38, "label": lab, "sub": "", "kind": kind}
+            for k, (lab, sub, kind) in enumerate(_layers33)]
+     + [{"id": "src1", "x": 540, "y": 50, "w": 205, "h": 56, "label": "Offline suites", "sub": "versioned, held-out", "kind": "neutral"},
+        {"id": "src2", "x": 540, "y": 130, "w": 205, "h": 56, "label": "Online sampling", "sub": "judges + user signals", "kind": "neutral"},
+        {"id": "src3", "x": 540, "y": 210, "w": 205, "h": 56, "label": "Human review", "sub": "calibrates the judges", "kind": "neutral"}],
+     notes=[{"x": 250, "y": 314, "text": "Measure every layer on the same runs — then you know which to fix."}])
+for k, (lab, sub, kind) in enumerate(_layers33):
+    SPECS["ch33-eval-stack"]["nodes"][k]["label"] = lab
+    SPECS["ch33-eval-stack"]["nodes"][k]["sub"] = sub
+    SPECS["ch33-eval-stack"]["nodes"][k]["h"] = 40
+
+spec("ch34-voice-pipeline",
+     title="The streaming voice pipeline",
+     w=760, h=300,
+     nodes=row(["tel", "vad", "asr", "ag", "tts"], 70, 72, x0=10, w=135, gap=14,
+               kinds=["neutral", "amber", "sky", "accent", "teal"],
+               labels=["Telephony", "VAD + end of turn", "Streaming ASR", "Agent + tools", "Streaming TTS"],
+               subs=["SIP / WebRTC\n50–100 ms", "silence + words\n200–400 ms", "code-switch\n100–200 ms", "LLM TTFT\n200–400 ms", "first audio\n100–200 ms"])
+     + [{"id": "back", "x": 10, "y": 200, "w": 135, "h": 50, "label": "Caller hears", "sub": "~0.7–1.4 s p95", "kind": "green"},
+        {"id": "barge", "x": 455, "y": 200, "w": 295, "h": 50, "label": "Barge-in", "sub": "caller speaks → stop TTS ≤ 200 ms", "kind": "red"}],
+     edges=chain(["tel", "vad", "asr", "ag", "tts"]) +
+           [{"from": "tts", "to": "back", "start": (677, 142), "via": [(677, 180), (77, 180)], "end": (77, 200)},
+            {"from": "barge", "to": "tts", "start": (700, 200), "end": (700, 142), "dashed": True, "kind": "red"}],
+     notes=[{"x": 380, "y": 280, "text": "Stream every stage and start the next on partial results."}])
+
+spec("ch35-doc-pipeline",
+     title="Multimodal document pipeline with provenance",
+     w=760, h=260,
+     nodes=row(["cls", "ocr", "vlm", "val", "use"], 60, 80, x0=10, w=135, gap=14,
+               kinds=["neutral", "sky", "purple", "amber", "green"],
+               labels=["Classify", "OCR + layout", "VLM structure", "Validate", "Use"],
+               subs=["page types", "exact characters\n+ coordinates", "tables, charts\nunits, periods", "footing · units\nreconcile to SQL", "agent / report\nwith citations"])
+     + [{"id": "rev", "x": 454, "y": 175, "w": 135, "h": 46, "label": "Review queue", "sub": "low confidence", "kind": "red"}],
+     edges=chain(["cls", "ocr", "vlm", "val", "use"]) + [{"from": "val", "to": "rev", "sides": ("b", "t"), "dashed": True}],
+     notes=[{"x": 200, "y": 200, "text": "every value keeps: document · page · box · method", "anchor": "middle"},
+            {"x": 380, "y": 248, "text": "Extraction is a measurement — validate it before anything uses it."}])
+
+spec("ch36-platform",
+     title="Enterprise agent platform: control plane and data plane",
+     w=760, h=400,
+     groups=[{"x": 8, "y": 36, "w": 744, "h": 96, "label": "Control plane — changes slowly", "kind": "purple"},
+             {"x": 8, "y": 148, "w": 744, "h": 190, "label": "Data plane — a cell (repeated per risk tier)", "kind": "teal"}],
+     nodes=row(["reg", "pol", "idn", "lc", "bud"], 62, 52, x0=22, w=134, gap=12,
+               kinds=["purple"] * 5,
+               labels=["Registry", "Policy as code", "Identity", "Lifecycle", "Budgets"],
+               subs=["owners · tiers", "versioned, tested", "agent NHIs", "versions · gates", "quotas · chargeback"])
+     + row(["ag", "rt", "mg", "tg"], 178, 58, x0=22, w=172, gap=12, kinds=["teal"] * 4,
+           labels=["Agent gateway", "Agent runtime", "Model gateway", "Tool / MCP gateway"],
+           subs=["authN/Z · routing", "isolated · checkpointed", "routing · pinned", "policy · audit"])
+     + row(["mem", "evs", "obs", "know"], 258, 58, x0=22, w=172, gap=12, kinds=["sky"] * 4,
+           labels=["Memory", "Evaluation", "Observability", "Knowledge"],
+           subs=["governed, per tenant", "gates · online", "traces · ledger", "RAG · graph · SQL"]),
+     notes=[{"x": 380, "y": 360, "text": "Data plane caches configuration and keeps serving if the control plane is down."},
+            {"x": 380, "y": 382, "text": "Business-unit teams build agents through golden-path templates and self-service onboarding."}])
+
+spec("ch37-threat-model",
+     title="Trust boundaries for a banking agent",
+     w=760, h=330,
+     groups=[{"x": 8, "y": 36, "w": 210, "h": 270, "label": "Untrusted inputs", "kind": "red"},
+             {"x": 470, "y": 36, "w": 282, "h": 270, "label": "Protected assets", "kind": "green"}],
+     nodes=[{"id": f"u{k}", "x": 22, "y": 64 + k * 38, "w": 182, "h": 30, "sub": lab, "kind": "red"}
+            for k, lab in enumerate(["user messages", "emails & web pages", "retrieved documents", "tool outputs", "other agents", "memory reads"])]
+     + [{"id": "agent", "x": 250, "y": 140, "w": 140, "h": 70, "label": "Agent", "sub": "may be fooled", "kind": "accent"},
+        {"id": "gw", "x": 400, "y": 90, "w": 60, "h": 170, "label": "Gate-\nway", "kind": "amber"},
+        {"id": "a1", "x": 485, "y": 70, "w": 250, "h": 50, "label": "Customer data", "sub": "scoped token · masking", "kind": "green"},
+        {"id": "a2", "x": 485, "y": 150, "w": 250, "h": 50, "label": "Payments", "sub": "own accounts · limits · approval", "kind": "green"},
+        {"id": "a3", "x": 485, "y": 230, "w": 250, "h": 50, "label": "External network", "sub": "egress allowlist · DLP", "kind": "green"}],
+     edges=[{"from": "u2", "to": "agent", "start": (204, 155), "end": (250, 160)},
+            {"from": "u3", "to": "agent", "start": (204, 193), "end": (250, 185)},
+            {"from": "agent", "to": "gw"},
+            {"from": "gw", "to": "a1", "start": (460, 120), "end": (485, 95)},
+            {"from": "gw", "to": "a2", "start": (460, 175), "end": (485, 175)},
+            {"from": "gw", "to": "a3", "start": (460, 230), "end": (485, 255)}],
+     notes=[{"x": 380, "y": 322, "text": "Content may influence what the agent proposes; only policy at the gateway decides what executes."}])
+
+spec("ch38-cost-anatomy",
+     title="Cost per successful task",
+     w=760, h=280,
+     nodes=[
+         {"id": "c1", "x": 10, "y": 50, "w": 140, "h": 60, "label": "Calls per task", "sub": "steps, retries", "kind": "accent"},
+         {"id": "c2", "x": 170, "y": 50, "w": 140, "h": 60, "label": "Tokens per call", "sub": "context size", "kind": "accent"},
+         {"id": "c3", "x": 330, "y": 50, "w": 140, "h": 60, "label": "Price per token", "sub": "model, cache", "kind": "accent"},
+         {"id": "c4", "x": 490, "y": 50, "w": 120, "h": 60, "label": "+ tools, infra", "sub": "+ human review", "kind": "neutral"},
+         {"id": "c5", "x": 630, "y": 50, "w": 120, "h": 60, "label": "÷ success rate", "sub": "quality", "kind": "green"},
+         {"id": "l1", "x": 10, "y": 170, "w": 140, "h": 56, "sub": "workflow steps,\ntyped retries", "kind": "teal"},
+         {"id": "l2", "x": 170, "y": 170, "w": 140, "h": 56, "sub": "context budgets,\ncompression", "kind": "teal"},
+         {"id": "l3", "x": 330, "y": 170, "w": 140, "h": 56, "sub": "routing, prefix\ncaching, batch", "kind": "teal"},
+         {"id": "l4", "x": 490, "y": 170, "w": 120, "h": 56, "sub": "better tools,\nless review", "kind": "teal"},
+         {"id": "l5", "x": 630, "y": 170, "w": 120, "h": 56, "sub": "evals raise\nsuccess", "kind": "teal"},
+     ],
+     edges=[{"from": f"l{k}", "to": f"c{k}", "sides": ("t", "b")} for k in range(1, 6)],
+     notes=[{"x": 160, "y": 140, "text": "levers ↑", "cls": "dg-g"},
+            {"x": 380, "y": 262, "text": "Success rate is in the denominator — quality work is cost work."}])
+
+_lc = [("Prioritize", "agent-\nshaped?", "neutral"), ("Design", "criteria\nlocked", "sky"), ("Build + eval", "from prod\ndata", "accent"),
+       ("Shadow", "real inputs,\nno action", "purple"), ("Go-live", "tiered\nsign-off", "amber"), ("Sustain", "autonomy\nrises", "teal"),
+       ("Retire", "revoke,\narchive", "neutral")]
+spec("ch39-lifecycle",
+     title="Agent lifecycle with evidence gates",
+     w=760, h=230,
+     nodes=[{"id": f"s{k}", "x": 8 + k * 107, "y": 55, "w": 100, "h": 80, "label": lab, "sub": sub, "kind": kind}
+            for k, (lab, sub, kind) in enumerate(_lc)],
+     edges=chain([f"s{k}" for k in range(7)]),
+     notes=[{"x": 380, "y": 170, "text": "Each arrow is a gate: evidence required scales with the risk tier (T1–T4)."},
+            {"x": 380, "y": 195, "text": "Start access requests and security reviews on day one — that's where the time goes."}])
+
+_fw = [("1 Clarify", "users, actions,\nconstraints"), ("2 Place", "workflow or\nagent?"), ("3 NFRs", "numbers +\nassumptions"),
+       ("4 Architecture", "layers +\ndata flow"), ("5 Deep dives", "riskiest parts"), ("6 Failure", "containment,\nsecurity"),
+       ("7 Size + cost", "tokens, GPUs,\n₹ per task"), ("8 Defend", "rejected\nalternatives")]
+spec("ch40-design-framework",
+     title="The 45-minute AI system design framework",
+     w=760, h=250,
+     nodes=[{"id": f"f{k}", "x": 10 + (k % 4) * 187, "y": 45 + (k // 4) * 95, "w": 172, "h": 76, "label": lab, "sub": sub,
+             "kind": ["sky", "sky", "sky", "accent", "accent", "red", "amber", "green"][k]} for k, (lab, sub) in enumerate(_fw)],
+     edges=chain([f"f{k}" for k in range(4)]) + [{"from": "f3", "to": "f4", "start": (682, 121), "via": [(682, 130), (96, 130)], "end": (96, 140)}]
+     + chain([f"f{k}" for k in range(4, 8)]),
+     notes=[{"x": 380, "y": 238, "text": "Decision first, then the reason, then what you rejected — and how it fails."}])
+
+spec("ch41-case-map",
+     title="Four case studies and what they exercise",
+     w=760, h=240,
+     nodes=[{"id": f"k{k}", "x": 10 + k * 187, "y": 45, "w": 172, "h": 150, "label": lab, "sub": sub, "kind": kind}
+            for k, (lab, sub, kind) in enumerate([
+                ("Customer service", "10M customers\n5,000 sessions\n\nplatform · autonomy\nsizing · security", "accent"),
+                ("Knowledge platform", "10M documents\npermission-aware\n\nretrieval · graph\nSQL · evaluation", "teal"),
+                ("Real-time voice", "1,500 calls\nHindi-English\n\nlatency · GPUs\nstreaming · cost", "amber"),
+                ("Financial operations", "autonomous ops\nwith approvals\n\nstate machine\nsagas · audit", "purple")])],
+     notes=[{"x": 380, "y": 222, "text": "Design first, then compare with the reference solution, then answer the follow-ups out loud."}])
+
+spec("ch42-decision-loop",
+     title="The decision lab loop",
+     w=760, h=250,
+     nodes=row(["r", "a", "t", "c"], 45, 64, x0=15, w=170, gap=20, kinds=["sky", "sky", "accent", "amber"],
+               labels=["Requirements", "Alternatives", "Trade-offs", "Commit"],
+               subs=["business + NFRs", "realistic options", "your analysis first", "choice + one-line why"])
+     + [{"id": "cmp", "x": 585, "y": 160, "w": 170, "h": 64, "label": "Compare", "sub": "recommended design", "kind": "teal"},
+        {"id": "st", "x": 395, "y": 160, "w": 170, "h": 64, "label": "Stress-test", "sub": "failures + follow-ups", "kind": "red"},
+        {"id": "adr", "x": 205, "y": 160, "w": 170, "h": 64, "label": "Record", "sub": "ADR with triggers", "kind": "green"}],
+     edges=chain(["r", "a", "t", "c"]) + [{"from": "c", "to": "cmp", "sides": ("b", "t")}] + chain(["cmp", "st", "adr"]))
+
+spec("ch43-portfolio",
+     title="From use cases to a funded portfolio",
+     w=760, h=250,
+     nodes=[
+         {"id": "uc", "x": 10, "y": 85, "w": 140, "h": 70, "label": "Use cases", "sub": "tens to hundreds", "kind": "neutral"},
+         {"id": "v", "x": 190, "y": 35, "w": 150, "h": 52, "label": "Value", "sub": "volume × value", "kind": "green"},
+         {"id": "f", "x": 190, "y": 95, "w": 150, "h": 52, "label": "Feasibility", "sub": "data · process · shape", "kind": "sky"},
+         {"id": "r", "x": 190, "y": 155, "w": 150, "h": 52, "label": "Risk tier", "sub": "T1–T4", "kind": "red"},
+         {"id": "rm", "x": 380, "y": 85, "w": 170, "h": 70, "label": "Sequenced roadmap", "sub": "platform-building first", "kind": "accent"},
+         {"id": "vt", "x": 590, "y": 85, "w": 160, "h": 70, "label": "Value tracked", "sub": "vs baseline, quarterly", "kind": "amber"},
+     ],
+     edges=[{"from": "uc", "to": "v"}, {"from": "uc", "to": "f"}, {"from": "uc", "to": "r"},
+            {"from": "v", "to": "rm"}, {"from": "f", "to": "rm"}, {"from": "r", "to": "rm"}, {"from": "rm", "to": "vt"}],
+     notes=[{"x": 380, "y": 235, "text": "The first use case pays for the platform; the portfolio pays back."}])

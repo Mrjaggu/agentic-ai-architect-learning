@@ -11,6 +11,12 @@ This chapter assembles everything into one picture: users reach agents through a
 The value of a reference architecture is shared vocabulary and shared infrastructure: each new agent reuses the same gateway, identity model, telemetry pipeline and eval harness instead of rebuilding them. If you read only one chapter to understand how the pieces fit, read this one — then go deeper wherever your role needs.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Modules A–F.
+- **You will be able to:** draw and defend the layered reference architecture; explain the ten defining decisions; sequence a platform build.
+- **Assessment:** draw the architecture from memory in ten minutes and answer three challenge questions on it.
+
 ## 1. The architecture
 
 ```text

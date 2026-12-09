@@ -14,6 +14,12 @@ You would still hire them. But you'd give them a desk in a separate room (a **sa
 
 ![Defense in depth for coding agents: identity and managed policy, permission mode, sandbox, hooks and policy, git and review, CI gates and deployment gates, with telemetry and audit across all layers.](../assets/diagrams/ch31-control-layers.svg)
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 19, Ch 29.
+- **You will be able to:** threat-model coding agents; apply the seven control layers; design an autonomous software-engineering agent that can't reach production.
+- **Assessment:** harden a coding agent with managed settings, sandboxing and hooks; show which layer stops each injected attack.
+
 ## 1. What changes when agents write code
 
 Autocomplete suggested a line; a human decided. Coding agents **act**: they run shell commands, install packages, read files outside the task, call MCP servers, fetch web pages, and commit code. Three consequences:
@@ -130,6 +136,35 @@ The risk that grows quietly is not a dramatic incident but a steady flow of plau
 - **Label and measure**: agent-authored PRs labeled; track their revert rate, review time, change-failure rate and defect escape rate against human PRs.
 - **An internal eval suite** of real tasks from your own repositories (Ch17 §12) to compare agents, models and settings on your code, not public benchmarks.
 
+## 8b. Agentic software engineering: how coding agents actually work
+
+Governance is half the story; the other half is engineering an agent that produces correct changes. Under the hood, capable coding agents combine:
+
+- **Repository-level reasoning** — reading the structure first (build files, module boundaries, tests, instruction files) before editing; navigating with search, symbol lookup and file reads rather than loading the whole repository into context.
+- **Codebase indexing** — lexical search plus, for large monorepos, symbol graphs or embeddings to find relevant code; the index is a retrieval system and needs the same freshness discipline as RAG (Ch 10).
+- **Plan → implement → verify loops** — a plan (sometimes reviewed by a human first), small edits, then running tests, linters and type checkers, reading failures and iterating; tests are the agent's observation of reality.
+- **Test-generation agents** — writing tests for untested code or reproducing a bug report as a failing test before fixing it; generated tests need review, since an agent can write tests that assert its own bug.
+- **Autonomous debugging** — reproduce, instrument, narrow, fix, confirm; bounded by step and cost budgets (Ch 5).
+- **Pull-request review agents** — a second agent (or the same agent in a fresh context) reviewing diffs for bugs, security issues and convention violations; useful as an extra check, never a substitute for required human review.
+- **Sandboxed execution** — every command runs in an isolated environment with the repository, dependencies from an approved mirror, no production access and limited network (§4, §6).
+
+**Evaluating coding agents** (Ch 17 §12, Ch 33): public benchmarks in the SWE-bench family (real GitHub issues with hidden tests) and Terminal-Bench are useful for comparing models, but internal suites from your own repositories decide adoption — tasks taken from merged PRs and resolved bugs, graded by hidden tests plus checks that tests weren't modified, run with several trials (pass^k), and segmented by language and repository.
+
+### Designing an autonomous software-engineering agent
+
+*"Design an agent that can independently modify a repository, run tests, debug failures and create a pull request without compromising production code."*
+
+1. **Trigger and scope**: an issue labelled for the agent, with a size limit and a repository that passes the readiness gate (§9).
+2. **Isolated workspace**: a fresh sandbox or VM per task with a clone of the repository, dependencies from the internal mirror, no production credentials, egress allowlisted.
+3. **Plan**: the agent writes a plan as a comment; for medium-risk repositories a human approves it before implementation.
+4. **Implement and verify**: small commits; tests, linters, type checks and security scans run after each change; a step, time and cost budget bounds the loop; reproduction tests written first for bug fixes.
+5. **Self-review**: a review pass in a fresh context checks the diff against the issue, the instruction file and security rules; test-file modifications are flagged.
+6. **Pull request**: opened with a CI identity that can propose but not merge; labelled as agent-authored, linked to the session trace; description states what was changed, how it was verified, and open questions.
+7. **Human review and CI gates**: CODEOWNERS approval, full CI, required checks; merge only through the normal pipeline; deployment through the normal release process.
+8. **Learn**: reviewer changes and rejections feed an error log and the internal eval suite (Ch 30 §5).
+
+Production code is protected not by the agent's good behaviour but by structure: no route from the sandbox to production, no merge rights, and the same gates as any human change.
+
 ## 9. A worked example — the bank's phased rollout
 
 - **Phase 1 (pilot, 40 engineers, 6 weeks).** Managed settings: manual/read-only default, sandbox on, network allowlist (internal package mirror, internal docs), deny list for secret files and destructive commands, telemetry to the bank's collector. Two repositories with good test coverage. Weekly error analysis on agent PRs (Ch30 §5).
@@ -245,3 +280,8 @@ Under change management, agent-written code is a change like any other: it reach
 **Q8: What does good observability for coding agents look like?**
 
 Native telemetry from every agent routed to the bank's collector, stamped with user, team, cost centre and environment; content capture off by default. Dashboards show active users, spend, token use, tool calls, approval and denial rates and blocked actions by team; alerts fire on cost spikes and on unusual blocked-action patterns such as repeated attempts to reach production hosts. Commits and PRs link back to sessions, so any change in production can be traced to the session, the instructions and the reviewer. And all of it feeds the same incident runbooks as the bank's own agents.
+
+**Q9 [Principal]: Design an AI software-engineering agent that can modify a repository, run tests, debug and open a pull request without compromising production.**
+
+Each task runs in a fresh sandbox with a repository clone, dependencies from an internal mirror, no production credentials and restricted egress. The agent plans — with human approval of the plan for riskier repositories — then implements in small steps, running tests, linters, type checks and security scans after each, within step, time and cost budgets, writing a failing reproduction test first for bugs. A fresh-context review pass checks the diff and flags any test-file changes. It opens a labelled pull request with a propose-only CI identity, linked to its session trace, and the change goes through CODEOWNERS review, full CI and the normal release pipeline. Reviewer feedback feeds an internal eval suite built from our own merged PRs, scored on hidden tests with multiple trials.
+

@@ -13,6 +13,12 @@ The often-forgotten half is the **result**: what the tool sends back. Returning 
 ![Anatomy of a well-designed tool: a clear name and one job, a precise description, strictly typed inputs, an idempotency key for writes, and a compact result with explicit errors — validated at the boundary before the model sees it.](../assets/diagrams/ch13-tool-anatomy.svg)
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 2.
+- **You will be able to:** design tool schemas and results an LLM uses well; validate structured outputs at the boundary; package procedural knowledge as skills.
+- **Assessment:** redesign three overlapping tools into clearer ones and show tool-selection accuracy improve on a labeled set.
+
 ## 1. The mechanics, quickly
 
 The model never executes anything. It emits a structured request — `{name, arguments}` conforming to a declared JSON schema — and the harness validates, authorizes, executes, and returns a result into context (Ch2/Ch5). Everything interesting is in the design of the schemas and the results.

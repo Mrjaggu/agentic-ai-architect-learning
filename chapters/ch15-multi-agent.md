@@ -11,6 +11,12 @@ A **multi-agent system** splits work among specialists: one agent gathers data, 
 But every handoff between agents is a chance to lose information. The chapter's failure story is an outreach call to a CFO who had already left the company, because one agent passed a name without the role and date that would have flagged it. Multi-agent systems need **typed handoff contracts**, shared state, rules for resolving disagreements, and limits on how much damage one agent's mistake can cause downstream.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 3, Ch 4, Ch 13.
+- **You will be able to:** decide whether multiple agents are justified; design delegation contracts and shared state; resolve disagreements and contain handoff failures.
+- **Assessment:** implement the same task single-agent and multi-agent and present a measured comparison.
+
 ## 1. The architecture
 
 ```mermaid

@@ -13,6 +13,12 @@ A bank's knowledge lives in different places: policy documents (searched with RA
 ![A knowledge router sends each question to the right source: policy questions to document search, relationship questions to the knowledge graph, numbers to SQL, live status to APIs — with a self-check that retries another source when results are empty or contradictory.](../assets/diagrams/ch12-router.svg)
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 10, Ch 11.
+- **You will be able to:** route questions across documents, graph, SQL and APIs; design self-correcting retrieval; measure routing accuracy.
+- **Assessment:** build the cascade router and report routing accuracy on 50 labeled questions.
+
 ## 1. Concept
 
 ```text

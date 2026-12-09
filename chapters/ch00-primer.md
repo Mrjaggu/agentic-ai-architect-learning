@@ -19,6 +19,12 @@ This course was written for an architect designing an agent platform for a bank.
 
 ![The course map: Start Here, then Modules A to H from foundations through orchestration, knowledge, tools, production, governance, the architect's toolkit and operating and recovering live systems.](../assets/diagrams/primer-course-map.svg)
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** none — start here.
+- **You will be able to:** explain model, token, context, prompt, tool, loop and eval in plain words; tell a workflow from an agent; choose your reading path.
+- **Assessment:** explain the §7 dispute example to someone non-technical in three minutes without notes.
+
 ## 1. The model: a very good next-word predictor
 
 A **large language model (LLM)** is a program trained on a huge amount of text to do one thing: given some text, predict what comes next. Asked "The capital of France is", it predicts "Paris". Done billions of times on enough text, that one skill turns into something that can summarize, translate, write code and reason through problems step by step.

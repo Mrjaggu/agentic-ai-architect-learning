@@ -11,6 +11,12 @@ Choosing "the model" is like choosing "the vehicle" for a logistics company: you
 The chapter's failure story is subtle: a model **alias** (a name like "latest") silently started pointing to a newer model, changing behavior with no deployment and no alert. Pin versions, record which model actually answered (Ch 16), and treat a model change like any other change that needs evals (Ch 17).
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 18.
+- **You will be able to:** design model routing and fallback; weigh open vs closed, self-hosted vs API; pin versions and detect alias drift.
+- **Assessment:** build a routing table for two agents and show the cost and quality effect on your eval suite.
+
 ## 1. The model layer isn't one decision, it's a portfolio
 
 ```mermaid

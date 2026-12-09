@@ -74,6 +74,18 @@ CHAPTER_ORDER = [
     ("ch29-incident-response.md", "Ch 29", "Agent Incident Response", "Module H — Operate & Recover", "ch29"),
     ("ch30-rescue-playbook.md", "Ch 30", "Rescuing a Broken Agentic System", "Module H — Operate & Recover", "ch30"),
     ("ch31-coding-agents.md", "Ch 31", "Coding Agents in the Enterprise", "Module H — Operate & Recover", "ch31"),
+    ("ch32-inference-engineering.md", "Ch 32", "Inference Engineering & GPU Architecture", "Module I — Advanced AI Engineering", "ch32"),
+    ("ch33-advanced-evaluation.md", "Ch 33", "Advanced Evaluation & Reliability Engineering", "Module I — Advanced AI Engineering", "ch33"),
+    ("ch34-voice-ai.md", "Ch 34", "Voice AI & Real-Time Agent Systems", "Module I — Advanced AI Engineering", "ch34"),
+    ("ch35-multimodal-agents.md", "Ch 35", "Multimodal & Computer-Use Agents", "Module I — Advanced AI Engineering", "ch35"),
+    ("ch36-agent-platform-control-plane.md", "Ch 36", "Enterprise Agent Platform & Control Plane", "Module J — Enterprise Agent Platform Engineering", "ch36"),
+    ("ch37-agent-security-engineering.md", "Ch 37", "Agent Security Engineering: Threat Modelling", "Module J — Enterprise Agent Platform Engineering", "ch37"),
+    ("ch38-ai-finops-capacity.md", "Ch 38", "AI FinOps, Capacity Planning & Optimization", "Module J — Enterprise Agent Platform Engineering", "ch38"),
+    ("ch39-operating-model.md", "Ch 39", "Agent Lifecycle, Governance & Operating Model", "Module J — Enterprise Agent Platform Engineering", "ch39"),
+    ("ch40-interview-framework.md", "Ch 40", "AI System Design Interview & Question Bank", "Module K — Architect Interview & Leadership Lab", "ch40"),
+    ("ch41-architecture-case-studies.md", "Ch 41", "Enterprise Architecture Case Studies", "Module K — Architect Interview & Leadership Lab", "ch41"),
+    ("ch42-decision-lab-adrs.md", "Ch 42", "Architecture Decision Lab & ADRs", "Module K — Architect Interview & Leadership Lab", "ch42"),
+    ("ch43-strategy-roi-executive.md", "Ch 43", "AI Strategy, ROI & Executive Communication", "Module K — Architect Interview & Leadership Lab", "ch43"),
 ]
 
 # Hash/order used before stable ids existed (index == position). Used once by
@@ -93,6 +105,7 @@ TRACKS = [
 ]
 ALL_TRACKS = "beginner engineer senior principal architect manager"
 TRACK_MAP = {
+    "path": ALL_TRACKS,
     "start": ALL_TRACKS,
     "lead": "manager principal architect",
     "why": ALL_TRACKS,
@@ -113,6 +126,7 @@ TRACK_MAP = {
 
 # (keyword-in-h2-text, css-class-suffix, icon, card-title-override-or-None)
 SECTION_RULES = [
+    (r"prerequisites, outcomes", "path", "🎯", "Prerequisites, outcomes and assessment"),
     (r"\bstart here\b", "start", "🟢", None),
     (r"\blead it\b|for managers and leaders", "lead", "🧭", None),
     (r"current examples", "current", "📅", None),
@@ -183,7 +197,7 @@ def md_to_soup(md_text):
     md_text = normalize_lists(md_text)
     html_out = markdown.markdown(
         md_text,
-        extensions=["fenced_code", "tables", "sane_lists"],
+        extensions=["fenced_code", "tables", "sane_lists", "md_in_html"],
     )
     return BeautifulSoup(html_out, "html.parser")
 
@@ -512,6 +526,21 @@ ul.interview-list li::before {
 .section-start { border-left-color: #22c55e; background: linear-gradient(135deg, var(--card-bg), rgba(34,197,94,0.06)); }
 .section-lead  { border-left-color: #0ea5e9; background: linear-gradient(135deg, var(--card-bg), rgba(14,165,233,0.06)); }
 .section-current { border-left-color: #eab308; }
+.section-path { border-left-color: #f472b6; }
+
+/* Reveal-on-click model answers (decision lab, interview bank, case studies) */
+details { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); margin: 10px 0 18px; padding: 0 14px; }
+details > summary { cursor: pointer; padding: 10px 0; font-weight: 600; color: var(--accent); list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▸ "; }
+details[open] > summary::before { content: "▾ "; }
+details[open] { padding-bottom: 6px; }
+
+/* Lab / interview progress */
+.progress-sub { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+.meta-toggles { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.meta-toggle { background: transparent; border: 1px solid var(--panel-border); color: var(--muted); border-radius: 6px; padding: 5px 9px; font-size: 0.8rem; cursor: pointer; }
+.meta-toggle.on { border-color: var(--success); color: var(--success); }
 .section-radar { border-left-color: #8b5cf6; }
 
 .track-picker { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); }
@@ -605,7 +634,7 @@ blockquote.freshness p { margin: 0; }
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentic AI Architect — Interactive Learning Portal</title>
+<title>Enterprise AI Architect — GenAI, Agentic Systems & AI Platforms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -619,7 +648,7 @@ blockquote.freshness p { margin: 0; }
 <header>
   <button class="mobile-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">☰</button>
   <a href="#" class="brand">
-    ⚡ <span class="brand-text">Agentic AI Architect</span>
+    ⚡ <span class="brand-text">Enterprise AI Architect</span>
     <span class="brand-badge">PRO</span>
   </a>
 
@@ -643,6 +672,7 @@ blockquote.freshness p { margin: 0; }
       <div class="progress-meter">
         <div class="progress-meter-fill" id="progressMeterFill"></div>
       </div>
+      <div class="progress-sub" id="progressSub">🧪 Labs 0% · 🎤 Interview-ready 0%</div>
     </div>
     <div id="sidebarNav"></div>
   </aside>
@@ -653,7 +683,11 @@ blockquote.freshness p { margin: 0; }
       <label class="track-picker" for="trackSelect">🧭 <span class="track-picker-label">Reading path</span>
         <select id="trackSelect" aria-label="Reading path"></select>
       </label>
-      <button id="toggleCompleteBtn">Mark as Completed</button>
+      <span class="meta-toggles">
+        <button id="toggleLabBtn" class="meta-toggle" title="Mark this chapter's lab or assessment as done">🧪 Lab</button>
+        <button id="toggleInterviewBtn" class="meta-toggle" title="Mark yourself interview-ready on this chapter">🎤 Ready</button>
+        <button id="toggleCompleteBtn">Mark as Completed</button>
+      </span>
     </div>
     <div class="track-banner" id="trackBanner" hidden></div>
 {sections_html}
@@ -672,7 +706,7 @@ blockquote.freshness p { margin: 0; }
       🔍 <input type="text" id="searchInput" placeholder="Search chapters, topics, tools (e.g. MCP, LangGraph)..." autofocus />
     </div>
     <div class="search-results" id="searchResults">
-      <div style="padding:20px;text-align:center;color:var(--muted);font-size:0.9rem;">Type to start searching across all {n_chapters} chapters...</div>
+      <div style="padding:20px;text-align:center;color:var(--muted);font-size:0.9rem;">Type to search all {n_chapters} chapters and the interview bank...</div>
     </div>
   </div>
 </div>

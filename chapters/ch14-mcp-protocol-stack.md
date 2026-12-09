@@ -13,6 +13,12 @@ For an enterprise, the key pattern is the **MCP gateway**: one controlled entry 
 ![Without a protocol every agent integrates with every system; with MCP behind a gateway, agents connect once to the gateway, which authenticates, authorizes and audits each call to core banking, CRM and data platforms.](../assets/diagrams/ch14-gateway.svg)
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 13.
+- **You will be able to:** explain MCP servers, clients, tools and resources; place A2A and adjacent protocols; design a policy-enforcing MCP gateway.
+- **Assessment:** build an MCP server for a mock core-banking API behind a gateway that enforces per-agent grants and logs every call.
+
 ## 1. MCP — the tool-side standard
 
 The Model Context Protocol standardizes how an agent host connects to capability providers:

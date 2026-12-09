@@ -1,6 +1,8 @@
-# The Agentic AI Architect Curriculum
+# Enterprise AI Architect — GenAI, Agentic Systems & AI Platforms
 
-**Positioning goal:** Enterprise Agentic AI / AI Platform Architect — someone who designs the complete ecosystem (agents, orchestration, knowledge, tools, governance, evals, observability, security, production deployment), not another framework developer.
+**Positioning goal:** Enterprise AI Architect — someone who can **design, implement, scale, secure, evaluate and defend an enterprise AI platform**: GenAI and LLM engineering, RAG and knowledge systems, agentic and multi-agent platforms, model serving and inference infrastructure, enterprise AI governance and production platform engineering. Not another framework developer, and not a 100-chapter encyclopaedia — every chapter earns its place by answering a question a senior architect is actually asked.
+
+**The questions this course is built around:** Should this agent exist at all? How do we stop it making a wrong financial transaction? How do we operate 10,000 agents across business functions? How do we measure reliability of a non-deterministic system? How do we manage agent identities, permissions and credentials? How do we cut inference cost substantially without losing quality? How do we move a prototype into a regulated production environment? How do we prove an autonomous system is safe enough to operate?
 
 **Who it's for (since Dec 2026):** six readers share one course — **Beginner, AI Engineer, Senior AI Engineer, Principal AI Engineer, Architect, and Manager / Leader**. Every chapter opens with a plain-language **🟢 Start here** and closes with a **🧭 Lead it** section for decision-makers; the **Reading path** selector at the top of each chapter folds away sections outside your path (nothing is removed). New to the field? Start with **Ch 0 — the Primer**.
 
@@ -14,7 +16,9 @@
 3. Labs are **multi-framework**: LangGraph as the primary reference stack, with comparative exposure to CrewAI, OpenAI Agents SDK, and MCP — because an architect compares frameworks; a developer marries one
 4. No fixed timeline — the progress tracker below tracks where we are
 
-**Per-chapter format:**
+**Per-chapter format (8-part template):** conceptual foundation → architecture and internals → industry adoption → trade-offs → production failure scenarios → interview preparation (Q&A, labelled by level in newer chapters) → hands-on lab → architect's defence — wrapped by 🟢 Start here, 🎯 Prerequisites/outcomes/assessment and 🧭 Lead it.
+
+**Original per-chapter format:**
 🟢 Start here (plain language, for every reader) → Concept → Why the industry needed it → Architecture → Design decisions → Trade-offs → How companies actually implement it → Hands-on lab → **Architect's take: how would you design this for a regulated bank?** → **Governance & security lens** — every chapter, not just Module F, closes by asking what can go wrong at this layer, which controls apply, and what question a risk review would ask — so governance and security are design-time habits, weighed in the same breath as scaling → **🧭 Lead it** (questions, metrics and decisions for managers). Every chapter carries a **freshness stamp** (*Last verified* = facts re-checked on that date; *Last reviewed* = last edited) and fast-ageing product names live in dated **📅 Current examples** boxes, so the concepts stay stable while the examples are refreshed quarterly. Chapters stay architect-level but each core concept carries a small code/config snippet to visualize it; full runnable implementations live in the labs (specs in each chapter) and in Gulli's book (see Reference Shelf).
 
 ---
@@ -152,6 +156,60 @@ Governing Claude Code, Codex, Copilot and peers as privileged actors in the soft
 
 ---
 
+## Module I — Advanced AI Engineering
+
+The infrastructure and engineering behind production AI.
+
+### Chapter 32: Inference Engineering & GPU Architecture
+Prefill vs decode, continuous batching, PagedAttention, KV-cache and prefix caching, quantization (FP8/INT8/INT4), speculative decoding, parallelism; TTFT/TPOT; GPU memory and throughput math; a worked sizing for 10,000 concurrent users on a 70B model; self-hosted vs managed economics.
+
+### Chapter 33: Advanced Evaluation & Reliability Engineering
+Metric catalogue per layer (task success, tool selection and argument accuracy, retrieval precision/recall, groundedness), judge calibration with kappa and cost-weighted false passes, pairwise and human evaluation, statistical confidence and sample sizes, offline vs online evals, dataset versioning.
+
+### Chapter 34: Voice AI & Real-Time Agent Systems
+Cascaded vs speech-to-speech, latency budgets per stage, end-of-turn detection, barge-in and full duplex, Hindi-English code-switching, a 1,500-call platform design, real-time guardrails and voice evaluation.
+
+### Chapter 35: Multimodal & Computer-Use Agents
+Document understanding with OCR + VLMs, tables, charts and units, multimodal RAG, computer-use and browser agents with containment, and a 100-page financial-document reconciliation design.
+
+---
+
+## Module J — Enterprise Agent Platform Engineering
+
+Operating agents as an enterprise-wide platform.
+
+### Chapter 36: Enterprise Agent Platform & Control Plane
+Registry, agent/model/tool gateways, runtime isolation, multi-tenancy, lifecycle, identity and secrets, policy as code, developer golden paths, billing — control plane vs data plane, cells and static stability so there's no single point of failure.
+
+### Chapter 37: Agent Security Engineering — Threat Modelling
+A six-step threat-modelling method mapped to the OWASP Top 10 for Agentic Applications (2026), worked through an agent with a payment API; indirect injection, malicious RAG documents, MCP compromise, cross-agent escalation, memory poisoning, exfiltration; zero-trust agent architecture and red-teaming.
+
+### Chapter 38: AI FinOps, Capacity Planning & Optimization
+Cost per successful task and per business transaction, attribution, budgets and chargeback, ranked optimization levers, capacity planning for banking peaks, and diagnosing a 3× spend increase.
+
+### Chapter 39: Agent Lifecycle, Governance & Operating Model
+Inventory and risk tiers, roles and forums, lifecycle gates with evidence, shadow deployments and gradual autonomy, ROI and business-outcome measurement, grounded in 2026 adoption data.
+
+---
+
+## Module K — AI Architect Interview & Leadership Lab
+
+Converting technical knowledge into architect-level decision-making.
+
+### Chapter 40: The AI System Design Interview — Framework & Graded Question Bank
+A 45-minute design framework, scoring rubric, and 30 graded questions (Senior AI Engineer → AI Architect → Staff/Principal) with model answers to reveal after you try, plus a rapid-fire round and a practice plan.
+
+### Chapter 41: Enterprise Architecture Case Studies
+Four full design exercises — customer service at 10M customers, knowledge intelligence over 10M documents, real-time voice at 1,500 calls, autonomous financial operations — each with deliverables, a reference solution, rejected alternatives and follow-ups.
+
+### Chapter 42: Architecture Decision Lab, ADRs & Technical Defence
+Nine decision challenges (requirements → alternatives → trade-offs → hidden recommendation → failure scenarios → follow-ups), the ADR template, and how to defend a design to a review board.
+
+### Chapter 43: AI Strategy, ROI & Executive Communication
+Use-case prioritization, honest ROI models, board-level risk framing, the one-page executive memo, and the questions executives always ask.
+
+---
+
 ## Portfolio Projects (built along the way, not at the end)
 
 **Project 1 — Enterprise Banking Agent Platform** ⭐ flagship
@@ -160,8 +218,14 @@ Router + specialized agents (loan / account / card) with graph orchestration, RA
 **Project 2 — Knowledge Intelligence Agent**
 Agentic knowledge routing across Vector / Graph / SQL. Built in Module C — demonstrates Graph RAG, hybrid retrieval, and knowledge architecture (your named strength area).
 
-**Project 3 — Agent Evaluation & Observability Mini-Platform**
-Answers: which agent failed, why, at which step, with which tool, at what cost — and which approved change made that output possible. Built in Module E (traces, change ledger, pass^k-gated eval suites) and exercised in Module H's game day — the rarest and most senior-signaling of the three.
+**Project 3 — Agent Evaluation & Observability Platform**
+Answers: which agent failed, why, at which step, with which tool, at what cost — and which approved change made that output possible. Built in Module E (traces, change ledger, pass^k-gated eval suites), extended with Ch 33's metric catalogue and judge calibration, and exercised in Module H's game day.
+
+**Project 4 — Enterprise Agent Control Plane** ⭐ platform signal
+Registry, agent/model/tool gateways, identity and delegation, policy as code, lifecycle and budgets, deployed as two cells with static stability (Ch 36–39). Demonstrates that you understand the platform *behind* the agents.
+
+**Project 5 — Real-Time Voice AI Platform**
+Streaming ASR (Hindi-English), LLM inference with routing and prefix caching, streaming TTS, barge-in, latency waterfall per turn, GPU sizing and cost model (Ch 32, Ch 34) — the complete path from raw audio to a real-time AI decision. All projects use synthetic banking data and mock APIs; no employer or customer information.
 
 ---
 
@@ -178,8 +242,17 @@ Answers: which agent failed, why, at which step, with which tool, at what cost �
 | MCP | Enterprise tool layer | 14, and Project 1 |
 | OpenTelemetry GenAI + Langfuse | Tracing, traceability and eval mining | 16, 17, Project 3 |
 | Coding agents (Claude Code, Codex) | Governed developer tooling | 30, 31 |
+| vLLM / SGLang / TensorRT-LLM | Self-hosted inference and GPU sizing | 32, Project 5 |
+| Real-time voice frameworks (LiveKit Agents, Pipecat) + Indic ASR/TTS | Streaming voice agents | 34, Project 5 |
+| Cloud agent platforms (AgentCore, Google Agent Platform) vs open components | Platform build-vs-buy comparison | 36, Project 4 |
 
 ---
+
+## Staying current
+
+- **What's New** — the changelog, plus a monthly **What's Changing in AI Architecture** review answering five questions per development (what emerged, what problem it solves, what companies are adopting, what new problems it brings, adopt / wait / avoid).
+- **Ch 28 Radar** — quarterly Adopt / Trial / Assess / Hold stances; proven production practice is kept separate from emerging concepts.
+- **Freshness stamps** on every chapter and **📅 Current examples** boxes for fast-ageing names.
 
 ## Reference Shelf
 

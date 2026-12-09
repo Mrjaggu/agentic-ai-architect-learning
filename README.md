@@ -16,9 +16,9 @@ An **AI Architect** with **7+ years of experience** across Artificial Intelligen
 
 ---
 
-# 📚 Agentic AI Architect Curriculum
+# 📚 Enterprise AI Architect — GenAI, Agentic Systems & AI Platforms
 
-Welcome to the **Agentic AI Architect Curriculum**! This repository features a comprehensive, 31-chapter learning program (plus a beginner primer) designed to train Enterprise Agentic AI and AI Platform Architects — and, since Dec 2026, written for six readers: **Beginner, AI Engineer, Senior AI Engineer, Principal AI Engineer, Architect, and Manager / Leader**. Every chapter opens with a plain-language 🟢 *Start here* and closes with a 🧭 *Lead it* section for decision-makers; the reader's **Reading path** selector folds away sections outside your path. See **What's New** in the reader for the changelog.
+Welcome to the **Enterprise AI Architect** programme! This repository features a 43-chapter learning program (plus a beginner primer) designed to train Enterprise AI, Agentic AI and AI Platform Architects — people who can design, implement, scale, secure, evaluate and defend an enterprise AI platform — and, since Dec 2026, written for six readers: **Beginner, AI Engineer, Senior AI Engineer, Principal AI Engineer, Architect, and Manager / Leader**. Every chapter opens with a plain-language 🟢 *Start here* and closes with a 🧭 *Lead it* section for decision-makers; the reader's **Reading path** selector folds away sections outside your path. See **What's New** in the reader for the changelog.
 
 ---
 
@@ -40,7 +40,7 @@ chapters/                 # All chapters + curriculum index + What's New (source
   ch00-primer.md
   ch01-evolution.md
   ...
-  ch31-coding-agents.md
+  ch43-strategy-roi-executive.md
 assets/diagrams/          # SVG visuals, generated from reader/diagram_specs.py
 reader/                   # Build tooling for the interactive reader
   build_reader_v2.py      # python3 reader/build_reader_v2.py regenerates diagrams + index.html
@@ -106,4 +106,29 @@ Read the chapters as plain Markdown right here on GitHub, or open the built read
 ### 🚑 Module H — Operate & Recover
 * **Chapter 29: Agent Incident Response** – Detect, contain, preserve, diagnose, remediate, verify, learn: the playbook for a running agent system that breaks.
 * **Chapter 30: Rescuing a Broken Agentic System** – A 90-day rescue plan: error analysis, the fix ladder, and keep / rebuild / retire.
-* **Chapter 31: Coding Agents in the Enterprise** – Governing Claude Code, Codex and Copilot: control layers, environment separation, and a phased rollout.
+* **Chapter 31: Coding Agents in the Enterprise** – Governing Claude Code, Codex and Copilot: control layers, environment separation, agentic software engineering, and a phased rollout.
+
+### ⚡ Module I — Advanced AI Engineering
+* **Chapter 32: Inference Engineering & GPU Architecture** – Prefill vs decode, batching, KV cache, quantization, speculative decoding, and GPU sizing for 10,000 concurrent users.
+* **Chapter 33: Advanced Evaluation & Reliability Engineering** – Per-layer metrics, judge calibration, pairwise and human evaluation, and statistical confidence.
+* **Chapter 34: Voice AI & Real-Time Agent Systems** – Latency budgets, turn-taking, barge-in, Hindi-English code-switching, and a 1,500-call platform.
+* **Chapter 35: Multimodal & Computer-Use Agents** – Document understanding with provenance, multimodal RAG, and contained computer-use agents.
+
+### 🏗️ Module J — Enterprise Agent Platform Engineering
+* **Chapter 36: Enterprise Agent Platform & Control Plane** – Registry, gateways, runtime isolation, multi-tenancy, lifecycle, and no single point of failure.
+* **Chapter 37: Agent Security Engineering — Threat Modelling** – A threat-modelling method mapped to the OWASP Top 10 for Agentic Applications (2026).
+* **Chapter 38: AI FinOps, Capacity Planning & Optimization** – Cost per successful task, attribution, chargeback, optimization levers, and peak planning.
+* **Chapter 39: Agent Lifecycle, Governance & Operating Model** – Risk tiers, lifecycle gates, shadow deployments, gradual autonomy, and ROI.
+
+### 🎤 Module K — AI Architect Interview & Leadership Lab
+* **Chapter 40: The AI System Design Interview** – A 45-minute framework, scoring rubric, and 30 graded questions (Senior → Architect → Principal) with model answers.
+* **Chapter 41: Enterprise Architecture Case Studies** – Four full designs: customer service, knowledge intelligence, real-time voice, financial operations.
+* **Chapter 42: Architecture Decision Lab, ADRs & Technical Defence** – Nine decision challenges with hidden recommendations, and the ADR template.
+* **Chapter 43: AI Strategy, ROI & Executive Communication** – Use-case prioritization, honest ROI, board risk framing, and the one-page memo.
+
+## 🧪 Portfolio Projects
+1. **Enterprise Banking Agent Platform** — multi-agent, orchestration, MCP, governance
+2. **Knowledge Intelligence Platform** — GraphRAG, SQL, vector and hybrid retrieval
+3. **Agent Evaluation & Observability Platform** — tracing, evaluation, reliability
+4. **Enterprise Agent Control Plane** — registry, gateway, identity, policy, lifecycle
+5. **Real-Time Voice AI Platform** — ASR, LLM inference, streaming, concurrency, GPU sizing

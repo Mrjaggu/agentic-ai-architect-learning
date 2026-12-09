@@ -11,6 +11,12 @@ An agent is a loop: **reason** about the goal, **plan** the next step, **pick a 
 Two terms to keep straight: **state** is the scratchpad for the current task (thrown away afterwards); **memory** is what's kept for future tasks. Confusing them causes a whole class of bugs. The hardest step is the last one — knowing when to **stop** — which is why good agents have explicit stop conditions and step limits. If you're new, read the primer (Ch 0) first; this chapter is the same loop under a microscope.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 0, Ch 1.
+- **You will be able to:** trace every step of the agent loop; separate model decisions from harness execution; design stop conditions; distinguish state from memory.
+- **Assessment:** build the minimal no-framework agent loop from the lab and show its trace for one task, including where it stops and why.
+
 ## 1. The architecture
 
 ```mermaid

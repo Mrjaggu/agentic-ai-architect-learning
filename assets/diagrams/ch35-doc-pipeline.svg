@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="t d">
+<title id="t">Multimodal document pipeline with provenance</title>
+<desc id="d">Multimodal document pipeline with provenance</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path class="dg-e" d="M 145.0 100.0 L 159.0 100.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 294.0 100.0 L 308.0 100.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 443.0 100.0 L 457.0 100.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 592.0 100.0 L 606.0 100.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 524.5 140.0 L 521.5 175.0" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="10" y="60" width="135" height="80" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="10" y="60" width="135" height="80" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="77.5" y="90.5" text-anchor="middle" dominant-baseline="central">Classify</text>
+<text class="dg-s" x="77.5" y="110.5" text-anchor="middle" dominant-baseline="central">page types</text>
+<rect x="159" y="60" width="135" height="80" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="159" y="60" width="135" height="80" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="226.5" y="83.0" text-anchor="middle" dominant-baseline="central">OCR + layout</text>
+<text class="dg-s" x="226.5" y="103.0" text-anchor="middle" dominant-baseline="central">exact characters</text>
+<text class="dg-s" x="226.5" y="118.0" text-anchor="middle" dominant-baseline="central">+ coordinates</text>
+<rect x="308" y="60" width="135" height="80" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="308" y="60" width="135" height="80" rx="8" style="fill:rgba(168,85,247,0.14);stroke:#a855f7" stroke-width="1.2"/>
+<text class="dg-t" x="375.5" y="83.0" text-anchor="middle" dominant-baseline="central">VLM structure</text>
+<text class="dg-s" x="375.5" y="103.0" text-anchor="middle" dominant-baseline="central">tables, charts</text>
+<text class="dg-s" x="375.5" y="118.0" text-anchor="middle" dominant-baseline="central">units, periods</text>
+<rect x="457" y="60" width="135" height="80" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="457" y="60" width="135" height="80" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="524.5" y="83.0" text-anchor="middle" dominant-baseline="central">Validate</text>
+<text class="dg-s" x="524.5" y="103.0" text-anchor="middle" dominant-baseline="central">footing · units</text>
+<text class="dg-s" x="524.5" y="118.0" text-anchor="middle" dominant-baseline="central">reconcile to SQL</text>
+<rect x="606" y="60" width="135" height="80" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="606" y="60" width="135" height="80" rx="8" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1.2"/>
+<text class="dg-t" x="673.5" y="83.0" text-anchor="middle" dominant-baseline="central">Use</text>
+<text class="dg-s" x="673.5" y="103.0" text-anchor="middle" dominant-baseline="central">agent / report</text>
+<text class="dg-s" x="673.5" y="118.0" text-anchor="middle" dominant-baseline="central">with citations</text>
+<rect x="454" y="175" width="135" height="46" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="454" y="175" width="135" height="46" rx="8" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1.2"/>
+<text class="dg-t" x="521.5" y="188.5" text-anchor="middle" dominant-baseline="central">Review queue</text>
+<text class="dg-s" x="521.5" y="208.5" text-anchor="middle" dominant-baseline="central">low confidence</text>
+<text class="dg-s" x="200.0" y="200.0" text-anchor="middle" dominant-baseline="central">every value keeps: document · page · box · method</text>
+<text class="dg-s" x="380.0" y="248.0" text-anchor="middle" dominant-baseline="central">Extraction is a measurement — validate it before anything uses it.</text>
+</svg>

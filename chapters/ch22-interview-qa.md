@@ -11,6 +11,12 @@ These are short, interview-length answers — the 30-second version you say firs
 
 ---
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** the chapters each question links.
+- **You will be able to:** give 30-second answers to common questions; know where the depth lives for each.
+- **Assessment:** answer ten random questions out loud in under a minute each; deepen any you couldn't via its chapter (see also Ch 40).
+
 ## Ch 1 — Evolution & Fundamentals
 
 **Q. What is agentic AI, and how does it differ from a chatbot or a RAG app?**

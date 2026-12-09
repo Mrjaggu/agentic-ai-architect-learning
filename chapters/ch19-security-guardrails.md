@@ -13,7 +13,15 @@ That means **layers**: check inputs, limit what the agent is allowed to do (**le
 ![Layered defense: input guardrails, the agent with least-privilege identity, a policy check on every tool call, scoped tools and systems, and output checks — with logging across every layer, because no single layer stops prompt injection.](../assets/diagrams/ch19-layers.svg)
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 13, Ch 14.
+- **You will be able to:** explain why the model can't separate instructions from data; design layered defenses and least privilege; govern agents as non-human identities.
+- **Assessment:** run the red-team lab and produce the catch/damage matrix for your agent.
+
 ## 1. The threat model (anchored to OWASP Agentic Top 10, 2026)
+
+> **Required reference:** the OWASP Top 10 for Agentic Applications (2026). Ch 37 turns this chapter's principles into a full threat-modelling method with the ASI01–ASI10 mapping, a worked payment-API example and a red-team programme.
 
 The named risks worth internalizing as *categories*:
 

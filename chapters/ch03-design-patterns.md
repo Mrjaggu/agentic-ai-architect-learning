@@ -13,6 +13,12 @@ The most valuable lesson here is restraint: one good agent with good tools beats
 ![Choosing a pattern: start with a fixed workflow; add a single agent with tools only if the path depends on what's found; plan-and-execute when the plan should be reviewable; multiple agents only when one agent measurably fails.](../assets/diagrams/ch03-pattern-picker.svg)
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 2.
+- **You will be able to:** describe ReAct, plan-and-execute, reflection, router, supervisor and HITL; select a pattern with the decision framework; justify not using multi-agent.
+- **Assessment:** implement one task as ReAct and as plan-and-execute; compare cost, latency and failure modes in a short table.
+
 ## 1. Why patterns, and how to hold them
 
 Design patterns in agentic AI play the same role the GoF patterns played in software: shared vocabulary for recurring solutions, so teams stop reinventing and start naming. But there's a trap the GoF era also taught: **pattern-hoarding** — reaching for the fanciest pattern because you know it, not because the problem asks for it. So hold this catalog the way an architect holds any catalog: every pattern is a trade, and the selection framework in §3 matters more than any single entry.

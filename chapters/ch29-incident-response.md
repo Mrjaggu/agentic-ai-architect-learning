@@ -19,6 +19,12 @@ The drill in this chapter has seven steps. The first three are about stopping ha
 
 ![The recovery loop: detect, contain, preserve evidence, diagnose, remediate, verify, learn — then back to detection with a harder system.](../assets/diagrams/ch29-recovery-loop.svg)
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 16, Ch 17, Ch 20, Ch 25.
+- **You will be able to:** run the seven-step agent incident playbook; contain with the autonomy ladder and gateway freezes; bisect the change ledger and verify fixes.
+- **Assessment:** run the game day from the lab and report time to detect, contain, root-cause and recover for each incident.
+
 ## 1. What makes agent incidents different
 
 Classic incident response (detect → mitigate → resolve → postmortem) assumes a deterministic service whose failures announce themselves. Agents break five of those assumptions:

@@ -13,6 +13,51 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.1: Enterprise AI Architect
+
+**Theme:** from an agentic-AI curriculum to an enterprise AI architect programme — platform, inference, security, economics, and interview and leadership practice.
+
+### At a glance
+
+| What | Chapter | Type |
+|---|---|---|
+| Course renamed: *Enterprise AI Architect — GenAI, Agentic Systems & AI Platforms* | All | 🔄 Updated |
+| Inference Engineering & GPU Architecture | Ch 32 | 🆕 New |
+| Advanced Evaluation & Reliability Engineering | Ch 33 | 🆕 New |
+| Voice AI & Real-Time Agent Systems | Ch 34 | 🆕 New |
+| Multimodal & Computer-Use Agents | Ch 35 | 🆕 New |
+| Enterprise Agent Platform & Control Plane | Ch 36 | 🆕 New |
+| Agent Security Engineering — Threat Modelling (OWASP Agentic Top 10) | Ch 37 | 🆕 New |
+| AI FinOps, Capacity Planning & Optimization | Ch 38 | 🆕 New |
+| Agent Lifecycle, Governance & Operating Model | Ch 39 | 🆕 New |
+| AI System Design Interview & graded question bank | Ch 40 | 🆕 New |
+| Enterprise Architecture Case Studies (4 full designs) | Ch 41 | 🆕 New |
+| Architecture Decision Lab & ADRs | Ch 42 | 🆕 New |
+| AI Strategy, ROI & Executive Communication | Ch 43 | 🆕 New |
+| Agentic software engineering section | Ch 31 §8b | 🔄 Updated |
+| Prerequisites, outcomes and a practical assessment | Every chapter | 🆕 New |
+| Separate progress for labs and interview readiness | Reader | 🆕 New |
+| Portfolio projects 4 (Control Plane) and 5 (Voice AI Platform) | Overview | 🆕 New |
+
+### Where to start, by role
+
+| You are… | Read first in this release |
+|---|---|
+| Beginner | Ch 32 and Ch 34 🟢 Start here boxes → Ch 40 rapid-fire round |
+| AI Engineer | Ch 33 §2–5 (metrics and statistics) → Ch 35 §6 → Ch 40 Level 1 |
+| Senior AI Engineer | Ch 32 §4–6 (memory and sizing math) → Ch 37 §4 → Ch 40 Level 2 |
+| Principal AI Engineer | Ch 36 (control plane) → Ch 38 §6 → Ch 40 Level 3 |
+| Architect | Ch 41 case studies (design first!) → Ch 42 decision lab |
+| Manager / Leader | Ch 39 and Ch 43 → the 🧭 Lead it sections in Ch 36–38 |
+
+### How the new modules fit
+
+- **Module I — Advanced AI Engineering (Ch 32–35):** the infrastructure behind production AI.
+- **Module J — Enterprise Agent Platform Engineering (Ch 36–39):** operating hundreds of agents as a platform.
+- **Module K — AI Architect Interview & Leadership Lab (Ch 40–43):** turning knowledge into decisions you can defend.
+
+Interview questions in the new chapters are labelled **[Senior]**, **[Architect]** or **[Principal]**. Model answers in Ch 40–42 are hidden until you click, so you can try first.
+
 ## December 2026 — Release 3.0
 
 **Theme:** operating and recovering live agent systems, one course for six audiences, and visuals throughout.
@@ -104,10 +149,39 @@ Governing Claude Code, Codex and Copilot:
 - 28 diagrams in one style, built from `reader/diagram_specs.py`
 - Stable chapter links (old bookmarks like `#ch05` still work) and saved progress carried over
 
+## What's Changing in AI Architecture — monthly review
+
+Each month, every notable development gets five answers: **What emerged? What production problem does it solve? What are companies actually adopting? What new problems does it bring? Adopt, wait or avoid?** Proven production practice is kept separate from emerging concepts — a new protocol or framework doesn't become a core recommendation until it earns a Radar move (Ch 28 §3b).
+
+### Watchlist (2026–27)
+
+| Area | What to follow |
+|---|---|
+| Agent protocols | MCP, A2A, AG-UI, emerging interoperability |
+| Agent runtimes | Managed agent services, sandboxed runtimes |
+| Agent engineering | Harness engineering, skills, computer use |
+| Context | Compaction, memory, long-running sessions |
+| Models | Reasoning models, small language models, multimodal models |
+| Inference | vLLM, SGLang, TensorRT-LLM, KV-cache techniques |
+| Evaluation | Trajectory evals, simulation, online evals |
+| Security | OWASP agentic guidance, agent identity, supply chain |
+| Enterprise | Agent registries, control planes, AI governance |
+| Economics | Cost per task, model routing, GPU economics |
+
+### December 2026
+
+| Development | Problem it solves | Adoption signal | New problems | Stance |
+|---|---|---|---|---|
+| Agent platforms add **policy and evaluation services** (e.g., AWS AgentCore Policy GA Mar 2026, Evaluations GA Mar 2026) | Deterministic control of tool calls; managed quality checks | Bundled into managed agent platforms | Lock-in; policies tied to one provider's language | **Adopt the pattern** (policy outside the model, Ch 37); assess the products |
+| **OWASP Top 10 for Agentic Applications (2026)** | Shared risk vocabulary for agents | Used in security reviews and vendor questionnaires | Checklist thinking without threat modelling | **Adopt** as a required reference (Ch 37) |
+| **OpenTelemetry GenAI conventions** move to their own repository (v1.42.0, June 2026), still Development status | Standard agent telemetry | Broad vendor ingestion | Attribute renames | **Adopt, pinned** (Ch 16 §3b) |
+| Published **production-agent playbooks** (e.g., Anthropic, Dec 2026: prioritize → design → build/eval/shadow → go-live → sustain) | The pilot-to-production gap | Converging with enterprise practice | None new | **Adopt** the lifecycle (Ch 39) |
+| India adoption data: PwC (86% scaling AI, 23% with agents in production, 34% with comprehensive governance); D&B (4% fully AI-ready data, Aug 2026) | Calibrating ambition | — | Data readiness is the bottleneck | Fund data readiness inside the roadmap (Ch 43) |
+
 ## How the course stays current
 
 1. **Every quarter**, review the tracked sources: OpenTelemetry GenAI releases, provider and framework engineering posts and postmortems, OWASP agentic guidance, RBI and CERT-In circulars, and major public incidents.
 2. **Move Radar items** between rings, with a one-line reason each (Ch 28 §3b).
 3. **Update only what changed**: Current examples boxes, freshness stamps, and any section whose facts moved.
 4. **Update diagrams** by editing their specs and rebuilding.
-5. **Log the release** on this page, newest first.
+5. **Log the release** on this page, newest first, and add the month's row to the review above.

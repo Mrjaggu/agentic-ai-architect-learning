@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="t d">
+<title id="t">From use cases to a funded portfolio</title>
+<desc id="d">From use cases to a funded portfolio</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path class="dg-e" d="M 150.0 120.0 L 190.0 61.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 150.0 120.0 L 190.0 121.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 150.0 120.0 L 190.0 181.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 340.0 61.0 L 380.0 120.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 340.0 121.0 L 380.0 120.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 340.0 181.0 L 380.0 120.0" marker-end="url(#ah)"/>
+<path class="dg-e" d="M 550.0 120.0 L 590.0 120.0" marker-end="url(#ah)"/>
+<rect x="10" y="85" width="140" height="70" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="10" y="85" width="140" height="70" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="80.0" y="110.5" text-anchor="middle" dominant-baseline="central">Use cases</text>
+<text class="dg-s" x="80.0" y="130.5" text-anchor="middle" dominant-baseline="central">tens to hundreds</text>
+<rect x="190" y="35" width="150" height="52" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="190" y="35" width="150" height="52" rx="8" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1.2"/>
+<text class="dg-t" x="265.0" y="51.5" text-anchor="middle" dominant-baseline="central">Value</text>
+<text class="dg-s" x="265.0" y="71.5" text-anchor="middle" dominant-baseline="central">volume × value</text>
+<rect x="190" y="95" width="150" height="52" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="190" y="95" width="150" height="52" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="265.0" y="111.5" text-anchor="middle" dominant-baseline="central">Feasibility</text>
+<text class="dg-s" x="265.0" y="131.5" text-anchor="middle" dominant-baseline="central">data · process · shape</text>
+<rect x="190" y="155" width="150" height="52" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="190" y="155" width="150" height="52" rx="8" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1.2"/>
+<text class="dg-t" x="265.0" y="171.5" text-anchor="middle" dominant-baseline="central">Risk tier</text>
+<text class="dg-s" x="265.0" y="191.5" text-anchor="middle" dominant-baseline="central">T1–T4</text>
+<rect x="380" y="85" width="170" height="70" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="380" y="85" width="170" height="70" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="465.0" y="110.5" text-anchor="middle" dominant-baseline="central">Sequenced roadmap</text>
+<text class="dg-s" x="465.0" y="130.5" text-anchor="middle" dominant-baseline="central">platform-building first</text>
+<rect x="590" y="85" width="160" height="70" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="590" y="85" width="160" height="70" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="670.0" y="110.5" text-anchor="middle" dominant-baseline="central">Value tracked</text>
+<text class="dg-s" x="670.0" y="130.5" text-anchor="middle" dominant-baseline="central">vs baseline, quarterly</text>
+<text class="dg-s" x="380.0" y="235.0" text-anchor="middle" dominant-baseline="central">The first use case pays for the platform; the portfolio pays back.</text>
+</svg>

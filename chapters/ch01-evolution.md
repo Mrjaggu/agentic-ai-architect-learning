@@ -11,6 +11,12 @@ Think of how phones evolved: each new generation existed because the previous on
 The lesson for every reader: newer is not automatically better. A question that only needs a document lookup should be RAG, not an agent. This chapter teaches you to place each use case on the right rung.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 0.
+- **You will be able to:** name the architectural limitation behind each generation; place a use case on the correct rung; argue when not to use an agent.
+- **Assessment:** place five real use cases from your organization on the ladder and defend each placement in one sentence.
+
 ## 1. The framing
 
 ```mermaid

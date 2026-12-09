@@ -11,6 +11,12 @@ A powerful engine in a car with no brakes, steering or seatbelts is dangerous, n
 This chapter's central claim — confirmed again and again in real incidents — is that **reliability lives in the harness, not the model**. A better model in a badly built harness simply fails more eloquently. Most production problems are fixed by improving tools, limits and context rather than by switching models.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 2, Ch 4.
+- **You will be able to:** list the harness components and how they couple; apply bounds, sandboxing, tool policy and cost control; diagnose harness vs model failures.
+- **Assessment:** harden a toy agent against the notification-storm failure and show both the loop limit and the rate limit firing.
+
 ## 1. The architecture
 
 ```mermaid

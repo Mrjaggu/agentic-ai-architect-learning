@@ -13,6 +13,12 @@ Autonomy isn't on or off; it's a ladder you set for each kind of action. **Assis
 ![The autonomy ladder assigned per action: reading customer data can be autonomous, drafting a recommendation needs suggestion-level oversight, and moving money requires execute-with-approval — each level signed off and adjustable at runtime.](../assets/diagrams/ch20-ladder.svg)
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 19.
+- **You will be able to:** assign autonomy levels per action; design HITL that works; map governance to RBI FREE-AI and model-risk expectations.
+- **Assessment:** build the autonomy matrix for five actions of the banking agent and defend each level to a risk reviewer.
+
 ## 1. The autonomy ladder
 
 ```text

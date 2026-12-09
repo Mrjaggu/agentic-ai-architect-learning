@@ -11,6 +11,12 @@ A good relationship manager remembers that you prefer Hindi and recently took a 
 The hard question isn't *how* to remember but *what*, *for how long*, *visible to whom*, and *how to forget on request*. Bad memory is worse than no memory: the chapter's failure story is an unconfirmed "fraud risk" note that kept affecting a customer for eight months. Memory needs rules — what may be stored, where each fact came from, and when it expires.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 2, Ch 8.
+- **You will be able to:** distinguish memory types and their lifetimes; design governed memory records with provenance and expiry; decide when an agent should not remember.
+- **Assessment:** design the memory schema for an RM assistant, including deletion on request, and justify every stored field.
+
 ## 1. The taxonomy
 
 | Memory type | Contains | Lifetime | Example |

@@ -13,6 +13,12 @@ The chapter's failure story shows why this matters: a policy clause split in hal
 
 > **Want to go deeper on RAG specifically?** This chapter covers what a banking-grade agent architect needs to know about retrieval — but if you want a focused, from-first-principles-to-production track purely on Retrieval-Augmented Generation, see **[The RAG Architect's Handbook](https://mrjaggu.github.io/RAG-learning/)** — 27 free lessons covering chunking, retrieval, and evaluation through to production architecture and interview prep.
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 8.
+- **You will be able to:** choose chunking, hybrid search, reranking and metadata filters; keep indexes fresh and permission-aware; evaluate retrieval separately from generation.
+- **Assessment:** build the policy-document leg with structure-aware chunking and report recall@5 before and after.
+
 ## 1. The architecture
 
 ```mermaid

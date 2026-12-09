@@ -11,6 +11,12 @@ Letting an agent run freely in a loop is like giving a new employee a goal and n
 Graphs let you decide, step by step, where the model has freedom and where the process is fixed. Add **checkpoints** (saving state after each step) and the system can pause for human approval, survive a crash, and resume where it left off.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 2, Ch 3.
+- **You will be able to:** model a flow as nodes, edges and typed state; decide per edge whether code or the model routes; use checkpoints and interrupts for durability and approval.
+- **Assessment:** build the lab graph with a human-approval interrupt and show it resuming correctly after a simulated crash.
+
 ## 1. The architecture
 
 ```mermaid

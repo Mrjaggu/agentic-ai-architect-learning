@@ -13,6 +13,12 @@ Search over documents answers "what text is similar to this?" Many banking quest
 ![Vector search finds similar text; a graph follows connections. The question 'which accounts share a director with this borrower?' is a two-hop traversal from borrower to director to other companies' accounts.](../assets/diagrams/ch11-graph-vs-vector.svg)
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 10.
+- **You will be able to:** decide when a graph beats a vector store; design a schema with entity resolution and incremental updates; combine graph and vector retrieval.
+- **Assessment:** build the banking-domain graph and answer a two-hop exposure question that vector retrieval gets wrong.
+
 ## 1. Concept
 
 ```text

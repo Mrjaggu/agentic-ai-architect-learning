@@ -11,6 +11,12 @@ A normal website answers in a fraction of a second, so the browser simply waits.
 The fix is the same as a restaurant's: take the order, give the customer a ticket, cook in the kitchen, and call them when it's ready. In software: an API **accepts the job** and returns a job ID; a **queue** holds it; **workers** run the agent; **streaming** sends progress updates; **checkpoints** let a crashed job resume; and an **idempotency key** makes sure a retried request doesn't do the work twice — the chapter's story is a refund paid twice for exactly this reason.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 4, Ch 5.
+- **You will be able to:** explain the six failures of synchronous agent endpoints; design async jobs, queues, workers, streaming and checkpoints; implement idempotency keys.
+- **Assessment:** convert a synchronous agent endpoint to queue + worker + streaming and prove a retried request doesn't run twice.
+
 ## 1. The anti-pattern everyone writes first
 
 ```python

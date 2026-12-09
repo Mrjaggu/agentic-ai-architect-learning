@@ -11,6 +11,12 @@ Architects are judged less on knowing every component than on choosing between t
 ![The nine architecture decisions arranged by layer: orchestration (workflow vs agent, single vs multi-agent, sync vs async), knowledge (RAG vs GraphRAG, vector DB vs knowledge graph, SQL vs vector), integration (MCP vs API) and state (stateless vs stateful, short- vs long-term memory).](../assets/diagrams/ch27-decision-map.svg)
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Modules A–F.
+- **You will be able to:** state a committed verdict for nine common decisions; find where each decision's reasoning lives.
+- **Assessment:** complete the Ch 42 decision lab and compare your choices with this chapter's verdicts.
+
 ## 1. Why a decision index
 
 Every chapter in this course already argues for or against a choice. Chapter 1 argues for workflows over agents on fixed-sequence compliance paths, and for agents over workflows the moment a path is genuinely unknowable. Chapter 11 argues for knowledge graphs over vector stores exactly where questions decompose into joins, not similarity. Chapter 15 sets a strict bar — five named justifications, nothing else — before a single agent becomes several. None of that reasoning is new here. This chapter does not re-derive it; it collects the verdicts the rest of the course already reached, compresses each into a scannable table and a committed default, and cross-links back to the chapter where the full argument — the worked example, the failure story, the trade-off table — actually lives.

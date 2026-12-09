@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d">
+<title id="t">The evaluation stack</title>
+<desc id="d">The evaluation stack</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="15" y="40" width="470" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="15" y="40" width="470" height="40" rx="8" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1.2"/>
+<text class="dg-t" x="250.0" y="50.5" text-anchor="middle" dominant-baseline="central">Business outcome</text>
+<text class="dg-s" x="250.0" y="70.5" text-anchor="middle" dominant-baseline="central">disputes resolved correctly, rework</text>
+<rect x="29" y="84" width="442" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="29" y="84" width="442" height="40" rx="8" style="fill:rgba(20,184,166,0.14);stroke:#14b8a6" stroke-width="1.2"/>
+<text class="dg-t" x="250.0" y="94.5" text-anchor="middle" dominant-baseline="central">Outcome correctness</text>
+<text class="dg-s" x="250.0" y="114.5" text-anchor="middle" dominant-baseline="central">final state matches expected · pass^k</text>
+<rect x="43" y="128" width="414" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="43" y="128" width="414" height="40" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="250.0" y="138.5" text-anchor="middle" dominant-baseline="central">Groundedness</text>
+<text class="dg-s" x="250.0" y="158.5" text-anchor="middle" dominant-baseline="central">claims supported by sources · citations</text>
+<rect x="57" y="172" width="386" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="57" y="172" width="386" height="40" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="250.0" y="182.5" text-anchor="middle" dominant-baseline="central">Retrieval</text>
+<text class="dg-s" x="250.0" y="202.5" text-anchor="middle" dominant-baseline="central">precision@k · recall@k · freshness · permissions</text>
+<rect x="71" y="216" width="358" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="71" y="216" width="358" height="40" rx="8" style="fill:rgba(168,85,247,0.14);stroke:#a855f7" stroke-width="1.2"/>
+<text class="dg-t" x="250.0" y="226.5" text-anchor="middle" dominant-baseline="central">Tool selection &amp; arguments</text>
+<text class="dg-s" x="250.0" y="246.5" text-anchor="middle" dominant-baseline="central">right tool · right parameters</text>
+<rect x="85" y="260" width="330" height="40" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="85" y="260" width="330" height="40" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="250.0" y="270.5" text-anchor="middle" dominant-baseline="central">Execution success</text>
+<text class="dg-s" x="250.0" y="290.5" text-anchor="middle" dominant-baseline="central">no crash, valid output — health only</text>
+<rect x="540" y="50" width="205" height="56" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="540" y="50" width="205" height="56" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="642.5" y="68.5" text-anchor="middle" dominant-baseline="central">Offline suites</text>
+<text class="dg-s" x="642.5" y="88.5" text-anchor="middle" dominant-baseline="central">versioned, held-out</text>
+<rect x="540" y="130" width="205" height="56" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="540" y="130" width="205" height="56" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="642.5" y="148.5" text-anchor="middle" dominant-baseline="central">Online sampling</text>
+<text class="dg-s" x="642.5" y="168.5" text-anchor="middle" dominant-baseline="central">judges + user signals</text>
+<rect x="540" y="210" width="205" height="56" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="540" y="210" width="205" height="56" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="642.5" y="228.5" text-anchor="middle" dominant-baseline="central">Human review</text>
+<text class="dg-s" x="642.5" y="248.5" text-anchor="middle" dominant-baseline="central">calibrates the judges</text>
+<text class="dg-s" x="250.0" y="314.0" text-anchor="middle" dominant-baseline="central">Measure every layer on the same runs — then you know which to fix.</text>
+</svg>

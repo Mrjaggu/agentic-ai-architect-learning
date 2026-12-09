@@ -11,6 +11,12 @@ Deploying an agent means packaging it, creating the cloud infrastructure it runs
 Two lessons stand out. First, **identity is the security boundary**: give the running agent an identity with only the permissions it needs, rather than long-lived keys — "restricting an agent in the prompt is a request; restricting it in the cloud role is a fact." Second, **a green pipeline isn't proof**: until a real job runs end to end and calls the model, you haven't verified the deployment.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 6.
+- **You will be able to:** deploy with Terraform workspaces and CI/CD; use workload identity instead of keys; verify a deployment with a real end-to-end job.
+- **Assessment:** deploy the Ch 6 stack to two environments with a gated promotion and show one real job succeeding in each.
+
 ## 1. The deployment shape
 
 The Ch6 fast-path/slow-path split, made physical — three containers on ECS/Fargate behind a load balancer:

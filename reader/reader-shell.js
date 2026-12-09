@@ -102,7 +102,28 @@ META.forEach((m, i) => {
   sidebarNav.appendChild(link);
 });
 
+// Separate tracking for labs/assessments and interview readiness.
+function loadSet(key) { try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch (e) { return new Set(); } }
+let labSet = loadSet('labs_done');
+let readySet = loadSet('interview_ready');
+function toggleIn(set, key) {
+  const id = META[cur].id;
+  if (set.has(id)) set.delete(id); else set.add(id);
+  try { localStorage.setItem(key, JSON.stringify([...set])); } catch (e) {}
+  updateProgressUI();
+}
+document.getElementById('toggleLabBtn').onclick = () => toggleIn(labSet, 'labs_done');
+document.getElementById('toggleInterviewBtn').onclick = () => toggleIn(readySet, 'interview_ready');
+
 function updateProgressUI() {
+  const chapters = META.filter(m => m.label.startsWith('Ch '));
+  const pctOf = (set) => Math.round(chapters.filter(m => set.has(m.id)).length / chapters.length * 100);
+  document.getElementById('progressSub').textContent = '🧪 Labs ' + pctOf(labSet) + '% · 🎤 Interview-ready ' + pctOf(readySet) + '%';
+  const curId = META[cur].id;
+  document.getElementById('toggleLabBtn').classList.toggle('on', labSet.has(curId));
+  document.getElementById('toggleInterviewBtn').classList.toggle('on', readySet.has(curId));
+  document.getElementById('toggleLabBtn').textContent = labSet.has(curId) ? '🧪 Lab ✓' : '🧪 Lab';
+  document.getElementById('toggleInterviewBtn').textContent = readySet.has(curId) ? '🎤 Ready ✓' : '🎤 Ready';
   const known = META.filter(m => completedSet.has(m.id)).length;
   const pct = Math.round((known / META.length) * 100);
   document.getElementById('progressPercent').textContent = pct + '%';

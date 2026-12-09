@@ -11,6 +11,12 @@ Reliability and cost turn out to be the same discipline: a wasted retry burns to
 On cost: route easy work to smaller, cheaper models; **cache** repeated content; cap tokens and steps; and track **cost per successful task**, not just the monthly bill. The chapter's warning story: a fallback model that kept the system "up" while quietly making different policy decisions for fifty minutes — a fallback must pass the same quality checks as the primary.
 
 
+## 🎯 Prerequisites, outcomes and assessment
+
+- **Prerequisites:** Ch 5, Ch 6.
+- **You will be able to:** apply typed retries, fallbacks, circuit breakers and graceful degradation; evaluate fallbacks like primaries; measure cost per successful task.
+- **Assessment:** harden the dispute agent against a provider outage and show the fallback passing the same eval gate as the primary.
+
 ## 1. The architecture
 
 ```mermaid
