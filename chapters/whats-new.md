@@ -13,6 +13,19 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.5: The course, as a system
+
+A visual release. **No chapter content changed and the 44-chapter structure is the same** — this release changes how the course is presented and navigated.
+
+- **The homepage is now a learning dashboard.** It opens with what the course teaches, a continue button that takes you to your next unread chapter on your path, and your progress (chapters read, labs and deliverables, interview-ready).
+- **Reading paths are visible up front.** Six paths — Beginner, AI Engineer, Senior, Principal, Architect, Manager — each with its starting chapters. Choosing one sets the same filter as the reading-path menu in every chapter.
+- **A course map.** The 11 modules are drawn as layers of one platform — build agents, knowledge and tools, run in production, scale the platform, prove it — with a square per chapter that fills in as you finish it.
+- **The five portfolio projects get their own section**, each with what it is, what it proves to a hiring panel and the chapters that build it.
+- **Interview practice in one place**: graded questions, live-build and project deep-dive drills, case studies, decision challenges, quick-recall answers and executive communication.
+- **Sidebar modules collapse**, with a done-of-total count for each, and the current module opens automatically.
+- **Every chapter shows its module** above the title and, on wide screens, an "On this page" list that tracks where you are.
+- **A calmer visual system**: IBM Plex type, one accent for navigation and one for your progress, in both dark and light themes. The full module-by-module curriculum description is still on the homepage, folded under the dashboard.
+
 ## December 2026 — Release 3.4: Interview intelligence
 
 **Theme:** a review of public 2026 interview reports from LinkedIn, Reddit and interview guides found the course covers most technical themes. The gaps were in *how* candidates are tested: live builds, project interrogation, multimodal problems and classical ML. No new chapters.

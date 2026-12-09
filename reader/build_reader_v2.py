@@ -163,6 +163,47 @@ BIO_CARD = """<div class="bio-card" style="background:var(--panel);border:1px so
 </div>"""
 
 
+# ---------------------------------------------------------------- dashboard data
+# Content for the overview dashboard (rendered client-side so it can show the
+# reader's own progress). Edit here; the build injects it as `const DASH`.
+MODULE_INFO = {
+    "Start Here": ("Start", "Orientation, the changelog and a primer for newcomers."),
+    "Module A — Foundations": ("Build agents", "What an agent is, how it works, and when not to use one."),
+    "Module B — Orchestration & Harness": ("Build agents", "Graphs, harnesses, backends, deployment, context and memory."),
+    "Module C — Knowledge Architecture": ("Knowledge and tools", "RAG, knowledge graphs, routing and the data platform underneath."),
+    "Module D — Tools, MCP & Multi-Agent": ("Knowledge and tools", "Tool design, MCP and A2A, and when multi-agent is worth it."),
+    "Module E — Production AI": ("Run in production", "Observability, evaluation, reliability, cost and agent SLOs."),
+    "Module F — Governance & Platform": ("Run in production", "Security, autonomy and governance, and the reference architecture."),
+    "Module G — The Architect's Toolkit": ("Run in production", "Model strategy, failure modes, distributed agents and decisions."),
+    "Module H — Operate & Recover": ("Run in production", "Incident response, rescuing broken systems, coding agents."),
+    "Module I — Advanced AI Engineering": ("Scale the platform", "Inference and GPUs, advanced evaluation, voice and multimodal."),
+    "Module J — Enterprise Agent Platform Engineering": ("Scale the platform", "Control plane, threat modelling, FinOps and the operating model."),
+    "Module K — Architect Interview & Leadership Lab": ("Prove it", "System design interviews, case studies, decisions and strategy."),
+}
+PATHS = [
+    ("beginner", "Beginner", "New to agents. Start with the primer and the foundations.", ["ch00", "ch01", "ch02", "ch03"]),
+    ("engineer", "AI Engineer", "Build RAG, agents and LLM features that work.", ["ch10", "ch24", "ch40"]),
+    ("senior", "Senior AI Engineer", "Run agents in production: incidents, inference, reliability.", ["ch29", "ch32", "ch18", "ch40"]),
+    ("principal", "Principal AI Engineer", "Platform, security and technical defence.", ["ch36", "ch37", "ch40"]),
+    ("architect", "Architect", "Enterprise design end to end, then defend it.", ["ch21", "ch41", "ch42"]),
+    ("manager", "Manager / Leader", "Operating model, risk, value and what to ask your teams.", ["ch39", "ch43"]),
+]
+PROJECTS = [
+    ("Enterprise Banking Agent Platform", "Router and domain agents with graph orchestration, MCP tools, guardrails, evals and a deployed async backend.",
+     "can take an agent from prototype to a governed production service.", ["ch04", "ch06", "ch07", "ch14", "ch21", "ch37"]),
+    ("Enterprise Knowledge Intelligence Platform", "Routes questions across vector search, a knowledge graph and SQL, with permission-aware retrieval and citations.",
+     "can design retrieval that is measurably correct and permission-safe.", ["ch10", "ch11", "ch12"]),
+    ("Agent Evaluation & Observability Platform", "Traces, change ledger, pass^k eval gates, calibrated judges and correctness SLOs.",
+     "can tell which agent failed, why and at what cost — and prove a change was safe.", ["ch16", "ch17", "ch18", "ch29", "ch33"]),
+    ("Enterprise Agent Control Plane", "Registry, gateways, delegation, policy as code, budgets, deployed as two statically stable cells.",
+     "understand the platform behind the agents, not just the agents.", ["ch36", "ch37", "ch38", "ch39"]),
+    ("Real-Time Voice AI Platform", "Streaming Hindi-English ASR, routed LLM inference, streaming TTS, barge-in, GPU sizing and cost model.",
+     "can size and run latency-critical AI infrastructure.", ["ch32", "ch34"]),
+]
+# Public links for each project's code or demo, once published. Empty = not yet.
+PROJECT_LINKS = {}
+
+
 def find_chapter_file(pattern_name):
     p = os.path.join(CHAPTERS_DIR, pattern_name)
     if os.path.exists(p):
@@ -380,6 +421,32 @@ def chapter_to_html(md_path, extra_prefix_html=None, all_tracks=False):
     return body_html
 
 
+def dash_data():
+    """Counts and content for the overview dashboard, derived from the chapters."""
+    modules, seen = [], set()
+    for _f, _l, _t, m, _i in CHAPTER_ORDER:
+        if m not in seen:
+            seen.add(m)
+            stage, blurb = MODULE_INFO.get(m, ("", ""))
+            letter, _, name = m.partition(" — ")
+            modules.append({"key": m, "letter": letter.replace("Module ", "") if name else "", "name": name or m,
+                            "stage": stage, "blurb": blurb})
+    ch40 = open(os.path.join(CHAPTERS_DIR, "ch40-interview-framework.md"), encoding="utf-8").read()
+    n_q = len(re.findall(r"^\*\*(?:L\d\.\d+|[A-Z]\d{1,2}) \[(?:Senior|Architect|Principal)\]", ch40, re.M))
+    ch41 = open(os.path.join(CHAPTERS_DIR, "ch41-architecture-case-studies.md"), encoding="utf-8").read()
+    n_cases = len(re.findall(r"^## Case \d", ch41, re.M))
+    ch42 = open(os.path.join(CHAPTERS_DIR, "ch42-decision-lab-adrs.md"), encoding="utf-8").read()
+    n_dec = len(re.findall(r"^## (?:Challenge|Decision) \d", ch42, re.M))
+    return {
+        "modules": modules,
+        "paths": [{"id": i, "label": l, "blurb": b, "chapters": c} for i, l, b, c in PATHS],
+        "projects": [{"name": n, "what": w, "proves": p, "chapters": c, "link": PROJECT_LINKS.get(n, "")}
+                     for n, w, p, c in PROJECTS],
+        "interview": {"questions": n_q, "cases": n_cases, "decisions": n_dec},
+        "chapters": sum(1 for c in CHAPTER_ORDER if c[1].startswith("Ch ")),
+    }
+
+
 def build():
     # Render the SVG diagrams from their specs first, so the reader always
     # embeds the current version (reader/diagram_specs.py is the source).
@@ -590,7 +657,9 @@ blockquote.freshness p { margin: 0; }
 }
 """
 
-    full_css = "<style>\n" + orig_css_body.rstrip() + "\n" + extra_css + "\n</style>"
+    with open(f"{SCRIPT_DIR}/reader-theme.css", "r", encoding="utf-8") as f:
+        theme_css = f.read()
+    full_css = "<style>\n" + orig_css_body.rstrip() + "\n" + extra_css + "\n" + theme_css + "\n</style>"
 
     # Build META for JS + sections HTML
     meta_entries = []
@@ -600,8 +669,11 @@ blockquote.freshness p { margin: 0; }
         path = find_chapter_file(fname)
         if not path:
             raise SystemExit(f"Missing chapter file: {fname}")
-        prefix = BIO_CARD if i == 0 else None
-        body_html = chapter_to_html(path, extra_prefix_html=prefix, all_tracks=cid in ALL_TRACK_PAGES)
+        body_html = chapter_to_html(path, all_tracks=cid in ALL_TRACK_PAGES)
+        if i == 0:
+            body_html = ('<div id="dashboard" class="dashboard"></div>\n'
+                         '<details class="full-curriculum"><summary>Full curriculum description, module by module</summary>\n'
+                         + body_html + '\n</details>')
         sections_html_parts.append(
             f'<section class="chapter" id="c{i}" hidden>\n{body_html}\n</section>'
         )
@@ -619,7 +691,8 @@ blockquote.freshness p { margin: 0; }
     meta_js = (
         "const META = [\n" + ",\n".join(meta_entries) + "\n];\n"
         + "const LEGACY_IDS = " + json.dumps(LEGACY_IDS) + ";\n"
-        + "const TRACKS = " + json.dumps([{"id": t, "label": l} for t, l in TRACKS], ensure_ascii=False) + ";\n\n"
+        + "const TRACKS = " + json.dumps([{"id": t, "label": l} for t, l in TRACKS], ensure_ascii=False) + ";\n"
+        + "const DASH = " + json.dumps(dash_data(), ensure_ascii=False) + ";\n\n"
     )
 
     # splice META into the script (replace the old META block)
@@ -643,7 +716,7 @@ blockquote.freshness p { margin: 0; }
 <title>Enterprise AI Architect — GenAI, Agentic Systems & AI Platforms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 {full_css}
 </head>
@@ -653,18 +726,19 @@ blockquote.freshness p { margin: 0; }
 
 <header>
   <button class="mobile-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">☰</button>
-  <a href="#" class="brand">
-    ⚡ <span class="brand-text">Enterprise AI Architect</span>
-    <span class="brand-badge">PRO</span>
+  <a href="#overview" class="brand" aria-label="Enterprise AI Architect — course home">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16.5" width="11" height="4" rx="1"/></svg>
+    <span class="brand-text">Enterprise AI Architect</span>
   </a>
 
   <button class="search-btn" id="openSearch">
-    🔍 <span>Search curriculum...</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <span>Search the course</span>
     <kbd>/</kbd>
   </button>
 
   <div class="header-right">
-    <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Theme">🌙</button>
+    <button class="theme-toggle" id="themeToggle" title="Switch between dark and light">Light</button>
   </div>
 </header>
 
@@ -678,38 +752,39 @@ blockquote.freshness p { margin: 0; }
       <div class="progress-meter">
         <div class="progress-meter-fill" id="progressMeterFill"></div>
       </div>
-      <div class="progress-sub" id="progressSub">🧪 Labs 0% · 🎤 Interview-ready 0%</div>
+      <div class="progress-sub" id="progressSub">Labs 0%, interview-ready 0%</div>
     </div>
     <div id="sidebarNav"></div>
   </aside>
 
   <main class="content-area">
     <div class="chapter-meta-bar" id="chapterMetaBar">
-      <span id="readTime">⏱️ ~5 min read</span>
-      <label class="track-picker" for="trackSelect">🧭 <span class="track-picker-label">Reading path</span>
+      <span id="readTime">~5 min read</span>
+      <label class="track-picker" for="trackSelect"><span class="track-picker-label">Reading path</span>
         <select id="trackSelect" aria-label="Reading path"></select>
       </label>
       <span class="meta-toggles">
-        <button id="toggleLabBtn" class="meta-toggle" title="Mark this chapter's lab or assessment as done">🧪 Lab</button>
-        <button id="toggleInterviewBtn" class="meta-toggle" title="Mark yourself interview-ready on this chapter">🎤 Ready</button>
-        <button id="toggleCompleteBtn">Mark as Completed</button>
+        <button id="toggleLabBtn" class="meta-toggle" title="Mark this chapter's lab or deliverable as done">Lab done</button>
+        <button id="toggleInterviewBtn" class="meta-toggle" title="Mark yourself interview-ready on this chapter">Interview-ready</button>
+        <button id="toggleCompleteBtn">Mark complete</button>
       </span>
     </div>
     <div class="track-banner" id="trackBanner" hidden></div>
 {sections_html}
   </main>
+  <nav class="page-toc" id="pageToc" aria-label="On this page"></nav>
 </div>
 
 <div class="bottom-nav">
-  <button id="prevBtn">← <span class="nav-btn-label">Previous Chapter</span></button>
+  <button id="prevBtn">← <span class="nav-btn-label">Previous</span></button>
   <span id="posIndicator" style="font-size:0.88rem;color:var(--muted);font-weight:500;">Overview</span>
-  <button id="nextBtn"><span class="nav-btn-label">Next Chapter</span> →</button>
+  <button id="nextBtn"><span class="nav-btn-label">Next</span> →</button>
 </div>
 
 <div class="modal-overlay" id="searchModal">
   <div class="search-modal">
     <div class="search-modal-header">
-      🔍 <input type="text" id="searchInput" placeholder="Search chapters, topics, tools (e.g. MCP, LangGraph)..." autofocus />
+      <input type="text" id="searchInput" placeholder="Search chapters, topics, tools (e.g. MCP, LangGraph)" aria-label="Search the course" autofocus />
     </div>
     <div class="search-results" id="searchResults">
       <div style="padding:20px;text-align:center;color:var(--muted);font-size:0.9rem;">Type to search all {n_chapters} chapters and the interview bank...</div>

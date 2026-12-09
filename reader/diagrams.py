@@ -33,12 +33,12 @@ KINDS = {
 }
 
 STYLE = """<style>
-.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
-.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
-.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
-.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-t{font:600 14px 'IBM Plex Sans',Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px 'IBM Plex Sans',Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px 'IBM Plex Sans',Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px 'IBM Plex Sans',Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
 .dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
-.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-el{font:500 11.5px 'IBM Plex Sans',Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
 </style>"""
 
 
