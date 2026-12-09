@@ -1,38 +1,113 @@
 # What's New in the Course
 
-> The field moves monthly; this page is how the course keeps up. Every quarter the Radar (Ch 28 §3b) is reviewed, affected chapters get updated "Current examples" boxes and freshness stamps, and the changes are logged here — newest first.
+> The field moves monthly; this page is how the course keeps up. Newest release first.
 
-> Last verified: 9 Dec 2026 · This page is the changelog; it is updated with every content release.
+> Last verified: 9 Dec 2026 · Updated with every content release.
 
 ## 🟢 Start here: how to read this page
 
-If you've read the course before, this page tells you exactly what changed and where to look. If you're new, skip to the **Primer (Ch 0)** and use the **Reading path** selector at the top of each chapter to follow the sections meant for your role. Every chapter now opens with a freshness stamp: *Last verified* means the facts were re-checked against current sources on that date; *Last reviewed* means the chapter was last edited then, and named products or figures should be double-checked.
+**Read the course before?** The table below shows what changed and where. **New here?** Start with the **Primer (Ch 0)**, then pick your role in the **Reading path** selector at the top of each chapter.
 
-## December 2026 — release 3.0: Operate & Recover, multi-audience, visuals
+Every chapter now shows a freshness stamp:
 
-**New**
-- **Ch 0 — Primer: Agentic AI From Zero.** Seven ideas in plain language, a glossary, and a reading plan for each role.
-- **Module H — Operate & Recover:**
-  - **Ch 29 — Agent Incident Response.** A seven-step playbook (detect, contain, preserve, diagnose, remediate, verify, learn), the containment ladder, change-ledger bisection, a runbook template, and Indian regulatory reporting clocks.
-  - **Ch 30 — Rescuing a Broken Agentic System.** A 90-day rescue plan, smell checklist, error analysis, the fix ladder, and keep / rebuild / retire criteria.
-  - **Ch 31 — Coding Agents in the Enterprise.** Threat model, seven control layers, environment separation, prompt injection for coding agents, quality at scale, and a phased rollout.
-- **Reading paths** for Beginner, AI Engineer, Senior, Principal, Architect and Manager / Leader — sections outside your path fold up but stay available.
-- **🟢 Start here** (plain-language intro) and **🧭 Lead it** (questions, metrics and decisions for managers) in every chapter.
-- **28 new diagrams** in one consistent visual style, generated from editable specs (`reader/diagram_specs.py`) so they can be updated as quickly as the text.
-- **Freshness stamps** on every chapter and **📅 Current examples** boxes that separate fast-ageing product names from stable concepts.
+- **Last verified** — facts re-checked against current sources on that date.
+- **Last reviewed** — chapter last edited then; double-check named products and figures.
 
-**Rewritten to full depth**
-- **Ch 16 — Agent Observability & Traceability.** OpenTelemetry GenAI conventions as they actually stand in Dec 2026 (still Development status; separate repository since June 2026), traceability and the change ledger, observing agents you didn't build (coding agents), slice-shaped regressions, and a public failure story: the April 2026 Claude Code quality postmortem.
-- **Ch 17 — Evals.** Task / trial / transcript / outcome vocabulary, grading outcome state rather than transcripts, pass@k vs pass^k, trajectory checks without over-specifying the path, capability vs regression suites, evaluating harness changes, coding-agent and conversational evals, and a new failure story about consistency.
+## December 2026 — Release 3.0
 
-**Updated**
-- **Ch 28** renamed *The Agentic AI Ecosystem & Radar*: new coding-agents category, OTel status correction, and the first quarterly **Radar** (Adopt / Trial / Assess / Hold).
-- **Reader:** links now use stable chapter IDs (old bookmarks such as `#ch05` still work), saved progress migrates automatically, and diagrams work offline.
+**Theme:** operating and recovering live agent systems, one course for six audiences, and visuals throughout.
 
-## How updates are made
+### At a glance
 
-1. **Quarterly review** of tracked sources: OpenTelemetry GenAI releases; engineering blogs and postmortems from model providers and framework vendors; OWASP agentic guidance; RBI and CERT-In circulars; major public agent incidents.
-2. **Radar moves** proposed with a one-line reason each (Ch 28 §3b).
-3. **Chapter updates** limited to "Current examples" boxes, freshness stamps and any section whose facts changed; concept sections change only when the concept does.
-4. **Diagrams** updated by editing their specs and re-running the build.
-5. **Logged here**, newest first.
+| What | Chapter | Type |
+|---|---|---|
+| Primer: Agentic AI From Zero | Ch 0 | 🆕 New |
+| Agent Observability & Traceability | Ch 16 | ✏️ Rewritten |
+| Evals | Ch 17 | ✏️ Rewritten |
+| The Agentic AI Ecosystem & Radar | Ch 28 | 🔄 Updated |
+| Agent Incident Response | Ch 29 | 🆕 New |
+| Rescuing a Broken Agentic System | Ch 30 | 🆕 New |
+| Coding Agents in the Enterprise | Ch 31 | 🆕 New |
+| Reading paths, Start here and Lead it sections | All chapters | 🆕 New |
+| 28 diagrams, freshness stamps | All chapters | 🆕 New |
+
+### Where to start, by role
+
+| You are… | Read first in this release |
+|---|---|
+| Beginner | Ch 0 Primer → the 🟢 Start here box in Ch 16 and Ch 17 |
+| AI Engineer | Ch 17 §5–8 (outcome grading, pass^k, trajectory checks) → Ch 31 §5 |
+| Senior AI Engineer | Ch 16 §5–6 (traceability, the Claude Code postmortem) → Ch 29 |
+| Principal AI Engineer | Ch 30 (rescue playbook) → Ch 16 §7 (agents you didn't build) |
+| Architect | Ch 29 §4 (playbook) → Ch 31 §4 (control layers) → Ch 28 Radar |
+| Manager / Leader | The 🧭 Lead it sections in Ch 16, 17, 29, 30 and 31 |
+
+### 🆕 New chapters
+
+#### Ch 0 — Primer: Agentic AI From Zero
+Seven core ideas in plain language, a worked end-to-end example, a glossary, and a reading plan for each role.
+
+#### Ch 29 — Agent Incident Response
+What to do when a running agent system breaks:
+
+- A seven-step playbook: detect → contain → preserve → diagnose → remediate → verify → learn
+- The containment ladder (reduce autonomy before diagnosing)
+- Finding the cause by bisecting the change ledger
+- A runbook template and Indian regulatory reporting clocks
+
+#### Ch 30 — Rescuing a Broken Agentic System
+For agents that work badly rather than failing outright:
+
+- A 90-day rescue plan and a smell checklist
+- Error analysis: reading 100 transcripts in a day
+- The fix ladder, and when to keep, rebuild or retire
+
+#### Ch 31 — Coding Agents in the Enterprise
+Governing Claude Code, Codex and Copilot:
+
+- Threat model and seven control layers
+- Environment separation and prompt injection
+- Quality at scale and a phased rollout
+
+### ✏️ Rewritten to full depth
+
+#### Ch 16 — Agent Observability & Traceability
+
+- OpenTelemetry GenAI conventions as they actually stand (still "Development" status; own repository since June 2026)
+- Traceability: the change ledger and the chain from any output back to its approver
+- Observing agents you didn't build, such as coding agents
+- Failure story: the April 2026 Claude Code quality postmortem
+
+#### Ch 17 — Evals
+
+- Task, trial, transcript and outcome — grade the final state, not what the agent claims
+- pass@k vs pass^k: capability vs consistency
+- Trajectory checks without over-specifying the path
+- Evaluating prompt and harness changes, coding-agent and conversational evals
+- Failure story: the 96% agent that gave customers different answers
+
+### 🔄 Updated
+
+#### Ch 28 — The Agentic AI Ecosystem & Radar
+
+- New coding-agents category and a correction on OpenTelemetry's status
+- The first quarterly Radar: Adopt / Trial / Assess / Hold
+
+#### Every chapter
+
+- 🟢 Start here (plain language) and 🧭 Lead it (questions, metrics and decisions for managers)
+- Freshness stamps and 📅 Current examples boxes that keep product names apart from stable concepts
+
+#### The reader
+
+- A Reading path selector for six roles; other sections fold away but stay one tap from view
+- 28 diagrams in one style, built from `reader/diagram_specs.py`
+- Stable chapter links (old bookmarks like `#ch05` still work) and saved progress carried over
+
+## How the course stays current
+
+1. **Every quarter**, review the tracked sources: OpenTelemetry GenAI releases, provider and framework engineering posts and postmortems, OWASP agentic guidance, RBI and CERT-In circulars, and major public incidents.
+2. **Move Radar items** between rings, with a one-line reason each (Ch 28 §3b).
+3. **Update only what changed**: Current examples boxes, freshness stamps, and any section whose facts moved.
+4. **Update diagrams** by editing their specs and rebuilding.
+5. **Log the release** on this page, newest first.

@@ -154,7 +154,33 @@ def find_chapter_file(pattern_name):
     return matches[0] if matches else None
 
 
+LIST_RE = re.compile(r"^(\s*)([-*+]|\d+\.)\s+")
+
+
+def normalize_lists(md_text):
+    """Python-Markdown is stricter than GitHub: a list must follow a blank
+    line, and nested items need 4-space indents. Authors write GitHub-style,
+    so fix both here (outside code fences) instead of in every chapter."""
+    out, in_fence, prev = [], False, ""
+    for line in md_text.split("\n"):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        if not in_fence:
+            m = LIST_RE.match(line)
+            if m:
+                indent = len(m.group(1))
+                if 0 < indent < 4:  # 2-space nesting -> 4-space nesting
+                    line = "    " + line.lstrip()
+                prev_is_list = bool(LIST_RE.match(prev)) or (prev.startswith(" ") and prev.strip())
+                if prev.strip() and not prev_is_list and not prev.lstrip().startswith(("|", ">")):
+                    out.append("")
+        out.append(line)
+        prev = line
+    return "\n".join(out)
+
+
 def md_to_soup(md_text):
+    md_text = normalize_lists(md_text)
     html_out = markdown.markdown(
         md_text,
         extensions=["fenced_code", "tables", "sane_lists"],

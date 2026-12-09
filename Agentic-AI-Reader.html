@@ -883,11 +883,13 @@ blockquote.freshness p { margin: 0; }
 <p>Last verified: 9 Dec 2026 · Ages fastest: chapter list and module scope as new chapters are added — see <strong>What's New</strong> for the changelog.</p>
 </blockquote>
 <p><strong>Running thread:</strong> every chapter adds a layer to one evolving design — <strong>"An Enterprise Agentic AI Platform for a Bank"</strong> — so by the end there is both deep conceptual confidence and a reference architecture you can defend in interviews, leadership discussions, and on LinkedIn.</p>
-<p><strong>How we work each chapter (agreed):</strong>
-1. Interactive deep-dive discussion in conversation first
-2. Then distilled into a polished chapter file in this folder before moving on
-3. Labs are <strong>multi-framework</strong>: LangGraph as the primary reference stack, with comparative exposure to CrewAI, OpenAI Agents SDK, and MCP — because an architect compares frameworks; a developer marries one
-4. No fixed timeline — the progress tracker below tracks where we are</p>
+<p><strong>How we work each chapter (agreed):</strong></p>
+<ol>
+<li>Interactive deep-dive discussion in conversation first</li>
+<li>Then distilled into a polished chapter file in this folder before moving on</li>
+<li>Labs are <strong>multi-framework</strong>: LangGraph as the primary reference stack, with comparative exposure to CrewAI, OpenAI Agents SDK, and MCP — because an architect compares frameworks; a developer marries one</li>
+<li>No fixed timeline — the progress tracker below tracks where we are</li>
+</ol>
 <p><strong>Per-chapter format:</strong>
 🟢 Start here (plain language, for every reader) → Concept → Why the industry needed it → Architecture → Design decisions → Trade-offs → How companies actually implement it → Hands-on lab → <strong>Architect's take: how would you design this for a regulated bank?</strong> → <strong>Governance &amp; security lens</strong> — every chapter, not just Module F, closes by asking what can go wrong at this layer, which controls apply, and what question a risk review would ask — so governance and security are design-time habits, weighed in the same breath as scaling → <strong>🧭 Lead it</strong> (questions, metrics and decisions for managers). Every chapter carries a <strong>freshness stamp</strong> (<em>Last verified</em> = facts re-checked on that date; <em>Last reviewed</em> = last edited) and fast-ageing product names live in dated <strong>📅 Current examples</strong> boxes, so the concepts stay stable while the examples are refreshed quarterly. Chapters stay architect-level but each core concept carries a small code/config snippet to visualize it; full runnable implementations live in the labs (specs in each chapter) and in Gulli's book (see Reference Shelf).</p>
 <hr/>
@@ -1050,35 +1052,175 @@ Answers: which agent failed, why, at which step, with which tool, at what cost �
 <section class="chapter" id="c1" hidden>
 <h1>What's New in the Course</h1>
 <blockquote>
-<p>The field moves monthly; this page is how the course keeps up. Every quarter the Radar (Ch 28 §3b) is reviewed, affected chapters get updated "Current examples" boxes and freshness stamps, and the changes are logged here — newest first.</p>
+<p>The field moves monthly; this page is how the course keeps up. Newest release first.</p>
 
-</blockquote><blockquote class="freshness"><p>Last verified: 9 Dec 2026 · This page is the changelog; it is updated with every content release.</p></blockquote>
+</blockquote><blockquote class="freshness"><p>Last verified: 9 Dec 2026 · Updated with every content release.</p></blockquote>
 <div class="track-block section-card section-start" data-title="Start here: how to read this page" data-tracks="beginner engineer senior principal architect manager"><div class="section-card-header"><span class="section-card-icon">🟢</span><span class="section-card-title">Start here: how to read this page</span></div><div class="section-card-body">
-<p>If you've read the course before, this page tells you exactly what changed and where to look. If you're new, skip to the <strong>Primer (Ch 0)</strong> and use the <strong>Reading path</strong> selector at the top of each chapter to follow the sections meant for your role. Every chapter now opens with a freshness stamp: <em>Last verified</em> means the facts were re-checked against current sources on that date; <em>Last reviewed</em> means the chapter was last edited then, and named products or figures should be double-checked.</p>
-</div></div><div class="track-block" data-title="December 2026 — release 3.0: Operate &amp; Recover, multi-audience, visuals" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — release 3.0: Operate &amp; Recover, multi-audience, visuals</h2>
-<p><strong>New</strong>
-- <strong>Ch 0 — Primer: Agentic AI From Zero.</strong> Seven ideas in plain language, a glossary, and a reading plan for each role.
-- <strong>Module H — Operate &amp; Recover:</strong>
-  - <strong>Ch 29 — Agent Incident Response.</strong> A seven-step playbook (detect, contain, preserve, diagnose, remediate, verify, learn), the containment ladder, change-ledger bisection, a runbook template, and Indian regulatory reporting clocks.
-  - <strong>Ch 30 — Rescuing a Broken Agentic System.</strong> A 90-day rescue plan, smell checklist, error analysis, the fix ladder, and keep / rebuild / retire criteria.
-  - <strong>Ch 31 — Coding Agents in the Enterprise.</strong> Threat model, seven control layers, environment separation, prompt injection for coding agents, quality at scale, and a phased rollout.
-- <strong>Reading paths</strong> for Beginner, AI Engineer, Senior, Principal, Architect and Manager / Leader — sections outside your path fold up but stay available.
-- <strong>🟢 Start here</strong> (plain-language intro) and <strong>🧭 Lead it</strong> (questions, metrics and decisions for managers) in every chapter.
-- <strong>28 new diagrams</strong> in one consistent visual style, generated from editable specs (<code>reader/diagram_specs.py</code>) so they can be updated as quickly as the text.
-- <strong>Freshness stamps</strong> on every chapter and <strong>📅 Current examples</strong> boxes that separate fast-ageing product names from stable concepts.</p>
-<p><strong>Rewritten to full depth</strong>
-- <strong>Ch 16 — Agent Observability &amp; Traceability.</strong> OpenTelemetry GenAI conventions as they actually stand in Dec 2026 (still Development status; separate repository since June 2026), traceability and the change ledger, observing agents you didn't build (coding agents), slice-shaped regressions, and a public failure story: the April 2026 Claude Code quality postmortem.
-- <strong>Ch 17 — Evals.</strong> Task / trial / transcript / outcome vocabulary, grading outcome state rather than transcripts, pass@k vs pass^k, trajectory checks without over-specifying the path, capability vs regression suites, evaluating harness changes, coding-agent and conversational evals, and a new failure story about consistency.</p>
-<p><strong>Updated</strong>
-- <strong>Ch 28</strong> renamed <em>The Agentic AI Ecosystem &amp; Radar</em>: new coding-agents category, OTel status correction, and the first quarterly <strong>Radar</strong> (Adopt / Trial / Assess / Hold).
-- <strong>Reader:</strong> links now use stable chapter IDs (old bookmarks such as <code>#ch05</code> still work), saved progress migrates automatically, and diagrams work offline.</p>
-</div><div class="track-block" data-title="How updates are made" data-tracks="beginner engineer senior principal architect manager"><h2>How updates are made</h2>
+<p><strong>Read the course before?</strong> The table below shows what changed and where. <strong>New here?</strong> Start with the <strong>Primer (Ch 0)</strong>, then pick your role in the <strong>Reading path</strong> selector at the top of each chapter.</p>
+<p>Every chapter now shows a freshness stamp:</p>
+<ul>
+<li><strong>Last verified</strong> — facts re-checked against current sources on that date.</li>
+<li><strong>Last reviewed</strong> — chapter last edited then; double-check named products and figures.</li>
+</ul>
+</div></div><div class="track-block" data-title="December 2026 — Release 3.0" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.0</h2>
+<p><strong>Theme:</strong> operating and recovering live agent systems, one course for six audiences, and visuals throughout.</p>
+<h3>At a glance</h3>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Chapter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primer: Agentic AI From Zero</td>
+<td>Ch 0</td>
+<td>🆕 New</td>
+</tr>
+<tr>
+<td>Agent Observability &amp; Traceability</td>
+<td>Ch 16</td>
+<td>✏️ Rewritten</td>
+</tr>
+<tr>
+<td>Evals</td>
+<td>Ch 17</td>
+<td>✏️ Rewritten</td>
+</tr>
+<tr>
+<td>The Agentic AI Ecosystem &amp; Radar</td>
+<td>Ch 28</td>
+<td>🔄 Updated</td>
+</tr>
+<tr>
+<td>Agent Incident Response</td>
+<td>Ch 29</td>
+<td>🆕 New</td>
+</tr>
+<tr>
+<td>Rescuing a Broken Agentic System</td>
+<td>Ch 30</td>
+<td>🆕 New</td>
+</tr>
+<tr>
+<td>Coding Agents in the Enterprise</td>
+<td>Ch 31</td>
+<td>🆕 New</td>
+</tr>
+<tr>
+<td>Reading paths, Start here and Lead it sections</td>
+<td>All chapters</td>
+<td>🆕 New</td>
+</tr>
+<tr>
+<td>28 diagrams, freshness stamps</td>
+<td>All chapters</td>
+<td>🆕 New</td>
+</tr>
+</tbody>
+</table>
+<h3>Where to start, by role</h3>
+<table>
+<thead>
+<tr>
+<th>You are…</th>
+<th>Read first in this release</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beginner</td>
+<td>Ch 0 Primer → the 🟢 Start here box in Ch 16 and Ch 17</td>
+</tr>
+<tr>
+<td>AI Engineer</td>
+<td>Ch 17 §5–8 (outcome grading, pass^k, trajectory checks) → Ch 31 §5</td>
+</tr>
+<tr>
+<td>Senior AI Engineer</td>
+<td>Ch 16 §5–6 (traceability, the Claude Code postmortem) → Ch 29</td>
+</tr>
+<tr>
+<td>Principal AI Engineer</td>
+<td>Ch 30 (rescue playbook) → Ch 16 §7 (agents you didn't build)</td>
+</tr>
+<tr>
+<td>Architect</td>
+<td>Ch 29 §4 (playbook) → Ch 31 §4 (control layers) → Ch 28 Radar</td>
+</tr>
+<tr>
+<td>Manager / Leader</td>
+<td>The 🧭 Lead it sections in Ch 16, 17, 29, 30 and 31</td>
+</tr>
+</tbody>
+</table>
+<h3>🆕 New chapters</h3>
+<h4>Ch 0 — Primer: Agentic AI From Zero</h4>
+<p>Seven core ideas in plain language, a worked end-to-end example, a glossary, and a reading plan for each role.</p>
+<h4>Ch 29 — Agent Incident Response</h4>
+<p>What to do when a running agent system breaks:</p>
+<ul>
+<li>A seven-step playbook: detect → contain → preserve → diagnose → remediate → verify → learn</li>
+<li>The containment ladder (reduce autonomy before diagnosing)</li>
+<li>Finding the cause by bisecting the change ledger</li>
+<li>A runbook template and Indian regulatory reporting clocks</li>
+</ul>
+<h4>Ch 30 — Rescuing a Broken Agentic System</h4>
+<p>For agents that work badly rather than failing outright:</p>
+<ul>
+<li>A 90-day rescue plan and a smell checklist</li>
+<li>Error analysis: reading 100 transcripts in a day</li>
+<li>The fix ladder, and when to keep, rebuild or retire</li>
+</ul>
+<h4>Ch 31 — Coding Agents in the Enterprise</h4>
+<p>Governing Claude Code, Codex and Copilot:</p>
+<ul>
+<li>Threat model and seven control layers</li>
+<li>Environment separation and prompt injection</li>
+<li>Quality at scale and a phased rollout</li>
+</ul>
+<h3>✏️ Rewritten to full depth</h3>
+<h4>Ch 16 — Agent Observability &amp; Traceability</h4>
+<ul>
+<li>OpenTelemetry GenAI conventions as they actually stand (still "Development" status; own repository since June 2026)</li>
+<li>Traceability: the change ledger and the chain from any output back to its approver</li>
+<li>Observing agents you didn't build, such as coding agents</li>
+<li>Failure story: the April 2026 Claude Code quality postmortem</li>
+</ul>
+<h4>Ch 17 — Evals</h4>
+<ul>
+<li>Task, trial, transcript and outcome — grade the final state, not what the agent claims</li>
+<li>pass@k vs pass^k: capability vs consistency</li>
+<li>Trajectory checks without over-specifying the path</li>
+<li>Evaluating prompt and harness changes, coding-agent and conversational evals</li>
+<li>Failure story: the 96% agent that gave customers different answers</li>
+</ul>
+<h3>🔄 Updated</h3>
+<h4>Ch 28 — The Agentic AI Ecosystem &amp; Radar</h4>
+<ul>
+<li>New coding-agents category and a correction on OpenTelemetry's status</li>
+<li>The first quarterly Radar: Adopt / Trial / Assess / Hold</li>
+</ul>
+<h4>Every chapter</h4>
+<ul>
+<li>🟢 Start here (plain language) and 🧭 Lead it (questions, metrics and decisions for managers)</li>
+<li>Freshness stamps and 📅 Current examples boxes that keep product names apart from stable concepts</li>
+</ul>
+<h4>The reader</h4>
+<ul>
+<li>A Reading path selector for six roles; other sections fold away but stay one tap from view</li>
+<li>28 diagrams in one style, built from <code>reader/diagram_specs.py</code></li>
+<li>Stable chapter links (old bookmarks like <code>#ch05</code> still work) and saved progress carried over</li>
+</ul>
+</div><div class="track-block" data-title="How the course stays current" data-tracks="beginner engineer senior principal architect manager"><h2>How the course stays current</h2>
 <ol>
-<li><strong>Quarterly review</strong> of tracked sources: OpenTelemetry GenAI releases; engineering blogs and postmortems from model providers and framework vendors; OWASP agentic guidance; RBI and CERT-In circulars; major public agent incidents.</li>
-<li><strong>Radar moves</strong> proposed with a one-line reason each (Ch 28 §3b).</li>
-<li><strong>Chapter updates</strong> limited to "Current examples" boxes, freshness stamps and any section whose facts changed; concept sections change only when the concept does.</li>
-<li><strong>Diagrams</strong> updated by editing their specs and re-running the build.</li>
-<li><strong>Logged here</strong>, newest first.</li>
+<li><strong>Every quarter</strong>, review the tracked sources: OpenTelemetry GenAI releases, provider and framework engineering posts and postmortems, OWASP agentic guidance, RBI and CERT-In circulars, and major public incidents.</li>
+<li><strong>Move Radar items</strong> between rings, with a one-line reason each (Ch 28 §3b).</li>
+<li><strong>Update only what changed</strong>: Current examples boxes, freshness stamps, and any section whose facts moved.</li>
+<li><strong>Update diagrams</strong> by editing their specs and rebuilding.</li>
+<li><strong>Log the release</strong> on this page, newest first.</li>
 </ol></div>
 </section>
 
@@ -1527,10 +1669,12 @@ Answers: which agent failed, why, at which step, with which tool, at what cost �
 </div></div><div class="track-block section-card section-architect" data-title="10. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">10. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>Your differentiation at AVP level is not knowing the ladder — everyone knows the ladder. It's three behaviors: placing use cases on it <em>with the justification sentence</em> ("control flow owned by X because Y, costing Z"); resisting rung inflation from both directions ("agents everywhere" is exactly as wrong as "agents are unreliable, avoid them"); and recognizing that in a bank, the ladder is also a <em>risk</em> ladder — each rung up is a governance conversation, and proposing the rung without proposing its controls (bounds, checkpoints, approval gates) is proposing a rejection. The architect who brings the control story in the same breath as the capability story is the one whose designs ship.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask about any AI proposal:</strong>
-1. Which rung is this — chatbot, RAG, agent, agentic workflow, or platform capability — and why not the rung below?
-2. What does it need to <em>do</em> (change records, move money) versus just <em>answer</em>?
-3. If it's an agent, which steps could be fixed workflow instead?</p>
+<p><strong>Questions to ask about any AI proposal:</strong></p>
+<ol>
+<li>Which rung is this — chatbot, RAG, agent, agentic workflow, or platform capability — and why not the rung below?</li>
+<li>What does it need to <em>do</em> (change records, move money) versus just <em>answer</em>?</li>
+<li>If it's an agent, which steps could be fixed workflow instead?</li>
+</ol>
 <p><strong>Why it matters for budgets:</strong> each rung up adds cost, latency and governance work. The cheapest correct rung is usually the best investment; reserve agents for work whose next step genuinely depends on what was found.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>Ladder placement is itself a risk decision: every rung upward trades auditability for adaptivity, so each use case's placement should be <em>documented with its justification</em> — that document is the first artifact a risk review asks for. The governing question at this layer: <strong>who owns control flow, and can we replay the decision path?</strong> A workflow can be replayed exactly; an agent can only be replayed via its trace — which means choosing "agent" creates an observability obligation (Ch16) on the day you choose it, not later.</p>
@@ -1690,10 +1834,12 @@ return fail_closed("iteration budget exhausted")   # never loop on hope
 </div></div><div class="track-block section-card section-architect" data-title="10. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">10. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>In a bank, the loop's deterministic bounds are governance surface: iteration caps, budgets, and tool grants are things you put in a design document and defend in a risk review; "the model decides" is not. Design so every intelligent decision is bracketed by a deterministic bound you can name, and present it that way — the §6 table, walked aloud, is the review. And the worked trace from §2 is your template for what an <em>auditable</em> agent interaction looks like: every turn attributable, every decision evidenced, every action through a granted tool. If a proposed agent can't produce that trace shape, it isn't ready for a bank.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. Where does the agent's loop stop, and what happens if it never decides to?
-2. Which parts are the model's judgement and which are our software's rules?
-3. What can each step change in the real world, and is every action logged?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>Where does the agent's loop stop, and what happens if it never decides to?</li>
+<li>Which parts are the model's judgement and which are our software's rules?</li>
+<li>What can each step change in the real world, and is every action logged?</li>
+</ol>
 <p><strong>Signal of a mature team:</strong> they can draw the loop for their agent from memory and point to where every guardrail lives. If they can't, the agent's behavior is not yet under engineering control.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>The loop's deterministic bounds <em>are</em> the controls: max iterations, token budget, and timeout are named, reviewable limits on autonomous behavior; the tool-grant list is the capability boundary; the harness-executes/model-requests split is the enforcement point. Governing question: <strong>for every intelligent decision in the loop, what deterministic bound brackets it, and where is the decision logged?</strong> An agent whose stop condition and grants can't be stated in one page isn't ready for a design review.</p>
@@ -1912,10 +2058,12 @@ return fail_closed("iteration budget exhausted")   # never loop on hope
 </div></div><div class="track-block section-card section-architect" data-title="8. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">8. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>Pattern choice in a bank is <em>risk allocation</em>. Plan-and-Execute gives you a reviewable artifact per run — often worth its staleness tax for that alone. Router + specialists maps cleanly onto the bank's permission topology: the card agent holds card-system credentials, the loan agent holds LOS credentials, no agent holds both — pattern design <em>is</em> least-privilege design (Ch19), and presenting it that way ("the architecture enforces separation of duties") is what gets multi-agent designs approved rather than questioned. And keep §4's story loaded: when someone proposes a newsroom of agents, you want the 8×-cost, same-quality, one-day-debugging version told in ninety seconds.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. Why this pattern — and what would the simplest alternative (one agent + tools, or a fixed workflow) cost and achieve?
-2. If it's multi-agent, what specifically fails with one agent?
-3. Where are humans in the loop, and is that placement based on risk?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>Why this pattern — and what would the simplest alternative (one agent + tools, or a fixed workflow) cost and achieve?</li>
+<li>If it's multi-agent, what specifically fails with one agent?</li>
+<li>Where are humans in the loop, and is that placement based on risk?</li>
+</ol>
 <p><strong>Budget cue:</strong> multi-agent designs typically multiply model calls and integration work. Ask for a measured comparison against a single-agent baseline before approving one.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>Pattern choice is risk allocation. Plan-and-Execute produces an auditable plan artifact; Router+specialists maps agents onto permission boundaries so no agent holds combined credentials; HITL placement decides where a human is legally in the decision chain. Governing question: <strong>which pattern gives the auditor an artifact, and which split enforces least privilege?</strong> If a proposed multi-agent design doesn't change the permission or audit story, it's probably org-chart theater with extra attack surface.</p>
@@ -2050,10 +2198,12 @@ app = g.compile(checkpointer=PostgresSaver(...),        # survive crashes
 </div></div><div class="track-block section-card section-architect" data-title="10. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">10. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>The graph <em>is</em> the compliance story, and this is worth internalizing as a literal presentation technique: when you show a risk committee "here are the states, here are the legal transitions, here is where a human must approve, here is the checkpoint log of what actually happened for run #4471" — that is a document risk can approve, because it's the same shape as a flowchart-and-controls document for any other regulated process. An unbounded loop has no equivalent document to offer; "the model figures it out" is not an answer a risk review accepts, and shouldn't be. Design graphs so the picture you'd draw on a whiteboard for the regulator and the code that actually runs are <em>the same artifact</em> — in LangGraph this is nearly free, since the graph definition <strong>is</strong> both the executable code and the diagram (most tooling can render it directly). That equivalence — approved design equals deployed code — is worth calling out explicitly in any design review; it's rarer than it should be and it's exactly the kind of detail that separates an architect's presentation from an engineer's.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. Which decisions in this flow are made by the model, and which by fixed rules? Is that split deliberate?
-2. If the system crashes halfway, does it resume or start again (and possibly repeat actions)?
-3. Where can a human approve or stop the flow?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>Which decisions in this flow are made by the model, and which by fixed rules? Is that split deliberate?</li>
+<li>If the system crashes halfway, does it resume or start again (and possibly repeat actions)?</li>
+<li>Where can a human approve or stop the flow?</li>
+</ol>
 <p><strong>Why it matters:</strong> graphs make agent behavior reviewable and auditable — the property risk and audit teams need before approving anything that acts on customer data.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>The graph is the governance artifact: declared states and transitions are the legal behavior space, checkpoints are the tamper-evident record of what actually happened, interrupts are where approval authority is structurally enforced, and the count of model-owned edges is your documented non-determinism budget. Governing question: <strong>is the diagram shown to risk and the code that runs the same artifact?</strong> Drift between the approved design and the deployed graph is a finding waiting to be written.</p>
@@ -2200,10 +2350,12 @@ on_violation: fail_closed
 </div></div><div class="track-block section-card section-architect" data-title="9. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">9. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>In a bank the harness is where policy becomes enforcement. "The agent won't do X" is a hope if X is merely discouraged by prompt wording, and a control if X is prevented by the harness — no tool grant exists, no network path exists, the budget cap halts the run. Frame every harness component as a named control — bounds, grants, sandbox, audit trail — and your agent platform inherits the vocabulary your risk and audit functions already speak: a "bound" is a limit control, a "grant" is an access control, a "trace" is an audit log. This framing alone differentiates an architect's presentation from an engineer's demo, and it's the difference between a risk committee asking "how do we know it won't do that" and being handed an answer versus being handed reassurance.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. What limits stop this agent from looping, overspending or acting outside its scope?
-2. When quality drops, does the team investigate the harness (tools, context, limits) before blaming or replacing the model?
-3. Who owns harness changes, and are they reviewed and tested like code (Ch 16 §5, Ch 17 §11)?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>What limits stop this agent from looping, overspending or acting outside its scope?</li>
+<li>When quality drops, does the team investigate the harness (tools, context, limits) before blaming or replacing the model?</li>
+<li>Who owns harness changes, and are they reviewed and tested like code (Ch 16 §5, Ch 17 §11)?</li>
+</ol>
 <p><strong>Investment cue:</strong> spending on harness engineering usually returns more reliability per rupee than upgrading to a more expensive model.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>The harness is where policy stops being a request and becomes enforcement: grants, bounds, budgets, and sandbox rules live here as <em>data a risk team can review</em> without reading code, and violations fail closed. Governing questions:</p>
@@ -2350,10 +2502,12 @@ while True:
 </div></div><div class="track-block section-card section-architect" data-title="10. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">10. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>Bank infrastructure reviews will ask exactly these questions — timeout behavior, retry semantics, idempotency, backpressure, DR — because they're the same questions asked of any transaction system, agentic or not. Answering them fluently for agents is how you establish that agentic AI is an engineering discipline, not an experiment. Extra banking notes: idempotency is non-negotiable where a duplicated job could duplicate a customer action, per §2's refund incident; per-tenant fairness matters when one branch's batch upload must not starve the contact center, per §4's queue-starvation scenario; and the queue is an audit point — every job's submission, ownership, and outcome is a record you can hand to an auditor asking "show me everything this agent did for this customer, in order, with timestamps."</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. What happens if the user's app retries a request while the first one is still running — could an action happen twice?
-2. Can a running job be cancelled and its progress seen?
-3. If a worker crashes halfway, is the work resumed, restarted, or lost?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>What happens if the user's app retries a request while the first one is still running — could an action happen twice?</li>
+<li>Can a running job be cancelled and its progress seen?</li>
+<li>If a worker crashes halfway, is the work resumed, restarted, or lost?</li>
+</ol>
 <p><strong>Risk cue:</strong> duplicate actions (double refunds, duplicate cases) are a backend design issue, not a model issue — and they are cheap to prevent before launch, expensive after.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>The job system is an audit and safety layer, not just plumbing: every job records who submitted it, under what identity, with what outcome — the queue is a ledger. Idempotency keys are a <em>customer-protection</em> control (a network retry must never duplicate a real-world action, as §2's refund incident shows concretely); per-tenant quotas and backpressure are availability controls; cancellation is the operational kill lever for a single run. Governing questions:</p>
@@ -2535,11 +2689,13 @@ while True:
 </div></div><div class="track-block section-card section-architect" data-title="10. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">10. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>Every pattern here has a bank-grade name your infra teams already use: OIDC = federated workload identity; task role = least privilege; approval gate = change management; budget alarm = cost governance; teardown order = state management discipline. Presenting agent deployment in this vocabulary — rather than as "AI magic" — is what gets it through a bank's change advisory board. On-prem/private-cloud variants (your world, given data residency): the shape survives intact — swap Fargate for K8s, Bedrock for on-prem serving, Secrets Manager for Vault; the <em>invariants</em> (worker unreachable, one image, identity not keys, real-job verification) are the architecture, not the specific AWS service names. When a risk reviewer asks "what stops a compromised container from reading data it shouldn't," §5's task-role walkthrough is the answer, told with a specific bucket and a specific IAM policy rather than in the abstract.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. Are development and production built from the same code, with no manual differences?
-2. Does anything hold long-lived secrets or API keys, or is access tied to workload identity?
-3. Who approves production deployments, and is that approval recorded?
-4. After each deploy, does someone run a real end-to-end job?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>Are development and production built from the same code, with no manual differences?</li>
+<li>Does anything hold long-lived secrets or API keys, or is access tied to workload identity?</li>
+<li>Who approves production deployments, and is that approval recorded?</li>
+<li>After each deploy, does someone run a real end-to-end job?</li>
+</ol>
 <p><strong>Cost cue:</strong> set budget alarms from day one — agent infrastructure spends quietly.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>This chapter is largely made of controls — name them as such: OIDC = no standing cloud credentials to steal; task roles = least privilege enforced by the platform; approval gates = change management; the plan-never-in-artifacts rule = secrets hygiene; budget alarms = financial control; teardown order = state integrity. Governing questions:</p>
@@ -2654,10 +2810,12 @@ def assemble(state) -&gt; list[Message]:
 </div></div><div class="track-block section-card section-architect" data-title="9. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">9. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>Context assembly is also a <em>data-governance</em> control point: it is exactly where you enforce "the model may see this customer's data only for this session's purpose" — masking PII fields not needed for the task, watermarking retrieved documents with their classification, and logging what was shown (you cannot answer a DPDP data-access question if you don't know what entered the window). §2's incident adds a second banking-specific reason to take this seriously: a stale policy document silently steering a compliance-relevant decision (a fee waiver, in that example) is not just a quality bug — it's a documented instance of the system acting on outdated policy, which is exactly the kind of finding an internal audit or an RBI examination is built to surface. In a bank, the context assembler is a compliance component and deserves a design review as one, with freshness and provenance treated as controls, not conveniences.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. How does the system decide which documents and history the model sees, and how does it know they're current?
-2. Is there a token budget per call, and is cost per call tracked?
-3. When an answer is wrong, can we see exactly what the model was shown (Ch 16)?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>How does the system decide which documents and history the model sees, and how does it know they're current?</li>
+<li>Is there a token budget per call, and is cost per call tracked?</li>
+<li>When an answer is wrong, can we see exactly what the model was shown (Ch 16)?</li>
+</ol>
 <p><strong>Cost cue:</strong> unmanaged context grows cost with every turn of a conversation; budgets and compression are among the cheapest optimizations available.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>The context assembler is a data-governance chokepoint: it is where purpose limitation is enforced (only task-relevant fields enter the window), where PII is masked, where retrieved content gets trust and freshness labels that downstream policy keys off, and where "what did the model see?" becomes answerable — log context composition or forfeit the ability to investigate incidents like §2's stale-policy waiver. Governing questions:</p>
@@ -2825,10 +2983,12 @@ def recall(customer_id, query, purpose):
 </div></div><div class="track-block section-card section-architect" data-title="11. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">11. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>RBI/DPDP framing turns memory design into three enforceable statements: (1) purpose limitation — memories are stored under a named purpose and retrieved only for it; (2) minimization — the extraction policy is an allowlist, reviewed like any data-collection form; (3) erasure — deletion cascades to embeddings and summaries, demonstrable in audit. §2's incident is what happens when a fourth, implicit statement is missing — <em>reconsideration</em>: any stored inference that influenced a customer-facing decision needs a path back to being challenged, corrected, or expired, not just a path to eventual deletion on request. An agent memory system you cannot make these statements about is not deployable in an Indian bank, whatever its recall benchmarks say.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. What exactly does the agent store about customers, and who approved that list?
-2. Does every stored fact have a source and an expiry?
-3. Can we delete a customer's memories on request, and prove it (DPDP)?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>What exactly does the agent store about customers, and who approved that list?</li>
+<li>Does every stored fact have a source and an expiry?</li>
+<li>Can we delete a customer's memories on request, and prove it (DPDP)?</li>
+</ol>
 <p><strong>Risk cue:</strong> memory turns one conversation's mistake into a permanent one. Treat memory design as a privacy and conduct decision, not a technical detail.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>Memory is the layer where a governance failure <em>persists</em>: a stored inference, a cross-customer leak, or a poisoned memory outlives the session that created it — §2's fraud flag outlived it by eight months and fourteen interactions. The controls are structural, not procedural:</p>
@@ -2951,10 +3111,12 @@ def recall(customer_id, query, purpose):
 </div></div><div class="track-block section-card section-architect" data-title="9. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">9. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>In a bank, RAG's differentiators are governance-shaped: retrieval must respect document classification and the <em>user's</em> entitlements (filter at query time by ACL, not by hoping the corpus is clean); citations must point to the authoritative version of the policy, because "the bot said X" incidents end with "which document version said X?"; and effective-dating is not optional when regulations change quarterly. §4 adds a specific, underrated fourth: the citation itself must be <em>complete</em> — a citation to a real, correctly-classified, current document version is still a liability if the retrieved chunk silently omits the clause's own condition. Bad RAG in a bank isn't just unhelpful — it's an incorrect-disclosure risk, and a chunking policy chosen without an eval set is how that risk gets introduced invisibly.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. How do we know retrieval finds the right document — is retrieval quality measured separately from answer quality?
-2. How quickly do policy updates reach the index, and how are superseded documents removed?
-3. Can every answer cite the document and version it used?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>How do we know retrieval finds the right document — is retrieval quality measured separately from answer quality?</li>
+<li>How quickly do policy updates reach the index, and how are superseded documents removed?</li>
+<li>Can every answer cite the document and version it used?</li>
+</ol>
 <p><strong>Quality cue:</strong> most "the AI gave a wrong answer" complaints in document assistants trace back to retrieval or stale documents, not the model.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>RAG's core risk in an enterprise is <em>wrong or unauthorized disclosure</em>: retrieval must filter by the requesting user's entitlements at query time (never rely on a "clean" corpus), respect document classification, cite the authoritative version (incidents end with "which document version said that?"), and honor effective dates. The corpus is also an injection surface — a poisoned document is an instruction delivery vehicle, which is why retrieved content carries trust labels (Ch8). §4 adds a specific control worth naming: a chunking policy for any document that can be cited in a compliance decision should itself be reviewed and versioned, the same way the policy documents it chunks are — a silent token-count default is not a decision anyone signed off on. Governing questions: can a user ever retrieve a chunk their role couldn't read at the source, can we trace every generated claim to a governed document version, and can we show that our chunking policy never separates a clause from the conditions that qualify it?</p>
@@ -3102,10 +3264,12 @@ ORDER BY exposure DESC LIMIT 10
 </div></div><div class="track-block section-card section-architect" data-title="8. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">8. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>Fraud, AML, and credit exposure are <em>graph-native domains</em> — rings, layering, and connected-party exposure are literally path queries. An agent with graph tools can explain its suspicion as a path ("A→shared device→B→merchant M flagged twice"), which is exactly the explainability regulators ask of AI systems and vector similarity can never provide. Position the graph as the explainability substrate of the platform, not just another index.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. Which of our questions depend on relationships across records (exposure, fraud rings, group lending) rather than on finding a document?
-2. Who keeps the graph accurate as source systems change, and how is entity matching validated?
-3. What does the graph enable that our existing data warehouse can't?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>Which of our questions depend on relationships across records (exposure, fraud rings, group lending) rather than on finding a document?</li>
+<li>Who keeps the graph accurate as source systems change, and how is entity matching validated?</li>
+<li>What does the graph enable that our existing data warehouse can't?</li>
+</ol>
 <p><strong>Investment cue:</strong> a graph is a data product with ongoing maintenance cost — justify it with specific high-value relationship questions.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>A graph's power is also its risk: it <em>joins data that was deliberately separated</em> — one traversal can aggregate customer, account, transaction, and relationship data into a profile no single source system would have released. So access control applies to traversals, not just nodes (entitlements limit hop depth and edge types per role); generated Cypher runs read-only with cost limits; and the ontology has an owner, because schema changes change what can be inferred. The flip side is a governance <em>asset</em>: paths are explanations, giving the explainability regulators ask for. Governing question: <strong>what can this role learn from k hops that it couldn't learn from any single system it's entitled to — and is that acceptable?</strong></p>
@@ -3288,10 +3452,12 @@ if not grade(evidence, q).sufficient:   # self-correction: check before generati
 </div></div><div class="track-block section-card section-architect" data-title="8. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">8. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>Routing is also an <em>entitlement</em> boundary: the same question from a teller and a credit officer should route to the same sources with different row-level access — enforce entitlements inside each source (semantic layer RLS, graph filters, document ACLs), never in the router's prompt. And the "insufficient evidence" path is a compliance feature: a banking agent that answers anyway is generating unauthorized advice; one that says "I need the credit bureau result, which I can't access for you" is behaving exactly as a regulated institution requires.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. For our assistant, which questions go to which data source — and how often is the routing wrong?
-2. Are numeric answers computed from systems of record (SQL/APIs) rather than generated from documents?
-3. When sources disagree, which one wins and who decided?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>For our assistant, which questions go to which data source — and how often is the routing wrong?</li>
+<li>Are numeric answers computed from systems of record (SQL/APIs) rather than generated from documents?</li>
+<li>When sources disagree, which one wins and who decided?</li>
+</ol>
 <p><strong>Quality cue:</strong> routing accuracy is one of the cheapest things to measure and one of the highest-leverage things to improve.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>Routing is where entitlements must <em>travel</em>: the user's identity accompanies every leg of a decomposed query, and each source enforces its own access rules (RLS in the semantic layer, ACL filters in retrieval, traversal limits in the graph) — the router's prompt is never the enforcement point. The routing log itself is an audit record: which data sources were consulted to answer what, for whom. And "insufficient evidence" is a compliance feature — an agent that answers anyway is generating unauthorized advice. Governing question: <strong>for any answer, can we list every source touched, under whose entitlement, and show each claim's citation?</strong></p>
@@ -3448,15 +3614,19 @@ if not grade(evidence, q).sufficient:   # self-correction: check before generati
 </tbody>
 </table>
 <p>Why this matters architecturally: skills are <strong>context engineering as packaging</strong> (Ch8's progressive disclosure, productized — capability that costs ~0 tokens until needed); and they make expertise <em>versionable and shareable</em> (the dispute playbook is a reviewed, git-tracked artifact, not tribal prompt knowledge). In the bank framing: skills are your SOPs, compiled for agents.</p>
-<p><strong>Using skills well — the practice:</strong>
-- <strong>Small and single-purpose.</strong> One job per skill ("draft RBI-compliant collections letters"), with a description written for <em>triggering</em> — the agent selects skills by reading descriptions, exactly like tools (§2's rule applies: the description is the interface).
-- <strong>Instructions over scripts, scripts over hope.</strong> Put judgment in SKILL.md; put anything deterministic (validation, formatting, calculations) in a bundled script the agent runs — a script can't hallucinate.
-- <strong>Treat the skill library like code.</strong> Git-versioned, code-reviewed, released with version pins; changed skills go through the same eval suite as changed prompts (Ch17) because a skill <em>is</em> a prompt with privileges.
-- <strong>Compose, don't inline.</strong> A skill that teaches when/how to use a set of MCP tools beats stuffing usage guidance into every tool description.</p>
-<p><strong>Skills governance &amp; security — non-negotiable in an enterprise:</strong>
-- <strong>Curated internal registry, allowlist-only.</strong> Agents install nothing at runtime; a skill enters the registry through review (does it exfiltrate? over-instruct? conflict with policy?) with a named owner — the same lifecycle as a tool grant or an MCP server (Ch14).
-- <strong>A malicious skill is prompt injection with packaging</strong> plus a supply-chain payload (its scripts execute). So: scripts run in the sandbox with the <em>agent's</em> grants — a skill must never widen what the agent can do, only how well it does it; skill provenance is pinned (hash/signature), and third-party skills are vetted like third-party libraries.
-- <strong>Auditability</strong>: which skill (and version) was loaded into which run lives in the trace (Ch16) — "why did the agent write that letter?" must be answerable with "collections-comms v2.3, this checklist."</p>
+<p><strong>Using skills well — the practice:</strong></p>
+<ul>
+<li><strong>Small and single-purpose.</strong> One job per skill ("draft RBI-compliant collections letters"), with a description written for <em>triggering</em> — the agent selects skills by reading descriptions, exactly like tools (§2's rule applies: the description is the interface).</li>
+<li><strong>Instructions over scripts, scripts over hope.</strong> Put judgment in SKILL.md; put anything deterministic (validation, formatting, calculations) in a bundled script the agent runs — a script can't hallucinate.</li>
+<li><strong>Treat the skill library like code.</strong> Git-versioned, code-reviewed, released with version pins; changed skills go through the same eval suite as changed prompts (Ch17) because a skill <em>is</em> a prompt with privileges.</li>
+<li><strong>Compose, don't inline.</strong> A skill that teaches when/how to use a set of MCP tools beats stuffing usage guidance into every tool description.</li>
+</ul>
+<p><strong>Skills governance &amp; security — non-negotiable in an enterprise:</strong></p>
+<ul>
+<li><strong>Curated internal registry, allowlist-only.</strong> Agents install nothing at runtime; a skill enters the registry through review (does it exfiltrate? over-instruct? conflict with policy?) with a named owner — the same lifecycle as a tool grant or an MCP server (Ch14).</li>
+<li><strong>A malicious skill is prompt injection with packaging</strong> plus a supply-chain payload (its scripts execute). So: scripts run in the sandbox with the <em>agent's</em> grants — a skill must never widen what the agent can do, only how well it does it; skill provenance is pinned (hash/signature), and third-party skills are vetted like third-party libraries.</li>
+<li><strong>Auditability</strong>: which skill (and version) was loaded into which run lives in the trace (Ch16) — "why did the agent write that letter?" must be answerable with "collections-comms v2.3, this checklist."</li>
+</ul>
 </div><div class="track-block section-card section-tradeoffs" data-title="5. Trade-offs" data-tracks="senior principal architect manager"><div class="section-card-header"><span class="section-card-icon">🔄</span><span class="section-card-title">5. Trade-offs</span></div><div class="section-card-body">
 <p>Rich schemas and results cost context tokens (every tool schema rides in every call — another Ch8 budget line; load tools dynamically per phase if the set is large). Tight enums prevent errors but require maintenance as systems evolve. Fine-grained tools improve auditability but multiply calls; coarse tools save latency but blur the audit trail. Decide per tool with the trade named.</p>
 </div></div><div class="track-block section-card section-industry" data-title="6. Industry implementation" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🏭</span><span class="section-card-title">6. Industry implementation</span></div><div class="section-card-body">
@@ -3466,10 +3636,12 @@ if not grade(evidence, q).sufficient:   # self-correction: check before generati
 </div></div><div class="track-block section-card section-architect" data-title="8. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">8. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>Every tool is a <em>capability grant</em> and should be treated like an API product in a bank: owner, version, entitlement mapping (which agent/user/purpose may call it), rate class, and audit logging of arguments and results (with PII masking in the log pipeline). The tool registry becomes the bank's inventory of "what agents can actually do" — the first artifact risk asks for, and the one that makes Ch19's least-privilege real rather than aspirational.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. How many tools does this agent have, and do any overlap? (Overlap causes wrong tool choices.)
-2. Which tools can change data or money, and are those calls safe to retry?
-3. Who reviews and approves new tools and skills before agents can use them?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>How many tools does this agent have, and do any overlap? (Overlap causes wrong tool choices.)</li>
+<li>Which tools can change data or money, and are those calls safe to retry?</li>
+<li>Who reviews and approves new tools and skills before agents can use them?</li>
+</ol>
 <p><strong>Risk cue:</strong> every tool is a capability granted to an AI; govern the tool list the way you govern user entitlements.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>Tools and skills are the two capability classes, and both get identical lifecycle treatment: registry with named owners, review before availability, version pinning, entitlement mapping, and per-call audit with PII-masked arguments. Tool annotations (read-only/mutating/irreversible) are what let the harness apply graded policy; skills add supply-chain review because their scripts execute and their instructions steer. Governing questions: <strong>is there a single inventory of everything agents can do and know how to do, who approved each entry, and can any capability reach an agent without passing through it?</strong> The registry is the answer to the auditor's first question.</p>
@@ -3642,10 +3814,12 @@ mcp.run()   # ...every MCP-capable host (any agent platform) can now use it
 </div></div><div class="track-block section-card section-architect" data-title="8. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">8. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>For a bank, MCP's win is <em>governance uniformity</em>: every system an agent can touch goes through one protocol, one gateway, one audit format — auditors get a single answer to "how do agents access systems?" The gateway is also where RBI-style requirements land naturally (access logging, purpose limitation, kill switch per integration — Ch20). Treat A2A as the future shape of bank↔fintech-partner integration and design your task lifecycles to be A2A-compatible, but let identity and liability frameworks mature before crossing organizational boundaries with it.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. Which internal systems are exposed to agents through MCP, and does all access pass through a gateway with authentication and audit?
-2. Who approves new MCP servers — including third-party ones?
-3. Which protocols are we standardizing on, and which are we deliberately waiting on?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>Which internal systems are exposed to agents through MCP, and does all access pass through a gateway with authentication and audit?</li>
+<li>Who approves new MCP servers — including third-party ones?</li>
+<li>Which protocols are we standardizing on, and which are we deliberately waiting on?</li>
+</ol>
 <p><strong>Investment cue:</strong> a shared gateway turns each new system integration into a one-time cost for every agent; without it, integration and security work repeats per team.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>The gateway is the single governed choke point — authN (which agent, on behalf of whom), authZ per tool call, rate/budget policy, and one audit stream — and that consolidation is the whole enterprise argument for MCP. Third-party MCP servers are <em>supply chain</em>: vet them like dependencies (tool descriptions are an injection vector; a server sees every argument you send it), pin versions, and prefer an internal registry of approved servers. A2A adds inter-organizational trust: agent identity verification, contract-level trust, and liability boundaries before any cross-org autonomy. Governing question: <strong>can any agent reach any system except through the gateway — and if a server misbehaves, how fast can one integration be killed without killing the platform?</strong></p>
@@ -3770,10 +3944,12 @@ state["contact"] = compress(result, 300)      # distill before it enters the Str
 </div></div><div class="track-block section-card section-architect" data-title="9. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">9. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>In a bank, the permission-boundary justification usually <em>is</em> the architecture: agents map to systems-of-record entitlements, no single agent holds both external-discovery and internal-lookup credentials, and every delegation is an auditable record between named identities (Ch19's NHI). §3's pipeline is a clean illustration because the boundary isn't incidental — Agent 1 (external signal) and Agent 2 (internal counterparty data) <em>must</em> stay separate, because merging their credentials would mean one compromised or misconfigured agent could pivot from public news scanning straight into KYC-cleared internal records. There's a banking-specific angle §2's generic "join problem" framing doesn't have to consider: any pipeline that turns public signals into outreach touches marketing-consent and relationship-disclosure rules that a generic sales tool never has to think about — "we saw your CFO change in the news, so we called" is a very different compliance conversation for a bank than for a SaaS vendor's sales team, and that conversation needs to happen before the pipeline ships, not after a relationship manager makes the first call.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. Why multiple agents — what measurably fails with one?
-2. What information passes between agents, and is it structured and validated?
-3. When two agents disagree, who or what decides?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>Why multiple agents — what measurably fails with one?</li>
+<li>What information passes between agents, and is it structured and validated?</li>
+<li>When two agents disagree, who or what decides?</li>
+</ol>
 <p><strong>Cost cue:</strong> multi-agent designs multiply model calls and coordination failures; require a single-agent baseline comparison before funding one.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>Multi-agent topology <em>is</em> an authorization matrix: who may talk to whom is declared, each agent runs under its own identity with its own grants, and every delegation carries the on-behalf-of user — producing maker-checker-shaped audit records banks already understand. The new risk class is cascading compromise: one poisoned agent's output becomes another's trusted input, so inter-agent messages get the same trust-labeling as retrieved content, and a worker's output never triggers another agent's irreversible action without the same gates a user-triggered action would face. §4 adds a narrower but very concrete control: any delegation built from an <em>external, unverified</em> source (a news headline, a scraped page) must carry enough structure for the next agent to disambiguate identity — a bare name string crossing that boundary is itself a governance gap, not just a data-quality nuisance. And per §9, any pipeline that converts external signals into customer or prospect outreach needs a compliance sign-off on the underlying data use <em>before</em> build, not a retrofit after a relationship manager has already made a call. Governing question: <strong>if agent X is fully compromised, which other agents can it influence, and what's the worst combined action the topology permits — and separately, has legal/compliance signed off on every external data source this pipeline's outreach decisions are allowed to be triggered by?</strong></p>
@@ -4254,12 +4430,14 @@ export OTEL_RESOURCE_ATTRIBUTES="team.id=payments,cost_center=CC-4417,env=dev"
 </div></div><div class="track-block section-card section-architect" data-title="13. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">13. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>Observability is where three bank obligations converge: <strong>operations</strong> (SLOs for agent services like any other), <strong>audit</strong> (the trace <em>is</em> the record of what the AI did on whose behalf — retention per record-keeping rules), and <strong>model risk</strong> (Ch20's monitoring requirements need exactly these signals: drift in convergence, tool errors, outcome rates). Traceability adds a fourth: <strong>change management</strong> — a bank already requires every production change to be approved and reversible; the change ledger simply refuses to exempt prompts, model aliases and harness settings from that rule. Design one telemetry pipeline that serves all four, with access controls per audience — build it once, defend it four times. And extend it to the agents the bank <em>buys</em>: a developer's coding agent touching core-banking code is in scope for the same questions.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>What to ask your team:</strong>
-1. If a customer disputes an AI-assisted decision from last month, how long does it take to show exactly what the agent saw, did and why — minutes, days, or never?
-2. Is every prompt, model, tool and setting change recorded and approved like a code change? Who approved the last one?
-3. Can we see quality and cost <strong>per agent version and per team</strong>, not just as one average?
-4. Which agents do our people use that we did not build (coding agents, SaaS agents), and do we receive their telemetry?
-5. Who can read raw customer prompts in our traces, and is every such read logged?</p>
+<p><strong>What to ask your team:</strong></p>
+<ol>
+<li>If a customer disputes an AI-assisted decision from last month, how long does it take to show exactly what the agent saw, did and why — minutes, days, or never?</li>
+<li>Is every prompt, model, tool and setting change recorded and approved like a code change? Who approved the last one?</li>
+<li>Can we see quality and cost <strong>per agent version and per team</strong>, not just as one average?</li>
+<li>Which agents do our people use that we did not build (coding agents, SaaS agents), and do we receive their telemetry?</li>
+<li>Who can read raw customer prompts in our traces, and is every such read logged?</li>
+</ol>
 <p><strong>Five numbers worth a monthly look:</strong> cost per successful task; convergence-failure rate; escalation/revert rate (a quality proxy); time from alert to root cause; share of production changes with a ledger entry (target: 100%).</p>
 <p><strong>Cost and staffing reality:</strong> telemetry storage is usually small next to model spend — the expensive failure is <em>not</em> having it during an incident. Budget one platform team to own the pipeline for all agents rather than each product team building its own.</p>
 <p><strong>Decision checklist before approving an agent for production:</strong> traces flowing and verified with a real job · change ledger in place · PII masking on by default · dashboards per audience · on-call runbook links alerts to traces (Ch29).</p>
@@ -4606,12 +4784,14 @@ gate: pass_hat_k(golden_suite, k=5) &gt;= baseline - 0.02     # statistical, ver
 </svg>
 <figcaption>The eval flywheel: production traces and complaints are triaged into failure categories, turned into eval cases, gated in CI, released through a canary, and the canary's sampled traffic feeds back into the trace pool.</figcaption></figure>
 <p>The working method: <strong>production traces are the eval dataset factory.</strong> Every interesting failure in Ch16's traces becomes a case; every HITL correction becomes a labeled example; sampled successes keep the set honest. Curate into versioned suites (golden for regression, hard for capability, red-team for safety). This is <strong>eval-driven development</strong>: write the eval for a capability before the agent can pass it; change a prompt/model/tool → run suites → compare → ship or revert. Config fingerprints (Ch16) tie every score to the exact system version that earned it.</p>
-<p><strong>Starting from zero</strong> (the most common real situation — see Ch30):
-1. Collect 20–50 real failures from the support queue, bug tracker, HITL corrections and transcripts. Small is fine; real beats synthetic.
-2. Do <strong>error analysis</strong> before writing graders: read transcripts, label what went wrong in plain words, cluster the labels. The clusters tell you which graders to build.
-3. Write each task unambiguously, with a reference solution. Test: two domain experts would give the same pass/fail verdict. A task that hides a requirement the grader checks produces failures the agent could never avoid.
-4. Run every trial in a <strong>clean, isolated environment</strong> — shared state between trials creates correlated failures and fake flakiness.
-5. Only then automate, gate and grow.</p>
+<p><strong>Starting from zero</strong> (the most common real situation — see Ch30):</p>
+<ol>
+<li>Collect 20–50 real failures from the support queue, bug tracker, HITL corrections and transcripts. Small is fine; real beats synthetic.</li>
+<li>Do <strong>error analysis</strong> before writing graders: read transcripts, label what went wrong in plain words, cluster the labels. The clusters tell you which graders to build.</li>
+<li>Write each task unambiguously, with a reference solution. Test: two domain experts would give the same pass/fail verdict. A task that hides a requirement the grader checks produces failures the agent could never avoid.</li>
+<li>Run every trial in a <strong>clean, isolated environment</strong> — shared state between trials creates correlated failures and fake flakiness.</li>
+<li>Only then automate, gate and grow.</li>
+</ol>
 </div><div class="track-block" data-title="11. Evaluating changes to the harness, not just the model" data-tracks="beginner engineer senior principal architect"><h2>11. Evaluating changes to the harness, not just the model</h2>
 <p>Most production regressions in 2025–26 came from the system <em>around</em> the model: a system-prompt line, a changed default (reasoning effort, context retention), a tool schema tweak, a retrieval index rebuild. Treat each as a model change:</p>
 <ul>
@@ -4717,12 +4897,14 @@ gate: pass_hat_k(golden_suite, k=5) &gt;= baseline - 0.02     # statistical, ver
 </div></div><div class="track-block section-card section-architect" data-title="19. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">19. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>Evals are the <em>evidence layer</em> for AI governance: RBI-style model risk management asks for documented validation before deployment and monitoring after — your eval suites, pass^k scores and canary results are exactly those artifacts, versioned and reproducible. Two banking-specific additions: report <strong>reliability (pass^k), not just accuracy</strong>, because a regulator and a customer both experience the worst of several interactions, not the average; and extend the change-control rule to <strong>harness and prompt changes</strong>, which are where most real regressions now originate. Frame evals to leadership as "the control that makes model changes auditable," and the budget conversation changes from "testing costs" to "this is how we're allowed to ship." Siddhi already taught you judge calibration at scale; this chapter converts that into the platform-wide discipline — your single strongest differentiator in the market.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>What to ask your team:</strong>
-1. What is our pass^k (consistency), not just our accuracy, for each customer-facing agent?
-2. Where did our eval tasks come from — real failures and complaints, or invented examples?
-3. Who can change a release threshold? (It should not be the team that is being gated.)
-4. When we changed a prompt or setting last month, which eval suite approved it?
-5. How long would it take us to decide whether to adopt a new model version — days or weeks?</p>
+<p><strong>What to ask your team:</strong></p>
+<ol>
+<li>What is our pass^k (consistency), not just our accuracy, for each customer-facing agent?</li>
+<li>Where did our eval tasks come from — real failures and complaints, or invented examples?</li>
+<li>Who can change a release threshold? (It should not be the team that is being gated.)</li>
+<li>When we changed a prompt or setting last month, which eval suite approved it?</li>
+<li>How long would it take us to decide whether to adopt a new model version — days or weeks?</li>
+</ol>
 <p><strong>Signals of a healthy eval practice:</strong> suites grow every month from production failures; every release note shows eval deltas; harness and prompt changes go through the same gate as model changes; humans regularly read transcripts.</p>
 <p><strong>Cost reality:</strong> evals are CI infrastructure — typically a small fraction of production model spend — and they pay back the first time they stop a bad release or let you adopt a better model in a day instead of a quarter.</p>
 <p><strong>Decision checklist before approving a release:</strong> golden suite pass^k at or above threshold · safety suite passed · judge calibration current · canary plan and rollback defined · thresholds unchanged or changed through review.</p>
@@ -4872,10 +5054,12 @@ gate: pass_hat_k(golden_suite, k=5) &gt;= baseline - 0.02     # statistical, ver
 </div></div><div class="track-block section-card section-architect" data-title="9. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">9. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>A risk committee doesn't need to hear "we optimized costs" — it needs to hear the shape §7 makes explicit: which layer a workload runs at, what benchmark justified its model, and what eval gate every path that can reach a decision (primary <em>and</em> fallback) had to clear before it went live. That reframes a cost conversation into a control conversation, which is the register a bank's leadership already thinks in. The "software factory" framing is also a useful maturity story to tell upward: most banking AI programs start entirely at Layer 1 (engineers chatting with an assistant) and the real platform win — the one worth a roadmap slide — is a deliberate migration of specific, benchmarked workloads up to Layer 3 and 4, the same journey Ch21's reference architecture describes for the platform as a whole. Cost attribution per business unit (showback, ideally chargeback) is what lets this survive its second budget cycle, and §4's incident is the argument for why "reliability owns this" and "compliance owns that" can't be two separate sign-offs on the same fallback chain.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. What is our cost per successful task, and how is it trending?
-2. When the primary model fails, what takes over — and was that fallback tested to the same standard?
-3. What service levels (availability, latency, quality) have we committed to, and who is paged when they're missed?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>What is our cost per successful task, and how is it trending?</li>
+<li>When the primary model fails, what takes over — and was that fallback tested to the same standard?</li>
+<li>What service levels (availability, latency, quality) have we committed to, and who is paged when they're missed?</li>
+</ol>
 <p><strong>Budget cue:</strong> per-team and per-agent budgets with alerts prevent the surprise bill; model routing typically cuts cost substantially without hurting quality on easy requests.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>Reliability and cost machinery carry governance weight, not just engineering weight: a fallback model reaching a customer-facing decision must clear the <em>same</em> policy and eval gates as the primary — §4 is what happens when a "reliability" control quietly executes an unreviewed policy change and no existing process is watching for that. Kill behavior must checkpoint state and leave a clean, resumable audit trail — "stop cleanly" is the RBI kill-switch expectation made real, not a power cut. Budget rails are financial controls with named owners and periodic review, not a knob engineers tune unilaterally. And a default that trades quality for cost — a cheaper model, a lower reasoning-effort setting, a shorter cache TTL — is itself a decision that belongs on record, because §6 already flagged that "the average step benefits" is not the same claim as "every step, including the compliance-sensitive ones, benefits." Governing questions:</p>
@@ -5054,11 +5238,13 @@ condition:
 </div></div><div class="track-block section-card section-architect" data-title="7. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">7. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>Present agent security to a bank in the bank's own control language: capability grants = entitlement management; delegation records = maker-checker audit trails; sandbox egress = data-loss prevention; NHI lifecycle = the same IAM governance applied to a new identity class; blast-radius statements = the risk-acceptance memo. The sentence that wins the CISO meeting, from Ch7, generalized: <strong>"Restricting the agent in the prompt is a request; restricting it in identity, grants, and egress is a fact — and we built the facts."</strong></p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. If this agent were tricked by injected text, what is the worst it could do with its current permissions?
-2. Does each agent have its own identity, least-privilege access and a named human owner?
-3. Are tool calls checked against policy outside the model, and are all actions logged?
-4. When did we last red-team this agent?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>If this agent were tricked by injected text, what is the worst it could do with its current permissions?</li>
+<li>Does each agent have its own identity, least-privilege access and a named human owner?</li>
+<li>Are tool calls checked against policy outside the model, and are all actions logged?</li>
+<li>When did we last red-team this agent?</li>
+</ol>
 <p><strong>Risk cue:</strong> limit blast radius by design — security that depends on the model obeying instructions is not security.</p>
 </div></div><div class="track-block section-card section-interview" data-title="Interview-Ready Lines" data-tracks="engineer senior principal architect"><div class="section-card-header"><span class="section-card-icon">💬</span><span class="section-card-title">Interview-Ready Lines</span></div><div class="section-card-body">
 <ul class="interview-list">
@@ -5204,11 +5390,13 @@ kill_switch: revoke identity arn:...:role/card-agent   # the handle (Ch19)
 </div></div><div class="track-block section-card section-architect" data-title="8. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">8. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>This chapter is your home turf as an AVP: you already know how banks govern; the work is translating agents into that machinery. The strongest positioning move in your portfolio is the one-page autonomy matrix + FREE-AI mapping — no framework tutorial teaches it, almost no candidate has it, and every Indian bank building agents needs it. Governance-as-platform-feature is the difference between an AI architect and an AI enthusiast.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. For each action this agent can take, what autonomy level is assigned and who signed it off?
-2. Are human approvers given enough context to make a real decision, and how often do they override?
-3. Is the agent in our model inventory with an owner, purpose and validation record?
-4. Can we stop it immediately, and has that been tested (Ch 29)?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>For each action this agent can take, what autonomy level is assigned and who signed it off?</li>
+<li>Are human approvers given enough context to make a real decision, and how often do they override?</li>
+<li>Is the agent in our model inventory with an owner, purpose and validation record?</li>
+<li>Can we stop it immediately, and has that been tested (Ch 29)?</li>
+</ol>
 <p><strong>Governance cue:</strong> autonomy should be earned with evidence (evals, incident history), and it should be adjustable at runtime — not hard-coded.</p>
 </div></div><div class="track-block section-card section-interview" data-title="Interview-Ready Lines" data-tracks="engineer senior principal architect"><div class="section-card-header"><span class="section-card-icon">💬</span><span class="section-card-title">Interview-Ready Lines</span></div><div class="section-card-body">
 <ul class="interview-list">
@@ -5287,11 +5475,13 @@ kill_switch: revoke identity arn:...:role/card-agent   # the handle (Ch19)
 <p>Each layer earns its place through a decision you can now argue both sides of:</p>
 <ol>
 <li><strong>Control flow</strong>: deterministic graphs with model-owned edges counted and named (Ch1/4) — the non-determinism budget.</li>
-<li><strong>One harness, many agents</strong> (Ch5): reliability machinery is platform, not per-team craft — concretely, four platform capabilities the earlier layer diagram only names in passing:
-   - <strong>Model Gateway</strong> — a distinct layer from Ch14's tool gateway: it sits between every agent and the model providers, not between an agent and its tools. It owns model routing (cheap models for extraction and classification, frontier models for planning and synthesis — Ch18's cost-lever #3), provider fallback chains (Ch18 §1), and per-team/per-agent usage metering, so "which model, at what cost, with what fallback" is answered once at the gateway instead of once per agent.
-   - <strong>Agent Gateway</strong> — distinct again: the entry point that routes an inbound request to the <em>right</em> agent or team (formalizing the router pattern from Ch3/15 into a governed component) and enforces per-tenant isolation before any harness, model, or tool code runs. This is where multi-tenancy is actually enforced — not the tool gateway, which governs a call once an agent is already running, and not the Model Gateway, which governs a model call once a step has already started.
-   - <strong>Multi-tenancy</strong> — the property that makes this decision credible at scale: team A's agents, data, and cost stay isolated from team B's while both run on the same platform. It's enforced in layers, not by one control — the Agent Gateway above for request routing and tenant boundaries, entitlement-filtered context (Ch8) and knowledge contracts (Ch10–12) for data isolation, per-tenant budgets and fair-share scheduling (Ch6/18) for cost and compute isolation, and per-agent workload identity (Ch19) so one tenant's agent can never assume another's.
-   - <strong>Agent lifecycle management</strong> — registration, versioning, config management, deployment/rollback, and deprecation, run as a platform capability alongside deployment (Ch7) rather than duplicated per team. The versioning axis is three-dimensional and each dimension ships independently: agent version, prompt version, and tool version are separate but linked, so a prompt rollback doesn't force an agent redeploy and a tool-schema bump doesn't silently invalidate a pinned prompt. Registration lives next to Ch13's tool registry — an agent registry with the same instinct: nothing runs unregistered, and every version is attributable.</li>
+<li><strong>One harness, many agents</strong> (Ch5): reliability machinery is platform, not per-team craft — concretely, four platform capabilities the earlier layer diagram only names in passing:<ul>
+<li><strong>Model Gateway</strong> — a distinct layer from Ch14's tool gateway: it sits between every agent and the model providers, not between an agent and its tools. It owns model routing (cheap models for extraction and classification, frontier models for planning and synthesis — Ch18's cost-lever #3), provider fallback chains (Ch18 §1), and per-team/per-agent usage metering, so "which model, at what cost, with what fallback" is answered once at the gateway instead of once per agent.</li>
+<li><strong>Agent Gateway</strong> — distinct again: the entry point that routes an inbound request to the <em>right</em> agent or team (formalizing the router pattern from Ch3/15 into a governed component) and enforces per-tenant isolation before any harness, model, or tool code runs. This is where multi-tenancy is actually enforced — not the tool gateway, which governs a call once an agent is already running, and not the Model Gateway, which governs a model call once a step has already started.</li>
+<li><strong>Multi-tenancy</strong> — the property that makes this decision credible at scale: team A's agents, data, and cost stay isolated from team B's while both run on the same platform. It's enforced in layers, not by one control — the Agent Gateway above for request routing and tenant boundaries, entitlement-filtered context (Ch8) and knowledge contracts (Ch10–12) for data isolation, per-tenant budgets and fair-share scheduling (Ch6/18) for cost and compute isolation, and per-agent workload identity (Ch19) so one tenant's agent can never assume another's.</li>
+<li><strong>Agent lifecycle management</strong> — registration, versioning, config management, deployment/rollback, and deprecation, run as a platform capability alongside deployment (Ch7) rather than duplicated per team. The versioning axis is three-dimensional and each dimension ships independently: agent version, prompt version, and tool version are separate but linked, so a prompt rollback doesn't force an agent redeploy and a tool-schema bump doesn't silently invalidate a pinned prompt. Registration lives next to Ch13's tool registry — an agent registry with the same instinct: nothing runs unregistered, and every version is attributable.</li>
+</ul>
+</li>
 <li><strong>Async by construction</strong> (Ch6): job/queue/worker with streaming — agents never live on the request path.</li>
 <li><strong>Identity, not keys</strong> (Ch7/19): workload identity everywhere; agents are governed NHIs with owners and kill handles.</li>
 <li><strong>Context as budgeted, governed assembly</strong> (Ch8): the assembler is a compliance component.</li>
@@ -5342,10 +5532,12 @@ kill_switch: revoke identity arn:...:role/card-agent   # the handle (Ch19)
 </div><div class="track-block section-card section-architect" data-title="6. Architect's take: using this artifact" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">6. Architect's take: using this artifact</span></div><div class="section-card-body">
 <p>In interviews: draw layers left-to-right in ninety seconds, then let the interviewer pick a box — every box has a chapter behind it. In leadership forums: lead with the cross-cutting bar and the autonomy matrix; executives buy governance and cost posture, not graph frameworks. On LinkedIn: publish the diagram + ten decisions as a series. Internally: use it as the review template — every new agent proposal answers "where does this sit, and which of the ten decisions does it stress?"</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. Which platform capabilities (gateway, identity, telemetry, evals, model routing) are shared, and which is each team rebuilding?
-2. Who owns the platform, and how do product teams onboard a new agent?
-3. Which layers are mature today and which are gaps on our roadmap?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>Which platform capabilities (gateway, identity, telemetry, evals, model routing) are shared, and which is each team rebuilding?</li>
+<li>Who owns the platform, and how do product teams onboard a new agent?</li>
+<li>Which layers are mature today and which are gaps on our roadmap?</li>
+</ol>
 <p><strong>Investment cue:</strong> the platform is what makes the tenth agent cheap and safe; fund it as shared infrastructure, not as part of the first use case's budget.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>Every chapter's lens converges here into one statement for leadership: <strong>each layer of the platform carries its own named controls, and the cross-cutting bar is where they aggregate</strong> — placement decisions documented (Ch1), bounds and grants (Ch2/5), auditable patterns and graphs (Ch3/4), job ledgers and idempotency (Ch6), identity-based deployment (Ch7), the context assembler as data-governance chokepoint (Ch8), governed memory (Ch9), entitlement-aware knowledge (Ch10–12), the capability registry (Ch13), the gateway (Ch14), topology as authz (Ch15), traces as protected audit records (Ch16), evals as evidence (Ch17), validated fallbacks and clean kills (Ch18), bounded blast radius (Ch19), and the autonomy matrix (Ch20). The design habit this curriculum trains: <strong>at every layer, ask the governance question in the same breath as the scaling question</strong> — because in a regulated enterprise, a design that scales but can't be governed doesn't ship.</p>
@@ -5821,11 +6013,13 @@ def route(step_type: str, risk_tier: str):
 </div></div><div class="track-block section-card section-architect" data-title="9. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">9. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>A risk committee doesn't want to hear "we use GPT-X" any more than Ch18's committee wanted to hear "we optimized costs" — it wants the routing table, the version pinned on every path that reaches a decision, the eval result that justified each tier assignment, and a named owner for the residency answer on each route. That reframes "which model" from a technology preference into exactly the kind of control question a bank's leadership already knows how to evaluate, the same shift Ch18 §9 describes for cost. The uncomfortable part worth saying out loud in that room is that §4's incident cost nothing to prevent and everything to discover late: the fix was never a smarter model, it was refusing to let "the current best model" be an unreviewed, unpinned, un-audited moving target on any path that touches a customer's limit or a customer's dispute. Model strategy, done properly, is a small number of pinned, benchmarked, residency-verified routes reviewed on a schedule — not a leaderboard chase repeated every time a vendor ships a press release.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. Which models do we use for which tasks, and why?
-2. Are model versions pinned, and is every change evaluated before rollout?
-3. Which data may go to external providers, and which must stay on self-hosted models (residency, RBI localization)?
-4. What is our exit plan if a provider changes terms, prices or availability?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>Which models do we use for which tasks, and why?</li>
+<li>Are model versions pinned, and is every change evaluated before rollout?</li>
+<li>Which data may go to external providers, and which must stay on self-hosted models (residency, RBI localization)?</li>
+<li>What is our exit plan if a provider changes terms, prices or availability?</li>
+</ol>
 <p><strong>Budget cue:</strong> routing easy work to smaller models is one of the largest cost levers available.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>A model choice is a data-processing decision and a change-control decision wearing an inference-cost decision's clothes. Every route in the table needs a named owner, a pinned version, and a documented residency answer — not because a regulator is likely to ask about the routing table specifically, but because §4's incident shows what happens when nobody is positioned to answer if they do. A version bump on any path reaching a production decision is a production change, full stop, and belongs behind the same review Ch18 §5 already requires of a fallback model: the same eval gate the primary cleared, not a lighter one because "it's just a newer snapshot of the same family." Governing questions:</p>
@@ -6054,10 +6248,12 @@ def route(step_type: str, risk_tier: str):
 </div></div><div class="track-block section-card section-architect" data-title="9. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">9. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>A risk committee that hears "we've had seven incidents and fixed all seven" has heard seven data points. A risk committee that hears "we maintain one taxonomy of ten failure modes, every incident maps to a named mode with a named mitigation and a named owner, and here's the matrix showing which of our production agents have been audited against all ten" has heard a control framework — the same shift Ch18's §9 argues for cost, applied here to reliability itself. The MRM inventory Ch20 already requires (every agent, its purpose, its owner, its autonomy level) extends naturally into this taxonomy: for every inventoried agent, which of the ten modes has been evaluated and mitigated, and which haven't yet, is a single additional column that turns "we think our agents are reliable" into a defensible, auditable claim. §4's cascading-failure story is the argument for why this can't stop at single-agent review: as pipelines and multi-agent topologies multiply across the bank's agent estate, the failure modes that matter most are increasingly the ones that only exist <em>between</em> agents, and a per-agent audit checklist alone will miss every one of them.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. For each production agent, which of the ten failure modes has been checked and mitigated, and which haven't?
-2. After an incident, did we check other agents for the same failure shape?
-3. Do we monitor pipelines of agents as a whole, not just each agent individually?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>For each production agent, which of the ten failure modes has been checked and mitigated, and which haven't?</li>
+<li>After an incident, did we check other agents for the same failure shape?</li>
+<li>Do we monitor pipelines of agents as a whole, not just each agent individually?</li>
+</ol>
 <p><strong>Governance cue:</strong> a failure-mode matrix per agent turns "we think it's reliable" into an auditable claim for risk committees.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>A failure taxonomy is a governance artifact, not just an engineering one: it's what lets "how do you know your agents are reliable" get answered with a matrix instead of an anecdote. Every mitigation pattern in §5 carries its own governance weight — a fallback needs the same eval sign-off as the primary it replaces (Ch18), a kill switch needs a rehearsed drill and a named authority to pull it (Ch19/Ch20), and a circuit breaker's threshold is a decision with an owner, not a default an engineer picked once and forgot. Cascading multi-agent failure specifically raises the stakes on this: because no single agent's span looks broken in §4's incident, the audit trail that eventually explains what happened has to exist at the <em>pipeline</em> level, not just per-agent, or the postmortem stalls at "every component worked as designed" without ever finding the actual defect. Governing questions:</p>
@@ -6266,10 +6462,12 @@ def route(step_type: str, risk_tier: str):
 </div></div><div class="track-block section-card section-architect" data-title="9. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">9. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>This is what Ch21's reference architecture actually looks like eighteen months after it ships: not three or four agents any one architect can hold in their head, but an estate where card services, collections, fraud, and comms each run their own agents on their own release trains, and the event bus is the one piece of shared infrastructure every team's audit and risk function actually has to understand. That reframes a question a bank's infrastructure review will ask differently than it asks Ch6's version of it — not "what happens if this one service goes down," but "when the collections team's consumer falls behind for forty minutes, what does every other team's agent see, and does anything downstream treat a stale local view as truth." §4's incident is small in dollar terms and large in what it reveals: an architecture can be individually correct at every step — every agent did exactly what its own inputs told it to do — and still produce a customer-facing failure, because the failure lived in an assumption about freshness that nobody had written down. The event log itself becomes an audit artifact that spans team boundaries the way Ch6's per-service queue never could — "show me every fact that was true about this customer's dispute, in the order it became true, regardless of which team's agent asserted it" is a question this architecture can answer and a collection of independently-logging microservices usually cannot.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask:</strong>
-1. Which agents depend on other teams' agents, and how do they communicate?
-2. How long can information take to propagate, and could a customer be contacted on stale information?
-3. For cross-team processes, what undoes a step if a later one fails?</p>
+<p><strong>Questions to ask:</strong></p>
+<ol>
+<li>Which agents depend on other teams' agents, and how do they communicate?</li>
+<li>How long can information take to propagate, and could a customer be contacted on stale information?</li>
+<li>For cross-team processes, what undoes a step if a later one fails?</li>
+</ol>
 <p><strong>Operating cue:</strong> in an agent estate, ownership of events and contracts between teams matters as much as any single agent's quality.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>A shared event bus is a shared trust boundary, and it needs the same discipline Ch15 applied to inter-agent delegation, extended across organizational lines: an event published by one team's agent is <em>input</em> to every other team's agent that subscribes to it, and a poisoned, malformed, or simply wrong event from one producer becomes every subscriber's trusted fact unless it's validated at the boundary. Access control has to be explicit and enforced at the bus, not assumed from goodwill — which services may <em>publish</em> to which event types, and which may <em>subscribe</em>, is an authorization matrix in exactly Ch15's sense, just drawn at the topic level instead of the agent level; a service that can publish <code>dispute.resolved</code> events it has no business asserting is a bigger risk than one that merely reads them. Event payloads that cross service and team boundaries carry the same customer PII and transaction data Ch6 flagged for job queues — encrypted in transit and at rest, with the added twist that a payload now also crosses a <em>team</em> boundary, so schema-level data minimization (publish only what a subscriber's stated use case needs, not the full internal record) matters more here than inside one team's own service. Replay is a double-edged capability worth naming explicitly: the event log's replayability is what makes incident reconstruction possible (as in §4), but replaying events into a consumer that isn't idempotent re-triggers every side effect those events originally caused — which is exactly why §5's <code>event_id</code>-keyed idempotency isn't optional plumbing, it's what makes replay safe to use as a governance and audit tool at all. Governing questions:</p>
@@ -7184,10 +7382,12 @@ def route(step_type: str, risk_tier: str):
 </ol>
 <p>None of those five questions has a shelf life. That's the point of building the evaluation this way instead of maintaining a running scorecard of which framework currently "wins."</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Questions to ask about any new tool a team proposes:</strong>
-1. Which job on this map does it do, and what do we already use for that job?
-2. Is it open source, self-hostable, and compatible with our residency rules?
-3. What is the exit cost if it fades or changes terms?</p>
+<p><strong>Questions to ask about any new tool a team proposes:</strong></p>
+<ol>
+<li>Which job on this map does it do, and what do we already use for that job?</li>
+<li>Is it open source, self-hostable, and compatible with our residency rules?</li>
+<li>What is the exit cost if it fades or changes terms?</li>
+</ol>
 <p><strong>Governance cue:</strong> maintain one radar for the organization, reviewed quarterly, so tool choices are deliberate rather than accidental.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>Every tool in §2 is a vendor relationship, a data flow, or both, and adopting one is a procurement decision wearing an engineering decision's clothes. The questions that matter don't change by category:</p>
@@ -7654,11 +7854,13 @@ reenable: {L1-&gt;L2: "incident suite pass^3 &gt;= 0.95 + 4h canary", approver: 
 </div></div><div class="track-block section-card section-architect" data-title="12. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">12. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>A bank already runs incident management, change management and operational-risk reporting; agent incident response is not a new function but three new requirements on existing ones. <strong>Containment controls must be outside the agent</strong> — autonomy switches, gateway freezes, identity revocation — because instructions are not controls. <strong>Evidence must be designed in</strong> — traces with recorded tool responses, a change ledger, state snapshots — because regulators and ombudsmen will ask what the AI did, on whose behalf, and on what basis. And <strong>re-enablement is a governed decision</strong>, signed off by the same roles that approved the original autonomy level (Ch20). Map each agent's runbook into the bank's operational-resilience inventory so that an agent failure is treated like any other critical-service disruption, with the same reporting clocks.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>Before an incident, ask:</strong>
-1. For each production agent, can we stop it or reduce it to suggest-only in under five minutes — and when did we last test that?
-2. Does every agent that changes money, records or code have a defined way to undo each kind of change?
-3. Who is allowed to turn an agent back on after an incident, and what evidence do they need?
-4. Do our runbooks include regulatory reporting triggers and owners?</p>
+<p><strong>Before an incident, ask:</strong></p>
+<ol>
+<li>For each production agent, can we stop it or reduce it to suggest-only in under five minutes — and when did we last test that?</li>
+<li>Does every agent that changes money, records or code have a defined way to undo each kind of change?</li>
+<li>Who is allowed to turn an agent back on after an incident, and what evidence do they need?</li>
+<li>Do our runbooks include regulatory reporting triggers and owners?</li>
+</ol>
 <p><strong>During an incident, insist on:</strong> containment before diagnosis; one incident commander; a blast-radius table updated hourly; no remediation without a second person.</p>
 <p><strong>After an incident, require:</strong> new eval cases, a new control, a new alert, and a process fix — plus an answer to "where else could this happen?"</p>
 <p><strong>Metrics to track quarterly:</strong> time to detect and time to contain for agent incidents; share of agents with tested kill switches and complete runbooks (target 100%); repeat incidents of the same failure mode (target zero).</p>
@@ -8175,10 +8377,12 @@ reenable: {L1-&gt;L2: "incident suite pass^3 &gt;= 0.95 + 4h canary", approver: 
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
 <p><strong>How to tell a system needs a rescue:</strong> it has been in pilot for more than two quarters; the team can't show a quality trend; upgrades are avoided; nobody can say what it costs per task.</p>
 <p><strong>What to fund:</strong> 90 days, one owner, two to four engineers, and a few days of domain-expert time for judging transcripts. No new features in that window.</p>
-<p><strong>What to ask for at each checkpoint:</strong>
-- <em>Day 30:</em> the baseline numbers and the ranked failure-mode inventory.
-- <em>Day 60:</em> the eval suite, the top three fixes with before/after numbers, and what was simplified.
-- <em>Day 90:</em> the gates, the runbook, and a keep / rebuild / retire recommendation backed by the chart.</p>
+<p><strong>What to ask for at each checkpoint:</strong></p>
+<ul>
+<li><em>Day 30:</em> the baseline numbers and the ranked failure-mode inventory.</li>
+<li><em>Day 60:</em> the eval suite, the top three fixes with before/after numbers, and what was simplified.</li>
+<li><em>Day 90:</em> the gates, the runbook, and a keep / rebuild / retire recommendation backed by the chart.</li>
+</ul>
 <p><strong>What not to accept:</strong> "we need to switch frameworks" or "we need a bigger model" before the failure inventory exists.</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
 <p>A rescued system is a changed system, and the rescue itself must be governed: every fix goes through the change ledger and eval gates it is introducing; containment chosen in week 0 stays until the runbook and gates exist; and the baseline and failure inventory are retained as evidence for model risk management. Rescues regularly uncover security debt — shared credentials, agents with more access than they need, production data in development, secrets in prompts or repositories — and those findings should be triaged as security issues, not rescue backlog items. If error analysis reveals customer harm that went unnoticed, it must be routed to complaint handling and, where required, regulatory reporting (Ch29). Governing question: <strong>Is every agent in production either measured, owned and operable — or scheduled for rescue or retirement?</strong></p>
@@ -8537,12 +8741,14 @@ fi
 </div></div><div class="track-block section-card section-architect" data-title="15. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon">🏦</span><span class="section-card-title">15. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>For a bank, the coding agent is in scope for the same controls as any privileged access to the software supply chain: identity, least privilege, segregation of environments, change management and audit. The architect's job is to make the secure path the default path — a managed configuration distributed to every engineer, a model gateway that keeps code and prompts within approved endpoints and data-residency rules (Ch24), a telemetry pipeline that answers "which agents touched which repositories", and repository readiness gates that tie autonomy to engineering hygiene. Two non-negotiables: <strong>no agent session can reach production</strong>, and <strong>every agent change reaches main only through the same review and CI gates as human change.</strong></p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon">🧭</span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
-<p><strong>What to ask:</strong>
-1. Which coding agents are in use, by how many people, under which centrally managed settings?
-2. Could any agent session reach production systems or real customer data today?
-3. Are agent-authored changes labeled, and how do their revert and defect rates compare with human changes?
-4. Where does our code go when an agent sends it to a model, and is that endpoint approved?
-5. What does it cost per team per month, and who gets alerted when it spikes?</p>
+<p><strong>What to ask:</strong></p>
+<ol>
+<li>Which coding agents are in use, by how many people, under which centrally managed settings?</li>
+<li>Could any agent session reach production systems or real customer data today?</li>
+<li>Are agent-authored changes labeled, and how do their revert and defect rates compare with human changes?</li>
+<li>Where does our code go when an agent sends it to a model, and is that endpoint approved?</li>
+<li>What does it cost per team per month, and who gets alerted when it spikes?</li>
+</ol>
 <p><strong>Adoption advice:</strong> fund test coverage and repository hygiene alongside licenses — agents amplify whatever engineering discipline a repository already has. Phase autonomy by repository readiness, not by enthusiasm.</p>
 <p><strong>Metrics for a quarterly review:</strong> active users and spend by team; share of repositories passing the readiness gate; agent PR revert rate and review time vs human; policy blocks by type (a rising number of blocked production-targeting commands is a signal, not a success).</p>
 </div></div><div class="track-block section-card section-governance" data-title="Governance &amp; Security Lens" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon">🛡️</span><span class="section-card-title">Governance &amp; Security Lens</span></div><div class="section-card-body">
