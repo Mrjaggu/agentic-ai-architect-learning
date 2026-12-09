@@ -86,7 +86,7 @@ Agent runs take minutes; a sync endpoint holds connections open, loses jobs on d
 Idempotency keys on submission (retried submits return the same job), at-least-once queue delivery with idempotent job handling, and idempotent or deduplicated tool calls — critical when a duplicate job could duplicate a customer action.
 
 **Q. How do you scale agent workers?**
-On queue depth, not CPU — workers hold whole runs in memory (size ~2× the API), scale independently of the request path, with per-tenant fairness so one batch job can't starve interactive traffic.
+On queue depth and wait time, not CPU — workers hold whole runs in memory, so size them from arrival rate × p95 run duration and memory per run (Ch 7 §1), scale independently of the request path, with per-tenant fairness so one batch job can't starve interactive traffic.
 
 ## Ch 7 — Deployment
 
@@ -180,7 +180,7 @@ Beyond error rate and p95: cost per run, turns per run, repeated-action/converge
 Dataset + scoring method + baseline + decision rule. For agents, layered: outcome (goal met?), trajectory (reasonable path?), tool selection, routing accuracy, safety, cost/latency — with LLM-as-judge for the subjective layers, calibrated against humans and decomposed into narrow criteria.
 
 **Q. How do you test something non-deterministic in CI?**
-Don't assert on model text — test the machinery deterministically, and gate quality statistically: run the golden suite, compare pass rates against baseline with enough N, block on regression. Production traces continuously feed the suites.
+Three layers: unit tests with deterministic model stubs for the machinery, contract tests for tool and output schemas, and a versioned evaluation suite that gates model behaviour statistically — run it, compare pass^k against baseline with enough N, block on regression (Ch 7 §4, Ch 17 §14). What you avoid is brittle exact-string assertions on live model output. Production traces continuously feed the suites.
 
 **Q. What are LLM-as-judge failure modes?**
 Position bias, verbosity bias, self-preference for its own model family, and drift when the judge model changes. Mitigations: decomposed binary criteria, human calibration with reported agreement, evidence-cited verdicts, judge ≠ generator.

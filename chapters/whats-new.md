@@ -13,6 +13,39 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.4: Interview intelligence
+
+**Theme:** a review of public 2026 interview reports from LinkedIn, Reddit and interview guides found the course covers most technical themes. The gaps were in *how* candidates are tested: live builds, project interrogation, multimodal problems and classical ML. No new chapters.
+
+### At a glance
+
+| What | Chapter | Type |
+|---|---|---|
+| 21 interview-report questions: framework selection, RAG and multimodal, production debugging, platform and security, CV and local-model optimization (bank now 84) | Ch 40 §6d | 🆕 New |
+| Live build / POC round: a 75-minute exercise with a timed plan and rubric | Ch 40 §6e | 🆕 New |
+| Project deep-dive simulator: five rounds for each of the five portfolio projects | Ch 40 §6f | 🆕 New |
+| Interview-intelligence log and provenance rules; "[Verified — public self-report]" label; frequency kept local | Ch 40 §8b | 🆕 New |
+| Seven interview formats (adds live build and project deep dive) | Ch 40 §1b | 🔄 Updated |
+| Interview exercise: Q&A over 200-page PDFs with tables, charts and images | Ch 35 §6b | 🆕 New |
+| Eight classical ML and computer-vision interview questions | Ch 24 Q13–Q20 | 🆕 New |
+| Worker sizing and CI-testing summaries brought in line with Ch 7 | Overview, Ch 6, Ch 22 | 🔧 Fixed |
+| Monthly interview-bank refresh added to the update process | Overview | 🔄 Updated |
+
+### A note on provenance
+
+The external review cited first-hand LinkedIn and Reddit posts. We couldn't re-open those posts to check them, so the questions are labelled **[Paraphrased]**, not Verified. The Verified label is reserved for accounts you've read and linked yourself (Ch 40 §8b).
+
+### Where to start, by role
+
+| You are… | Read first in this release |
+|---|---|
+| Beginner | Keep to Ch 0–3; then try §6d G1 ("walk me through a RAG pipeline") |
+| AI Engineer | Ch 40 §6e live build → Ch 35 §6b |
+| Senior AI Engineer | Ch 40 §6d debugging questions (B1–B5) → Ch 24 Q13–Q20 |
+| Principal AI Engineer | Ch 40 §6f deep dives for Projects 1 and 4 |
+| Architect | Ch 40 §6f for Project 2 → §6d S4–S5 |
+| Manager / Leader | Ch 40 §1b (seven formats) and §6f — use them as interview guides when hiring |
+
 ## December 2026 — Release 3.3: Correctness, operations and evidence
 
 **Theme:** a third review found the curriculum complete enough and asked for correctness fixes, four targeted technical additions, and a delivery standard that turns reading into evidence. No new chapters — the list stays frozen at 44.
@@ -251,3 +284,4 @@ Each month, every notable development gets five answers: **What emerged? What pr
 3. **Update only what changed**: Current examples boxes, freshness stamps, and any section whose facts moved.
 4. **Update diagrams** by editing their specs and rebuilding.
 5. **Log the release** on this page, newest first, and add the month's row to the review above.
+6. **Every month, refresh the interview bank**: review newly published interview experiences and your own interview log; add a question only if it tests a decision the bank doesn't cover, with a model answer, chapter link and provenance label; map near-duplicates to existing questions (Ch 40 §8b).

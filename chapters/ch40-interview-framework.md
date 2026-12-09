@@ -12,7 +12,9 @@ Answers here come in three depths:
 - **Deep technical** — internals, debugging and failure analysis ("what happens when the context window is exhausted?"). Answer with mechanism, consequence and fix.
 - **System design** — open-ended design ("design an enterprise agent platform for a bank"). Answer with the framework in §1.
 
-A full interview loop also has screening, architecture-review and leadership rounds — §1b maps all five formats. The bank now holds **63 graded questions** (30 core in §4–6, 33 breadth questions on data, ML, cloud, identity, change management and product in §6c) plus **architecture review simulations** in §6b. It will grow toward 100–120 over time, but only with questions that meet the same bar: a real decision, a model answer, and a link to the depth.
+A full interview loop also has screening, live-build, project deep-dive, architecture-review and leadership rounds — §1b maps all seven formats. The bank now holds **84 graded questions**: 30 core in §4–6, 33 breadth questions on data, ML, cloud, identity, change management and product in §6c, and 21 interview-report questions in §6d. Alongside them are the **architecture review simulations** (§6b), a **live build round** (§6e) and a **project deep-dive simulator** for each portfolio project (§6f). It will grow toward 100–120 over time, but only with questions that meet the same bar: a real decision, a model answer, and a link to the depth.
+
+For every topic, the test this chapter applies is the same: **can you explain it, implement it, debug it, scale it, and defend the decision in front of an interviewer?** The question bank covers explaining and defending; the live build round (§6e) covers implementing; the debugging questions (§6d) and incident chapters cover debugging; the deep dives (§6f) cover all five against your own work.
 
 Each question below is labelled by level — **Senior AI Engineer**, **AI Architect**, or **Staff / Principal** — and links to the chapter with the depth. Try answering out loud before opening the model answer. A strong answer says *what* you'd do, *why*, what you *rejected*, and *what happens when it fails*.
 
@@ -20,8 +22,8 @@ Each question below is labelled by level — **Senior AI Engineer**, **AI Archit
 
 | Label | Meaning | In this course |
 |---|---|---|
-| **[Verified]** | Verified public interview question — reported by a named company or a first-hand public account | None yet; add your own from the interview log (§8) |
-| **[Paraphrased]** | Paraphrased from public interview material | Ch 22's bank and the "Common phrasing" questions in chapter Q&A sections |
+| **[Verified — public self-report]** | A first-hand public account of a real interview (candidate or interviewer) that you have read and linked yourself. It means someone publicly reported it, not that the employer confirmed it | None yet; add your own from the interview log (§8b) |
+| **[Paraphrased]** | Paraphrased from public interview material, including reports we couldn't re-open to verify | §6d, Ch 22's bank and the "Common phrasing" questions in chapter Q&A sections |
 | **[Representative]** | Representative industry practice question, drawn from recurring themes in interview guides, role descriptions and external reviews | Most questions in this chapter |
 | **[Original]** | Original architecture challenge written for this course | Scenario questions here, Ch 41 cases, Ch 42 decision challenges |
 
@@ -48,7 +50,7 @@ Each question below is labelled by level — **Senior AI Engineer**, **AI Archit
 | **7. Sizing and cost** | 5 min | Tokens/s, GPUs or API spend, cost per successful task (Ch 32, Ch 38) | Back-of-envelope with assumptions |
 | **8. Defend** | 3–5 min | Trade-offs, rejected alternatives, what you'd do in v2 | Judgement and honesty about limits |
 
-## 1b. The five interview formats
+## 1b. The interview formats
 
 The system design round is one of several. Architect and Staff/Principal loops usually contain most of these, and each rewards different preparation.
 
@@ -58,6 +60,8 @@ The system design round is one of several. Architect and Staff/Principal loops u
 | **Deep technical round** | Depth on one or two areas, debugging under pressure | Inference and GPU math, evaluation statistics, distributed systems failure modes, "this trace shows X — what's wrong?" | Ch 16, 25, 26, 29, 32, 33 |
 | **System design** | End-to-end architecture with numbers | The 45-minute framework (§1), capacity sizing with assumptions and sensitivity (Ch 32 §6b), case studies | §1, Ch 21, Ch 41 |
 | **Architecture review** | Judgment: defending trade-offs against pushback on cost, security, complexity and evidence | Rejected alternatives for every choice, cost per transaction, risk framing, knowing when to concede | §6b simulations, Ch 27, Ch 42 |
+| **Live build / POC** | Building a working prototype in 60–90 minutes with AI coding tools; problem framing; POC vs production | A practised routine: clarify, write tests first, simplest design, measure, explain the production path | §6e |
+| **Project deep dive** | Whether you really designed and measured what's on your resume; drilling into every decision | Your own numbers, rejected alternatives, failures and what you'd change, for each project | §6f, the 📦 deliverables |
 | **Leadership round** | Strategy, influence, stakeholder management, conflict, ROI | Stories in situation–action–result form with numbers; a business case; how you handled a disagreement and a failure | Ch 39, Ch 43; §6c product questions |
 
 For Staff and Principal roles, the architecture review is usually decisive: interviewers have already assumed you can draw the boxes and want to see whether you can **defend, adapt and concede** under pressure.
@@ -716,6 +720,280 @@ Make the risk concrete rather than procedural: what the evals show, the failure 
 
 </details>
 
+## 6d. Interview-report round — questions candidates and interviewers report
+
+These 21 questions come from themes in public interview reports posted by candidates and interviewers on LinkedIn and Reddit in 2026, which an external review of this course collected. We couldn't re-locate the original posts to check them, so none is labelled [Verified]. Each is marked **[Paraphrased]**, normalized to this bank's format. Questions that already exist elsewhere are mapped rather than duplicated: the Python retry wrapper is §6c S2, the rolling-baseline SQL is S1, and "eval up, complaints up" is §6b Simulation 1, Push 3.
+
+### Framework and architecture selection
+
+**F1 [Senior] [Paraphrased] When would you choose LangGraph over CrewAI or the OpenAI Agents SDK? What are the operational trade-offs?** (Ch 4 §8, Ch 15)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Ask three operational questions of each framework: where does state live, who owns each transition, and what happens on a crash at step 7 of 9? **LangGraph** makes the graph, typed state, checkpoints and interrupts explicit — the best fit when you need durable execution, human approval at declared points and an auditable state machine, at the cost of more upfront design. **OpenAI Agents SDK** keeps control flow in code plus handoffs — simpler, good for small agent sets, but the graph is implicit, so audit and replay need more work. **CrewAI** gets role-based multi-agent prototypes running fastest but gives the least explicit control over state and edges. My production default in a bank is LangGraph (or a durable-execution engine) for anything with side effects, and I keep tools behind MCP so the framework stays replaceable.
+
+</details>
+
+**F2 [Senior] [Paraphrased] An agent has 15 tools and picks the wrong one too often. How do you improve tool discovery and selection accuracy?** (Ch 13, Ch 33)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Measure first: a labelled set of requests with the correct tool, so you know the selection accuracy and the confusion pairs. Then fix in order of cost: rewrite descriptions with when-to-use and when-not-to-use and distinct names; merge or remove overlapping tools; tighten schemas (enums over free strings) so the wrong tool fails fast; narrow the candidate set per step with a router or tool search so the model sees 3–5 tools, not 15; and add few-shot examples for the confused pairs. Re-run the labelled set after each change. Fifteen tools isn't too many by itself — fifteen *overlapping* tools is.
+
+</details>
+
+**F3 [Architect] [Paraphrased] When would you use a multi-agent supervisor architecture instead of one agent with multiple tools?** (Ch 3, Ch 15)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Only with a named justification: different permissions that must not be combined (separation of duties), contexts too large or too different to share, different model or cost tiers per subtask, or real parallelism with a measured latency benefit. Otherwise one agent with well-designed tools is cheaper, easier to debug and has fewer coordination failures. If I do use a supervisor, it holds no credentials of its own, delegates with typed contracts, and I compare against a single-agent baseline on the same eval set before committing.
+
+</details>
+
+### RAG and multimodal intelligence
+
+**G1 [Senior] [Paraphrased] Walk me through a complete RAG pipeline. Why is chunking needed — and can RAG still hallucinate?** (Ch 10, Ch 12)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Ingest and parse (layout-aware for PDFs), chunk by document structure, embed, index in a hybrid store (BM25 + vectors) with metadata (source, version, permissions), then at query time: rewrite the query if needed, retrieve with permission filters, rerank, assemble context under a budget, generate with citations, and check groundedness. Chunking is needed because embeddings of whole documents blur meaning, context windows are finite and costly, and the chunk should be the citable unit. Yes, RAG still hallucinates: retrieval can miss, return stale or partial chunks (a clause split from its condition), or the model can ignore or over-generalize the context. Controls: evidence grading before generation, "not in sources" as a valid answer, citation checks and a groundedness metric.
+
+</details>
+
+**G2 [Architect] [Paraphrased] Design RAG for 200-page PDFs with text, tables, charts and images. When do you use OCR, layout-aware extraction or a VLM?** (Ch 35 §6b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Classify pages first. Use layout-aware OCR for text and the structure of born-digital or scanned pages (exact characters with coordinates); table-structure extraction for tables, validated by checking totals; and a VLM for charts, diagrams and complex layouts where meaning is visual, with outputs validated or flagged for review. Index text chunks, tables as structured rows plus a text summary, and figures as generated descriptions linked to page images; keep provenance (page, box, method) on everything. Evaluate per element type — table cell accuracy, chart value accuracy, retrieval recall on questions that need tables or charts. Full worked answer in Ch 35 §6b.
+
+</details>
+
+**G3 [Senior] [Paraphrased] Vector search returns irrelevant documents even though the embedding model is good. How do you diagnose and improve retrieval?** (Ch 10)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Build a small labelled set (questions with known relevant passages) and measure recall@k and precision@k, then isolate the stage: parsing (text lost or garbled?), chunking (answers split across chunks, or chunks too large and noisy?), query mismatch (short queries vs long passages — try query rewriting or HyDE-style expansion), missing exact-match signal (IDs, product codes — add BM25 for hybrid), no reranker, wrong or missing metadata filters, stale index, or an embedding model mismatched to the language or domain. Change one thing at a time against the set. "Good embeddings" on a benchmark doesn't mean good for your corpus.
+
+</details>
+
+**G4 [Architect] [Paraphrased] How would you combine BM25, vector search, reranking and SQL in an enterprise search system?** (Ch 10, Ch 12)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Route by question shape: lookups and aggregations ("how many", "total exposure") go to SQL through a semantic layer; document questions go to hybrid retrieval. In the hybrid leg, BM25 and dense vectors run in parallel, results are merged (e.g., reciprocal rank fusion) and a cross-encoder reranks the top 50–100 to the final 5–10. Permission and metadata filters apply inside each retriever. Mixed questions decompose into legs whose evidence is combined with per-claim citations. Measure each leg and the router separately — routing errors are often the cheapest quality fix.
+
+</details>
+
+**G5 [Architect] [Paraphrased] How would you prevent stale document permissions from leaking data through a cached RAG response?** (Ch 10 §7b, Ch 37 §5c)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Never cache across entitlement boundaries: cache keys include the user's entitlement set (or tenant and role) and the index version, so a revoked user can't hit an answer computed for their old permissions. Enforce entitlements at query time against live identity, sync ACL changes by CDC with a freshness SLO, invalidate cached answers whose source documents changed ACL, keep TTLs short for anything sensitive, and test it: revoke a test user and measure how long anything still returns the document.
+
+</details>
+
+**G6 [Senior] [Paraphrased] How do you prove RAG quality actually improved after a change?** (Ch 10, Ch 17, Ch 33)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Use a versioned ground-truth set: questions with known relevant passages and reference answers, including hard and "not in sources" cases. Measure retrieval (precision@k, recall@k, MRR) and generation (groundedness, answer correctness, citation accuracy) before and after, with a calibrated LLM judge for the generation metrics and human spot checks. Report confidence intervals or a paired test, since a 2-point gain on 50 questions may be noise. Then confirm online with a canary — answer acceptance, escalations, complaints.
+
+</details>
+
+### Production debugging
+
+**B1 [Senior] [Paraphrased] Your agent gives different answers to the same question, and nothing in your code changed. How do you find the root cause?** (Ch 16, Ch 17 §7, Ch 29)
+
+<details markdown="1"><summary>Model answer</summary>
+
+"No code change" doesn't mean "no change". Compare traces of the differing runs and check, in order: model version actually served (requested vs response model — alias drift) and sampling settings; retrieved documents and index version (re-index, new or superseded documents); embedding model changes; context truncation or compaction (longer histories pushing content out); tool results (an upstream API returning different data or failing); cache behaviour (a semantic or response cache serving stale or mismatched answers); prompt or config changes outside the code repo (console edits, feature flags). Then quantify inherent variance with repeated trials — if pass^k is low on borderline cases, the fix is disambiguation or lower temperature, not hunting for a change.
+
+</details>
+
+**B2 [Senior] [Paraphrased] An agent makes 47 tool calls for a task that should take five. How do you detect, contain and prevent it?** (Ch 5, Ch 18, Ch 25)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Detect with traces and metrics: tool calls per task, repeated-action detection (same tool, same arguments), cost per task alerts. Contain: hard limits in the harness (max steps, max calls per tool, budget per task) that stop the run gracefully and escalate. Diagnose the cause from the trace: a tool returning an unhelpful error the model keeps retrying, a missing stop condition, a description that invites re-checking, or context compaction that drops the fact it already did the call. Prevent: better tool errors (actionable messages), idempotent and deduplicated calls, explicit completion criteria, and an eval case asserting a call budget.
+
+</details>
+
+**B3 [Principal] [Paraphrased] Inference costs rose 4× with no increase in users. How do you find the cause?** (Ch 38 §6)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Decompose with attribution: cost by agent, model, step type and environment, then calls per task × tokens per call × price. The usual drivers: longer prompts (history or raw tool outputs appended), more steps or retries (a failing downstream API), a model alias resolving to a pricier model, lost prefix-cache hits after a prompt-structure change, and non-production spend (evals on every commit, a forgotten load test). Check each against the change ledger, fix with the matching lever, and add run-rate alerts and cost per successful task to dashboards.
+
+</details>
+
+**B4 [Senior] [Paraphrased] Latency went from 2 to 8 seconds with no code change. What do you check?** (Ch 32 §8–9, Ch 16)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Break latency into stages from traces — queue wait, retrieval, each model call's TTFT and generation time, each tool call — and find which grew. Common causes: provider-side slowdowns or rate limiting (429s with backoff), longer prompts from growing context, prefix-cache misses, a new long-prompt workload sharing the same GPUs (self-hosted), more agent steps, or a slow downstream API. Compare p50 vs p95 to tell systemic slowdowns from queueing under load.
+
+</details>
+
+**B5 [Senior] [Paraphrased] Accuracy is fine in staging but drops in production. Why?** (Ch 17, Ch 33)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Production isn't the staging distribution: real users phrase things differently, use languages and code-switching the eval set lacks, hit edge cases, and bring messier documents. Configuration can also differ (models, flags, index versions, permissions filtering out documents). Compare the eval set against sampled production inputs by intent and segment, check config parity, label a production sample, and grow the eval set from production traces.
+
+</details>
+
+### Platform and security
+
+**S4 [Principal] [Paraphrased] Several teams have each built their own RAG platform. What do you do?** (Ch 36, Ch 39)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Don't start with a mandate; start with an inventory and a comparison — corpora, quality metrics, cost, security posture. Extract the shared parts into a platform service (ingestion, permission-aware indexing, retrieval API, evaluation) with a golden path faster than building your own, and leave domain-specific parts (corpus curation, prompts, evals) with the teams. Migrate the weakest or most expensive first, using the strangler pattern (Ch 36 §7b). Measure success by time-to-production and quality, not by the number of teams forced onto it.
+
+</details>
+
+**S5 [Architect] [Paraphrased] Security requires all customer data to stay inside the VPC. How do you design the LLM stack?** (Ch 7 §8b, Ch 24, Ch 32)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Two options, often combined: managed models reached only through private endpoints in-region (with contractual no-retention terms and cross-region inference disabled), or self-hosted open models inside the VPC for the most sensitive data. Keep vector stores, traces and logs inside the boundary with customer-managed keys; default-deny egress with DLP; a gateway enforcing which data classes may reach which model. Size self-hosting honestly (Ch 32) and route only sensitive or high-volume tasks there.
+
+</details>
+
+**S6 [Senior] [Paraphrased] How would you implement PII masking in an LLM application?** (Ch 16, Ch 19)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Detect PII with a combination of patterns (account numbers, PAN, phone) and an NER model for names and addresses; replace with reversible tokens where the downstream step needs to re-identify (a vault maps tokens back), or irreversible masks for logs and analytics. Mask before external model calls and before traces are stored; unmask only in trusted components that need the real value. Measure recall of the detector on a labelled set — missed PII is the costly error — and handle Indian formats and transliterated names explicitly.
+
+</details>
+
+**S7 [Senior] [Paraphrased] Are LLMs stateful or stateless? How do agents remember?** (Ch 2, Ch 9)
+
+<details markdown="1"><summary>Model answer</summary>
+
+The model itself is stateless: each call sees only what's in its context. Apparent memory comes from the application: conversation history re-sent each turn, state stored by the orchestrator (checkpoints), retrieved long-term memory, and caches (prefix/KV caches are a performance optimization, not memory). So memory is a design decision — what to keep, summarize, retrieve or forget — with privacy and staleness consequences.
+
+</details>
+
+### Coding and ML engineering
+
+**M7 [Architect] [Paraphrased] Design a computer-vision system that counts cars and bikes separately from CCTV footage without double-counting.** (Ch 24 §7b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Pipeline: decode streams at a sampled frame rate → object detection (a YOLO-class detector fine-tuned on local camera angles, classes car and two-wheeler) → multi-object tracking (ByteTrack/DeepSORT-style) to assign persistent IDs → count when a track crosses a virtual line or leaves a zone, once per track ID and direction. Double counting comes from ID switches and occlusion — mitigate with tracker tuning, minimum track length, and line-crossing rather than per-frame counts. Deploy on edge GPUs near cameras if bandwidth is limited; send counts and events, not video. Evaluate on labelled clips per camera and condition (night, rain, crowding): count error per interval, plus detection precision/recall per class. Monitor drift when cameras move or seasons change.
+
+</details>
+
+**M8 [Senior] [Paraphrased] A local 8B model runs on a GPU with limited memory. How do you optimize context length, quantization, KV cache and concurrency?** (Ch 32 §3–5)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Budget memory: weights (8B at 4-bit ≈ 5 GB, at 8-bit ≈ 9 GB) plus KV cache per token × context × concurrent sequences. Levers: weight quantization (INT8/FP8 or 4-bit AWQ/GPTQ, evaluated on your tasks); KV-cache quantization; a serving engine with paged attention and continuous batching (vLLM-class); cap context length and compress history (Ch 8); prefix caching for shared system prompts; limit max concurrent sequences to what fits and queue the rest. Measure TTFT, TPOT and quality at each step — 4-bit can hurt numeric reasoning and Indic languages first.
+
+</details>
+
+**M9 [Senior] [Paraphrased] What does a SWE-bench score actually tell you — and what doesn't it?** (Ch 17, Ch 31)
+
+<details markdown="1"><summary>Model answer</summary>
+
+SWE-bench-style benchmarks measure the share of real GitHub issues (from a set of Python repositories) for which an agent's patch makes the hidden tests pass; "Verified" subsets have been human-checked for solvability. It tells you something about a model-plus-harness's ability to navigate a repo and produce test-passing fixes. It doesn't tell you about your codebase, your languages, code quality beyond passing tests, security, cost or consistency across runs, and scores depend heavily on the harness used, and contamination is a risk. For selection, build an internal benchmark from your own repositories and incidents (Ch 17 §12).
+
+</details>
+
+## 6e. Live build round — a 60–90 minute POC simulation
+
+More loops now include a round where you're given a problem, a laptop and AI coding tools (Cursor, Claude Code, Copilot) and asked to build a working proof of concept. Interviewers are less interested in the code than in how you get there. They watch whether you understand the business problem, decide whether an agent is even needed, make sensible retrieval and backend choices, and can say what changes between the POC and production.
+
+### The exercise (do it under time pressure)
+
+> *A bank's operations team answers 300 questions a day about fee-reversal policy, using a 40-page policy PDF and a table of past reversal decisions. Build a POC that answers a question with a citation and, where the policy allows, recommends reversal or no reversal. You have 75 minutes and any tools you like.*
+
+Materials to prepare for practice: a synthetic policy PDF (or any public bank fee schedule) and a CSV of 200 synthetic past decisions with columns `case_id, fee_type, amount, customer_tenure_months, prior_reversals_12m, decision, reason`.
+
+### A good use of the 75 minutes
+
+| Minutes | What to do | What the interviewer is checking |
+|---|---|---|
+| 0–10 | Ask questions: who uses it, what counts as a correct answer, what must never happen (recommending a reversal policy forbids), latency, data sensitivity. Say whether this needs an agent — here, a **workflow with one retrieval step and one rule check** is enough | Problem understanding; not reaching for agents by reflex |
+| 10–20 | Write 10–15 test questions with expected answers and citations *before* building, including two "not in policy" questions | Evaluation-first habit |
+| 20–50 | Build: parse the PDF by section; chunk by clause; hybrid or simple vector retrieval; a prompt that answers only from retrieved clauses with clause citations and "not in policy" as an option; the eligibility rule (e.g., prior reversals) as **deterministic code against the CSV**, not as model judgment | Sensible decomposition; deterministic where possible; use of AI tools without losing control of the design |
+| 50–62 | Run the test questions; show the results table; fix the top failure | Measuring, not eyeballing |
+| 62–75 | Explain POC vs production: auth and permissions, audit trail, the eval set growing from production, latency and cost, what breaks first at scale (PDF updates and versioning, ambiguous clauses, rule drift), and the human approval step for reversals | Production thinking; honesty about limits |
+
+### Using AI coding tools in the round
+
+Use them, but stay in charge: state the design before generating code, review every generated block aloud ("this retries non-idempotent calls — I'll fix that"), keep functions small, and never paste anything you can't explain. Interviewers using this format generally care that you can direct the tool and catch its mistakes, not whether you typed the code.
+
+### Self-scoring rubric
+
+| Dimension | Weak | Strong |
+|---|---|---|
+| Problem framing | Starts coding immediately | Clarifies, states success criteria and constraints |
+| Architecture choice | Multi-agent for a lookup | Simplest design that works; justifies each component |
+| Evaluation | "Looks right" | Test set written first; results shown |
+| Code quality | Monolith, no error handling | Small functions, typed outputs, clear failure paths |
+| Production path | Not discussed | Names what breaks first and what changes for production |
+
+Variants for further practice: build a tool-calling customer-support agent with two mock APIs and an idempotent write tool; build a document-extraction pipeline over five scanned invoices with validation (Ch 35); build a small eval harness that scores another team's chatbot with a rubric and an LLM judge (Ch 17).
+
+## 6f. Project deep-dive simulator
+
+Interviewers increasingly start from your resume: *"Explain the platform you built"* — then drill into every decision for 30–45 minutes. Theory you've read doesn't survive this; only decisions you made, measured and can defend do. Each portfolio project gets one five-round simulation. Practise with a partner who keeps asking "why?" and "how do you know?", and answer with numbers from your own project's deliverables (the 📦 items in each chapter).
+
+**The five rounds, for every project:**
+
+1. **Explain it in two minutes** — problem, users, architecture, one result with a number.
+2. **Technical interrogation** — why each choice, what you rejected, what you measured.
+3. **Production failure** — something breaks; walk through detection, containment and diagnosis.
+4. **Architecture challenge** — scale or constraints change by 10–100×; redesign.
+5. **Executive challenge** — cost, value or risk is questioned; justify or concede.
+
+### Project 1 — Enterprise Banking Agent Platform
+
+- **R1:** "Explain your agent platform in two minutes."
+- **R2:** Why a router plus three domain agents and not one agent? Why LangGraph? How do approvals work technically? What's your idempotency strategy for writes? What was your task-success rate with pass^k, and how did you measure it?
+- **R3:** "A model upgrade dropped task success by 12% overnight." (Ch 29 §4b)
+- **R4:** "You now have 40 product teams who want agents on your platform." (Ch 36)
+- **R5:** "Your platform costs ₹40 per resolved conversation; the incumbent vendor charges ₹8." (§6b, Simulation 1)
+
+### Project 2 — Enterprise Knowledge Intelligence Platform
+
+- **R1:** "Explain your RAG architecture in two minutes."
+- **R2:** Why this embedding model? Why this chunk size and strategy? Why not BM25 alone? What was your recall@k and groundedness, on what dataset, before and after which change? How do you route between vector, graph and SQL?
+- **R3:** "Retrieval quality suddenly dropped this week." (Ch 10, §6d G3)
+- **R4:** "Document volume grows from 1 million to 100 million, with per-document permissions." (Ch 10 §7b, Ch 41 Case 2)
+- **R5:** "This costs three times the existing enterprise search vendor. Justify it."
+
+### Project 3 — Agent Evaluation & Observability Platform
+
+- **R1:** "Explain how your platform tells us which agent failed, why, and at what cost."
+- **R2:** Why OpenTelemetry? How did you calibrate your LLM judge — what's the agreement with humans? Why pass^k? How do you keep eval sets from going stale? What does your change ledger record?
+- **R3:** "Complaints are rising but every eval passes." (Ch 16 Q14, §6b Simulation 1 Push 3)
+- **R4:** "Now evaluate 500 agents across 20 business units with different risk tiers." (Ch 33, Ch 36)
+- **R5:** "Why should we fund an evaluation team instead of more agent builders?"
+
+### Project 4 — Enterprise Agent Control Plane
+
+- **R1:** "Explain your control plane and data plane in two minutes."
+- **R2:** How does delegation work across agent chains — show the token flow (Ch 37 §6b)? Where is policy enforced and how is it tested? What happens when the control plane is down? How are tenants isolated, including caches?
+- **R3:** "A policy update just took down tool access for every agent." (Ch 36 §8)
+- **R4:** "The bank must be able to leave its main cloud provider within 12 months." (Ch 36 §7b)
+- **R5:** "Every business unit wants to deploy its own agents without waiting for you." (§6b Simulation 3)
+
+### Project 5 — Real-Time Voice AI Platform
+
+- **R1:** "Explain your voice pipeline and its latency budget in two minutes."
+- **R2:** Why cascaded and not speech-to-speech? How did you measure first-audio p95? How does barge-in work? What's your WER on code-switched Hindi-English audio, and how did you get labelled data? How many streams per GPU did you actually measure?
+- **R3:** "Transfers to human agents doubled after a latency optimization." (Ch 34 §9)
+- **R4:** "Go from 1,500 to 15,000 concurrent calls, across three languages." (Ch 32 §6b, Ch 34)
+- **R5:** "The GPU budget is cut by 40%. What do you change, and what do you refuse to change?"
+
+### What strong answers have in common
+
+They contain **your numbers** (and say how they were measured), name **what you rejected**, admit **what you'd do differently**, and separate **what you built** from what the team built. If a round exposes a gap — no measured recall, no load test — say so plainly and describe how you'd measure it. Interviewers forgive a gap far more readily than a bluff, and the deliverables in each chapter are designed so these numbers exist.
+
 ## 7. Rapid-fire round (answer in one breath)
 
 | Question | One-line answer |
@@ -738,7 +1016,33 @@ Make the risk concrete rather than procedural: what the evals show, the failure 
 - **Week 5–6**: Level 3 and the full case studies (Ch 41) in 45-minute mock sessions; defend rejected alternatives (Ch 42).
 - **Week 7**: the §6c breadth round — one area a day (data, ML, cloud, identity, change, product), plus the three screening questions written out by hand.
 - **Week 8**: §6b architecture review simulations with a partner playing the sceptical reviewer, then Ch 41 Case 8 (the full bank AI platform) as a 90-minute mock.
-- **Ongoing**: keep a personal log of questions you were actually asked, noting company, role, level and round. Those become your own **[Verified]** questions — the only kind this chapter can't supply — and should be added to the bank with that label.
+- **Week 9**: §6d interview-report questions, then the §6e live build exercise under a 75-minute timer — twice, with different variants.
+- **Week 10 onwards**: §6f project deep dives for each portfolio project you've built, with a partner who keeps asking "why?" and "how do you know?".
+- **Ongoing**: keep a personal log of questions you were actually asked, noting company, role, level and round. Those become your own **[Verified — public self-report]**-grade evidence (§8b) — the only kind this chapter can't supply.
+
+## 8b. Interview intelligence: how this bank stays honest
+
+Questions get into this bank only if they meet the quality bar (a real decision, a model answer, a link to depth) **and** carry a provenance label. To keep improving it from real interviews without overstating what we know, log every question you or your peers are asked:
+
+| Field | Example | Why |
+|---|---|---|
+| Question (as asked, or closest paraphrase) | "How would you prevent an agent from looping?" | The raw material |
+| Source type | Own interview · peer report · public post · guide/dataset | Decides the provenance label |
+| Source link and date | URL or "own, 2026-12-03" | Lets anyone re-check it |
+| Role and level | AI Architect, Principal | Maps to this chapter's levels |
+| Company type (optional, no names needed) | Bank, product company, consultancy | Patterns differ by industry |
+| Round | Screening, deep technical, system design, live build, architecture review, leadership, project deep dive | Maps to §1b formats |
+| Topic tags | RAG, evaluation, cost | For coverage checks against chapters |
+| Times seen | 3 | Counts **in your log only** |
+| Provenance label | [Verified — public self-report] / [Paraphrased] / [Representative] / [Original] | See the legend at the top of this chapter |
+
+**Label rules:**
+
+- **[Verified — public self-report]** only when you've read the original first-hand account yourself (a candidate or interviewer describing a real interview) and linked it — and even then it means "someone publicly reported this", not "the employer confirmed it".
+- Questions relayed second-hand, or whose source you couldn't re-open, are **[Paraphrased]** at most.
+- **Frequency is local.** "Seen 3 times in our log" is useful; "the most asked question in the industry" is not something a small social-media sample can support. Aggregated interview datasets published by third parties can guide which themes to practise, but treat their counts as the publisher's own figures, not an audited survey.
+
+**Monthly refresh** (part of What's New): review newly published interview experiences and your own log; add a question only if it adds a decision the bank doesn't already test, write its model answer and link, label it, and map duplicates to existing questions instead of adding near-copies. Retire questions that no longer reflect how interviews are run.
 
 ## 🧭 Lead it: for managers and leaders
 

@@ -272,3 +272,39 @@ The decision has to come from a benchmark built on that step's own real historic
 **Q12: What's the actual trade-off between self-hosting an open-weight model and calling a closed model through a vendor API, for a regulated bank specifically?**
 
 Self-hosting trades away frontier capability — open-weight models typically trail the closed frontier's reasoning ceiling, so they fit the fast and workhorse tiers more comfortably than the hardest reasoning-tier cases — in exchange for full control: you decide when the model updates, so §4's failure mode of a vendor silently rolling a snapshot forward simply can't happen, because there's no alias to drift. What self-hosting doesn't remove is the discipline itself — a self-hosted model you never update just fails in the opposite direction, falling further behind the capability frontier without anyone noticing, which is slower than §4's incident but not smaller in the long run. The residency argument cuts cleanly toward self-hosting for genuinely high-volume, sensitive routes, since it eliminates the "verify where this vendor's inference actually runs" exercise §5 and Q5 both require — but it adds real, ongoing cost in GPU capacity, patching, and running your own eval pipeline that a managed API absorbs for you. The honest answer in a design review names both sides explicitly: self-host where residency or auditability genuinely justifies owning that operational burden, and use a managed API — with the version-pinning and eval-gating discipline this chapter argues for regardless — everywhere that burden isn't earning its keep.
+
+### Classical ML, feature engineering and computer vision
+
+Enterprise AI Architect loops often step outside GenAI. These questions cover the classical ML and computer-vision ground behind §7b. Labels follow Ch 40's level and provenance scheme.
+
+**Q13 [Senior] [Representative]: How do you choose between logistic regression, gradient-boosted trees and a neural network for a tabular credit-risk problem?**
+
+Start from the data and the constraints. On tabular data of moderate size, gradient-boosted trees (XGBoost, LightGBM) are usually the strongest baseline; logistic regression with good features is close behind, fully explainable and easy to validate; neural networks rarely win on tabular data unless there's a lot of it or unstructured inputs are involved. In credit, explainability and regulatory validation weigh heavily, so I'd benchmark logistic regression against boosted trees with SHAP explanations, and choose the simpler model unless the gain in discrimination (AUC, KS) and business value justifies the extra validation effort.
+
+**Q14 [Senior] [Representative]: What makes a good feature for a fraud model, and how do you avoid leakage?**
+
+Good features capture behaviour relative to the customer's own baseline and context: velocity (transactions in the last hour versus usual), deviations from typical amount, merchant category or location, device and channel changes, and network features such as shared devices or beneficiaries. Leakage comes from using information that wouldn't be available at decision time — chargeback flags, post-transaction investigations, aggregates computed over windows that include the future. Prevent it with point-in-time feature computation from a feature store, time-based train/test splits rather than random ones, and a review of every feature's availability timestamp.
+
+**Q15 [Senior] [Representative]: Fraud is 0.1% of transactions. How do you train and evaluate a model on such imbalanced data?**
+
+Don't use accuracy — a model predicting "not fraud" is 99.9% accurate. Use precision-recall curves and PR-AUC, recall at a fixed alert budget (how much fraud you catch when analysts can review N alerts a day), and cost-weighted metrics using the cost of a missed fraud versus a false alert. For training: class weights or focal loss, careful undersampling of the majority class, and time-based validation. Pick the threshold from the business operating point, not 0.5, and revisit it as fraud patterns drift.
+
+**Q16 [Architect] [Representative]: Your churn model's offline AUC is 0.85, but the retention campaign it drives shows no lift. What went wrong?**
+
+A model can predict churn well without the campaign changing anything. Check whether the model targets people who would churn regardless (lost causes) or stay regardless (sure things); what matters is who is *persuadable*, which needs uplift modelling and a randomized holdout. Also check the basics: was the campaign measured against a proper control group, did features leak the outcome, does the scoring population match training, and did the action actually reach customers? The lesson: optimize for the business decision, not the prediction metric.
+
+**Q17 [Architect] [Paraphrased]: Design a system to count cars and bikes separately from CCTV footage without double-counting.**
+
+Decode streams at a sampled frame rate; detect vehicles with a YOLO-class detector fine-tuned on the actual camera angles (classes car and two-wheeler); track them across frames with a multi-object tracker (ByteTrack/DeepSORT-style) so each vehicle has a persistent ID; count when a track crosses a virtual line or leaves a zone, once per ID and direction. Double counting comes from ID switches under occlusion — tune the tracker, require minimum track length, and count line crossings rather than per-frame detections. Run inference at the edge if bandwidth is limited and send events, not video. Evaluate on labelled clips per camera and condition (night, rain, congestion) using count error per interval and per-class precision/recall, and monitor drift when cameras move. (Also Ch 40 §6d M7.)
+
+**Q18 [Senior] [Representative]: How do you evaluate an object detector, and why isn't accuracy enough?**
+
+Detection is evaluated with precision and recall at an IoU threshold (how much a predicted box must overlap the true box), summarized as mAP across classes and thresholds. Report per class and per condition, because averages hide weak classes (bikes at night). Then measure what the product needs: for counting, count error; for safety, recall at a fixed false-alarm rate; plus latency per frame on the target hardware.
+
+**Q19 [Principal] [Representative]: When would you use a classical ML model instead of an LLM for a text task such as complaint classification?**
+
+When the label set is fixed, labelled data exists, volume is high and latency or cost matters: a fine-tuned small encoder (or even TF-IDF plus logistic regression) can match an LLM's accuracy at a tiny fraction of the cost, deterministically and with simpler validation. LLMs win when labels change often, little labelled data exists, the task needs reasoning or generation, or a zero-shot start is needed. A common pattern is LLM-labelled data, human-verified, used to train a small classifier, with the LLM kept for low-confidence cases.
+
+**Q20 [Architect] [Representative]: How do you monitor a production ML model when true labels arrive months later?**
+
+On three clocks (§7b): data quality and feature drift immediately (PSI per feature, missing values, schema checks); prediction-distribution drift daily as an early warning; and real performance when labels mature, using early proxies where they exist (e.g., 30-days-past-due before default). Alert on thresholds that trigger investigation, not automatic retraining, and keep a champion–challenger setup so a retrained model proves itself before replacing the incumbent.

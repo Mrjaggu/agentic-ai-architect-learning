@@ -81,6 +81,35 @@ A computer-use agent loops: take a screenshot (and, where available, the accessi
 6. **Human review** of flagged variances before the report is final (autonomy L2, Ch 20).
 7. **Evaluate**: cell-level extraction accuracy (exact match for numbers, with units), table structure accuracy, reconciliation precision/recall on known variances, end-to-end report correctness on a labeled set.
 
+## 6b. Interview exercise — Q&A over 200-page PDFs with tables, charts and images
+
+A version of this question appears in many AI engineer screens: *"You have 200-page PDFs with text, tables, charts and images. A user asks a question. Walk me through everything between pressing enter and the answer — and when do you use OCR, layout-aware extraction or a VLM?"* Practise it out loud in 20 minutes, then compare.
+
+**1. Clarify (2 minutes).** Born-digital or scanned? How many documents and how often do they change? What questions — lookups ("what was FY25 net interest income?"), comparisons across pages, or reasoning over charts? Accuracy bar and latency target? Data sensitivity (can pages go to an external VLM)?
+
+**2. Choose the extractor per element, not per document.**
+
+| Element | Default | Switch to | Why |
+|---|---|---|---|
+| Body text, born-digital | Direct text extraction with layout (reading order, headings) | OCR if the text layer is broken or missing | Exact characters, cheap |
+| Scanned pages | OCR + layout model (characters with coordinates) | VLM for handwriting or very poor scans, validated against OCR | OCR is more reliable for exact characters on long documents and gives coordinates for citations |
+| Tables | Table-structure model on top of OCR → typed rows and columns with units | VLM for merged cells, multi-level headers, tables split across pages | Structure is the hard part; validate by footing totals |
+| Charts | VLM to describe the chart and read approximate values; prefer the underlying data table if one exists | Specialized chart-extraction models at high volume | Chart values are approximate — label them so |
+| Images and diagrams | VLM caption and description linked to the page image | Skip if they carry no answerable content | Makes visual content retrievable |
+| Headers, footers, page numbers | Detect and strip, keep as metadata | — | Avoid repeated noise in every chunk |
+
+The guiding rule: **use the cheapest extractor that is accurate enough for that element, and validate the expensive ones.** OCR gives you exact characters and coordinates; VLMs give you understanding of visual structure, at higher cost and with the risk of misread or invented values.
+
+**3. Index for the questions you'll get.** Text chunked by document structure (sections and clauses) with page and section metadata; each table stored twice — as structured rows (for exact lookups, possibly via SQL) and as a short text summary with its title and units (for retrieval); each chart and figure as a generated description linked to its page image. Optionally, page-image retrieval (ColPali-style) for visually rich documents, as a recall booster.
+
+**4. Answer with evidence.** Hybrid retrieval (BM25 + vectors) with reranking; route numeric lookups to the structured table store; for chart questions, pass the retrieved page image to a VLM along with the extracted description; generate an answer that cites document, page and table or figure; return "not found in the document" when evidence is missing.
+
+**5. Evaluate per element type.** A question set split by where the answer lives — text, table, chart, image, multi-page — with metrics for each: retrieval recall@k, exact-match accuracy for numbers (including units and scale), chart-value tolerance, and citation correctness. Text-only pipelines usually look fine overall and fail on the table and chart slices, which is why you report them separately.
+
+**6. Cost and latency.** Extraction is a one-time cost per document version: run OCR on everything, and VLMs only on pages classified as table-heavy, chart or figure pages. Re-extract only changed pages. Query time stays fast because heavy extraction happened at ingestion.
+
+**Follow-ups interviewers ask:** A table spans pages 47–49 — how do you stitch it? The VLM reports a value that isn't in the OCR tokens for that region — what happens (flag for review, Ch 35 §2)? Pages can't leave the bank's network — which components change (self-hosted OCR and VLM, Ch 32)? How would you know extraction quality dropped after you upgraded the VLM (a frozen extraction test set, Ch 7 §8c)?
+
 ## 7. A failure story — the lakh that became a crore
 
 A credit team piloted a VLM-based extractor for borrower financials. On one borrower's statements the header said "₹ in crore", but a later schedule said "₹ in lakh". The extractor applied the first unit to every table. The schedule's figures — including contingent liabilities — came out 100 times too large, and the credit memo draft flagged an exposure that didn't exist. A sharp analyst caught it, but only because the number looked absurd; a smaller unit mismatch might have passed. Root cause: units were inferred once per document instead of per table, and no arithmetic cross-check compared schedules with the main statements. Fixes: per-table unit capture with provenance, cross-statement reconciliation rules, and a "unit changed within document" flag routed to review. The lesson applies to every multimodal pipeline: **extraction is a measurement — validate it like one.**
