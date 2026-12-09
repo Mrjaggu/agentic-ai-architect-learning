@@ -125,7 +125,7 @@ TRACK_MAP = {
 }
 
 # Core teaching sections that leaders should also see on the Manager path
-MANAGER_CORE = re.compile(r"five interview formats|architecture review simulations|capstone|beyond banking")
+MANAGER_CORE = re.compile(r"five interview formats|architecture review simulations|capstone|beyond banking|agent sre|platform migration")
 
 # (keyword-in-h2-text, css-class-suffix, icon, card-title-override-or-None)
 SECTION_RULES = [

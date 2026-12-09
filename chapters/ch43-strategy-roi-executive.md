@@ -22,6 +22,7 @@ This chapter covers four things:
 - **Prerequisites:** Ch 36 (platform), Ch 38 (FinOps), Ch 39 (operating model).
 - **You will be able to:** prioritize a use-case portfolio; build an ROI model with honest assumptions; frame AI risk for a board; write a one-page executive memo; answer the standard executive questions; test whether an automation target is achievable and measure realized benefits.
 - **Assessment:** write the §6 one-page memo for a real or synthetic use case and have someone outside engineering explain it back to you.
+- **📦 Required deliverable — Business case and executive memo:** an ROI model with ranges and sensitivity plus the one-page memo for one use case. Feeds Portfolio.
 
 ## 1. Why the industry needed it
 

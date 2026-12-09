@@ -24,6 +24,7 @@ An **eval** is the same idea for an AI agent: a set of realistic tasks, run seve
 - **Prerequisites:** Ch 16.
 - **You will be able to:** build tasks, trials, graders and suites; grade outcome state; report pass@k and pass^k; gate releases, including harness and prompt changes.
 - **Assessment:** build a 60-task suite with k=5 trials and show it catching a deliberately introduced consistency regression.
+- **📦 Required deliverable — Evaluation dataset and report:** a versioned dataset of real-shaped tasks with outcome graders, pass^k results, a regression gate in CI and a one-page findings report. Feeds Project 3.
 
 ## 1. Why testing breaks and evals replace it
 
@@ -168,6 +169,8 @@ The eval team re-ran the same 60 tasks with five trials each. Average per-trial 
 The fix had three parts: the gate moved to **pass^5 ≥ 90%** on the golden suite; a deterministic disambiguation step was added for the two overlapping categories (the Ch25 "wrong tool selection" fix, applied to categories); and a **balanced** set of borderline cases joined the suite. pass^5 rose to 93% without changing the model. Cost of the extra trials in CI: about five times the judge tokens per run — cheap next to 37 complaints.
 
 ## 14. Gates and decision rules
+
+Where evals sit in the wider testing strategy (Ch 7 §4): **unit tests** use deterministic model stubs to test the machinery; **contract tests** check tool, MCP and output schemas; **evals** on versioned datasets test model behaviour with graders and pass^k. The first two run on every push; evals run as gates whenever anything in the release manifest changes (Ch 7 §8c). Exact-string assertions on live model output belong in none of the three.
 
 - **CI gate**: golden-suite pass^k must not regress > x% (statistical, not single-case — flaky thresholds kill trust; use enough N and k).
 - **Release gate**: hard-suite + safety-suite review before model, prompt or harness upgrades (an upgrade is a *change*; evals are how you accept it).

@@ -16,6 +16,7 @@ Two lessons stand out. First, **identity is the security boundary**: give the ru
 - **Prerequisites:** Ch 6.
 - **You will be able to:** deploy with Terraform workspaces and CI/CD; use workload identity instead of keys; verify a deployment with a real end-to-end job; map the design across AWS, Azure and GCP; release AI changes through manifests, shadow and canary with rollback.
 - **Assessment:** deploy the Ch 6 stack to two environments with a gated promotion and show one real job succeeding in each.
+- **📦 Required deliverable — Deployed stack and release manifest:** Terraform + CI/CD that deploys the agent to dev and prod, the five verification checks passing, and one release manifest taken through an eval gate and a rollback. Feeds Project 1.
 
 ## 1. The deployment shape
 
@@ -41,7 +42,14 @@ Three properties of this shape matter more than any AWS detail:
 - **Only the frontend is internet-reachable.** The worker has *no address at all* — no load balancer, no health check. It only pulls from the queue. Slow work sits nowhere near the request path, so a two-minute job cannot time out a web request.
 - **API and worker run the same image** with different start commands — the worker can never run different code than the API.
 - **No model API key exists anywhere.** The worker calls the model service (Bedrock) using an identity attached to the container itself.
-- Sizing: worker ≈ 2× the API's CPU/memory — the API holds a request for milliseconds; the worker holds an entire agent run for the life of the job.
+- Sizing: the worker and the API are sized differently because the API holds a request for milliseconds while the worker holds an entire agent run for the life of the job. In this reference stack the worker started at about **2× the API's CPU/memory** — treat that as an illustrative first hypothesis, not a rule. Derive real worker capacity from:
+    - **Job arrival rate and active jobs** — by Little's law, concurrent runs ≈ arrival rate × average run duration (e.g., 2 jobs/s × 45 s ≈ 90 concurrent runs).
+    - **Run duration**, average and p95 — size for p95, because long runs hold slots.
+    - **Memory per run** (context, tool results, intermediate files) and CPU or GPU per run — this sets runs per worker.
+    - **Queue wait-time SLO** — how long a job may wait before a worker picks it up.
+    - **Retry and concurrency behaviour** — retries add load; per-worker concurrency limits and downstream rate limits cap throughput.
+
+  Load-test with realistic jobs, then autoscale on queue depth and wait time rather than CPU (Ch 6, Ch 18 §5c).
 
 ## 2. Why the industry needed a deployment discipline, not just a Dockerfile
 
@@ -73,7 +81,15 @@ Remote state (S3) + a lock (DynamoDB) let laptop and CI see the same picture —
 
 Pipeline structure: checks on every push/PR (lint, secret scan, terraform validate, unit tests, compose smoke test); deploy only on push, only after checks. Promotion policy in one line: `environment: prod` + a required reviewer = every prod deploy pauses for a human. `main` → dev automatically; a `prod-*` tag → prod with approval. Same commit, same Terraform, only the workspace differs. And never `cancel-in-progress` on deploys — a cancelled Terraform leaves a stuck lock, and the next engineer to touch that environment spends twenty minutes finding and manually releasing a DynamoDB lock row before they can do anything at all. (Never save the plan as an artifact either: it contains generated secrets in plaintext — a plan artifact sitting in GitHub Actions' build logs is a credential leak waiting to be discovered by whoever next audits CI artifact retention.)
 
-Two agent-specific CI rules: **don't test what the model says** (non-deterministic → flaky → ignored suite; test the machinery — state transitions, parsing, truncation), and **check SDK imports inside the built image** — agent apps load model libraries lazily, so a missing one survives startup and the health check, then fails on the first real job. This second rule deserves its own worked failure: a team's Dockerfile installed dependencies from a `requirements.txt` that was missing the Bedrock SDK extra (a one-line omission during a refactor). The image built cleanly, the container started cleanly, the health check passed cleanly — because none of those steps ever import the model client. The first real job hit `ImportError` inside the worker, which had no HTTP endpoint to surface the error to a user, so the failure showed up only as jobs silently stuck in "running" with a crashed worker process behind them, discovered when queue depth alarms fired an hour later. The fix (§8's "five checks") is running one real end-to-end job as a deployment gate — the only check in the whole pipeline that actually imports the model client.
+Two agent-specific CI rules. **First, separate deterministic tests from model evaluation.** Don't put brittle exact-string assertions on live model output into ordinary unit tests — they flake under normal model variance and get ignored. But model behaviour still belongs in CI, in three layers:
+
+| Layer | What it tests | Runs |
+|---|---|---|
+| **Unit tests with deterministic model stubs** | The machinery: state transitions, parsing, truncation, retries, error paths — the model replaced by a recorded or scripted response | Every push |
+| **Contract tests** | Tool and MCP schemas, structured-output schemas, prompt templates render correctly, the model client and SDK import in the built image | Every push |
+| **Evaluation suite on a versioned dataset** | Model behaviour: task success with pass^k, tool and argument accuracy, safety cases — scored by graders, not string matching (Ch 17, Ch 33) | On every change to a release manifest (Ch 7 §8c), as a release gate |
+
+So the rule is not "don't test the model" — it's "test the model with evals, not unit-test assertions". **Second, check SDK imports inside the built image** — agent apps load model libraries lazily, so a missing one survives startup and the health check, then fails on the first real job. This second rule deserves its own worked failure: a team's Dockerfile installed dependencies from a `requirements.txt` that was missing the Bedrock SDK extra (a one-line omission during a refactor). The image built cleanly, the container started cleanly, the health check passed cleanly — because none of those steps ever import the model client. The first real job hit `ImportError` inside the worker, which had no HTTP endpoint to surface the error to a user, so the failure showed up only as jobs silently stuck in "running" with a crashed worker process behind them, discovered when queue depth alarms fired an hour later. The fix (§8's "five checks") is running one real end-to-end job as a deployment gate — the only check in the whole pipeline that actually imports the model client.
 
 ## 5. The two roles — where agent security becomes real
 
@@ -157,7 +173,7 @@ This chapter's reference implementation uses AWS because one concrete stack teac
 5. **Policy enforced in three places**: cloud org policies (no public endpoints, allowed regions, no cross-region inference), the gateway (which data classes may reach which model), and egress controls with DLP.
 6. **Prove it continuously**: policy-as-code tests in CI, configuration scanning, egress logs reviewed, and a quarterly test that tries to send synthetic "regulated" data out and expects it to be blocked.
 
-Trade-off to name: two clouds doubles the platform team's surface (two sets of networking, IAM and quirks). Justify it — regulatory concentration risk, an acquisition, or a capability only one cloud has — or don't do it.
+Trade-off to name: two clouds doubles the platform team's surface (two sets of networking, IAM and quirks). Justify it — regulatory concentration risk, an acquisition, or a capability only one cloud has — or don't do it. For moving between clouds or providers later — legacy migration, vendor exit and decommissioning — see Ch 36 §7b.
 
 ## 8c. Changing a running AI system safely
 
@@ -241,6 +257,7 @@ Infrastructure-as-code makes the whole answer reviewable — which is *why* IaC 
 - "One commit can present two identities to the cloud; your trust policy must expect both."
 - "Restricting an agent in the prompt is a request; in the task role it's a fact."
 - "A green pipeline proves nothing about the model path — run one real job."
+- "Don't unit-test what the model says — evaluate it: stubs for the machinery, contracts for the schemas, a versioned eval suite as the release gate."
 - "A health check that never imports the model SDK will pass on a worker that can't actually run an agent — the real-job check is the only one that catches it."
 - "Scope the task role to what the tool needs, not what the service account has always had — that's the difference between an injection attempt failing at IAM and succeeding in application logic."
 
@@ -269,11 +286,11 @@ Take the dispute-investigation agent's `fetch_transaction` tool: if its task rol
 
 **Q6: What are the real cost trade-offs in this deployment shape, and how do they show up operationally?**
 
-Compute is deliberately asymmetric: the worker is sized roughly 2x the API's CPU/memory because it holds an entire agent run for the life of a job while the API only holds a request for milliseconds, so naively sizing them the same either starves the worker or over-provisions the API. Beyond compute, agent stacks spend quietly on model calls in a way conventional services don't, which is why the chapter treats a budget alarm at 80% and 100% of expected spend as load-bearing rather than optional — without it, a convergence failure (a model looping on the same tool call forty times without erroring) burns real money before anyone notices. At the platform level there's a build-versus-buy trade-off too: Bedrock AgentCore compresses months of this hand-built Ch6–7 work into configuration, but that convenience is consumption pricing at scale versus owned infrastructure, so the right call depends on whether the team's volume and governance needs favor elastic spend or a fixed, auditable footprint.
+Compute is deliberately asymmetric: the worker holds an entire agent run for the life of a job while the API only holds a request for milliseconds, so naively sizing them the same either starves the worker or over-provisions the API. The reference stack started the worker at roughly 2x the API's CPU/memory, but that's a starting hypothesis — real sizing comes from job arrival rate × p95 run duration, memory per run, the queue wait-time SLO and retry behaviour, confirmed by a load test. Beyond compute, agent stacks spend quietly on model calls in a way conventional services don't, which is why the chapter treats a budget alarm at 80% and 100% of expected spend as load-bearing rather than optional — without it, a convergence failure (a model looping on the same tool call forty times without erroring) burns real money before anyone notices. At the platform level there's a build-versus-buy trade-off too: Bedrock AgentCore compresses months of this hand-built Ch6–7 work into configuration, but that convenience is consumption pricing at scale versus owned infrastructure, so the right call depends on whether the team's volume and governance needs favor elastic spend or a fixed, auditable footprint.
 
 **Q7: What guardrails belong in the CI/CD pipeline itself for an agent system, as opposed to guardrails in the agent's runtime behavior?**
 
-Two rules are specific to agents and don't apply to ordinary services: don't test what the model says, because model output is non-deterministic and a suite asserting on exact text becomes flaky and gets ignored — test the machinery instead, meaning state transitions, parsing, and truncation logic; and verify SDK imports inside the *built* image, because agent apps load model libraries lazily, so a missing dependency survives build and health check and only surfaces on the first real job. On top of those, the pipeline itself has structural guardrails: checks (lint, secret scan, terraform validate, unit tests, compose smoke test) run on every push, but deploy only runs after checks pass and only on push, and prod additionally requires an `environment: prod` gate plus a human reviewer. The single most important guardrail is the one most pipelines skip — running one real end-to-end job as a deployment gate, since it's the only check that exercises the actual model path rather than everything around it.
+Two rules are specific to agents and don't apply to ordinary services: keep exact-string assertions on live model output out of unit tests, because model output is non-deterministic and such a suite becomes flaky and gets ignored — unit-test the machinery with deterministic model stubs, add contract tests for schemas, and test model behaviour itself with a versioned evaluation suite as a release gate (Ch 17); and verify SDK imports inside the *built* image, because agent apps load model libraries lazily, so a missing dependency survives build and health check and only surfaces on the first real job. On top of those, the pipeline itself has structural guardrails: checks (lint, secret scan, terraform validate, unit tests, compose smoke test) run on every push, but deploy only runs after checks pass and only on push, and prod additionally requires an `environment: prod` gate plus a human reviewer. The single most important guardrail is the one most pipelines skip — running one real end-to-end job as a deployment gate, since it's the only check that exercises the actual model path rather than everything around it.
 
 **Q8: Walk through the five deployment-verification checks and why skipping any one of them is dangerous.**
 
@@ -289,7 +306,7 @@ Infrastructure comes from one Terraform codebase with dev and prod as workspaces
 
 **Q11: How do you handle testing in a CI pipeline for a system whose core component — the model — is non-deterministic?**
 
-You stop trying to assert on what the model says and instead test everything deterministic around it: the state machine that moves a job through its stages, the parsing and validation of tool outputs, truncation logic when context gets long, and the retry and error-handling paths. A suite that asserts on exact model text becomes flaky under normal model variance, gets ignored by the team the first time it blocks an unrelated PR, and stops providing any signal at all — which is worse than not having it, because it creates false confidence. The one place you do need the real model is a single, deliberate end-to-end job run as a deployment gate rather than a unit test — it's not there to assert on exact output, it's there to prove the model path executes at all, which is the thing a mocked test suite structurally cannot verify.
+You separate deterministic tests from model evaluation. Unit tests replace the model with a deterministic stub — a recorded or scripted response — and test everything around it: the state machine that moves a job through its stages, the parsing and validation of tool outputs, truncation logic when context gets long, and the retry and error-handling paths. A suite that asserts on exact model text becomes flaky under normal model variance, gets ignored by the team the first time it blocks an unrelated PR, and stops providing any signal at all — which is worse than not having it, because it creates false confidence. Model behaviour is then tested properly, not skipped: contract tests check tool, MCP and output schemas on every push, and a versioned evaluation dataset scored with graders and pass^k (Ch 17) runs as a release gate whenever the model, prompt or tools change. Finally, one real end-to-end job runs as a deployment gate — not to assert on exact output, but to prove the model path executes at all, which a stubbed suite structurally cannot verify.
 
 **Q12: How would you prevent infrastructure drift between environments over time, and why do teams get this wrong even when they know better?**
 

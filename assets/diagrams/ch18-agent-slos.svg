@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d">
+<title id="t">Agent SLOs: available, fast and correct</title>
+<desc id="d">Agent SLOs: available, fast and correct</desc>
+<style>
+.dg-t{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-s{font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+.dg-g{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b);letter-spacing:.04em}
+.dg-title{font:700 16px Outfit,Inter,Segoe UI,Arial,sans-serif;fill:var(--ink,#334155)}
+.dg-e{stroke:var(--muted,#64748b);stroke-width:1.4;fill:none}
+.dg-el{font:500 11.5px Inter,Segoe UI,Arial,sans-serif;fill:var(--muted,#64748b)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="8" y="36" width="744" height="90" rx="14" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1" stroke-dasharray="6 5" opacity="0.9"/>
+<text class="dg-g" x="22" y="54">CORRECTNESS SLIS — CAN BE FAILING WHILE EVERYTHING IS GREEN</text>
+<rect x="8" y="140" width="744" height="90" rx="14" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1" stroke-dasharray="6 5" opacity="0.9"/>
+<text class="dg-g" x="22" y="158">CLASSIC SLIS</text>
+<rect x="22" y="66" width="172" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="22" y="66" width="172" height="50" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="108.0" y="81.5" text-anchor="middle" dominant-baseline="central">Task success</text>
+<text class="dg-s" x="108.0" y="101.5" text-anchor="middle" dominant-baseline="central">outcome state</text>
+<rect x="206" y="66" width="172" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="206" y="66" width="172" height="50" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="292.0" y="81.5" text-anchor="middle" dominant-baseline="central">Correct tool use</text>
+<text class="dg-s" x="292.0" y="101.5" text-anchor="middle" dominant-baseline="central">tool + arguments</text>
+<rect x="390" y="66" width="172" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="390" y="66" width="172" height="50" rx="8" style="fill:rgba(99,102,241,0.14);stroke:#6366f1" stroke-width="1.2"/>
+<text class="dg-t" x="476.0" y="81.5" text-anchor="middle" dominant-baseline="central">Grounded answers</text>
+<text class="dg-s" x="476.0" y="101.5" text-anchor="middle" dominant-baseline="central">claims cited</text>
+<rect x="574" y="66" width="172" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="574" y="66" width="172" height="50" rx="8" style="fill:rgba(239,68,68,0.14);stroke:#ef4444" stroke-width="1.2"/>
+<text class="dg-t" x="660.0" y="81.5" text-anchor="middle" dominant-baseline="central">Incorrect actions</text>
+<text class="dg-s" x="660.0" y="101.5" text-anchor="middle" dominant-baseline="central">reversed · flagged</text>
+<rect x="22" y="170" width="172" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="22" y="170" width="172" height="50" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="108.0" y="185.5" text-anchor="middle" dominant-baseline="central">Availability</text>
+<text class="dg-s" x="108.0" y="205.5" text-anchor="middle" dominant-baseline="central">non-error responses</text>
+<rect x="206" y="170" width="172" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="206" y="170" width="172" height="50" rx="8" style="fill:rgba(148,163,184,0.10);stroke:#94a3b8" stroke-width="1.2"/>
+<text class="dg-t" x="292.0" y="185.5" text-anchor="middle" dominant-baseline="central">Latency p95/p99</text>
+<text class="dg-s" x="292.0" y="205.5" text-anchor="middle" dominant-baseline="central">TTFT · first audio</text>
+<rect x="390" y="170" width="172" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="390" y="170" width="172" height="50" rx="8" style="fill:rgba(14,165,233,0.14);stroke:#0ea5e9" stroke-width="1.2"/>
+<text class="dg-t" x="476.0" y="185.5" text-anchor="middle" dominant-baseline="central">Escalation band</text>
+<text class="dg-s" x="476.0" y="205.5" text-anchor="middle" dominant-baseline="central">not too high or low</text>
+<rect x="574" y="170" width="172" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="574" y="170" width="172" height="50" rx="8" style="fill:rgba(245,158,11,0.16);stroke:#f59e0b" stroke-width="1.2"/>
+<text class="dg-t" x="660.0" y="185.5" text-anchor="middle" dominant-baseline="central">Cost per success</text>
+<text class="dg-s" x="660.0" y="205.5" text-anchor="middle" dominant-baseline="central">₹ per good outcome</text>
+<rect x="22" y="252" width="716" height="50" rx="8" style="fill:var(--card-bg,#ffffff)"/>
+<rect x="22" y="252" width="716" height="50" rx="8" style="fill:rgba(34,197,94,0.14);stroke:#22c55e" stroke-width="1.2"/>
+<text class="dg-t" x="380.0" y="267.5" text-anchor="middle" dominant-baseline="central">Error budgets</text>
+<text class="dg-s" x="380.0" y="287.5" text-anchor="middle" dominant-baseline="central">healthy → ship · burning → page · exhausted → freeze releases, lower autonomy</text>
+<text class="dg-s" x="380.0" y="322.0" text-anchor="middle" dominant-baseline="central">A 200 OK with a wrong answer is a bad event. Measure correctness on graded samples, per segment.</text>
+</svg>

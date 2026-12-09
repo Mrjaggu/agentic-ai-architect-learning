@@ -16,6 +16,7 @@ Graphs let you decide, step by step, where the model has freedom and where the p
 - **Prerequisites:** Ch 2, Ch 3.
 - **You will be able to:** model a flow as nodes, edges and typed state; decide per edge whether code or the model routes; use checkpoints and interrupts for durability and approval.
 - **Assessment:** build the lab graph with a human-approval interrupt and show it resuming correctly after a simulated crash.
+- **📦 Required deliverable — Working agent workflow:** a LangGraph (or equivalent) workflow for one banking task with typed state, checkpoints, a human-approval interrupt and tests for every branch; repo + README with a run recording. Feeds Project 1.
 
 ## 1. The architecture
 

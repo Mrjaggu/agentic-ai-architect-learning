@@ -87,7 +87,7 @@ This is the architecture behind every serious "enterprise copilot": Glean-class 
 
 ## 7. Hands-on lab (Portfolio Project 2 core)
 
-Build the Knowledge Intelligence Agent: the Ch10 vector leg, the Ch11 graph, a small SQL mart with a minimal semantic layer (5 defined metrics), and one mock live API. A cascade router (rules → model), decomposition planning, evidence grading with one retry, and synthesis with per-claim citations. Eval on 40 questions across the four shapes + 10 mixed; report routing accuracy separately from answer quality. Demonstrable insight: fixing routing errors lifts answer quality more per unit effort than tuning any single retriever.
+Build the Enterprise Knowledge Intelligence Platform (Portfolio Project 2): the Ch10 vector leg, the Ch11 graph, a small SQL mart with a minimal semantic layer (5 defined metrics), and one mock live API. A cascade router (rules → model), decomposition planning, evidence grading with one retry, and synthesis with per-claim citations. Eval on 40 questions across the four shapes + 10 mixed; report routing accuracy separately from answer quality. Demonstrable insight: fixing routing errors lifts answer quality more per unit effort than tuning any single retriever.
 
 ## 8. Architect's take: the banking read
 

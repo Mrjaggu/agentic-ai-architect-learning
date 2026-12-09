@@ -17,6 +17,7 @@ Advanced evaluation measures each layer that can go wrong: did the agent **pick 
 - **Prerequisites:** Ch 16 (traces), Ch 17 (eval vocabulary, pass^k), Ch 10 (retrieval).
 - **You will be able to:** choose metrics per layer; compute and interpret retrieval and tool metrics; calibrate an LLM judge; size an eval set for a target confidence; run pairwise comparisons; design the production feedback loop.
 - **Assessment:** given the §8 scenario (95% execution success, rising complaints), write the diagnostic plan and the metrics you would add, with the sample sizes needed.
+- **📦 Required deliverable — Evaluation dataset and report:** per-layer metrics with confidence intervals and a judge-calibration report (agreement with human labels). Feeds Project 3.
 
 ## 1. Why the industry needed it
 

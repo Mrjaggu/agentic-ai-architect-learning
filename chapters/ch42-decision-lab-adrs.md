@@ -6,6 +6,8 @@
 
 ## 🟢 Start here: how the lab works
 
+*Provenance: all nine challenges are **[Original]** architecture challenges written for this course (Ch 40's labels).*
+
 Architects are judged on decisions, not on knowing technology names. Each challenge below follows the same seven parts:
 
 1. **Business requirements** — what the bank needs.

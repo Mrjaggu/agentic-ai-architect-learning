@@ -24,6 +24,7 @@ Newer **speech-to-speech** models collapse some of these steps into one model. E
 - **Prerequisites:** Ch 6 (streaming backends), Ch 32 (TTFT, TPOT, GPU sizing), Ch 16 (tracing).
 - **You will be able to:** build a latency budget for a voice agent; choose cascaded vs speech-to-speech designs; design turn-taking and barge-in; size a 1,500-call platform; define voice-specific evals and guardrails.
 - **Assessment:** produce the §6 design for your own call volume, including a latency budget with p95 targets per stage and a GPU sizing table.
+- **📦 Required deliverable — Latency and concurrency benchmark:** a per-stage latency waterfall and first-audio p95 under a stated concurrency, with cut-off and barge-in measurements on Hindi-English test audio. Feeds Project 5.
 
 ## 1. Why the industry needed it
 

@@ -24,6 +24,7 @@ Serving engines such as vLLM, SGLang and TensorRT-LLM exist to keep GPUs busy wi
 - **Prerequisites:** Ch 0 (tokens, context), Ch 18 (cost per task), Ch 24 (model portfolio).
 - **You will be able to:** estimate GPU memory, throughput and cost for a given model and load; choose between managed and self-hosted serving; explain batching, KV caching, quantization and speculative decoding to a review board; present a sizing with its assumptions and a sensitivity table.
 - **Assessment:** produce a one-page sizing sheet for the §6 scenario with your own assumptions, then defend which assumption, if wrong, would hurt the most.
+- **📦 Required deliverable — Capacity and cost spreadsheet:** a sizing sheet with assumptions, a sensitivity table and measured throughput from your own load test, compared with managed-API pricing. Feeds Project 5.
 
 ## 1. Why the industry needed it
 

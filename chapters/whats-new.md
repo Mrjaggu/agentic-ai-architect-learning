@@ -13,6 +13,36 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.3: Correctness, operations and evidence
+
+**Theme:** a third review found the curriculum complete enough and asked for correctness fixes, four targeted technical additions, and a delivery standard that turns reading into evidence. No new chapters — the list stays frozen at 44.
+
+### At a glance
+
+| What | Chapter | Type |
+|---|---|---|
+| Agent SRE: correctness SLIs, SLOs and error budgets (task success, correct tool use, grounded answers, incorrect actions, escalation band, cost per success) | Ch 18 §5c; links in Ch 16 §8, Ch 29 §3 | 🆕 New section |
+| AI supply chain security: model provenance, signing, AI bills of materials, malicious MCP packages, weight integrity | Ch 37 §5b | 🆕 New section |
+| Data poisoning and retrieval security: index poisoning, stale permissions, malicious metadata, cache leakage | Ch 37 §5c; Ch 10 §7b | 🆕 New section |
+| AI platform migration: legacy ML, coexistence, vendor exit, decommissioning | Ch 36 §7b; links in Ch 7, Ch 41 | 🆕 New section |
+| Worker sizing derived from arrival rate, run duration, memory and queue SLO (2× is now an illustrative starting point) | Ch 7 §1 | 🔧 Fixed |
+| CI testing vs model evaluation: stubs, contract tests and versioned eval suites | Ch 7 §4, Ch 17 §14 | 🔧 Fixed |
+| 📦 Required deliverable for 18 major chapters, plus the Architect competency assessment table | 🎯 sections; Overview | 🆕 New |
+| Question provenance labels: Verified, Paraphrased, Representative, Original | Ch 40 (all 63), Ch 22, 41, 42 | 🆕 New |
+| Project 2 renamed *Enterprise Knowledge Intelligence Platform*; project titles render as headings | Overview, Ch 12, Ch 21 | 🔧 Fixed |
+| Beginner reading path starts at the Primer | What's New | 🔧 Fixed |
+
+### Where to start, by role
+
+| You are… | Read first in this release |
+|---|---|
+| Beginner | Ch 0 → Ch 1 → Ch 2 → Ch 3 — nothing in this release is needed yet |
+| AI Engineer | Ch 7 §4 (the testing layers) → Ch 17 §14 |
+| Senior AI Engineer | Ch 18 §5c (agent SLOs) → Ch 29 §3 |
+| Principal AI Engineer | Ch 37 §5b–5c → Ch 18 §5c |
+| Architect | Ch 36 §7b (migration and exit) → the competency assessment in the Overview |
+| Manager / Leader | Ch 18 §5c (error budgets as a release policy) → Ch 36 §7b exit plans |
+
 ## December 2026 — Release 3.2: Depth, not more chapters
 
 **Theme:** a second external review found the remaining gaps were in breadth around the agents — enterprise data, classical ML, multi-cloud, identity delegation, change management and the business side. This release deepens existing chapters instead of adding new ones, and **freezes the chapter list at 44 (Ch 0–43)**.
@@ -38,12 +68,12 @@ Every chapter now shows a freshness stamp:
 
 | You are… | Read first in this release |
 |---|---|
-| Beginner | Ch 10 §7b (the ingestion table) → Ch 24 §7b "Prompting, RAG or fine-tuning?" |
-| AI Engineer | Ch 24 §7b → Ch 7 §8c (release manifests) → Ch 40 §6c screening questions |
-| Senior AI Engineer | Ch 29 §4b (the 12% drop) → Ch 32 §6b → Ch 40 §6c |
-| Principal AI Engineer | Ch 37 §6b (delegation chains) → Ch 7 §8b → Ch 40 §6b simulations |
-| Architect | Ch 10 §7b → Ch 41 Case 8 (design it first!) |
-| Manager / Leader | Ch 43 §8b → Ch 40 §6b Simulation 1 |
+| Beginner | Ch 0 (Primer) → Ch 1 → Ch 2 → Ch 3. Come back to Ch 10 §7b and Ch 24 §7b once Modules A–C feel comfortable |
+| AI Engineer | Ch 10 (incl. §7b) → Ch 24 (incl. §7b) → Ch 40 Level 1 |
+| Senior AI Engineer | Ch 29 (incl. §4b) → Ch 32 (incl. §6b) → Ch 40 Level 2 |
+| Principal AI Engineer | Ch 36 → Ch 37 (incl. §6b) → Ch 40 Level 3 |
+| Architect | Ch 21 → Ch 41 Case 8 (design it first!) → Ch 42 |
+| Manager / Leader | Ch 39 → Ch 43 (incl. §8b) |
 
 ### Curriculum freeze
 
@@ -79,7 +109,7 @@ From here the chapter count stays at 44. Future releases deepen chapters, grow t
 
 | You are… | Read first in this release |
 |---|---|
-| Beginner | Ch 32 and Ch 34 🟢 Start here boxes → Ch 40 rapid-fire round |
+| Beginner | Ch 0 (Primer) → Ch 1–3 first; then the Ch 32 and Ch 34 🟢 Start here boxes |
 | AI Engineer | Ch 33 §2–5 (metrics and statistics) → Ch 35 §6 → Ch 40 Level 1 |
 | Senior AI Engineer | Ch 32 §4–6 (memory and sizing math) → Ch 37 §4 → Ch 40 Level 2 |
 | Principal AI Engineer | Ch 36 (control plane) → Ch 38 §6 → Ch 40 Level 3 |

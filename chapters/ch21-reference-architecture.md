@@ -16,6 +16,7 @@ The value of a reference architecture is shared vocabulary and shared infrastruc
 - **Prerequisites:** Modules A–F.
 - **You will be able to:** draw and defend the layered reference architecture; explain the ten defining decisions; sequence a platform build.
 - **Assessment:** draw the architecture from memory in ten minutes and answer three challenge questions on it.
+- **📦 Required deliverable — Architecture diagram and ADR:** the reference-architecture diagram for your platform plus at least three ADRs (Ch 42 template) defending its key decisions. Feeds Project 1.
 
 ## 1. The architecture
 
@@ -117,7 +118,7 @@ Platforms fail by building all layers thin. Sequence by value-with-proof: (1) on
 
 1. **The reference architecture document** (10–15 pages): the diagram, the ten decisions each with alternatives-considered and trade-offs, the annotated request flow, and the FREE-AI/MRM control mapping (Ch20).
 2. **The diagram set**: full architecture, request sequence, autonomy matrix, threat model.
-3. **The three projects as evidence**: Banking Agent Platform (layers 1–3 + 5), Knowledge Intelligence Agent (layer 4), Eval & Observability platform (cross-cutting) — each README pointing back to the decisions it demonstrates.
+3. **The three projects as evidence**: Banking Agent Platform (layers 1–3 + 5), Enterprise Knowledge Intelligence Platform (layer 4), Eval & Observability platform (cross-cutting) — each README pointing back to the decisions it demonstrates.
 4. **The cost model**: a standalone artifact, not a paragraph in the architecture document — Ch18's four cost levers (context discipline, prompt caching, model routing, budgets) turned into this platform's own per-agent and per-tenant numbers, calls × context × model price × retries, projected at current volume and at 10x, with the Model Gateway's usage metering (§2) as the data source rather than an estimate. (A dedicated model-strategy chapter, if this curriculum grows one, would deepen the model-routing line item; until then this stays the platform's own cost accounting.)
 5. **The failure-scenario analysis**: a walkthrough of what breaks and how the platform contains it — a misbehaving agent (Q4 below), a compromised or misrouted tenant, a model-provider outage, a cascading tool failure — each scenario mapped to the specific control that bounds it (kill handle, autonomy matrix, fallback chain, circuit breaker), extending Ch18's single-agent failure story (§4 there) across the whole platform. (A dedicated failure-taxonomy chapter, if this curriculum grows one, would formalize the scenario catalog; until then this analysis is the capstone's own.)
 

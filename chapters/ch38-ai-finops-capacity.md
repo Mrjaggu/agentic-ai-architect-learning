@@ -23,6 +23,7 @@ FinOps answers three questions:
 - **Prerequisites:** Ch 8 (context), Ch 18 (reliability and cost, §5b FinOps vocabulary), Ch 24 (routing), Ch 32 (inference sizing).
 - **You will be able to:** build a cost model per agent; set up attribution, budgets and chargeback; diagnose a cost spike; plan capacity for peaks; prioritize optimization levers by impact.
 - **Assessment:** run the §6 diagnosis on a cost dataset (real or synthetic) and present the top three causes with the savings each lever would deliver.
+- **📦 Required deliverable — Cost model:** cost per successful task for one agent, attribution by team, and the top three optimization levers with measured savings. Feeds Project 4.
 
 ## 1. Why the industry needed it
 

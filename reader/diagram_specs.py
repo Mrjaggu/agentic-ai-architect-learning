@@ -805,3 +805,18 @@ spec("ch37-delegation-chain",
          [("cu", "t1"), ("ba", "t2"), ("la", "t3"), ("gw", "t4"), ("cb", "t5")]],
      notes=[{"x": 380, "y": 305, "text": "Each hop is a token exchange (RFC 8693, delegation): scope only shrinks, audience is bound, tokens live minutes."},
             {"x": 380, "y": 330, "text": "Data access is authorized against the customer (sub), never the agent's own privileges."}])
+
+# ---------------------------------------------------------------- Release 3.3
+spec("ch18-agent-slos",
+     title="Agent SLOs: available, fast and correct",
+     w=760, h=330,
+     groups=[{"x": 8, "y": 36, "w": 744, "h": 90, "label": "Correctness SLIs — can be failing while everything is green", "kind": "accent"},
+             {"x": 8, "y": 140, "w": 744, "h": 90, "label": "Classic SLIs", "kind": "neutral"}],
+     nodes=row(["ts", "tc", "gr", "ia"], 66, 50, x0=22, w=172, gap=12, kinds=["accent"] * 3 + ["red"],
+               labels=["Task success", "Correct tool use", "Grounded answers", "Incorrect actions"],
+               subs=["outcome state", "tool + arguments", "claims cited", "reversed · flagged"])
+     + row(["av", "la", "es", "co"], 170, 50, x0=22, w=172, gap=12, kinds=["neutral", "neutral", "sky", "amber"],
+           labels=["Availability", "Latency p95/p99", "Escalation band", "Cost per success"],
+           subs=["non-error responses", "TTFT · first audio", "not too high or low", "₹ per good outcome"])
+     + [{"id": "eb", "x": 22, "y": 252, "w": 716, "h": 50, "label": "Error budgets", "sub": "healthy → ship · burning → page · exhausted → freeze releases, lower autonomy", "kind": "green"}],
+     notes=[{"x": 380, "y": 322, "text": "A 200 OK with a wrong answer is a bad event. Measure correctness on graded samples, per segment."}])

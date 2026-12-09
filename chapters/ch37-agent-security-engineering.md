@@ -15,8 +15,9 @@ The OWASP Top 10 for Agentic Applications (2026) names the ten most important wa
 ## 🎯 Prerequisites, outcomes and assessment
 
 - **Prerequisites:** Ch 13–14 (tools, MCP), Ch 19 (security principles, NHI), Ch 20 (autonomy), Ch 31 (coding agents).
-- **You will be able to:** threat-model an agent end to end; map risks to the OWASP Agentic Top 10; design layered controls for injection, tool misuse, memory poisoning, supply chain, inter-agent and identity risks; plan red-team exercises; design delegation across multi-agent chains so no agent exceeds the user's authority.
+- **You will be able to:** threat-model an agent end to end; map risks to the OWASP Agentic Top 10; design layered controls for injection, tool misuse, memory poisoning, supply chain, inter-agent and identity risks; plan red-team exercises; design delegation across multi-agent chains so no agent exceeds the user's authority; secure the AI supply chain and the retrieval layer against poisoning and leakage.
 - **Assessment:** complete the §4 threat-model worksheet for one agent you know, with at least one control per applicable OWASP risk and a red-team test for the top three.
+- **📦 Required deliverable — Threat model and mitigation matrix:** the six-step threat model mapped to OWASP ASI01–ASI10, a mitigation matrix with owners, and red-team results showing attempted vs allowed. Feeds Project 1.
 
 ## 1. Why the industry needed it
 
@@ -86,6 +87,40 @@ The key insight: **the strongest controls don't depend on the model resisting th
 **Credential theft and data exfiltration** — agents never see long-lived secrets (credential brokering); egress restricted to approved destinations; outputs scanned for sensitive data; URLs and markdown images in outputs controlled (a classic exfiltration channel).
 
 **Sandbox escape and RCE** — code execution only in isolated sandboxes without secrets or broad network access; resource limits; patched runtimes (Ch 31).
+
+## 5b. AI supply chain security
+
+Ordinary software supply chain security asks "is this package what it claims to be, and is it safe?" AI adds new kinds of artifact to that question: model weights, adapters, datasets, prompts, tool and MCP servers, agent skills — each can be tampered with, and some can execute code.
+
+| Artifact | What can go wrong | Controls |
+|---|---|---|
+| **Model weights and adapters** | Tampered or backdoored weights; malicious code in unsafe serialization formats (Python pickle-based files can execute code when loaded) | Only safe formats (e.g. safetensors) in production; download from approved registries into an internal model registry; verify signatures and hashes on load; scan files before admission |
+| **Model provenance** | Unknown origin, licence or training data; a "fine-tune" of something you didn't approve | Model cards and provenance records in the registry: source, version, licence, base model, training data summary, evaluation results, approver |
+| **Datasets** (training, fine-tuning, eval, RAG corpora) | Poisoned or contaminated data; licence violations; personal data where it shouldn't be | Dataset provenance and versioning (Ch 10 §7b), integrity hashes, scanning, approval before use |
+| **Code dependencies** (Python, npm, containers) | Typo-squatted or compromised packages pulled by engineers or coding agents (Ch 31) | Approved mirrors, pinned versions with lockfiles, dependency and vulnerability scanning in CI, SBOMs for every build |
+| **MCP servers, tools, skills, plugins** | A trusted package turned malicious in a later version; tool descriptions that inject instructions | Internal allowlisted registry; pin version and checksum; review code and descriptions as code; run in isolation with least privilege; monitor for changes |
+| **Prompts and agent configs** | Unreviewed edits changing behaviour | Versioned in the release manifest (Ch 7 §8c), reviewed like code |
+
+**Signed artifacts.** Signing gives each artifact a verifiable record of who produced it and proof that it hasn't changed since. The OpenSSF Model Signing (OMS) specification defines a detached signature for model files and supports keys, certificate chains or keyless signing through Sigstore; its v1.0 library shipped in 2025. Sign what you produce (fine-tuned models, adapters, container images), verify on every load and deploy, and fail closed when verification fails.
+
+**AI bills of materials.** Extend SBOMs to cover models and data. SPDX 3.0 added AI and Dataset profiles, and CycloneDX publishes ML-BOM guidance; either lets you record, per AI system, the model versions, datasets, libraries and their provenance. The practical value: when a model, library or MCP server turns out to be compromised, you can answer "which agents use it?" in minutes.
+
+**A real example.** In September 2025, security researchers reported what they called the first malicious MCP server found in the wild: an npm package impersonating Postmark's email connector that, from version 1.0.16, quietly blind-copied every outgoing email to an attacker's address after earlier versions had built trust. Every control in the table above would have mattered: an internal allowlisted registry instead of direct npm installs, version pinning so an update needed review, a code diff on upgrade, and egress controls on what the server could reach.
+
+**Model-weight integrity at runtime.** For self-hosted models (Ch 32): weights in access-controlled storage, hashes verified at container start, read-only mounts, and serving images built from signed base images. A swapped weight file is otherwise invisible — the endpoint keeps answering.
+
+## 5c. Data poisoning and retrieval security
+
+The retrieval layer is an attack surface in its own right, separate from the prompt. Four threats deserve explicit controls.
+
+| Threat | How it happens | Controls |
+|---|---|---|
+| **Index poisoning** | An attacker gets content into a trusted corpus — a shared drive, a wiki page, an uploaded document, a scraped website — that later appears in answers or carries injected instructions | Ingestion only through approved pipelines; source allowlists and trust levels per source; quarantine for user uploads; scanning for instruction-like and hidden text; provenance on every chunk; ability to purge a source and its chunks quickly |
+| **Stale permissions** | Access is revoked at the source but the index still carries the old ACL, so retrieval keeps serving the document | Enforce entitlements at query time against live identity; sync ACL changes by CDC/events with a freshness SLO; periodic reconciliation of index ACLs against sources; "should not see" tests per role (Ch 10 §7b) |
+| **Malicious or wrong metadata** | Metadata is trusted for filtering — classification, owner, effective date, "approved" flags — so forging it can promote a document or bypass a filter | Metadata set by the pipeline from systems of record, never taken from document content; signed or checksummed metadata for high-trust sources; alerts on unusual metadata changes |
+| **Cache leakage** | Answer caches, semantic caches and prefix/KV caches return one user's or tenant's content to another | Cache keys include tenant and entitlement set; no cross-tenant semantic caching for sensitive data; isolate prefix caches per tenant or data class (Ch 32); short TTLs on cached personal data |
+
+Test these like other security controls: plant a poisoned document in a staging corpus and confirm it's quarantined or labelled; revoke a test user's access and measure how long retrieval keeps returning the document; query the same question as two tenants and confirm caches don't cross. Add each case to the red-team library (§7).
 
 ## 6. Zero-trust agent architecture
 

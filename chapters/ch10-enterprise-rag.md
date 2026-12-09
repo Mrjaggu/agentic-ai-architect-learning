@@ -18,6 +18,7 @@ The chapter's failure story shows why this matters: a policy clause split in hal
 - **Prerequisites:** Ch 8.
 - **You will be able to:** choose chunking, hybrid search, reranking and metadata filters; keep indexes fresh and permission-aware; evaluate retrieval separately from generation; design the data platform underneath — ingestion, contracts, lakehouse, feature store and row-level security.
 - **Assessment:** build the policy-document leg with structure-aware chunking and report recall@5 before and after.
+- **📦 Required deliverable — Retrieval benchmark report:** an eval set with known source passages, recall@k / precision@k and groundedness before and after your chunking and retrieval choices, plus permission tests per role. Feeds Project 2.
 
 ## 1. The architecture
 
@@ -136,6 +137,10 @@ Permissions must travel with data through every copy. Practical rules:
 2. **Enforce at query time** against the requesting user's identity — document ACL filters in the vector store, row- and column-level security in the warehouse and semantic layer, masking for sensitive columns (Ch 12, Ch 37 §6b).
 3. **Sync permission changes fast.** A revoked entitlement that takes a week to reach the index is a week of exposure — treat ACL changes like data changes, via CDC.
 4. **Test it.** Keep a suite of "should not see" queries per role in the eval set and run it on every index rebuild.
+
+### Retrieval is an attack surface too
+
+Every copy of data is a place it can be poisoned or leaked. Four threats need explicit controls at this layer: **index poisoning** (untrusted content entering a trusted corpus), **stale permissions** (the index outliving an access revocation), **malicious metadata** (forged classification or effective dates used to pass filters) and **cache leakage** across users or tenants. Ch 37 §5c sets out the controls and how to test them; the data-platform rules above — approved ingestion, provenance on every chunk, ACL sync by CDC, metadata set by the pipeline rather than taken from content — are the foundation they rely on.
 
 ### Worked answer — 15 systems, one reliable knowledge platform
 

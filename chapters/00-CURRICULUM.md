@@ -103,7 +103,7 @@ Beyond logs/metrics/tracing: agent trajectories, spans across model calls, tool 
 The biggest missing skill in the market. Task / trial / transcript / outcome / grader vocabulary; grading the outcome state, not the transcript; code, model and human graders and LLM-as-judge calibration; **pass@k vs pass^k** (capability vs consistency); trajectory checks without over-specifying the path; capability suites graduating into regression suites; building suites from real failures and error analysis; evaluating harness and prompt changes per model; coding-agent and conversational (simulated-user) evals; CI, release and canary gates. Directly extends what you already built for Siddhi's quality scoring.
 
 ### Chapter 18: Reliability & Cost Engineering
-Deterministic boundaries, structured output validation, retries, fallback models, circuit breakers, idempotency, error recovery, graceful degradation, model routing for cost, caching, prompt caching economics. Making an agent something an SRE team will accept in production.
+Deterministic boundaries, structured output validation, retries, fallback models, circuit breakers, idempotency, error recovery, graceful degradation, model routing for cost, caching, prompt caching economics. Making an agent something an SRE team will accept in production. **Release 3.3:** agent SRE — correctness SLIs (task success, correct tool use, grounded answers, incorrect actions), SLOs and error budgets alongside availability and latency (§5c).
 
 ---
 
@@ -185,10 +185,10 @@ Document understanding with OCR + VLMs, tables, charts and units, multimodal RAG
 Operating agents as an enterprise-wide platform.
 
 ### Chapter 36: Enterprise Agent Platform & Control Plane
-Registry, agent/model/tool gateways, runtime isolation, multi-tenancy, lifecycle, identity and secrets, policy as code, developer golden paths, billing — control plane vs data plane, cells and static stability so there's no single point of failure.
+Registry, agent/model/tool gateways, runtime isolation, multi-tenancy, lifecycle, identity and secrets, policy as code, developer golden paths, billing — control plane vs data plane, cells and static stability so there's no single point of failure. **Release 3.3:** platform migration — wrapping legacy ML, strangler-style coexistence, vendor exit and model portability, decommissioning (§7b).
 
 ### Chapter 37: Agent Security Engineering — Threat Modelling
-A six-step threat-modelling method mapped to the OWASP Top 10 for Agentic Applications (2026), worked through an agent with a payment API; indirect injection, malicious RAG documents, MCP compromise, cross-agent escalation, memory poisoning, exfiltration; zero-trust agent architecture and red-teaming. **Release 3.2:** identity delegation across agent chains — user vs agent identity, delegation vs impersonation, token exchange with attenuation and audience binding, confused deputy, separation of duties, revocation (§6b).
+A six-step threat-modelling method mapped to the OWASP Top 10 for Agentic Applications (2026), worked through an agent with a payment API; indirect injection, malicious RAG documents, MCP compromise, cross-agent escalation, memory poisoning, exfiltration; zero-trust agent architecture and red-teaming. **Release 3.2:** identity delegation across agent chains — user vs agent identity, delegation vs impersonation, token exchange with attenuation and audience binding, confused deputy, separation of duties, revocation (§6b). **Release 3.3:** AI supply chain security — model provenance, signing, AI bills of materials, malicious MCP packages (§5b) — and data poisoning and retrieval security (§5c).
 
 ### Chapter 38: AI FinOps, Capacity Planning & Optimization
 Cost per successful task and per business transaction, attribution, budgets and chargeback, ranked optimization levers, capacity planning for banking peaks, and diagnosing a 3× spend increase.
@@ -218,22 +218,52 @@ Use-case prioritization, honest ROI models, board-level risk framing, the one-pa
 
 ## Portfolio Projects (built along the way, not at the end)
 
-**Project 1 — Enterprise Banking Agent Platform** ⭐ flagship
+### Project 1 — Enterprise Banking Agent Platform ⭐ flagship
+
 Router + specialized agents (loan / account / card) with graph orchestration, RAG, MCP tool layer, memory, guardrails, observability, evals — served through the async queue + worker + streaming backend from Chapter 6, deployed with the IaC/CI-CD pipeline from Chapter 7. Starts in Module B, hardened in Modules E–F.
 
-**Project 2 — Knowledge Intelligence Agent**
+### Project 2 — Enterprise Knowledge Intelligence Platform
+
 Routes each question to vector search, a knowledge graph or SQL. Built in Module C — demonstrates Graph RAG, hybrid retrieval, and knowledge architecture (your named strength area).
 
-**Project 3 — Agent Evaluation & Observability Platform**
+### Project 3 — Agent Evaluation & Observability Platform
+
 Answers: which agent failed, why, at which step, with which tool, at what cost — and which approved change made that output possible. Built in Module E (traces, change ledger, pass^k-gated eval suites), extended with Ch 33's metric catalogue and judge calibration, and exercised in Module H's game day.
 
-**Project 4 — Enterprise Agent Control Plane** ⭐ platform signal
+### Project 4 — Enterprise Agent Control Plane ⭐ platform signal
+
 Registry, agent/model/tool gateways, identity and delegation, policy as code, lifecycle and budgets, deployed as two cells with static stability (Ch 36–39). Demonstrates that you understand the platform *behind* the agents.
 
-**Project 5 — Real-Time Voice AI Platform**
+### Project 5 — Real-Time Voice AI Platform
+
 Streaming ASR (Hindi-English), LLM inference with routing and prefix caching, streaming TTS, barge-in, latency waterfall per turn, GPU sizing and cost model (Ch 32, Ch 34) — the complete path from raw audio to a real-time AI decision. All projects use synthetic banking data and mock APIs; no employer or customer information.
 
 ---
+
+## Architect competency assessment
+
+Every major chapter produces at least one tangible deliverable (listed as **📦 Required deliverable** in its 🎯 section). Together they form the evidence for the five portfolio projects. The test for each: **a reviewer should be able to inspect it and understand what you personally designed and implemented** — not just what you read.
+
+| Chapter | Required deliverable | Feeds |
+|---|---|---|
+| Ch 4 | Working agent workflow | Project 1 |
+| Ch 7 | Deployed stack and release manifest | Project 1 |
+| Ch 10 | Retrieval benchmark report | Project 2 |
+| Ch 14 | Secured MCP server | Project 1 |
+| Ch 16 | Trace dashboard | Project 3 |
+| Ch 17 | Evaluation dataset and report | Project 3 |
+| Ch 18 | SLO and error-budget policy | Project 3 |
+| Ch 21 | Architecture diagram and ADR | Project 1 |
+| Ch 29 | Runbook and game-day report | Project 3 |
+| Ch 32 | Capacity and cost spreadsheet | Project 5 |
+| Ch 33 | Evaluation dataset and report | Project 3 |
+| Ch 34 | Latency and concurrency benchmark | Project 5 |
+| Ch 36 | Architecture diagram and ADR | Project 4 |
+| Ch 37 | Threat model and mitigation matrix | Project 1 |
+| Ch 38 | Cost model | Project 4 |
+| Ch 40 | Interview-ready design document | Portfolio |
+| Ch 41 | Interview-ready design document | Portfolio |
+| Ch 43 | Business case and executive memo | Portfolio |
 
 ## Framework Exposure Map (multi-framework lab plan)
 
@@ -256,7 +286,7 @@ Streaming ASR (Hindi-English), LLM inference with routing and prefix caching, st
 
 ## Curriculum freeze (from Release 3.2)
 
-The chapter list is now **frozen at 44 chapters (Ch 0–43) in 11 modules**. Further releases deepen existing chapters, grow the interview bank toward 100–120 quality questions, refresh current examples and the radar — and, above all, turn the five portfolio projects into working implementations. Depth of implementation and the ability to defend the architecture matter more than more chapters.
+The chapter list is now **frozen at 44 chapters (Ch 0–43) in 11 modules**. Further releases deepen existing chapters, hold every major chapter to its 📦 required deliverable (see the Architect competency assessment), grow the interview bank toward 100–120 quality questions, refresh current examples and the radar — and, above all, turn the five portfolio projects into working implementations. Depth of implementation and the ability to defend the architecture matter more than more chapters.
 
 ## Staying current
 

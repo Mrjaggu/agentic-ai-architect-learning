@@ -23,6 +23,7 @@ Three words to carry through the rest of the chapter:
 - **Prerequisites:** Ch 6, Ch 7.
 - **You will be able to:** instrument agents with OTel GenAI spans and fingerprints; build traceability with a change ledger; observe agents you didn't build; find slice-shaped regressions.
 - **Assessment:** complete the lab's two-minute drill and catch the long-idle-session regression from telemetry alone.
+- **📦 Required deliverable — Trace dashboard:** OpenTelemetry-instrumented agent with a dashboard showing traces, cost, latency and quality proxies segmented by version, plus a change-ledger annotation. Feeds Project 3.
 
 ## 1. Why traditional observability isn't enough
 
@@ -186,6 +187,8 @@ Wire the layers in dependency order (Ch7's lesson: alarm patterns must match wha
 4. **Annotate dashboards with the change ledger**, so every graph shows when prompts, models and settings changed.
 5. Traces for the "why" behind every alarm; decision records for the "who and on what basis".
 6. Dashboards per audience: SRE (health), product (outcomes, cost), risk (policy events, HITL rates — Ch20), engineering leadership (coding-agent adoption, cost and denials).
+
+7. **Compute SLIs from the same pipeline**: availability and latency from spans; task success, correct tool execution, grounded-answer rate and incorrect-action rate from sampled, graded traces and from outcome events (reversals, complaints) joined back to the trace ID. Ch 18 §5c defines the SLOs and error budgets these feed — an agent can be up, fast and wrong, so correctness needs its own indicators.
 
 And the meta-rule: **verify observability with a real job** — an unverified trace pipeline is worse than none because you'll trust it (Ch7).
 

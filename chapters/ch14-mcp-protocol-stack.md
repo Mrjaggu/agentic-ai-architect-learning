@@ -18,6 +18,7 @@ For an enterprise, the key pattern is the **MCP gateway**: one controlled entry 
 - **Prerequisites:** Ch 13.
 - **You will be able to:** explain MCP servers, clients, tools and resources; place A2A and adjacent protocols; design a policy-enforcing MCP gateway.
 - **Assessment:** build an MCP server for a mock core-banking API behind a gateway that enforces per-agent grants and logs every call.
+- **📦 Required deliverable — Secured MCP server:** an MCP server for a mock core-banking API behind a gateway enforcing authentication, per-tool authorization, audit logging and pinned versions, with tests that prove unauthorized calls fail. Feeds Project 1.
 
 ## 1. MCP — the tool-side standard
 

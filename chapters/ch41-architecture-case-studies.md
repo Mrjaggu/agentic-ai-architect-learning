@@ -6,6 +6,8 @@
 
 ## 🟢 Start here: how to use these cases
 
+*Provenance: all eight cases are **[Original]** architecture challenges written for this course (Ch 40's labels).*
+
 Treat each case as a take-home design exercise:
 
 1. Read the **requirements** and write your own answer to the **deliverables** first — on paper or a whiteboard, 45–90 minutes.
@@ -21,6 +23,7 @@ Beginners can read the reference solutions as worked examples of how the course'
 - **Prerequisites:** Modules A–J, especially Ch 10, 21, 24, 26, 32, 34, 36, 37, 40.
 - **You will be able to:** produce architecture, component selection, capacity sizing, failure handling and security models for large agentic systems, and defend rejected alternatives.
 - **Assessment:** complete one case end to end before reading its solution; score yourself with the Ch 40 rubric; present it to a peer acting as a skeptical review board.
+- **📦 Required deliverable — Interview-ready design document:** your own solution to Case 8 (the complete bank AI platform), written before reading the reference, then annotated with what you'd change. Feeds Portfolio.
 
 ## Case 1 — Enterprise customer-service platform
 
@@ -218,7 +221,7 @@ This is the question the whole course builds toward, and a realistic Principal /
 
 **5. Security and regulatory controls.** OWASP Agentic Top 10 threat model per agent (Ch 37); delegation with attenuation for every tool call (Ch 37 §6b); policy at gateways, not in prompts; separation of readers and actors; egress control and DLP; customer-managed keys; residency enforced by org policy and gateway rules; autonomy per action class with approvals (Ch 20); one model-risk framework covering classical and GenAI (§M5 in Ch 40); decision records and audit trails; kill switches per agent and per tier; regulatory incident reporting built into the runbooks (Ch 29).
 
-**6. Evaluation and production reliability.** Evaluation as a platform service: offline gates with pass^k and calibrated judges (Ch 17, Ch 33), shadow and canary releases with release manifests (Ch 7 §8c), online monitoring of task success and business outcomes, incident response and rescue playbooks (Ch 29, Ch 30), game days. SLOs per agent tier; graceful degradation designed in.
+**6. Evaluation and production reliability.** Evaluation as a platform service: offline gates with pass^k and calibrated judges (Ch 17, Ch 33), shadow and canary releases with release manifests (Ch 7 §8c), online monitoring of task success and business outcomes, incident response and rescue playbooks (Ch 29, Ch 30), game days. SLOs per agent tier covering correctness as well as availability — task success, grounded answers and incorrect-action rate, with error budgets that freeze releases and lower autonomy when burned (Ch 18 §5c); graceful degradation designed in.
 
 **7. Cost and business ROI.** Cost per successful task and per business transaction for every agent, attributed to teams with budgets and chargeback (Ch 38). Portfolio sequencing: early use cases chosen to build platform capabilities (internal assistants, document processing with review), autonomous high-risk use cases later (Ch 43). Business cases with ranges and sensitivity; realized benefits measured with comparison groups. Platform cost justified as shared capability — the alternative is 20 teams each paying for their own partial version.
 
@@ -230,7 +233,7 @@ This is the question the whole course builds toward, and a realistic Principal /
 
 </details>
 
-**Follow-ups**: The budget is cut by 40% — what do you drop first? A regulator asks you to show every action an agent took for one customer last March — walk through how. A business unit refuses to use the platform and buys a vendor agent — what do you do?
+**Follow-ups**: The budget is cut by 40% — what do you drop first? A regulator asks you to show every action an agent took for one customer last March — walk through how. A business unit refuses to use the platform and buys a vendor agent — what do you do? Two years in, the bank must be able to leave its main model provider within six months — what in your design makes that possible (Ch 36 §7b)?
 
 ## How to defend a case
 

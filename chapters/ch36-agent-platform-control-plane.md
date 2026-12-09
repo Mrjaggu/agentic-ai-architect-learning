@@ -20,8 +20,9 @@ Two terms to hold onto:
 ## 🎯 Prerequisites, outcomes and assessment
 
 - **Prerequisites:** Ch 14 (MCP gateway), Ch 19 (identity), Ch 21 (reference architecture), Ch 26 (distributed systems).
-- **You will be able to:** design a control plane and data plane for an agent estate; choose isolation and tenancy models; design registries, gateways and lifecycle management; avoid single points of failure; define the platform's developer experience.
+- **You will be able to:** design a control plane and data plane for an agent estate; choose isolation and tenancy models; design registries, gateways and lifecycle management; avoid single points of failure; define the platform's developer experience; plan migration of legacy ML, vendor exit and decommissioning.
 - **Assessment:** answer the §7 design question for your organization's business units, including a failure analysis of each central component.
+- **📦 Required deliverable — Architecture diagram and ADR:** control-plane / data-plane diagram for two cells, a failure analysis per central component, and ADRs for identity, gateways and isolation. Feeds Project 4.
 
 ## 1. Why the industry needed it
 
@@ -90,6 +91,52 @@ Isolation must cover **every shared resource**: model prefix caches (Ch 32), mem
 5. **Golden paths**: an SDK and templates that give a new agent registration, identity, tracing, eval hooks and policy integration by default. Teams that use the golden path get approved faster — that's the incentive.
 6. **Rollouts**: platform changes go cell by cell with automated canaries; agent changes go version by version with evals and canaries.
 7. **Failure analysis** for each central component: control plane down (data plane continues on cached config); policy engine slow (cached decisions, fail-closed on writes); model provider down (gateway fails over per routing table, Ch 24); one cell down (other cells unaffected; customer-facing cell has a warm standby region).
+
+## 7b. AI platform migration: legacy ML, vendor exit and decommissioning
+
+Platforms aren't built on empty ground. A bank adopting an agent platform already has classical ML models in production, early GenAI pilots on whatever stack each team chose, and vendor contracts. And the platform itself will need to change providers some day. Migration is a design concern from day one.
+
+### Migrating legacy ML onto the platform
+
+Classical models (credit, fraud, propensity) usually live in older serving stacks with their own monitoring and validation. Don't rebuild them to fit the agent platform; **wrap and register** them:
+
+1. **Inventory** every model: owner, risk tier, serving stack, consumers, validation status, retraining process.
+2. **Register** them in the platform's registry (Ch 24 §7b) with lineage to their existing artifacts, so the platform knows they exist and who owns them.
+3. **Expose** the ones agents need as governed tools behind the tool gateway — the model stays where it is; access goes through policy and tracing.
+4. **Move serving** onto the platform only when there's a reason (cost, operational burden, end-of-life infrastructure), one model at a time, with **shadow scoring** — run old and new serving side by side and compare outputs — before cutover.
+5. **Revalidate** where model risk rules require it: a change of serving stack can count as a model change.
+
+### Coexistence: strangler, not big bang
+
+Pilots built on other stacks keep running while the platform matures. Use the **strangler pattern**: put the platform's gateway in front of existing agents first (identity, policy, tracing, cost attribution) without rewriting them, then migrate agents one at a time when they need a major change anyway. A coexistence period needs explicit rules: which controls are mandatory for unmigrated agents, and a deadline after which an unmigrated agent loses production access.
+
+### Vendor exit and model portability
+
+Design for exit before you need it — regulators expect it for material outsourcing, and providers change pricing, terms and model availability.
+
+| Layer | Portability practice |
+|---|---|
+| **Models** | Model gateway with a provider-neutral API (Ch 24); at least two qualified models per critical task with eval evidence; prompts and evals versioned so a switch is a tested change |
+| **Tools** | MCP and plain APIs rather than vendor-specific tool formats; tool contracts owned by you |
+| **Agent logic** | Orchestration you can run elsewhere (open frameworks, or a managed runtime that hosts standard frameworks) |
+| **Data** | Traces in OpenTelemetry format to your own collector; memory, indexes and eval datasets in stores you control and can export |
+| **Identity and policy** | Your IdP and policy-as-code, mapped to the vendor — not defined only inside it |
+| **Contracts** | Data return and deletion terms, notice periods, model-deprecation notice, residency commitments |
+
+Write an **exit plan** per critical dependency: what you'd switch to, how long it would take, what would degrade meanwhile — and rehearse the cheapest part of it (e.g., run the eval suite against the alternative model every quarter).
+
+### Decommissioning
+
+Retiring an agent, a model or a platform component is a lifecycle stage, not an afterthought (Ch 39):
+
+- Drain traffic, then **revoke identities and credentials** — orphaned agent identities are an access risk (Ch 19).
+- **Archive what regulation requires** — decision records, traces, model versions, eval evidence — for the retention period, in a form you can still read later.
+- **Delete what you must** — memory, caches and indexes holding personal data, per retention and DPDP obligations.
+- Update the registry, AI bill of materials (Ch 37 §5b) and dependency maps so nothing still points at the retired component.
+
+### Worked answer — leaving a managed agent platform
+
+*"Your bank built 40 agents on a cloud provider's managed agent platform. A regulatory concern means you must be able to move them within 12 months. How?"* First, assess lock-in per layer using the table above: which agents depend on vendor-specific memory, tools, policy or orchestration features. Second, put your own gateway, identity mapping and OpenTelemetry export in front now, so observability and control are already portable. Third, rebuild the evaluation suite as the migration's acceptance test: an agent has migrated when it passes the same evals at the same SLOs (Ch 18 §5c) on the new runtime. Fourth, migrate by risk and dependency — simple, low-risk agents first to prove the path, critical ones with shadow running. Fifth, keep the old platform running in parallel until each agent's cutover criteria are met, then decommission properly. The architect's point to make: exit cost was decided by the design choices made at the start, which is why portability belongs in the original architecture review.
 
 ## 8. A failure story — the gateway config that stopped every agent
 

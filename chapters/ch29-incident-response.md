@@ -24,6 +24,7 @@ The drill in this chapter has seven steps. The first three are about stopping ha
 - **Prerequisites:** Ch 16, Ch 17, Ch 20, Ch 25.
 - **You will be able to:** run the seven-step agent incident playbook; contain with the autonomy ladder and gateway freezes; bisect the change ledger and verify fixes; localize a post-upgrade quality drop to model, prompt, retrieval, tools or orchestration.
 - **Assessment:** run the game day from the lab and report time to detect, contain, root-cause and recover for each incident.
+- **📦 Required deliverable — Runbook and game-day report:** a filled one-page runbook for one agent and a game-day report with time-to-detect, time-to-contain and the four postmortem artifacts. Feeds Project 3.
 
 ## 1. What makes agent incidents different
 
@@ -49,6 +50,8 @@ Use your existing SEV scale, but add agent-specific triggers so on-call engineer
 | **SEV2** | Wrong advice or decisions reaching customers; a guardrail bypass; an action queue growing abnormally (Ch25 §4) | Contain to L1 (suggest-only) or pause queue; incident commander |
 | **SEV3** | Measurable quality drift on a slice (pass^k drop, complaint cluster) with no irreversible actions | Narrow containment (route slice to fallback); owner investigates same day |
 | **SEV4** | Cost or latency anomaly, internal-only tool misbehaving | Ticket; fix in normal flow |
+
+Tie severity to the agent's SLOs (Ch 18 §5c): a fast burn of the correctness error budget — task success or grounded-answer rate falling well below SLO within hours — is at least SEV3 even when availability is perfect, and any breach of the incorrect-action SLO for a money-moving agent is SEV2. Availability incidents are the ones teams already page on; correctness incidents need the same treatment.
 
 Rule of thumb: **if you can't yet tell whether irreversible actions happened, treat it as one severity higher** until the blast-radius step (§4, step 4) says otherwise.
 

@@ -2,7 +2,7 @@
 
 > The goal of this chapter: an agent an SRE team will accept in production and a CFO will keep paying for. In production those turn out to be the same problem — a wasted retry that burns tokens and a wasted hour that burns a customer's trust are both just waste, caught by the same discipline.
 
-> Last reviewed: Sep 2026 · Ages fastest: model prices and the Uber case-study figures. The concepts are stable; check named products and figures against current sources.
+> Last verified: 9 Dec 2026 · Ages fastest: model prices and the Uber case-study figures. The concepts are stable; check named products and figures against current sources.
 
 ## 🟢 Start here: an agent the SRE team and the CFO will both accept
 
@@ -14,8 +14,9 @@ On cost: route easy work to smaller, cheaper models; **cache** repeated content;
 ## 🎯 Prerequisites, outcomes and assessment
 
 - **Prerequisites:** Ch 5, Ch 6.
-- **You will be able to:** apply typed retries, fallbacks, circuit breakers and graceful degradation; evaluate fallbacks like primaries; measure cost per successful task.
+- **You will be able to:** apply typed retries, fallbacks, circuit breakers and graceful degradation; evaluate fallbacks like primaries; measure cost per successful task; define correctness SLIs, SLOs and error budgets for an agent.
 - **Assessment:** harden the dispute agent against a provider outage and show the fallback passing the same eval gate as the primary.
+- **📦 Required deliverable — SLO and error-budget policy:** SLIs and SLOs for one agent covering availability, latency and correctness, a dashboard computing them from traces, and a written error-budget policy. Feeds Project 3.
 
 ## 1. The architecture
 
@@ -101,6 +102,59 @@ At 2:14 a.m., the primary model provider serving the dispute-investigation agent
 - **Soft and hard budgets are different controls, not two thresholds on the same one.** A soft budget fires a notification at a set spend level — the 80% alert §1's fourth lever already uses — and lets the run continue: someone should look, nobody has to stop it. A hard budget is a wall: at 100%, the run halts with state checkpointed for resume or human handoff (Ch4), the same pattern §3 applies to the dispute agent's per-user daily cap. Pick the behavior deliberately per budget — a soft limit that silently degrades a real customer's case is one failure mode, a hard limit nobody's watching that halts one unattended is another — and name an owner for who can override a hard stop, the way §1 already names an owner for the Ch7 billing alarm it backstops.
 - **Cost-per-task belongs on the same dashboard as accuracy and latency, not in a separate finance report.** Track cost per completed dispute investigation as a first-class benchmark metric (§5's "scored on the metrics that step actually cares about") the way §7's Uber numbers report cost per session next to quality, not as a figure finance pulls once a quarter. Cost tracked per *task* tells you something aggregate spend can't: whether a routing change that looks cheaper in total is actually cheaper per successful investigation, or just cheaper per attempt because more of those attempts are failing and getting retried somewhere else in the stack — §3's cost-and-reliability coupling again, now as a metric instead of an anecdote.
 - **Tool cost is a separate ledger from model cost, and it's usually the one nobody's dashboarding.** Every lever in §1 targets the model call — tokens, price per token, caching, routing. But a tool call can cost real money independent of any model at all: if `fetch_profile` wraps a paid identity-verification API billed per lookup, or the fraud-scoring step behind `check_policy` hits a third-party vendor with its own per-call price, that spend happens regardless of which model decided to place the call. A cheap model that calls an expensive tool ten times because its reasoning wasn't tight can cost more per task than an expensive model that calls the same tool twice — model routing alone won't see that, let alone fix it; only cost-per-task tracking at the tool-call level will. Attribute and budget tool calls the same way as model calls, with their own soft and hard limits, because a circuit breaker (§1) that trips on error rate says nothing about a dependency that is healthy, responsive, and quietly expensive.
+
+## 5c. Agent SRE: SLIs, SLOs and error budgets for correctness
+
+A traditional API might promise 99.9% availability. An agent can meet that promise every day while giving wrong answers, calling the wrong tool, or approving what it should have escalated: it's **available, fast and wrong**. Site reliability engineering for agents keeps the classic tools — service level indicators (SLIs), service level objectives (SLOs), error budgets — and adds a second family of objectives for **correctness**.
+
+![Agent SLO stack: availability and latency SLIs (is it up, is it fast) sit under correctness SLIs (task success, correct tool execution, grounded answers, incorrect-action rate), with escalation and cost per successful transaction alongside; each SLI has an SLO and an error budget, and budget burn drives alerts, release freezes and autonomy downgrades.](../assets/diagrams/ch18-agent-slos.svg)
+
+### The SLIs that matter
+
+| SLI | Definition (good events ÷ valid events) | How it's measured | Typical SLO shape |
+|---|---|---|---|
+| **Availability** | Requests that got a non-error response | Gateway and service metrics | 99.9% monthly |
+| **Latency** | Requests under the threshold at p95 / p99 (TTFT for chat, first audio for voice) | Traces (Ch 16) | p95 < 3 s for chat turns |
+| **Task success rate** | Tasks that reached the correct outcome state | Outcome checks on a production sample, labelled or graded (Ch 17, Ch 33) | ≥ 92% per agent, per segment |
+| **Correct tool execution** | Tool calls with the right tool, valid arguments and a successful result | Traces plus argument checks | ≥ 98% |
+| **Grounded answer rate** | Answers whose claims are supported by cited sources | Groundedness grader on a sample, calibrated against humans | ≥ 95% |
+| **Incorrect-action rate** | Write actions later reversed, corrected or flagged as wrong | Reversals, complaints, QA findings, reconciliation | ≤ 0.1% — the strictest SLO |
+| **Human escalation rate** | Tasks handed to people (a band, not a target to minimize) | Orchestrator events | Within an expected band, e.g. 8–15% |
+| **Cost per successful transaction** | Total cost ÷ tasks that succeeded | FinOps attribution (§5b) | Budget per agent |
+
+Three design rules:
+
+1. **Define "good" as an outcome, not a response.** A 200 OK with a wrong answer is a bad event for the correctness SLIs.
+2. **Measure correctness on a sample, with confidence intervals.** You can't grade every production task, so sample (stratified by segment and risk), grade with calibrated judges plus human spot checks, and report intervals (Ch 33). Some correctness signals arrive late — reversals and complaints come days later — so correctness SLOs usually run on 7- or 28-day windows.
+3. **Segment.** An agent at 94% overall can be at 80% for Hindi-English conversations or one product. Set SLOs per agent and watch them per segment; most regressions are slice-shaped (Ch 16).
+
+### Error budgets for correctness
+
+An error budget is the amount of failure the SLO allows: at a 92% task-success SLO, 8% of tasks may fail before you're out of budget. The budget turns quality into an operational decision:
+
+- **Budget healthy** — ship changes at normal pace; consider raising autonomy where evidence supports it (Ch 39 §5).
+- **Burning fast** (e.g. a week's budget gone in a day) — page the owner; this is the agent equivalent of an outage, even if every request returned 200 (Ch 29 severity).
+- **Exhausted** — freeze releases except fixes, drop autonomy one level (Ch 20), increase human review sampling, and fix the top failure modes first (Ch 30's fix ladder).
+
+The **incorrect-action rate** deserves its own small budget and its own response: a few wrong *answers* may be tolerable; a burst of wrong *actions* that move money or change records triggers containment immediately, whatever the remaining budget.
+
+### Availability versus correctness: the trade-off made explicit
+
+The two families pull against each other. Falling back to a smaller model during a provider outage protects availability and may spend correctness budget; refusing to answer when evidence is thin protects correctness and spends availability or escalation budget. Write down which wins for each agent tier. For a payments agent, correctness wins: degrade to "I'll pass this to a colleague" rather than guess. For an internal FAQ assistant, availability may win, with a visible "lower-confidence answer" label.
+
+### Worked example — SLOs for the dispute-investigation agent
+
+| SLI | SLO | Window | Budget burn response |
+|---|---|---|---|
+| Availability | 99.5% | 30 days | Standard on-call |
+| Recommendation latency | p95 < 20 s | 30 days | Capacity review |
+| Task success (correct recommendation vs reviewer) | ≥ 90% | 28 days | Freeze releases; error analysis |
+| Grounded rationale | ≥ 97% | 28 days | Retrieval investigation (Ch 10) |
+| Incorrect actions (refunds reversed) | ≤ 0.2% | 7 days | Immediate drop to L1 (suggest-only) |
+| Escalation rate | 10–20% band | 7 days | Outside band in either direction → investigate |
+| Cost per successful investigation | ≤ ₹12 | 30 days | FinOps review (Ch 38) |
+
+Note the escalation **band**: escalation falling sharply can be as worrying as rising — it may mean the agent has become overconfident.
 
 ## 6. Trade-offs
 

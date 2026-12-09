@@ -16,6 +16,16 @@ A full interview loop also has screening, architecture-review and leadership rou
 
 Each question below is labelled by level — **Senior AI Engineer**, **AI Architect**, or **Staff / Principal** — and links to the chapter with the depth. Try answering out loud before opening the model answer. A strong answer says *what* you'd do, *why*, what you *rejected*, and *what happens when it fails*.
 
+**Question provenance.** Every question carries a second label so you know how much weight to give it:
+
+| Label | Meaning | In this course |
+|---|---|---|
+| **[Verified]** | Verified public interview question — reported by a named company or a first-hand public account | None yet; add your own from the interview log (§8) |
+| **[Paraphrased]** | Paraphrased from public interview material | Ch 22's bank and the "Common phrasing" questions in chapter Q&A sections |
+| **[Representative]** | Representative industry practice question, drawn from recurring themes in interview guides, role descriptions and external reviews | Most questions in this chapter |
+| **[Original]** | Original architecture challenge written for this course | Scenario questions here, Ch 41 cases, Ch 42 decision challenges |
+
+
 ![The system design framework: clarify requirements, place the workload on the ladder, define non-functional requirements and numbers, sketch the architecture, deep-dive the riskiest components, cover failure modes and security, size and cost it, and close by defending trade-offs and rejected alternatives.](../assets/diagrams/ch40-design-framework.svg)
 
 ## 🎯 Prerequisites, outcomes and assessment
@@ -23,6 +33,7 @@ Each question below is labelled by level — **Senior AI Engineer**, **AI Archit
 - **Prerequisites:** the chapters linked from each question; Ch 27 (decisions) and Ch 21 (reference architecture) for system design.
 - **You will be able to:** run a 45-minute AI system design interview end to end; answer graded questions at the right depth; defend rejected alternatives.
 - **Assessment:** record yourself answering one question per level without notes; score each against the §3 rubric; repeat after a week.
+- **📦 Required deliverable — Interview-ready design document:** a written design for one Level 3 question using the §1 framework — requirements, architecture, sizing with sensitivity, failure handling, security and rejected alternatives. Feeds Portfolio.
 
 ## 1. The system design framework (45 minutes)
 
@@ -72,7 +83,7 @@ For Staff and Principal roles, the architecture review is usually decisive: inte
 
 ## 4. Level 1 — Senior AI Engineer (implementation)
 
-**L1.1 [Senior] What is the difference between an LLM workflow and an autonomous agent?** (Ch 1, Ch 3)
+**L1.1 [Senior] [Representative] What is the difference between an LLM workflow and an autonomous agent?** (Ch 1, Ch 3)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -80,7 +91,7 @@ In a workflow, code defines the steps and calls the model at fixed points; in an
 
 </details>
 
-**L1.2 [Senior] Explain the ReAct architecture.** (Ch 2, Ch 3)
+**L1.2 [Senior] [Representative] Explain the ReAct architecture.** (Ch 2, Ch 3)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -88,7 +99,7 @@ ReAct interleaves reasoning and acting: each turn the model reasons over the goa
 
 </details>
 
-**L1.3 [Senior] How does an agent decide which tool to call?** (Ch 13)
+**L1.3 [Senior] [Representative] How does an agent decide which tool to call?** (Ch 13)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -96,7 +107,7 @@ The model sees tool names, descriptions and input schemas in its context and gen
 
 </details>
 
-**L1.4 [Senior] What happens when a tool returns an invalid response?** (Ch 13, Ch 18, Ch 25)
+**L1.4 [Senior] [Representative] What happens when a tool returns an invalid response?** (Ch 13, Ch 18, Ch 25)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -104,7 +115,7 @@ The harness should validate tool results against a schema before the model sees 
 
 </details>
 
-**L1.5 [Senior] How do you prevent infinite agent loops?** (Ch 5, Ch 25)
+**L1.5 [Senior] [Representative] How do you prevent infinite agent loops?** (Ch 5, Ch 25)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -112,7 +123,7 @@ Structurally, not by hoping the model stops: maximum iterations and token or cos
 
 </details>
 
-**L1.6 [Senior] How do you implement retries without duplicating actions?** (Ch 6)
+**L1.6 [Senior] [Representative] How do you implement retries without duplicating actions?** (Ch 6)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -120,7 +131,7 @@ Make every write idempotent with an idempotency key — generated once per logic
 
 </details>
 
-**L1.7 [Senior] What is the difference between short-term and long-term memory?** (Ch 9)
+**L1.7 [Senior] [Representative] What is the difference between short-term and long-term memory?** (Ch 9)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -128,7 +139,7 @@ Short-term memory is the current conversation and task state, living in the cont
 
 </details>
 
-**L1.8 [Senior] How does MCP work?** (Ch 14)
+**L1.8 [Senior] [Representative] How does MCP work?** (Ch 14)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -136,7 +147,7 @@ MCP is a client–server protocol. An MCP server exposes tools, resources and pr
 
 </details>
 
-**L1.9 [Senior] What happens when the context window is exhausted?** (Ch 8)
+**L1.9 [Senior] [Representative] What happens when the context window is exhausted?** (Ch 8)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -144,7 +155,7 @@ Depending on the system, the request fails, older content is truncated, or the h
 
 </details>
 
-**L1.10 [Senior] How would you implement human approval in LangGraph?** (Ch 4, Ch 20)
+**L1.10 [Senior] [Representative] How would you implement human approval in LangGraph?** (Ch 4, Ch 20)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -154,7 +165,7 @@ Put the approval step at a node boundary before the side-effecting action, use a
 
 ## 5. Level 2 — AI Architect (architecture and decisions)
 
-**L2.1 [Architect] Design an enterprise multi-agent platform for a bank.** (Ch 21, Ch 36, Ch 41)
+**L2.1 [Architect] [Representative] Design an enterprise multi-agent platform for a bank.** (Ch 21, Ch 36, Ch 41)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -162,7 +173,7 @@ Clarify channels, actions and risk tiers first. Then a control plane — registr
 
 </details>
 
-**L2.2 [Architect] When would you choose a deterministic workflow over an agent?** (Ch 3, Ch 27)
+**L2.2 [Architect] [Representative] When would you choose a deterministic workflow over an agent?** (Ch 3, Ch 27)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -170,7 +181,7 @@ When the steps are known in advance, when actions move money or change records a
 
 </details>
 
-**L2.3 [Architect] When should you use a single agent versus multiple agents?** (Ch 3, Ch 15)
+**L2.3 [Architect] [Representative] When should you use a single agent versus multiple agents?** (Ch 3, Ch 15)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -178,7 +189,7 @@ Default to a single agent with good tools. Move to multiple agents when there's 
 
 </details>
 
-**L2.4 [Architect] Design a model gateway supporting multiple LLM providers.** (Ch 24, Ch 36)
+**L2.4 [Architect] [Representative] Design a model gateway supporting multiple LLM providers.** (Ch 24, Ch 36)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -186,7 +197,7 @@ A stateless, horizontally scaled service in each cell that exposes one API to ag
 
 </details>
 
-**L2.5 [Architect] How would you implement tenant isolation in a shared agent platform?** (Ch 36)
+**L2.5 [Architect] [Representative] How would you implement tenant isolation in a shared agent platform?** (Ch 36)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -194,7 +205,7 @@ Tier it by risk — logical tenancy for low-risk internal agents, separate pools
 
 </details>
 
-**L2.6 [Architect] How do you design an agent that runs for 30 minutes without losing state?** (Ch 4, Ch 6, Ch 26)
+**L2.6 [Architect] [Representative] How do you design an agent that runs for 30 minutes without losing state?** (Ch 4, Ch 6, Ch 26)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -202,7 +213,7 @@ Asynchronous job submission with a job ID, a queue and workers; the agent as a g
 
 </details>
 
-**L2.7 [Architect] How do you prevent cascading failures between agents?** (Ch 25, Ch 26)
+**L2.7 [Architect] [Representative] How do you prevent cascading failures between agents?** (Ch 25, Ch 26)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -210,7 +221,7 @@ Bounds and sanity checks at every handoff so downstream agents don't treat upstr
 
 </details>
 
-**L2.8 [Architect] Design an evaluation framework for 100 different agents.** (Ch 17, Ch 33, Ch 36)
+**L2.8 [Architect] [Representative] Design an evaluation framework for 100 different agents.** (Ch 17, Ch 33, Ch 36)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -218,7 +229,7 @@ A shared evaluation service on the platform: common task, trial and grader abstr
 
 </details>
 
-**L2.9 [Architect] How would you implement agent identity and tool-level authorization?** (Ch 19, Ch 36, Ch 37)
+**L2.9 [Architect] [Representative] How would you implement agent identity and tool-level authorization?** (Ch 19, Ch 36, Ch 37)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -226,7 +237,7 @@ Every agent is a registered non-human identity with an owner. At runtime it gets
 
 </details>
 
-**L2.10 [Architect] How would you migrate a prototype agent to a regulated production environment?** (Ch 30, Ch 39)
+**L2.10 [Architect] [Representative] How would you migrate a prototype agent to a regulated production environment?** (Ch 30, Ch 39)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -236,7 +247,7 @@ Register it with an owner and risk tier; lock written acceptance criteria; threa
 
 ## 6. Level 3 — Staff / Principal
 
-**L3.1 [Principal] Design an enterprise agent platform supporting 10,000 concurrent sessions.** (Ch 32, Ch 36, Ch 38)
+**L3.1 [Principal] [Representative] Design an enterprise agent platform supporting 10,000 concurrent sessions.** (Ch 32, Ch 36, Ch 38)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -244,7 +255,7 @@ Convert sessions to load: turn rate, tokens per turn, tool calls per turn, sessi
 
 </details>
 
-**L3.2 [Principal] How would you support multiple models, multiple clouds and private deployments?** (Ch 24, Ch 32, Ch 36)
+**L3.2 [Principal] [Representative] How would you support multiple models, multiple clouds and private deployments?** (Ch 24, Ch 32, Ch 36)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -252,7 +263,7 @@ Abstract models behind a gateway with a provider-neutral API and routing policy;
 
 </details>
 
-**L3.3 [Principal] How would you design an autonomous agent with transactional safety?** (Ch 4, Ch 26, Ch 37)
+**L3.3 [Principal] [Representative] How would you design an autonomous agent with transactional safety?** (Ch 4, Ch 26, Ch 37)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -260,7 +271,7 @@ Separate deciding from executing. The agent produces a structured proposal; a de
 
 </details>
 
-**L3.4 [Principal] How would you guarantee idempotency in a multi-step financial transaction?** (Ch 6, Ch 26)
+**L3.4 [Principal] [Representative] How would you guarantee idempotency in a multi-step financial transaction?** (Ch 6, Ch 26)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -268,7 +279,7 @@ Assign a transaction ID at the start and derive a deterministic idempotency key 
 
 </details>
 
-**L3.5 [Principal] How would you recover from partial failures in a distributed multi-agent workflow?** (Ch 26, Ch 29)
+**L3.5 [Principal] [Representative] How would you recover from partial failures in a distributed multi-agent workflow?** (Ch 26, Ch 29)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -276,7 +287,7 @@ Design for it: each service checkpoints its own state, publishes events through 
 
 </details>
 
-**L3.6 [Principal] How would you control inference costs across thousands of agents?** (Ch 38)
+**L3.6 [Principal] [Representative] How would you control inference costs across thousands of agents?** (Ch 38)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -284,7 +295,7 @@ Attribution for every call at the gateway; cost per successful task on every das
 
 </details>
 
-**L3.7 [Principal] How do you measure the reliability of a non-deterministic system?** (Ch 17, Ch 33)
+**L3.7 [Principal] [Representative] How do you measure the reliability of a non-deterministic system?** (Ch 17, Ch 33)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -292,7 +303,7 @@ Statistically and per layer. Run tasks multiple times and report pass^k for cons
 
 </details>
 
-**L3.8 [Principal] How would you implement policy enforcement outside the LLM?** (Ch 19, Ch 36, Ch 37)
+**L3.8 [Principal] [Representative] How would you implement policy enforcement outside the LLM?** (Ch 19, Ch 36, Ch 37)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -300,7 +311,7 @@ At gateways in the data plane: every tool call, agent-to-agent call and model ca
 
 </details>
 
-**L3.9 [Principal] How would you safely upgrade the underlying model without breaking production?** (Ch 17, Ch 24, Ch 29)
+**L3.9 [Principal] [Representative] How would you safely upgrade the underlying model without breaking production?** (Ch 17, Ch 24, Ch 29)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -308,7 +319,7 @@ Treat it as a change through the ledger. Pin the current version; run the full e
 
 </details>
 
-**L3.10 [Principal] How do you prove that an agent is safe enough to operate autonomously?** (Ch 20, Ch 39)
+**L3.10 [Principal] [Representative] How do you prove that an agent is safe enough to operate autonomously?** (Ch 20, Ch 39)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -323,6 +334,8 @@ These test judgment, not memory. Answer each push out loud before revealing the 
 ### Simulation 1 — the 12-agent architecture
 
 **Setup.** You've proposed a customer-servicing platform with 12 specialized agents coordinated by a supervisor.
+
+*Provenance: [Representative] — the three pushes come from recurring architecture-review challenges.*
 
 **Push 1.** *"Your proposed multi-agent architecture has 12 agents. Why can't you achieve the same outcome with two agents and deterministic workflows?"*
 
@@ -350,6 +363,8 @@ Trusts the **business outcome** as the signal and treats the eval as the thing t
 
 ### Simulation 2 — self-hosting
 
+*Provenance: [Original]*
+
 **Setup.** You've proposed a 140-GPU self-hosted inference fleet (Ch 32 §6).
 
 **Push.** *"Why are we buying 140 GPUs when the cloud provider will sell us tokens? And how sure are you about 140?"*
@@ -361,6 +376,8 @@ Separates the two questions. **Why self-host**: only for named reasons — data 
 </details>
 
 ### Simulation 3 — the platform team
+
+*Provenance: [Original]*
 
 **Setup.** You've proposed a central agent platform with a control plane (Ch 36).
 
@@ -387,7 +404,7 @@ Thirty-three more graded questions covering the areas architect loops probe beyo
 
 ### Technical screening
 
-**S1 [Senior] Write SQL that flags customers whose transaction count today is more than three times their average daily count over the previous 90 days.** (Ch 10 §7b)
+**S1 [Senior] [Original] Write SQL that flags customers whose transaction count today is more than three times their average daily count over the previous 90 days.** (Ch 10 §7b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -415,7 +432,7 @@ Point out the two traps: averaging over *active* days inflates the baseline (cus
 
 </details>
 
-**S2 [Senior] Implement a tool-call wrapper with retries, exponential backoff and jitter. What must the tool guarantee for this to be safe?** (Ch 6, Ch 13)
+**S2 [Senior] [Representative] Implement a tool-call wrapper with retries, exponential backoff and jitter. What must the tool guarantee for this to be safe?** (Ch 6, Ch 13)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -439,7 +456,7 @@ Retry only errors that are transient (timeouts, 429/503), never validation or au
 
 </details>
 
-**S3 [Senior] Explain attention and the KV cache in one minute.** (Ch 0, Ch 32)
+**S3 [Senior] [Representative] Explain attention and the KV cache in one minute.** (Ch 0, Ch 32)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -449,7 +466,7 @@ Each token is turned into query, key and value vectors; attention lets each new 
 
 ### Enterprise data architecture
 
-**D1 [Architect] Customer information sits in 15 systems with inconsistent schemas and update frequencies. How would you build a reliable, permission-aware AI knowledge platform?** (Ch 10 §7b)
+**D1 [Architect] [Representative] Customer information sits in 15 systems with inconsistent schemas and update frequencies. How would you build a reliable, permission-aware AI knowledge platform?** (Ch 10 §7b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -457,7 +474,7 @@ Inventory the systems and decide per attribute what is copied (to search, join, 
 
 </details>
 
-**D2 [Senior] When do you use batch, CDC, streaming events or a live API call to get data to an agent?** (Ch 10 §7b)
+**D2 [Senior] [Representative] When do you use batch, CDC, streaming events or a live API call to get data to an agent?** (Ch 10 §7b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -465,7 +482,7 @@ Batch for slowly changing reference data and document corpora; CDC to keep a nea
 
 </details>
 
-**D3 [Senior] What is a data contract, and why should an AI team care?** (Ch 10 §7b)
+**D3 [Senior] [Representative] What is a data contract, and why should an AI team care?** (Ch 10 §7b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -473,7 +490,7 @@ An agreement owned by the producing team that specifies schema, field meaning, f
 
 </details>
 
-**D4 [Architect] Explain a feature store's online and offline stores, point-in-time correctness and training–serving skew.** (Ch 10 §7b, Ch 24 §7b)
+**D4 [Architect] [Representative] Explain a feature store's online and offline stores, point-in-time correctness and training–serving skew.** (Ch 10 §7b, Ch 24 §7b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -481,7 +498,7 @@ The offline store holds feature history for training and evaluation; the online 
 
 </details>
 
-**D5 [Principal] Does data mesh help or hurt an enterprise AI programme?** (Ch 10 §7b)
+**D5 [Principal] [Representative] Does data mesh help or hurt an enterprise AI programme?** (Ch 10 §7b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -489,7 +506,7 @@ It helps where domains own data products with contracts and SLAs — the people 
 
 </details>
 
-**D6 [Senior] A user's access is revoked in the source system. How do you make sure the AI stops showing them that data?** (Ch 10 §7b, Ch 12)
+**D6 [Senior] [Original] A user's access is revoked in the source system. How do you make sure the AI stops showing them that data?** (Ch 10 §7b, Ch 12)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -499,7 +516,7 @@ Enforce entitlements at query time against the user's current identity, not bake
 
 ### Traditional ML and MLOps
 
-**M1 [Architect] When should an enterprise fine-tune a model instead of using RAG or a larger foundation model?** (Ch 24 §7b)
+**M1 [Architect] [Representative] When should an enterprise fine-tune a model instead of using RAG or a larger foundation model?** (Ch 24 §7b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -507,7 +524,7 @@ Match the tool to the gap. Missing knowledge → RAG (updatable, citable, permis
 
 </details>
 
-**M2 [Senior] Explain LoRA and QLoRA. Why do they matter for an enterprise?** (Ch 24 §7b)
+**M2 [Senior] [Representative] Explain LoRA and QLoRA. Why do they matter for an enterprise?** (Ch 24 §7b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -515,7 +532,7 @@ LoRA freezes the base model and trains small low-rank adapter matrices added to 
 
 </details>
 
-**M3 [Senior] Data drift vs concept drift — and how do you monitor a credit model when true labels arrive months later?** (Ch 24 §7b)
+**M3 [Senior] [Representative] Data drift vs concept drift — and how do you monitor a credit model when true labels arrive months later?** (Ch 24 §7b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -523,7 +540,7 @@ Data drift: input distributions change. Concept drift: the input–outcome relat
 
 </details>
 
-**M4 [Architect] Card fraud scoring and monthly cross-sell propensity — batch or real-time inference?** (Ch 24 §7b)
+**M4 [Architect] [Original] Card fraud scoring and monthly cross-sell propensity — batch or real-time inference?** (Ch 24 §7b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -531,7 +548,7 @@ Fraud at authorization is real-time: a decision in tens of milliseconds, feature
 
 </details>
 
-**M5 [Principal] How would you govern classical ML models and LLM agents under one model-risk framework?** (Ch 24 §7b, Ch 20, Ch 39)
+**M5 [Principal] [Representative] How would you govern classical ML models and LLM agents under one model-risk framework?** (Ch 24 §7b, Ch 20, Ch 39)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -539,7 +556,7 @@ One inventory and one risk-tiering scheme for all models and agents, with tier-p
 
 </details>
 
-**M6 [Architect] When is distillation the right move, and what are the risks?** (Ch 24 §7b)
+**M6 [Architect] [Representative] When is distillation the right move, and what are the risks?** (Ch 24 §7b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -549,7 +566,7 @@ When a large model does a narrow, high-volume task well and cost or latency is t
 
 ### Cloud-native AI infrastructure
 
-**C1 [Principal] Deploy an agent platform across AWS and Azure so regulated customer data never leaves the approved boundary.** (Ch 7 §8b)
+**C1 [Principal] [Representative] Deploy an agent platform across AWS and Azure so regulated customer data never leaves the approved boundary.** (Ch 7 §8b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -557,7 +574,7 @@ Define the boundary including inference, logs, traces and backups. One control p
 
 </details>
 
-**C2 [Architect] Design disaster recovery for an agent platform. What do teams usually forget?** (Ch 7 §8b, Ch 36)
+**C2 [Architect] [Representative] Design disaster recovery for an agent platform. What do teams usually forget?** (Ch 7 §8b, Ch 36)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -565,7 +582,7 @@ Set RTO and RPO per agent tier; replicate state stores, checkpoints, memory and 
 
 </details>
 
-**C3 [Senior] Why do prompt logs and traces need the same encryption, residency and retention controls as the source data?** (Ch 7 §8b, Ch 16)
+**C3 [Senior] [Representative] Why do prompt logs and traces need the same encryption, residency and retention controls as the source data?** (Ch 7 §8b, Ch 16)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -573,7 +590,7 @@ Because they contain it: prompts include retrieved customer records, tool output
 
 </details>
 
-**C4 [Architect] Your launch needs model throughput at a salary-day peak. How do you secure capacity?** (Ch 7 §8b, Ch 38)
+**C4 [Architect] [Original] Your launch needs model throughput at a salary-day peak. How do you secure capacity?** (Ch 7 §8b, Ch 38)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -583,7 +600,7 @@ Forecast peak tokens per second from business drivers, compare with current quot
 
 ### Identity and delegation
 
-**I1 [Architect] An agent acting for a logged-in user delegates to three sub-agents. How do you ensure no sub-agent gets more authority than the user?** (Ch 37 §6b)
+**I1 [Architect] [Representative] An agent acting for a logged-in user delegates to three sub-agents. How do you ensure no sub-agent gets more authority than the user?** (Ch 37 §6b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -591,7 +608,7 @@ Never share tokens. For each sub-agent, exchange the user-derived token (RFC 869
 
 </details>
 
-**I2 [Senior] Delegation vs impersonation in token exchange — which and why?** (Ch 37 §6b)
+**I2 [Senior] [Representative] Delegation vs impersonation in token exchange — which and why?** (Ch 37 §6b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -599,7 +616,7 @@ Impersonation produces a token indistinguishable from the user's; delegation kee
 
 </details>
 
-**I3 [Architect] Give an example of a confused-deputy attack on an agent and the architectural fix.** (Ch 37 §6b)
+**I3 [Architect] [Representative] Give an example of a confused-deputy attack on an agent and the architectural fix.** (Ch 37 §6b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -607,7 +624,7 @@ A support agent with broad CRM read access processes a ticket containing an inje
 
 </details>
 
-**I4 [Principal] A customer's session is revoked for suspected fraud while a multi-agent task is mid-flight. What happens?** (Ch 37 §6b, Ch 29)
+**I4 [Principal] [Original] A customer's session is revoked for suspected fraud while a multi-agent task is mid-flight. What happens?** (Ch 37 §6b, Ch 29)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -617,7 +634,7 @@ Every delegated token derives from the session and is short-lived, so new exchan
 
 ### Production change management
 
-**R1 [Architect] Quality drops 12% right after a model upgrade. How do you find whether it's the model, prompt, retrieval, tools or orchestration?** (Ch 29 §4b)
+**R1 [Architect] [Representative] Quality drops 12% right after a model upgrade. How do you find whether it's the model, prompt, retrieval, tools or orchestration?** (Ch 29 §4b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -625,7 +642,7 @@ Roll back or route the slice to the previous manifest, confirm the drop with eno
 
 </details>
 
-**R2 [Senior] What goes into an agent release manifest?** (Ch 7 §8c)
+**R2 [Senior] [Representative] What goes into an agent release manifest?** (Ch 7 §8c)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -633,7 +650,7 @@ Pinned versions of the model snapshot, prompts, agent configuration (graph, tool
 
 </details>
 
-**R3 [Architect] Shadow, canary, A/B or blue-green — which for a model upgrade, and why?** (Ch 7 §8c)
+**R3 [Architect] [Representative] Shadow, canary, A/B or blue-green — which for a model upgrade, and why?** (Ch 7 §8c)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -641,7 +658,7 @@ Offline eval gate first, then shadow traffic (real inputs, outputs compared, sid
 
 </details>
 
-**R4 [Senior] Why is pointing production at a "latest" model alias dangerous?** (Ch 24 §4, Ch 7 §8c)
+**R4 [Senior] [Representative] Why is pointing production at a "latest" model alias dangerous?** (Ch 24 §4, Ch 7 §8c)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -651,7 +668,7 @@ The provider can change what the alias resolves to, so behaviour changes with no
 
 ### Product, adoption and value
 
-**P1 [Principal] The business wants 80% of customer service automated by agents. How do you establish whether that's achievable?** (Ch 43 §8b)
+**P1 [Principal] [Representative] The business wants 80% of customer service automated by agents. How do you establish whether that's achievable?** (Ch 43 §8b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -659,7 +676,7 @@ Decompose: classify thousands of real contacts by intent, complexity, data, acti
 
 </details>
 
-**P2 [Architect] Build, buy or partner for contact-centre call quality scoring?** (Ch 43 §8b)
+**P2 [Architect] [Representative] Build, buy or partner for contact-centre call quality scoring?** (Ch 43 §8b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -667,7 +684,7 @@ Depends on differentiation, data constraints and volume. Generic QA scoring is a
 
 </details>
 
-**P3 [Architect] How do you put a value on an agent's errors?** (Ch 43 §8b)
+**P3 [Architect] [Representative] How do you put a value on an agent's errors?** (Ch 43 §8b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -675,7 +692,7 @@ Classify error types, estimate frequency and cost per type (refund, rework, comp
 
 </details>
 
-**P4 [Principal] Your agent's model metrics look great, but adoption is 20%. What do you do?** (Ch 43 §8b)
+**P4 [Principal] [Original] Your agent's model metrics look great, but adoption is 20%. What do you do?** (Ch 43 §8b)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -683,7 +700,7 @@ Treat adoption as the product metric and find out why from the users: shadow ses
 
 </details>
 
-**P5 [Architect] How do you prove an agent delivered the benefits in its business case?** (Ch 43 §8b, Ch 39 §6)
+**P5 [Architect] [Representative] How do you prove an agent delivered the benefits in its business case?** (Ch 43 §8b, Ch 39 §6)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -691,7 +708,7 @@ Agree baseline and measurement method before launch; use a comparison group (pil
 
 </details>
 
-**P6 [Principal] How do you handle a business sponsor who wants to go live before the evidence gates are met?** (Ch 39, Ch 43)
+**P6 [Principal] [Original] How do you handle a business sponsor who wants to go live before the evidence gates are met?** (Ch 39, Ch 43)
 
 <details markdown="1"><summary>Model answer</summary>
 
@@ -721,7 +738,7 @@ Make the risk concrete rather than procedural: what the evals show, the failure 
 - **Week 5–6**: Level 3 and the full case studies (Ch 41) in 45-minute mock sessions; defend rejected alternatives (Ch 42).
 - **Week 7**: the §6c breadth round — one area a day (data, ML, cloud, identity, change, product), plus the three screening questions written out by hand.
 - **Week 8**: §6b architecture review simulations with a partner playing the sceptical reviewer, then Ch 41 Case 8 (the full bank AI platform) as a 90-minute mock.
-- **Ongoing**: keep a personal log of questions you were actually asked, noting company, role, level and round — that becomes your own verified interview intelligence, distinct from representative practice questions like these.
+- **Ongoing**: keep a personal log of questions you were actually asked, noting company, role, level and round. Those become your own **[Verified]** questions — the only kind this chapter can't supply — and should be added to the bank with that label.
 
 ## 🧭 Lead it: for managers and leaders
 

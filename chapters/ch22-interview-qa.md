@@ -6,6 +6,8 @@
 
 ## 🟢 Start here: how to use this bank
 
+*Provenance: questions here are **[Paraphrased]** from public interview material (Ch 40's labels) — compiled from published interview banks and guides, not verified as asked by named companies. For graded, level-labelled practice use Ch 40.*
+
 These are short, interview-length answers — the 30-second version you say first — mapped to the chapters where the full reasoning lives. Beginners can use them as a quick self-check after each chapter; engineers and architects can rehearse them out loud before interviews or design reviews. If an answer here feels thin, that's deliberate: follow the chapter link and practise expanding it with a concrete example from the course's banking scenarios.
 
 
