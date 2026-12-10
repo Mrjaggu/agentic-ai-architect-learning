@@ -273,6 +273,10 @@ A bank already runs incident management, change management and operational-risk 
 
 Agent incidents carry the governance weight of both a conduct event and a technology incident. Controls: containment mechanisms are themselves privileged — who can pull a kill switch, who can re-enable, and both actions are logged with the same rigor as the agent's own actions (Ch25 Q7). Break-glass evidence capture is pre-approved, time-boxed and audited. Evidence is preserved under chain of custody, because the trace may become a regulatory or legal record. Reporting clocks can start at detection: in India, RBI's 2026 directions require cyber incidents to be reported within six hours through the DAKSH platform and CERT-In's directions impose a six-hour clock for specified incidents, while personal-data breaches also trigger DPDP notification — so the incident commander must know within the first hour whether the event is a quality incident, a conduct incident, a cyber incident or a data breach. Finally, MRM records every material agent incident against the agent's inventory entry (Ch20). Governing questions: **Could we stop this agent within minutes, prove what it did, undo what it changed, and show who approved turning it back on?**
 
+## Game day — overlapping routing capabilities
+
+Run the [Chapter 15 benchmark](#ch15) with and without `--overlap`. For a duplicate-charge query, capture the candidate IDs, selector outcome, and dispatched IDs. Identify whether discovery missed a candidate, selection became ambiguous, or invocation failed. Assign an owner to clarify the capability boundaries, replay the same cases, and document a canary gate and rollback to the prior registry version.
+
 ## Interview-ready lines
 
 - "Contain before you diagnose — a broken agent keeps acting while you investigate."

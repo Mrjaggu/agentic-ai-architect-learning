@@ -23,6 +23,8 @@
 
 ---
 
+**Build the banking agent.** Start with the [runnable 50-agent routing exercise](#ch15). Run the offline baseline, register an overlapping capability, and explain the change using the benchmark output.
+
 ## Start Here
 
 ### What's New

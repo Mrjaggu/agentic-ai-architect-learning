@@ -707,6 +707,10 @@ function renderDashboard() {
     const i = idxOf(nextId);
     const b = el('button', 'btn-primary', 'Continue: ' + META[i].label + ' — ' + META[i].title); b.type = 'button'; b.onclick = () => show(i); ctas.appendChild(b);
   }
+  const build = el('button', 'btn-quiet', 'Build the banking agent');
+  build.type = 'button';
+  build.onclick = () => show(idxOf('ch15'));
+  ctas.appendChild(build);
   heroText.appendChild(ctas);
   heroText.appendChild(milestone(doneN, labsN, readyN, chapters.length, nextId));
   const stats = archVisual();

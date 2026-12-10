@@ -196,6 +196,10 @@ For a bank, the platform is where regulation becomes engineering: the registry i
 
 The platform concentrates both control and risk. Controls: registry as the authoritative inventory; no credentials without registration and an accountable owner; policy as code with review, testing and staged rollout; per-tenant isolation of all shared resources; privileged access to the control plane tightly limited and audited; platform changes under the strictest change management; resilience testing of cells and fail-over. Governing question: **can we enumerate every agent, its owner, permissions and data access — and show that no single change or failure can take down every agent at once?**
 
+## Scalable agent routing
+
+Use versioned capability records for discovery and apply caller eligibility before ranking. Recheck policy and capability status at dispatch. See the [50-agent lab](#ch15).
+
 ## Interview-ready lines
 
 - "Centralize governance, decentralize blast radius."

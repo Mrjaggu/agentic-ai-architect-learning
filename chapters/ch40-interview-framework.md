@@ -393,6 +393,10 @@ Agrees that a central team must not become a bottleneck, then separates **what m
 
 </details>
 
+### Simulation 4 — defend a 50-agent router
+
+Bring the before-and-after results from [Chapter 15](#ch15). Explain which signal distinguishes a missed shortlist from a wrong selection. Defend how the platform rolls out overlapping capability records, when it asks for clarification, and what quality or latency threshold would justify a simpler router. Score the answer on evidence from a trace and a labelled regression case, a defensible routing decision, and a safe rollout and rollback plan.
+
 ### How these are scored
 
 | Signal | Weak | Strong |

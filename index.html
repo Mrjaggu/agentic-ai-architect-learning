@@ -1278,6 +1278,8 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
 <div id="dashboard" class="dashboard"></div>
 <details class="full-curriculum"><summary>Full curriculum description, module by module</summary>
 <h1>Enterprise AI Architect — GenAI, Agentic Systems &amp; AI Platforms</h1>
+<p><strong>Build the banking agent.</strong> Start with the <a href="#ch15">runnable 50-agent routing exercise</a>. Run the offline baseline, register an overlapping capability, and explain the change using the benchmark output.</p>
+
 <p><strong>Positioning goal:</strong> Enterprise AI Architect — someone who can <strong>design, implement, scale, secure, evaluate and defend an enterprise AI platform</strong>: GenAI and LLM engineering, RAG and knowledge systems, agentic and multi-agent platforms, model serving and inference infrastructure, enterprise AI governance and production platform engineering. Not another framework developer, and not a 100-chapter encyclopaedia — every chapter earns its place by answering a question a senior architect is actually asked.</p>
 <p><strong>The questions this course is built around:</strong> Should this agent exist at all? How do we stop it making a wrong financial transaction? How do we operate 10,000 agents across business functions? How do we measure reliability of a non-deterministic system? How do we manage agent identities, permissions and credentials? How do we cut inference cost substantially without losing quality? How do we move a prototype into a regulated production environment? How do we prove an autonomous system is safe enough to operate?</p>
 <p><strong>Who it's for (since Dec 2026):</strong> six readers share one course — <strong>Beginner, AI Engineer, Senior AI Engineer, Principal AI Engineer, Architect, and Manager / Leader</strong>. Every chapter opens with a plain-language <strong>🟢 Start here</strong> and closes with a <strong>🧭 Lead it</strong> section for decision-makers; the <strong>Reading path</strong> selector at the top of each chapter folds away sections outside your path (nothing is removed). New to the field? Start with <strong>Ch 0 — the Primer</strong>.</p>
@@ -5650,6 +5652,12 @@ state["contact"] = compress(result, 300)      # distill before it enters the Str
 <p>The first guardrail is structural: no worker's output ever triggers another agent's irreversible action without the same approval gate a user-triggered action would face, which is precisely what §9's escalation design and the outreach story both turn on. The second is a trust boundary — inter-agent messages, especially anything built from an external, unverified source like a news headline, get the same trust-labeling as retrieved content, because a poisoned or merely under-specified upstream output becomes another agent's trusted input otherwise. The third, directly from §5's fix, is schema-level: any delegation payload built from an ambiguous external source must carry enough structure — a <code>role_direction</code>, not just a <code>person_name</code> — for the receiving agent to actually disambiguate, and that requirement should be enforced by the <code>Delegation</code> contract itself, not left to the sending agent's discretion. Finally, contradictory findings between workers need an explicit conflict-resolution policy — prefer the higher-confidence source, escalate, or run a tiebreak — rather than a supervisor silently picking one, because a silent pick is a guardrail gap in disguise.</p>
 <p><strong>Q12: How do you debug a multi-agent system when the final output is wrong but no individual agent step actually errored?</strong></p>
 <p>That's exactly §4's incident, and it's the reason "debugging becomes a provenance problem" is called out as a trade-off in §6: Signal Scout correctly extracted a name from a real headline, Counterparty Enricher correctly resolved that name against the database, and Relationship Strategist correctly merged the two — every step succeeded against the input it received, and the wrong output only exists because of what was missing between two of those correct steps. Debugging this requires per-agent tracing (Ch16) that captures the full delegation payload at each hop, not just each agent's final answer, because the gap — a <code>person_name</code> field with no <code>role_direction</code> — is only visible if you can inspect the <code>Delegation</code> object itself, not just its output. Without that tracing, you're reconstructing the failure from transcripts after the fact, which is exactly how this one was actually found — a human noticed an awkward phone call, not a system alert. The practical takeaway for production logging: log the contract, not just the result, because a multi-agent bug usually lives in what a schema failed to require.</p></div></div>
+
+<h2>8b. Routing across 50 agents</h2>
+<p><strong>Discover → shortlist → select → authorize → invoke.</strong> Put each capability in a versioned registry with a stable ID, owner, scope, input schema, examples and counterexamples. Filter by caller and tenant before scoring candidates. Retrieve a small shortlist with lexical or semantic matching, then let the selector choose an allowed ID, request clarification, or return unsupported. The gateway checks the current permission and input contract again before dispatch.</p>
+<p><strong>Worked example.</strong> “I was charged twice and don’t recognise the merchant. When is my loan EMI due?” Decompose it into a card concern and an independent loan lookup. Ask a targeted question before taking any card action because duplicate billing and suspected fraud overlap. The loan lookup can proceed independently after authorization. Validate every dispatch against the eligible shortlist. This rejects an invented ID. An existing but unsuitable ID can still pass, so measure wrong invocations against labelled scenarios.</p>
+<p><strong>Run the benchmark.</strong> From the repository root, run <code>python3 labs/agent-routing.py</code> and then <code>python3 labs/agent-routing.py --overlap</code>. The <a href="labs/agent-routing.py">downloadable lab</a> uses Python’s standard library and synthetic records. Compare exact outcomes, wrong invocations, candidate recall, and local routing p95 by query type. The 100 template-generated clear cases check coverage. Add independently written paraphrases and held-out ambiguous requests before drawing quality conclusions.</p>
+<p><strong>Deliverable.</strong> Explain which route failed and why. Extend the comparison with a flat 50-definition model prompt and a constrained model selector over the same shortlist. Use the same held-out queries and model settings, record input and output tokens, and include model and handler latency when calculating cost per successful task. Choose a design based on the measured trade-off.</p>
 </section>
 
 <section class="chapter" id="c18" hidden>
@@ -10030,6 +10038,9 @@ reenable: {L1-&gt;L2: "incident suite pass^3 &gt;= 0.95 + 4h canary", approver: 
 <p>Four concrete artifacts, not just a document: new eval cases that would have caught the failure, a new or tightened control (guardrail, hook, permission or boundary), a new or tuned alert so detection is faster next time, and a process or ledger change if the triggering change escaped review. It also maps the root cause to the failure taxonomy (Ch25) and asks where else in the agent estate the same failure shape exists, because the value of a postmortem is preventing the next incident in a different agent, not only explaining this one. It stays blameless, since the goal is better systems rather than better-behaved individuals under pressure.</p>
 <p><strong>Q11: What regulatory considerations apply when an agent incident happens at an Indian bank?</strong></p>
 <p>The incident commander must classify the event early, because the obligations differ. A cyber-security incident triggers short reporting clocks — RBI's 2026 directions require reporting within six hours via the DAKSH platform, and CERT-In's directions require reporting of specified incidents within six hours of noticing them. A personal-data breach also triggers notification under the DPDP framework. A conduct or quality incident — customers receiving wrong decisions — falls under complaint handling, customer redress and model risk management, and should be recorded against the agent's MRM inventory entry. Evidence collected during the response may become a regulatory or legal record, so chain of custody and tamper-evident storage matter from the first hour.</p></div></div>
+
+<h2>Game day — overlapping routing capabilities</h2>
+<p>Run the <a href="#ch15">Chapter 15 benchmark</a> with and without <code>--overlap</code>. For a duplicate-charge query, capture the candidate IDs, selector outcome, and dispatched IDs. Identify whether discovery missed a candidate, selection became ambiguous, or invocation failed. Assign an owner to clarify the capability boundaries, replay the same cases, and document a canary gate and rollback to the prior registry version.</p>
 </section>
 
 <section class="chapter" id="c32" hidden>
@@ -11884,6 +11895,9 @@ false_pass_rate = fp / (fp + tn)                    # judge says "ok" when exper
 <p>When choosing between versions — prompts, models, retrieval settings — because comparative judgements are more stable than absolute scales for both judges and humans. I randomize answer positions, hide which system produced which answer, allow ties, and report a win rate with a confidence interval, or a Bradley–Terry ranking for several systems. Absolute scores are still needed for release thresholds and monitoring, so I use pairwise for decisions between options and absolute task-success metrics for gates.</p>
 <p><strong>Q8 [Principal]: How do you connect offline evals and production monitoring into one system?</strong></p>
 <p>Through a feedback loop with shared data structures. Production runs are traced with configuration fingerprints; online graders and user signals flag suspicious runs; triage labels them; they become versioned eval cases with source and classification metadata; they enter regression or capability suites that gate the next release. High-risk changes run in shadow mode first, comparing against the existing process before they act. One metric definition is used offline and online, so a drop in production maps directly to a test that can reproduce it.</p></div></div>
+
+<h2>Scalable agent routing</h2>
+<p>Compare shortlist recall, wrong dispatches and end-to-end outcomes independently. Tune abstention thresholds on validation cases and assess them on a held-out set. See the <a href="#ch15">50-agent lab</a>.</p>
 </section>
 
 <section class="chapter" id="c36" hidden>
@@ -12970,6 +12984,9 @@ false_pass_rate = fp / (fp + tn)                    # judge says "ok" when exper
 <p>Defined stages from proposal through registration, development, evaluation, shadow, canary and production to deprecation and retirement, with an owner and evidence required at each transition. Immutable, addressable versions so the gateway can route canary traffic and roll back instantly. And proper retirement: revoking identities and tool grants, archiving traces per retention rules and updating the registry, because forgotten agents with live credentials are a security risk.</p>
 <p><strong>Q8 [Architect]: Build on a managed agent platform or assemble your own?</strong></p>
 <p>It depends on residency, control and team capacity. A managed platform gives runtime, gateway, identity, memory, evaluation and observability quickly and is run by the provider, at the cost of lock-in and dependence on its regions and features. Assembling open components gives control and portability but needs a strong platform team. Many banks go hybrid: managed services where data and residency allow, self-hosted components for regulated data, and their own registry, policy repository and FinOps layer on top so governance stays portable.</p></div></div>
+
+<h2>Scalable agent routing</h2>
+<p>Use versioned capability records for discovery and apply caller eligibility before ranking. Recheck policy and capability status at dispatch. See the <a href="#ch15">50-agent lab</a>.</p>
 </section>
 
 <section class="chapter" id="c39" hidden>
@@ -14630,6 +14647,9 @@ false_pass_rate = fp / (fp + tn)                    # judge says "ok" when exper
 <summary>What a strong answer does</summary>
 <p>Agrees that a central team must not become a bottleneck, then separates <strong>what must be shared</strong> from <strong>what should be local</strong>. Shared and non-negotiable: identity and delegation, the gateways that enforce policy, audit and tracing, evaluation gates for higher risk tiers, cost attribution — because a regulator and an incident responder need one answer across all agents, and every team rebuilding these will build them inconsistently. Local and owned by business units: the agents themselves, their prompts, tools, evals and release cadence. The platform provides golden paths and self-service onboarding so a team can ship a low-risk agent without a ticket queue. Offer a metric for the platform itself — time from idea to production for a tier-1 agent — and accept being held to it. Concede where it's true: in the first months, while the platform is thin, allow teams to proceed with minimum shared controls (gateway + tracing) rather than blocking them.</p>
 </details>
+
+<h3>Simulation 4 — defend a 50-agent router</h3>
+<p>Bring the before-and-after results from <a href="#ch15">Chapter 15</a>. Explain which signal distinguishes a missed shortlist from a wrong selection. Defend how the platform rolls out overlapping capability records, when it asks for clarification, and what quality or latency threshold would justify a simpler router. Score the answer on evidence from a trace and a labelled regression case, a defensible routing decision, and a safe rollout and rollback plan.</p>
 <h3>How these are scored</h3>
 <table>
 <thead>
@@ -16932,6 +16952,10 @@ function renderDashboard() {
     const i = idxOf(nextId);
     const b = el('button', 'btn-primary', 'Continue: ' + META[i].label + ' — ' + META[i].title); b.type = 'button'; b.onclick = () => show(i); ctas.appendChild(b);
   }
+  const build = el('button', 'btn-quiet', 'Build the banking agent');
+  build.type = 'button';
+  build.onclick = () => show(idxOf('ch15'));
+  ctas.appendChild(build);
   heroText.appendChild(ctas);
   heroText.appendChild(milestone(doneN, labsN, readyN, chapters.length, nextId));
   const stats = archVisual();

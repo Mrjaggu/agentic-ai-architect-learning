@@ -197,6 +197,10 @@ Model risk management asks for evidence that a model performs as intended, for t
 
 Evaluation data inherits the classification of the production data it came from; judges sending customer data to external models are a data-transfer decision. Calibration records, suite versions and release decisions are model-risk evidence and should be retained and access-controlled. Segment metrics double as fairness monitoring for credit- or eligibility-adjacent agents. Governing question: **can we show, with stated confidence, that this agent performs acceptably for every customer segment it serves — and who checked the checker?**
 
+## Scalable agent routing
+
+Compare shortlist recall, wrong dispatches and end-to-end outcomes independently. Tune abstention thresholds on validation cases and assess them on a held-out set. See the [50-agent lab](#ch15).
+
 ## Interview-ready lines
 
 - "Execution success measures the pipe; task success measures the decision."
