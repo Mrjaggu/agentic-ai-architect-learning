@@ -13,6 +13,21 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.10: Green spans, wrong outcome
+
+One level deeper than routing and crashes: **the agent picks a valid tool, the tool returns successfully, every span is green — and the customer is still let down.** The same evolving dispute workflow now teaches learners to design state, contracts, approvals and completion before they draw the graph.
+
+| What | Where |
+|---|---|
+| **Design before the graph**: five steps (flow, transition contracts, failure branches, evidence, break it), an authority map per field, accepted / pending / confirmed states tied to what the customer may be told, approvals bound to a digest of their inputs with expiry and revalidation, constraints in typed state rather than context, a version policy for in-flight runs and a partial-completion rule for parallel branches | Ch 4 §3b |
+| **New lab: green spans, wrong outcome** (`labs/green-spans.py`). Five traces — false confirmation, stale approval, stale memory, silent tool-version fallback, untyped error — where every span reports OK. Find the first incorrect transition, then run the fixed designs; the regression checks are real assertions over the recorded spans and the script exits non-zero when one fails | Ch 4 §9b |
+| **Contracts that tell the truth about outcomes**: requested and executed versions, typed failure outcomes with valid next transitions, acknowledgement versus completion | Ch 13 §3c |
+| **Memory is not a system of record**: an authority map, and re-reading mutable state before consequential actions | Ch 9 §8b |
+| **Three more pieces of evidence**: contract versions, context composition by ID and hash, and action states — plus walking back from a provider receipt when the trace was sampled out | Ch 16 §5b |
+| **Six more failures from practitioner accounts**, each with a banking exercise (reported, not verified), and **game day incident 5: every span is green** | Ch 29 §6d, §11 |
+| **Timed round: ten minutes, then one assumption changes** — eight new scenarios (W7–W14) with model answers. The bank now holds 98 graded questions | Ch 40 §6h |
+| **Two new worksheet questions** — source of truth and completion evidence — and **Challenge 11: pin, migrate or re-plan in-flight runs when tool v2 ships** | Ch 42 |
+
 ## December 2026 — Release 3.9: Design the flow and its evidence
 
 One banking case now runs through four chapters — learners design it, instrument it, break it and defend it. The request: *"Raise a dispute for this card charge and tell me when my loan EMI is due."* One branch only reads; the other changes another system's state and must happen exactly once.

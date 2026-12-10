@@ -12,7 +12,7 @@ Answers here come in three depths:
 - **Deep technical** — internals, debugging and failure analysis ("what happens when the context window is exhausted?"). Answer with mechanism, consequence and fix.
 - **System design** — open-ended design ("design an enterprise agent platform for a bank"). Answer with the framework in §1.
 
-A full interview loop also has screening, live-build, project deep-dive, architecture-review and leadership rounds — §1b maps all seven formats. The bank now holds **90 graded questions**: 30 core in §4–6, 33 breadth questions on data, ML, cloud, identity, change management and product in §6c, 21 interview-report questions in §6d, and 6 workflow-evidence scenarios in §6g. Alongside them are the **architecture review simulations** (§6b), a **live build round** (§6e) and a **project deep-dive simulator** for each portfolio project (§6f). It will grow toward 100–120 over time, but only with questions that meet the same bar: a real decision, a model answer, and a link to the depth.
+A full interview loop also has screening, live-build, project deep-dive, architecture-review and leadership rounds — §1b maps all seven formats. The bank now holds **98 graded questions**: 30 core in §4–6, 33 breadth questions on data, ML, cloud, identity, change management and product in §6c, 21 interview-report questions in §6d, 6 workflow-evidence scenarios in §6g, and 8 changed-assumption scenarios in the timed round (§6h). Alongside them are the **architecture review simulations** (§6b), a **live build round** (§6e) and a **project deep-dive simulator** for each portfolio project (§6f). It will grow toward 100–120 over time, but only with questions that meet the same bar: a real decision, a model answer, and a link to the depth.
 
 For every topic, the test this chapter applies is the same: **can you explain it, implement it, debug it, scale it, and defend the decision in front of an interviewer?** The question bank covers explaining and defending; the live build round (§6e) covers implementing; the debugging questions (§6d) and incident chapters cover debugging; the deep dives (§6f) cover all five against your own work.
 
@@ -1051,6 +1051,76 @@ Flat overall accuracy with a rising slice means the change hurt a small group of
 <details markdown="1"><summary>Model answer</summary>
 
 Everything that quietly assumed the internet. **Models**: self-hosted serving on the bank's GPUs (Ch 32) with a model choice driven by what fits and converges on that hardware, and a documented gap against frontier quality. **Retrieval**: embedding and reranking models hosted locally, indexes inside the boundary. **Tools**: internal APIs only, each through the gateway with workload identity — no API keys. **Memory and state**: the bank's own databases. **Telemetry**: a self-hosted OTel collector and backend, with redaction before storage. **Evaluation**: local judge models, calibrated against human labels, because you can't call an external judge. **Operations**: an internal model registry, offline update and vulnerability-patching process, and capacity planning, since you can't burst to an API. The trade-off to state plainly is higher fixed cost and slower access to new models in exchange for data residency and control — and the design should keep a seam so a provider can be added later if policy changes. *(Reported in an individual candidate account of an on-premises agentic AI interview.)*
+
+</details>
+
+## 6h. Timed round — ten minutes, then one assumption changes
+
+**The format.** You get ten minutes to design a multi-agent system and draw the happy path. Then the interviewer changes one assumption and watches what you do with your design. The format comes from an individual candidate's account of a fast GenAI engineering interview on Reddit, which an external review of this course collected and we couldn't open to verify **[Paraphrased]**; the eight scenarios below are **[Original]**, written for this course from the failures in [Ch 29 §6d](#ch29/six-more-failures). Practise with a partner who changes the assumption without warning.
+
+**How to use the ten minutes:** two minutes clarifying (users, actions, which steps change external state), five drawing the happy path with the **source of truth for each field** and **what counts as completion** marked on it, three naming the failure branches. A design that already has states, contracts and evidence absorbs the changed assumption; one that is only boxes and arrows has to be redrawn.
+
+**W7 [Senior] [Original] Two agents return conflicting account statuses. Which one wins?** (Ch 4 §3b, Ch 9 §8b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Neither agent wins — the **source** wins. Every field has an authoritative system of record; for account status that is core banking, and both agents are only reporting what they read and when. So compare where each status came from and how old it is: an agent quoting memory or a cached summary loses to a fresh read from core banking. Define in advance how old the value may be for each use — any age for conversation, zero for an action, so the action step re-reads it at dispatch. If the source is unavailable, the workflow doesn't guess: consequential actions wait or escalate, and the customer is told the status can't be confirmed right now. The trace records which source and timestamp each decision used.
+
+</details>
+
+**W8 [Architect] [Original] Tool v2 goes live while 300 workflows are paused for approval. What happens to them?** (Ch 4 §3b, Ch 13 §3c, Ch 42 Challenge 11)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Each run was pinned to its workflow version and tool contract versions when it started, so nothing changes silently. Then decide by the nature of the change. If v2 is backward-compatible for the paused step, runs can **migrate at a safe point** — between steps, after checking that their state satisfies the v2 contract. If it isn't, they **drain on v1** until they finish, with v1 kept available for exactly that population and a deadline. If v2 changes what the approver saw — a new field, a different calculation — the approval no longer covers the action, so those runs **re-plan** and go back for approval. The evidence is per call: the contract version requested and executed is on every span and in the action record, so I can list which runs used which contract, and an alert fires on any mismatch.
+
+</details>
+
+**W9 [Architect] [Original] An approval arrives after the customer has changed the requested amount. Can the workflow resume?** (Ch 4 §3b, Ch 20)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Not on that approval. The approver authorized a specific action with specific material inputs — this charge, this amount, under this policy version — so the approval stores a digest of those inputs and an expiry. On resume, the workflow recomputes the digest from current data. The amount changed, so the digests differ: the run moves to `awaiting_reapproval`, the reviewer sees the new amount and what changed, and the customer is told the change is being reviewed. Checks before any resume: the digest matches, the approval hasn't expired, the approver still has authority for this amount, and the policy version is unchanged or the change is immaterial by a rule written in advance.
+
+</details>
+
+**W10 [Architect] [Original] A child agent reports success, but the external system has no matching record. Who owns "done"?** (Ch 4 §3b, Ch 15, Ch 16 §5b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+The orchestrator owns the definition of completion, and the external system owns the evidence. A child agent's "success" is a claim; completion is a state transition the orchestrator makes only when it holds the authoritative identifier — here, a confirmed record ID from the provider. Without it the action is `unknown`, not `done`: reconcile against the provider (by idempotency key or business key), and until that resolves, the user sees an honest pending status — "we've sent this and are waiting for confirmation" — never a completion message. I'd also measure it: the rate of child-agent successes without a matching record is a quality signal for that agent and an alert for the platform.
+
+</details>
+
+**W11 [Architect] [Original] Three branches run in parallel. Two finish; the third exceeds the response deadline. What does the customer get?** (Ch 4 §3b, Ch 6, Ch 18)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Decided in advance, per branch: is it required for a valid answer or additive? If the slow branch is additive — say, a spending insight — answer with the two that finished, say what's still coming, and let the third continue in the background with a deadline of its own. If it's required — say, the dispute itself — the answer must not imply completion; give the two finished results and a pending status for the third. The background result is correlated by the workflow ID and the branch's action ID and delivered through a durable channel (notification, inbox), not the original HTTP response. And a branch that can change external state is never abandoned silently — it either completes, is cancelled with compensation, or goes to review.
+
+</details>
+
+**W12 [Principal] [Original] The answer changed after the context window was compacted. How do you find out why — without logging the customer's full prompt?** (Ch 8, Ch 16 §5b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Three causes look the same from outside: **lost state** (compaction dropped a fact or constraint), **different retrieval** (the same question pulled different documents), and **a model change** (served model or settings differ). The evidence to tell them apart is designed in: each model call records its context composition — which items were included, summarized or dropped, by ID and hash — plus the retrieval results by document ID and version, and the requested and served model with its settings. Compare the two runs' records: if the constraint's item ID is missing after compaction, it's lost state — and the fix is moving that constraint into typed workflow state enforced at dispatch, not a better summary. If the document IDs differ, it's retrieval; if only the served model differs, it's the model. None of this needs the raw prompt text.
+
+</details>
+
+**W13 [Principal] [Original] Support has a dispute ID, but the original request's trace was sampled out. Reconstruct what happened.** (Ch 16 §5, §5b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Walk backwards from the provider's receipt through records that are not sampled. The dispute ID is in the **action record**, which holds the action ID, the idempotency key, the state history and the tool contract version executed. The action record points to the **workflow ID** and the **approval record** — who approved, what digest of inputs, when. The workflow record holds the routing decision (registry version, selected agent, reason code) and the agent version and configuration fingerprint. The change ledger explains that configuration. So the evidence that must be retained independently of debug traces is: action records, approvals, routing decisions, and the IDs linking them — with retention set by record-keeping rules, not trace sampling.
+
+</details>
+
+**W14 [Principal] [Original] The agent confirms receipt of every request, yet few reach a confirmed outcome. How do you measure and fix the gap?** (Ch 4 §3b, Ch 17, Ch 43)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Measure two numbers separately. **Conversational success** — the agent acknowledged the request and the customer didn't complain in-session — and **business completion** — the action reached `confirmed` with an authoritative ID within its SLA. The funnel between them (`requested → accepted → pending → confirmed`, with typed rejections) shows where requests stall. I'd investigate first where the drop is largest: requests rejected for a typed reason the agent could have handled (missing information, pending transactions), requests stuck in `accepted` because nobody polls or listens for the result, and requests the agent told customers were done. Then fix the transitions, put business completion on the dashboard next to conversational metrics, and make "said done, not confirmed" an alert.
 
 </details>
 

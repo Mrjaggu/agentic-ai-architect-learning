@@ -1365,7 +1365,7 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
 </div><hr/>
 <div class="track-block" data-title="Module B — Orchestration, Harness &amp; Backend Systems" data-tracks="beginner engineer senior principal architect manager"><h2>Module B — Orchestration, Harness &amp; Backend Systems</h2>
 <h3>Chapter 4: Agent Graphs &amp; State Machines</h3>
-<p>Nodes, edges, conditional routing, loops, checkpoints, interrupts, retries, durable execution. The central design question: should intelligence control the workflow, or should deterministic software control the workflow? Lab: LangGraph deep dive; then the same orchestration sketched in OpenAI Agents SDK and CrewAI to compare orchestration philosophies.</p>
+<p>Nodes, edges, conditional routing, loops, checkpoints, interrupts, retries, durable execution. The central design question: should intelligence control the workflow, or should deterministic software control the workflow? Lab: LangGraph deep dive; then the same orchestration sketched in OpenAI Agents SDK and CrewAI to compare orchestration philosophies. <strong>Release 3.10:</strong> design state, contracts and completion before the graph — an authority map per field, accepted/pending/confirmed states, approvals bound to their inputs, constraints in state, a version policy for in-flight runs (§3b) — and the runnable "green spans, wrong outcome" lab (§9b).</p>
 <h3>Chapter 5: Agent Harness Engineering</h3>
 <p>The environment around the agent that makes it reliable. Core principle: <em>put a frontier model into a badly designed agent system and you get a more articulate failure</em> — model quality matters less than the scaffolding around it. The five harness components as one interconnected design: tools, prompts, memory, orchestration, and human-in-the-loop placement. Plus: context assembly, tool policies, execution sandboxing, permissions, retries, timeouts, state persistence, cost control. Why the industry shifted from "clever prompts" to "reliable agent infrastructure."</p>
 <h3>Chapter 6: Backend &amp; System Design for Agent Services</h3>
@@ -1387,7 +1387,7 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
 </div><hr/>
 <div class="track-block" data-title="Module D — Tools, MCP &amp; Multi-Agent" data-tracks="beginner engineer senior principal architect manager"><h2>Module D — Tools, MCP &amp; Multi-Agent</h2>
 <h3>Chapter 13: Tools, Function Calling &amp; Agent Skills</h3>
-<p>Tool schemas as API design, structured outputs, tool selection failure modes, idempotency, tool result design (what the model should see back). Designing tools an LLM can actually use well. Plus Agent Skills (the SKILL.md open standard): packaged procedural knowledge with progressive disclosure — MCP connects, skills instruct — and their governance as a capability class.</p>
+<p>Tool schemas as API design, structured outputs, tool selection failure modes, idempotency, tool result design (what the model should see back). Designing tools an LLM can actually use well. Plus Agent Skills (the SKILL.md open standard): packaged procedural knowledge with progressive disclosure — MCP connects, skills instruct — and their governance as a capability class. <strong>Release 3.10:</strong> contracts that tell the truth about outcomes — requested and executed versions, typed failure outcomes with valid next transitions, and acknowledgement versus completion (§3c).</p>
 <h3>Chapter 14: MCP, A2A &amp; the Agent Protocol Stack</h3>
 <p>MCP architecture: servers, clients, resources, tools, prompts, discovery, auth. Then the wider 2026 protocol stack an architect must be able to map: A2A (agent-to-agent), plus the emerging edges — AG-UI/A2UI (agent-to-user-interface), WebMCP, ACP/ANP — and which will matter for enterprises vs which are noise. The enterprise pattern: an MCP gateway in front of CRM / core banking / data platforms, with authentication, authorization, and audit at the gateway. Lab: build an MCP server for a mock core-banking API and put a policy-enforcing gateway in front of it.</p>
 <h3>Chapter 15: Multi-Agent Systems</h3>
@@ -1460,11 +1460,11 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
 <div class="track-block" data-title="Module K — AI Architect Interview &amp; Leadership Lab" data-tracks="beginner engineer senior principal architect manager"><h2>Module K — AI Architect Interview &amp; Leadership Lab</h2>
 <p>Converting technical knowledge into architect-level decision-making.</p>
 <h3>Chapter 40: The AI System Design Interview — Framework &amp; Graded Question Bank</h3>
-<p>A 45-minute design framework, seven interview formats, a scoring rubric, and 90 graded questions (Senior AI Engineer → AI Architect → Staff/Principal) with model answers to reveal after you try — including a breadth round on data, ML, cloud, identity, change management and product — plus architecture review simulations, interview-report questions from public 2026 accounts (§6d), a 75-minute live build / POC round (§6e), a five-round project deep-dive simulator for each portfolio project (§6f), a rapid-fire round, an interview-intelligence log with provenance rules (§8b) and a practice plan.</p>
+<p>A 45-minute design framework, seven interview formats, a scoring rubric, and 98 graded questions (Senior AI Engineer → AI Architect → Staff/Principal) with model answers to reveal after you try — including a breadth round on data, ML, cloud, identity, change management and product — plus architecture review simulations, interview-report questions from public 2026 accounts (§6d), a 75-minute live build / POC round (§6e), a five-round project deep-dive simulator for each portfolio project (§6f), a rapid-fire round, an interview-intelligence log with provenance rules (§8b) and a practice plan.</p>
 <h3>Chapter 41: Enterprise Architecture Case Studies</h3>
 <p>Eight full design exercises — four in banking (customer service at 10M customers, knowledge intelligence over 10M documents, real-time voice at 1,500 calls, autonomous financial operations), three cross-industry (healthcare prior authorization, retail at sale-day peak, telecom network operations) and a capstone: the complete AI platform for a large bank — each with deliverables, a reference solution, rejected alternatives and follow-ups.</p>
 <h3>Chapter 42: Architecture Decision Lab, ADRs &amp; Technical Defence</h3>
-<p>Ten decision challenges (requirements → alternatives → trade-offs → hidden recommendation → failure scenarios → follow-ups), a reusable workflow design worksheet, the ADR template, and how to defend a design to a review board.</p>
+<p>Eleven decision challenges (requirements → alternatives → trade-offs → hidden recommendation → failure scenarios → follow-ups), a reusable workflow design worksheet, the ADR template, and how to defend a design to a review board.</p>
 <h3>Chapter 43: AI Strategy, ROI &amp; Executive Communication</h3>
 <p>Use-case prioritization, honest ROI models, board-level risk framing, the one-page executive memo, and the questions executives always ask. <strong>Release 3.2:</strong> agent product management and adoption — build vs buy vs partner, process redesign, productivity vs automation ROI, cost of errors, resistance, product vs model metrics, realized benefits (§8b).</p>
 </div><hr/>
@@ -1688,7 +1688,51 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
 <li><strong>Last verified</strong> — facts re-checked against current sources on that date.</li>
 <li><strong>Last reviewed</strong> — chapter last edited then; double-check named products and figures.</li>
 </ul>
-</div></div><div class="track-block" data-title="December 2026 — Release 3.9: Design the flow and its evidence" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.9: Design the flow and its evidence</h2>
+</div></div><div class="track-block" data-title="December 2026 — Release 3.10: Green spans, wrong outcome" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.10: Green spans, wrong outcome</h2>
+<p>One level deeper than routing and crashes: <strong>the agent picks a valid tool, the tool returns successfully, every span is green — and the customer is still let down.</strong> The same evolving dispute workflow now teaches learners to design state, contracts, approvals and completion before they draw the graph.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Design before the graph</strong>: five steps (flow, transition contracts, failure branches, evidence, break it), an authority map per field, accepted / pending / confirmed states tied to what the customer may be told, approvals bound to a digest of their inputs with expiry and revalidation, constraints in typed state rather than context, a version policy for in-flight runs and a partial-completion rule for parallel branches</td>
+<td>Ch 4 §3b</td>
+</tr>
+<tr>
+<td><strong>New lab: green spans, wrong outcome</strong> (<code>labs/green-spans.py</code>). Five traces — false confirmation, stale approval, stale memory, silent tool-version fallback, untyped error — where every span reports OK. Find the first incorrect transition, then run the fixed designs; the regression checks are real assertions over the recorded spans and the script exits non-zero when one fails</td>
+<td>Ch 4 §9b</td>
+</tr>
+<tr>
+<td><strong>Contracts that tell the truth about outcomes</strong>: requested and executed versions, typed failure outcomes with valid next transitions, acknowledgement versus completion</td>
+<td>Ch 13 §3c</td>
+</tr>
+<tr>
+<td><strong>Memory is not a system of record</strong>: an authority map, and re-reading mutable state before consequential actions</td>
+<td>Ch 9 §8b</td>
+</tr>
+<tr>
+<td><strong>Three more pieces of evidence</strong>: contract versions, context composition by ID and hash, and action states — plus walking back from a provider receipt when the trace was sampled out</td>
+<td>Ch 16 §5b</td>
+</tr>
+<tr>
+<td><strong>Six more failures from practitioner accounts</strong>, each with a banking exercise (reported, not verified), and <strong>game day incident 5: every span is green</strong></td>
+<td>Ch 29 §6d, §11</td>
+</tr>
+<tr>
+<td><strong>Timed round: ten minutes, then one assumption changes</strong> — eight new scenarios (W7–W14) with model answers. The bank now holds 98 graded questions</td>
+<td>Ch 40 §6h</td>
+</tr>
+<tr>
+<td><strong>Two new worksheet questions</strong> — source of truth and completion evidence — and <strong>Challenge 11: pin, migrate or re-plan in-flight runs when tool v2 ships</strong></td>
+<td>Ch 42</td>
+</tr>
+</tbody>
+</table>
+</div><div class="track-block" data-title="December 2026 — Release 3.9: Design the flow and its evidence" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.9: Design the flow and its evidence</h2>
 <p>One banking case now runs through four chapters — learners design it, instrument it, break it and defend it. The request: <em>"Raise a dispute for this card charge and tell me when my loan EMI is due."</em> One branch only reads; the other changes another system's state and must happen exactly once.</p>
 <table>
 <thead>
@@ -3438,6 +3482,94 @@ return fail_closed("iteration budget exhausted")   # never loop on hope
 </code></pre>
 <p><strong>Nodes</strong>, each a pure function <code>State -&gt; partial State</code>: <code>fetch_transaction</code>, <code>fetch_profile</code>, <code>check_policy</code>, <code>validate</code> (checks whether <code>criteria_met</code> is complete and internally consistent), <code>create_case</code>. Five small, individually testable, individually retriable units — compare this to the ReAct version, where the equivalent logic was folded into one model's undifferentiated reasoning across five turns.</p>
 <p><strong>Edges.</strong> <code>START → fetch_transaction → fetch_profile → check_policy → validate</code>, then a <strong>conditional edge</strong> out of <code>validate</code>: if criteria incomplete and <code>attempts &lt; 3</code>, loop back to whichever fetch is missing (a rule-owned edge — deterministic, because "did we get the data" is a factual check, not a judgment call); if criteria complete, proceed to <code>create_case → END</code>. Notice only one edge in this entire graph is remotely judgment-shaped (which fetch to retry), and even that's resolvable by a rule (check which field in state is still <code>None</code>). This is normal and good: most real graphs are mostly deterministic plumbing around one or two genuinely intelligent nodes (here, <code>check_policy</code>'s interpretation of which policy clause applies).</p>
+</div><div class="track-block" data-title="3b. Design state, contracts and completion before you draw the graph" data-tracks="beginner engineer senior principal architect"><h2>3b. Design state, contracts and completion before you draw the graph</h2>
+<p>The graph in §3 is the easy part. The failures that reach customers in production are usually not a wrong tool or a crashed node — they are runs where <strong>the agent picks a valid tool, the tool returns successfully, every span is green, and the workflow still reaches the wrong outcome.</strong> A queued request is reported as done. A Friday approval is used on Monday for a different amount. A memory says an account is active an hour after it was frozen. Those are state and contract failures, and you prevent them before drawing a single edge.</p>
+<p>Use one evolving dispute workflow and revise it as the world changes. Five steps, in order:</p>
+<ol>
+<li><strong>Draw the normal flow.</strong> Mark every step as a <em>model decision</em>, <em>deterministic</em>, or <em>changes external state</em>. In the dispute flow only intent and policy interpretation are model decisions; fetching, checking eligibility and creating the dispute are deterministic, and only the last one changes another system.</li>
+<li><strong>Write the contract for each transition</strong> — the source of truth for its inputs, the allowed inputs, the expected output, the deadline, and <strong>what counts as completion</strong>.</li>
+<li><strong>Draw the failure branches</strong> — stale state, an unclear tool outcome, an expired approval, partial completion, an incompatible tool version — and say which state each one moves the workflow to.</li>
+<li><strong>Design the trace before implementing the graph</strong> — the evidence that answers which agent decided, which tool version ran, which state it saw, and what the external system confirmed (<a href="#ch16/design-the-workflow">Ch 16 §5b</a>).</li>
+<li><strong>Break it on purpose.</strong> Take a trace where every span succeeded and the outcome is wrong, find the first incorrect transition, fix it, and prove the fix with a regression check — the <a href="#ch04/green-spans">§9b lab</a>.</li>
+</ol>
+<p><strong>Every field has an authoritative source.</strong> Memory and context are for preferences and conversation; mutable facts that gate an action are re-read from their system of record before the action, and the trace records which source and timestamp were used.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Authoritative source</th>
+<th>May come from memory?</th>
+<th>Maximum age before an action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account status (active, frozen)</td>
+<td>Core banking</td>
+<td>For conversation, never for an action</td>
+<td>0 — read it at dispatch</td>
+</tr>
+<tr>
+<td>Charge amount and posting state</td>
+<td>Card system</td>
+<td>No</td>
+<td>0 — read it at dispatch</td>
+</tr>
+<tr>
+<td>Preferred contact channel</td>
+<td>Customer profile (memory may cache it)</td>
+<td>Yes</td>
+<td>30 days</td>
+</tr>
+<tr>
+<td>Applicable dispute policy</td>
+<td>Policy service, by version</td>
+<td>No</td>
+<td>The version pinned to the run</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Completion is a state, not a sentence.</strong> A tool that <em>accepts</em> a request has not <em>done</em> it. Give the action separate states and tie what the customer is told to the evidence for each:</p>
+<table>
+<thead>
+<tr>
+<th>Action state</th>
+<th>Evidence</th>
+<th>What the customer may be told</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requested</code></td>
+<td>The workflow's own record</td>
+<td>"We're working on it"</td>
+</tr>
+<tr>
+<td><code>accepted</code></td>
+<td>The provider's request ID (an acknowledgement)</td>
+<td>"We've sent your request; reference req-3301"</td>
+</tr>
+<tr>
+<td><code>pending</code> / <code>waiting_for_posting</code></td>
+<td>A typed provider status</td>
+<td>"This can be raised once the charge posts; we'll do it then"</td>
+</tr>
+<tr>
+<td><code>confirmed</code></td>
+<td>A dispute ID with confirmed status from the provider</td>
+<td>"Your dispute dsp-9120 has been raised"</td>
+</tr>
+<tr>
+<td><code>rejected</code> / <code>blocked</code> / <code>in_review</code></td>
+<td>A typed reason</td>
+<td>What happens next, and when</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Approvals bind to what was approved.</strong> An approval is evidence about a specific action with specific material inputs — the charge, the amount, the policy version — not a flag on the run. Store a digest of those inputs with the approval and an expiry. On resume, recompute the digest from current data; if anything material changed or the approval expired, move to <code>awaiting_reapproval</code> instead of executing. "Approved on Friday" does not cover a different amount on Monday.</p>
+<p><strong>Constraints live in state, not in the context window.</strong> "The customer approved disputing only charge chg-55120" belongs in a typed field that the dispatch step enforces — not in a transcript that context compaction (Ch 8) may summarize away after a long transaction history. Record which context items were included or dropped for each model call, by ID and hash rather than full text, so a reviewer can tell whether an answer changed because state was lost, retrieval differed or the model changed — without logging the customer's full prompt.</p>
+<p><strong>In-flight runs need a version policy.</strong> Pin the workflow version and every tool contract version to the run when it starts. When tool v2 ships while 300 runs are paused for approval, decide per change: let them <strong>drain</strong> on v1, <strong>migrate at a safe point</strong> (only between steps, only when the v2 contract accepts the run's state), or <strong>re-plan</strong> (start a new run and close the old one with a reason). Record the contract version each execution actually used — the trace is how you prove which runs took which path.</p>
+<p><strong>Parallel branches need a partial-completion rule.</strong> If three branches run and one exceeds the response deadline, decide in advance whether a partial answer is valid, which branch may continue in the background, and how its eventual result reaches the customer — correlated by the workflow ID and the branch's action ID, not by hoping the conversation is still open.</p>
 </div><div class="track-block" data-title="4. The durability layer — what turns a diagram into a system" data-tracks="beginner engineer senior principal architect"><h2>4. The durability layer — what turns a diagram into a system</h2>
 <p>Four features separate a graph on a whiteboard from a graph in production, and each solves a specific failure you will hit without it.</p>
 <ul>
@@ -3485,6 +3617,28 @@ app = g.compile(checkpointer=PostgresSaver(...),        # survive crashes
 <p>None of these is "better" in the abstract; the comparison question for any framework, in an interview or a bake-off, is always the same three sub-questions: <em>where does state live, who owns each edge, and what happens on a crash at step 7 of 9?</em> A framework that can't answer the third question crisply isn't ready for production, whatever its demo looks like.</p>
 </div><div class="track-block section-card section-lab" data-title="9. Hands-on lab" data-tracks="engineer senior"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">9. Hands-on lab</span></div><div class="section-card-body">
 <p>Build the dispute-investigation graph from §3 as a LangGraph: five nodes, the conditional retry edge with a state-based bound, a checkpointer (Postgres or SQLite for the lab), and an interrupt before <code>create_case</code> when the recommended action exceeds a mock threshold. Then run three deliberate breakages and observe the recovery: (1) kill the process mid-run after <code>fetch_profile</code> — resume and confirm <code>fetch_transaction</code>'s result wasn't re-fetched; (2) force <code>check_policy</code> to fail twice — confirm the retry edge fires and the third attempt succeeds or escalates cleanly at the bound; (3) trigger the interrupt — confirm the graph genuinely halts (no background continuation) and resumes correctly once you supply an approval. Deliverable: a short write-up of what each break would have looked like in the Chapter 2 raw-loop version, and why the graph made it recoverable instead of catastrophic.</p>
+</div></div><div class="track-block section-card section-lab" data-title="9b. Hands-on lab: green spans, wrong outcome" data-tracks="engineer senior"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">9b. Hands-on lab: green spans, wrong outcome</span></div><div class="section-card-body">
+<p><strong>What you'll do:</strong> read five traces from the dispute workflow in which every span reports OK and the customer is still let down — a false confirmation, a stale approval, stale memory, a silent tool-version fallback and an untyped error. For each, find the <strong>first incorrect transition</strong> before looking at the answer, then run the fixed design and confirm its regression check passes. <strong>What you'll produce:</strong> for each scenario, the first incorrect transition, the design rule that prevents it, and the regression check you'd keep in CI. About 60 minutes; Python 3's standard library only. The checks are real assertions over the recorded spans, not hard-coded results.</p>
+<h3>Run it</h3>
+<p>From the repository root (<a href="labs/green-spans.py">download the lab</a>):</p>
+<pre><code class="language-bash">python3 labs/green-spans.py              # five broken designs
+python3 labs/green-spans.py --explain    # reveal the answers
+python3 labs/green-spans.py --fixed      # the fixed designs
+</code></pre>
+<h3>Expected output</h3>
+<p>The broken run shows only OK spans and fails every check, and the script exits with an error. The first scenario:</p>
+<pre><code class="language-console">== false-confirmation (broken): The tool only acknowledges that the request was queued; ...
+  s1  OK  tool.create_dispute        {"charge_id": "chg-55120", "result": {"request_id": "req-3301", "status": "accepted"}, ...}
+  s2  OK  agent.compose_reply        {"template": "dispute_raised"}
+  customer sees     : "Your dispute has been raised."
+  system of record  : req-3301 REJECTED by provider at 10:42: TRANSACTION_PENDING
+  regression check  : FAIL  customer-facing completion requires a confirmed dispute ID
+...
+0/5 regression checks pass
+</code></pre>
+<p>With <code>--fixed</code>, each design records the evidence it relied on — an approval digest, an authoritative read, the executed contract version, a typed outcome — and the run ends <code>5/5 regression checks pass</code> with exit code 0.</p>
+<p><strong>What to notice.</strong> No span is red in any broken trace, so error-rate dashboards stay flat while customers are misinformed. In every case the bug is a <strong>transition</strong> the workflow should not have taken: <code>accepted</code> treated as <code>confirmed</code>, an approval used without revalidation, a memory read standing in for an authoritative one, an unrecorded version fallback, a permanent rejection retried. And in every fixed trace, the evidence that makes the right transition possible is also the evidence a reviewer needs afterwards.</p>
+<p><strong>Deliverable.</strong> Add a sixth scenario of your own from Ch 29 §6d — for example, a child agent that reports success while the provider has no matching record — with a broken design, a fixed design and a check that tells them apart. Then fill in the <a href="#ch42/workflow-design-worksheet">workflow design worksheet</a> for the dispute flow, including the source-of-truth and completion-evidence columns.</p>
 </div></div><div class="track-block section-card section-architect" data-title="10. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">10. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>The graph <em>is</em> the compliance story, and this is worth internalizing as a literal presentation technique: when you show a risk committee "here are the states, here are the legal transitions, here is where a human must approve, here is the checkpoint log of what actually happened for run #4471" — that is a document risk can approve, because it's the same shape as a flowchart-and-controls document for any other regulated process. An unbounded loop has no equivalent document to offer; "the model figures it out" is not an answer a risk review accepts, and shouldn't be. Design graphs so the picture you'd draw on a whiteboard for the regulator and the code that actually runs are <em>the same artifact</em> — in LangGraph this is nearly free, since the graph definition <strong>is</strong> both the executable code and the diagram (most tooling can render it directly). That equivalence — approved design equals deployed code — is worth calling out explicitly in any design review; it's rarer than it should be and it's exactly the kind of detail that separates an architect's presentation from an engineer's.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
@@ -4541,6 +4695,14 @@ def recall(customer_id, query, purpose):
 <p>The governance catch, and it's the same lesson §2 taught the hard way: a system that adapts is a system that <em>drifts</em> — learned content needs the same provenance, review thresholds, and rollback as any memory write, and in a bank, a changed behavior needs a traceable cause (an MRM expectation, Ch20). Design learning as versioned, reviewable memory — never as silent accumulation, because silent accumulation is exactly the mechanism that let one false-positive inference become eight months of unexamined institutional behavior.</p>
 </div><div class="track-block" data-title="8. Why bad memory is worse than no memory" data-tracks="beginner engineer senior principal architect"><h2>8. Why bad memory is worse than no memory</h2>
 <p>Wrong personalization (acting on stale or misattributed facts) destroys trust faster than forgetfulness — §2's customer would have been better served by an agent with no memory of the fraud-pattern moment at all than by one that carried it forward uncritically. Memory is also an attack surface — a poisoned memory persists across sessions, unlike a poisoned context (Ch8), which is scoped to one call. And every stored personal fact is a data-protection liability with a lifecycle. The bar for writing to memory should be <em>higher</em> than the bar for using context, precisely because a bad context decision costs one call and a bad memory decision, per §2, can cost eight months and an ombudsman complaint.</p>
+</div><div class="track-block" data-title="8b. Memory is not a system of record" data-tracks="beginner engineer senior principal architect"><h2>8b. Memory is not a system of record</h2>
+<p>As a memory store grows, it starts to hold facts that <em>used to be true</em>: an account status, a deprecated tool's result, a limit that has since changed. Retrieval doesn't know the difference — the old fact is relevant, well-phrased and confidently recalled. The rule that prevents the damage is an <strong>authority map</strong>: for every field an agent might use, name its authoritative source and whether memory may supply it.</p>
+<ul>
+<li><strong>Memory is for preferences and context</strong> — how the customer likes to be contacted, what they asked last week, open follow-ups (Ch 42 Challenge 8's typed records).</li>
+<li><strong>Mutable state that gates an action is re-read from its system of record before the action</strong> — account status, balances, limits, posting state. Memory may <em>prompt</em> the re-read ("last time this account had a hold"); it may never replace it.</li>
+<li><strong>Record the source and timestamp</strong> of every fact used in a consequential decision, so a reviewer can see that the agent acted on core banking's "frozen at 09:05", not memory's "active as of Sunday".</li>
+</ul>
+<p><a href="#ch04/green-spans">Ch 4's green-spans lab</a> has the case: memory says active, the account was frozen an hour ago, and a card replacement goes out with every span green.</p>
 </div><div class="track-block section-card section-industry" data-title="9. Industry implementation" data-tracks="principal architect manager"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">9. Industry implementation</span></div><div class="section-card-body">
 <p>Consumer assistants (ChatGPT memory, Claude memory) converge on the same short list:</p>
 <ul>
@@ -5329,6 +5491,22 @@ if not grade(evidence, q).sufficient:   # self-correction: check before generati
 {"error": "date_to (2026-01-05) is before date_from (2026-03-01) — "
           "swap the arguments and retry."}
 </code></pre>
+</div><div class="track-block" data-title="3c. Contracts that tell the truth about outcomes" data-tracks="beginner engineer senior principal architect"><h2>3c. Contracts that tell the truth about outcomes</h2>
+<p>§3 makes results useful to the model. In a workflow that changes other systems, results also have to be truthful to the <strong>orchestrator</strong> — the deterministic code that decides the next state. Three rules close the gap between "the call succeeded" and "the outcome happened":</p>
+<p><strong>1. Version the contract, and record both versions.</strong> A tool contract is its input schema, its output schema <em>and</em> its behaviour. Give it an explicit version, pin it per workflow run, and record on every call the version <strong>requested</strong> and the version <strong>executed</strong>. A gateway that silently falls back from v2 to v1 can produce a call that passes schema validation, returns success, and drops a field the caller relied on — evidence attachments, a reason code. Declare which fallbacks are safe; for any other mismatch, return a contract error instead of a success.</p>
+<p><strong>2. Make failure outcomes part of the contract.</strong> "Bad Request" gives an agent nothing to act on, so it retries a permanent condition or gives up on a temporary one. Return a typed outcome the orchestrator can branch on:</p>
+<pre><code class="language-json">{
+  "outcome": "rejected",
+  "reason": "TRANSACTION_PENDING",
+  "retryable": false,
+  "retry_after": "on_posting_event",
+  "valid_next": ["wait_for_posting", "notify_customer"],
+  "contract": {"requested": "disputes-api@2", "executed": "disputes-api@2"}
+}
+</code></pre>
+<p>With <code>reason</code>, <code>retryable</code> and <code>valid_next</code>, the orchestrator — not the model — chooses between waiting, collecting missing information, escalating and stopping. The model can still explain the situation to the customer, but it no longer decides whether a payment-adjacent action is retried.</p>
+<p><strong>3. Separate acknowledgement from completion.</strong> Many enterprise APIs accept a request and process it later. <code>accepted</code> with a request ID means "queued", not "done". Return the state explicitly — <code>accepted</code>, <code>pending</code>, <code>confirmed</code>, <code>rejected</code> — with the authoritative identifier for each, and never let a customer-facing "done" depend on anything weaker than <code>confirmed</code> plus the provider's record ID (Ch 4 §3b).</p>
+<p>All three are exercised, broken and fixed, in <a href="#ch04/green-spans">Ch 4's green-spans lab</a>: the tool-version, typed-error and false-confirmation scenarios.</p>
 </div><div class="track-block" data-title="4. Structured outputs at the boundary" data-tracks="beginner engineer senior principal architect"><h2>4. Structured outputs at the boundary</h2>
 <p>The same schema machinery, pointed at final answers: constrain outputs to a typed schema (native structured-output modes or grammar-constrained decoding) so downstream systems consume types, not prose (Ch6's workers persist typed results). Validate at the boundary; on failure, one repair pass with the validation error, then fail closed. Schema-first output design is what makes agents composable with ordinary software.</p>
 </div><div class="track-block" data-title="4b. Skills — the other half of capability" data-tracks="beginner engineer senior principal architect"><h2>4b. Skills — the other half of capability</h2>
@@ -6084,6 +6262,13 @@ def run_job(job_id, goal, user):
 </tr>
 </tbody>
 </table>
+<p><strong>Three more pieces of evidence that green spans won't give you.</strong> A run can succeed at every span and still mislead the customer (<a href="#ch04/green-spans">Ch 4's green-spans lab</a>), so record:</p>
+<ul>
+<li><strong>The contract version requested and executed</strong> on every tool call. A silent fallback to an older version is invisible unless both are on the span (Ch 13 §3c).</li>
+<li><strong>The context composition of each model call</strong> — which items were included, summarized or dropped, by ID and hash rather than full text. Then "the answer changed after compaction" can be traced to lost state, different retrieval or a model change without logging the customer's full prompt.</li>
+<li><strong>The action state and its authoritative evidence</strong> — <code>accepted</code> with a request ID is not <code>confirmed</code> with a dispute ID. Business completion is measured from these states, not from the conversation: the gap between "the agent said it was done" and "the provider confirmed it" is a metric worth alerting on.</li>
+</ul>
+<p>If support only has the provider's dispute ID and the request's trace was sampled out, the audit record must still let them walk backwards — receipt → action → approval → workflow → agent and tool version — which is why those IDs live in the audit record, not only in spans.</p>
 <p><strong>Why a checkpoint alone can't prove a write happened.</strong> A workflow engine checkpoints <em>its own</em> state. The provider commits <em>its</em> state. Between the two there is always a window: the dispute API commits, then the worker dies before the checkpoint records the result. The restarted workflow sees "dispute not done" and, if it simply retries, raises a second dispute. Both runs look normal in isolation; only the customer sees two. The fix is not a faster checkpoint — it's making the action itself durable and checkable: intent first, a stable idempotency key, and reconciliation before retry.</p>
 <p><strong>A completed worksheet for the running case.</strong> Ch 42 has the blank <a href="#ch42/workflow-design-worksheet">workflow design worksheet</a>; this is what a finished one looks like for the two tool nodes.</p>
 <table>
@@ -6099,6 +6284,11 @@ def run_job(job_id, goal, user):
 <td><strong>Contract</strong></td>
 <td>In: customer ID. Out: due date and amount</td>
 <td>In: charge ID, reason, idempotency key. Out: the provider's dispute ID</td>
+</tr>
+<tr>
+<td><strong>Source of truth</strong></td>
+<td>Loans system, read at call time</td>
+<td>Card system for the charge and its posting state, read at dispatch; disputes provider for the outcome</td>
 </tr>
 <tr>
 <td><strong>State transition</strong></td>
@@ -6119,6 +6309,11 @@ def run_job(job_id, goal, user):
 <td><strong>Retry behaviour</strong></td>
 <td>Up to two retries with backoff — safe, because it only reads</td>
 <td>Never blind. On a timeout or crash: mark unknown, look up by idempotency key, and retry only if the provider confirms nothing exists</td>
+</tr>
+<tr>
+<td><strong>Completion evidence</strong></td>
+<td>The loans system's response</td>
+<td>A confirmed dispute ID from the provider — an <code>accepted</code> request ID is not completion (Ch 4 §3b)</td>
 </tr>
 <tr>
 <td><strong>Observable evidence</strong></td>
@@ -10226,6 +10421,57 @@ def route(step_type: str, risk_tier: str):
 </tr>
 </tbody>
 </table>
+</div><div class="track-block" data-title="6d. Six more failures — a valid tool, a successful call, the wrong outcome" data-tracks="beginner engineer senior principal architect"><h2>6d. Six more failures — a valid tool, a successful call, the wrong outcome</h2>
+<p>These go one level deeper than §6c: the agent picks a valid tool, the call succeeds, the trace is green, and the outcome is still wrong. <strong>Provenance:</strong> each is an individual practitioner account on LinkedIn or Reddit, collected by an external review of this course; we couldn't open them to verify, so they are reported, not verified. The banking exercises are adaptations written for this course.</p>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Reported by</th>
+<th>Banking exercise</th>
+<th>What the design must include</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A tool upgrade silently falls back to the older version.</strong> Both versions pass schema validation; traces show success; a downstream field stays stale.</td>
+<td>A LinkedIn practitioner</td>
+<td>Change the dispute tool's contract while older workflows still run. From two successful traces, say which version handled each call</td>
+<td>Explicit contract versions; requested and executed versions on every span; declared-safe fallbacks only, otherwise a contract error (Ch 13 §3c)</td>
+</tr>
+<tr>
+<td><strong>Persistent memory retrieves facts that used to be true.</strong></td>
+<td>An r/LangChain builder</td>
+<td>Memory says the account is active; core banking froze it an hour ago; the agent is about to raise a service request</td>
+<td>An authority map per field; re-read mutable state before consequential actions; record source and timestamp (Ch 9 §8b)</td>
+</tr>
+<tr>
+<td><strong>A long tool response pushes a constraint out of context.</strong></td>
+<td>A LinkedIn practitioner</td>
+<td>After a long transaction history and compaction, does the agent still know the customer approved disputing only one charge?</td>
+<td>Action constraints in typed workflow state, enforced at dispatch; context composition recorded per call (Ch 4 §3b)</td>
+</tr>
+<tr>
+<td><strong>A tool error gives the agent too little to recover.</strong></td>
+<td>An r/LangChain experiment</td>
+<td>The provider rejects the dispute because the charge is pending: compare "Bad Request" with a typed outcome listing valid next transitions</td>
+<td>Failure outcomes in the tool contract, so the orchestrator chooses wait, collect, escalate or stop (Ch 13 §3c)</td>
+</tr>
+<tr>
+<td><strong>A paused workflow resumes after its assumptions changed.</strong></td>
+<td>An r/LangChain discussion</td>
+<td>Approved on Friday; on Monday the amount or the policy has changed</td>
+<td>Approval bound to a digest of the material inputs, with expiry and revalidation on resume; a version policy for in-flight runs (Ch 4 §3b)</td>
+</tr>
+<tr>
+<td><strong>The workflow declares success before the business action happens.</strong></td>
+<td>A LinkedIn discussion of a support agent</td>
+<td>The agent says "Your dispute has been raised" when the tool only queued the request</td>
+<td>Separate accepted, pending and confirmed states; customer-facing completion tied to a confirmed dispute ID (Ch 4 §3b)</td>
+</tr>
+</tbody>
+</table>
+<p>Five of the six are runnable, broken and fixed, in <a href="#ch04/green-spans">Ch 4's green-spans lab</a>; the context-compaction case is the lab's suggested sixth scenario.</p>
 </div><div class="track-block" data-title="7. The runbook template" data-tracks="beginner engineer senior principal architect"><h2>7. The runbook template</h2>
 <p>Every production agent gets a one-page runbook <em>before</em> launch:</p>
 <pre><code class="language-yaml">agent: servicing-fee-waiver            owner: retail-servicing-platform   on_call: pager://retail-agents
@@ -10308,7 +10554,7 @@ reenable: {L1-&gt;L2: "incident suite pass^3 &gt;= 0.95 + 4h canary", approver: 
 <li><strong>Indian regulatory clocks for banks:</strong> RBI's 2026 technology and cyber-security directions (report cyber incidents within six hours via the DAKSH platform); CERT-In directions (six hours from noticing specified cyber incidents); DPDP breach notification to the Data Protection Board.</li>
 </ul>
 </div></div><div class="track-block section-card section-lab" data-title="11. Hands-on lab — a game day" data-tracks="engineer senior"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">11. Hands-on lab — a game day</span></div><div class="section-card-body">
-<p>Run a two-hour game day on the Project 1 banking agent with four injected incidents, one team as responders and one as "chaos":</p>
+<p>Run a two-hour game day on the Project 1 banking agent with five injected incidents, one team as responders and one as "chaos":</p>
 <ol>
 <li><strong>Quality drift</strong> — swap in a superseded policy document in the index (the §5 scenario).</li>
 <li><strong>Runaway action</strong> — make a write tool succeed but return an error string, so the agent retries and duplicates actions (Ch6's double refund).</li>
@@ -10317,6 +10563,9 @@ reenable: {L1-&gt;L2: "incident suite pass^3 &gt;= 0.95 + 4h canary", approver: 
 </li>
 <li>
 <p><strong>Crash after commit</strong> — run <a href="#ch16/crash-after-commit">Ch 16's lab</a> with <code>--naive</code> and hand the responders only its trace and audit output. They must find the first incorrect transition (attempt 2 calling <code>create_dispute</code> with no idempotency key and no reconciliation), say how many customers a real version would have hit, and write the regression case and release gate that would have stopped it.</p>
+</li>
+<li>
+<p><strong>Every span is green</strong> — hand the responders only the broken output of <a href="#ch04/green-spans">Ch 4's green-spans lab</a> for one scenario they haven't seen, plus the customer's complaint. No dashboard shows an error. They must find the first incorrect transition, estimate how many customers a real version reached, and name the evidence that would have alerted on it (the gap between conversational and business completion).</p>
 </li>
 </ol>
 <p>For each, measure <strong>time to detect, time to contain, time to root cause, time to verified recovery</strong>, and score the response against the runbook. Deliverables: the filled runbook for the agent, the four postmortem artifacts per incident, and a list of runbook lines that turned out to be wrong.</p>
@@ -14507,7 +14756,7 @@ false_pass_rate = fp / (fp + tn)                    # judge says "ok" when exper
 <li><strong>Deep technical</strong> — internals, debugging and failure analysis ("what happens when the context window is exhausted?"). Answer with mechanism, consequence and fix.</li>
 <li><strong>System design</strong> — open-ended design ("design an enterprise agent platform for a bank"). Answer with the framework in §1.</li>
 </ul>
-<p>A full interview loop also has screening, live-build, project deep-dive, architecture-review and leadership rounds — §1b maps all seven formats. The bank now holds <strong>90 graded questions</strong>: 30 core in §4–6, 33 breadth questions on data, ML, cloud, identity, change management and product in §6c, 21 interview-report questions in §6d, and 6 workflow-evidence scenarios in §6g. Alongside them are the <strong>architecture review simulations</strong> (§6b), a <strong>live build round</strong> (§6e) and a <strong>project deep-dive simulator</strong> for each portfolio project (§6f). It will grow toward 100–120 over time, but only with questions that meet the same bar: a real decision, a model answer, and a link to the depth.</p>
+<p>A full interview loop also has screening, live-build, project deep-dive, architecture-review and leadership rounds — §1b maps all seven formats. The bank now holds <strong>98 graded questions</strong>: 30 core in §4–6, 33 breadth questions on data, ML, cloud, identity, change management and product in §6c, 21 interview-report questions in §6d, 6 workflow-evidence scenarios in §6g, and 8 changed-assumption scenarios in the timed round (§6h). Alongside them are the <strong>architecture review simulations</strong> (§6b), a <strong>live build round</strong> (§6e) and a <strong>project deep-dive simulator</strong> for each portfolio project (§6f). It will grow toward 100–120 over time, but only with questions that meet the same bar: a real decision, a model answer, and a link to the depth.</p>
 <p>For every topic, the test this chapter applies is the same: <strong>can you explain it, implement it, debug it, scale it, and defend the decision in front of an interviewer?</strong> The question bank covers explaining and defending; the live build round (§6e) covers implementing; the debugging questions (§6d) and incident chapters cover debugging; the deep dives (§6f) cover all five against your own work.</p>
 <p>Each question below is labelled by level — <strong>Senior AI Engineer</strong>, <strong>AI Architect</strong>, or <strong>Staff / Principal</strong> — and links to the chapter with the depth. Try answering out loud before opening the model answer. A strong answer says <em>what</em> you'd do, <em>why</em>, what you <em>rejected</em>, and <em>what happens when it fails</em>.</p>
 <p><strong>Question provenance.</strong> Every question carries a second label so you know how much weight to give it:</p>
@@ -15496,6 +15745,49 @@ def call_with_retry(fn, *, idempotency_key, max_attempts=4, base=0.2, cap=5.0):
 <summary>Model answer</summary>
 <p>Everything that quietly assumed the internet. <strong>Models</strong>: self-hosted serving on the bank's GPUs (Ch 32) with a model choice driven by what fits and converges on that hardware, and a documented gap against frontier quality. <strong>Retrieval</strong>: embedding and reranking models hosted locally, indexes inside the boundary. <strong>Tools</strong>: internal APIs only, each through the gateway with workload identity — no API keys. <strong>Memory and state</strong>: the bank's own databases. <strong>Telemetry</strong>: a self-hosted OTel collector and backend, with redaction before storage. <strong>Evaluation</strong>: local judge models, calibrated against human labels, because you can't call an external judge. <strong>Operations</strong>: an internal model registry, offline update and vulnerability-patching process, and capacity planning, since you can't burst to an API. The trade-off to state plainly is higher fixed cost and slower access to new models in exchange for data residency and control — and the design should keep a seam so a provider can be added later if policy changes. <em>(Reported in an individual candidate account of an on-premises agentic AI interview.)</em></p>
 </details>
+</div><div class="track-block" data-title="6h. Timed round — ten minutes, then one assumption changes" data-tracks="beginner engineer senior principal architect"><h2>6h. Timed round — ten minutes, then one assumption changes</h2>
+<p><strong>The format.</strong> You get ten minutes to design a multi-agent system and draw the happy path. Then the interviewer changes one assumption and watches what you do with your design. The format comes from an individual candidate's account of a fast GenAI engineering interview on Reddit, which an external review of this course collected and we couldn't open to verify <strong>[Paraphrased]</strong>; the eight scenarios below are <strong>[Original]</strong>, written for this course from the failures in <a href="#ch29/six-more-failures">Ch 29 §6d</a>. Practise with a partner who changes the assumption without warning.</p>
+<p><strong>How to use the ten minutes:</strong> two minutes clarifying (users, actions, which steps change external state), five drawing the happy path with the <strong>source of truth for each field</strong> and <strong>what counts as completion</strong> marked on it, three naming the failure branches. A design that already has states, contracts and evidence absorbs the changed assumption; one that is only boxes and arrows has to be redrawn.</p>
+<p><strong>W7 [Senior] [Original] Two agents return conflicting account statuses. Which one wins?</strong> (Ch 4 §3b, Ch 9 §8b)</p>
+<details>
+<summary>Model answer</summary>
+<p>Neither agent wins — the <strong>source</strong> wins. Every field has an authoritative system of record; for account status that is core banking, and both agents are only reporting what they read and when. So compare where each status came from and how old it is: an agent quoting memory or a cached summary loses to a fresh read from core banking. Define in advance how old the value may be for each use — any age for conversation, zero for an action, so the action step re-reads it at dispatch. If the source is unavailable, the workflow doesn't guess: consequential actions wait or escalate, and the customer is told the status can't be confirmed right now. The trace records which source and timestamp each decision used.</p>
+</details>
+<p><strong>W8 [Architect] [Original] Tool v2 goes live while 300 workflows are paused for approval. What happens to them?</strong> (Ch 4 §3b, Ch 13 §3c, Ch 42 Challenge 11)</p>
+<details>
+<summary>Model answer</summary>
+<p>Each run was pinned to its workflow version and tool contract versions when it started, so nothing changes silently. Then decide by the nature of the change. If v2 is backward-compatible for the paused step, runs can <strong>migrate at a safe point</strong> — between steps, after checking that their state satisfies the v2 contract. If it isn't, they <strong>drain on v1</strong> until they finish, with v1 kept available for exactly that population and a deadline. If v2 changes what the approver saw — a new field, a different calculation — the approval no longer covers the action, so those runs <strong>re-plan</strong> and go back for approval. The evidence is per call: the contract version requested and executed is on every span and in the action record, so I can list which runs used which contract, and an alert fires on any mismatch.</p>
+</details>
+<p><strong>W9 [Architect] [Original] An approval arrives after the customer has changed the requested amount. Can the workflow resume?</strong> (Ch 4 §3b, Ch 20)</p>
+<details>
+<summary>Model answer</summary>
+<p>Not on that approval. The approver authorized a specific action with specific material inputs — this charge, this amount, under this policy version — so the approval stores a digest of those inputs and an expiry. On resume, the workflow recomputes the digest from current data. The amount changed, so the digests differ: the run moves to <code>awaiting_reapproval</code>, the reviewer sees the new amount and what changed, and the customer is told the change is being reviewed. Checks before any resume: the digest matches, the approval hasn't expired, the approver still has authority for this amount, and the policy version is unchanged or the change is immaterial by a rule written in advance.</p>
+</details>
+<p><strong>W10 [Architect] [Original] A child agent reports success, but the external system has no matching record. Who owns "done"?</strong> (Ch 4 §3b, Ch 15, Ch 16 §5b)</p>
+<details>
+<summary>Model answer</summary>
+<p>The orchestrator owns the definition of completion, and the external system owns the evidence. A child agent's "success" is a claim; completion is a state transition the orchestrator makes only when it holds the authoritative identifier — here, a confirmed record ID from the provider. Without it the action is <code>unknown</code>, not <code>done</code>: reconcile against the provider (by idempotency key or business key), and until that resolves, the user sees an honest pending status — "we've sent this and are waiting for confirmation" — never a completion message. I'd also measure it: the rate of child-agent successes without a matching record is a quality signal for that agent and an alert for the platform.</p>
+</details>
+<p><strong>W11 [Architect] [Original] Three branches run in parallel. Two finish; the third exceeds the response deadline. What does the customer get?</strong> (Ch 4 §3b, Ch 6, Ch 18)</p>
+<details>
+<summary>Model answer</summary>
+<p>Decided in advance, per branch: is it required for a valid answer or additive? If the slow branch is additive — say, a spending insight — answer with the two that finished, say what's still coming, and let the third continue in the background with a deadline of its own. If it's required — say, the dispute itself — the answer must not imply completion; give the two finished results and a pending status for the third. The background result is correlated by the workflow ID and the branch's action ID and delivered through a durable channel (notification, inbox), not the original HTTP response. And a branch that can change external state is never abandoned silently — it either completes, is cancelled with compensation, or goes to review.</p>
+</details>
+<p><strong>W12 [Principal] [Original] The answer changed after the context window was compacted. How do you find out why — without logging the customer's full prompt?</strong> (Ch 8, Ch 16 §5b)</p>
+<details>
+<summary>Model answer</summary>
+<p>Three causes look the same from outside: <strong>lost state</strong> (compaction dropped a fact or constraint), <strong>different retrieval</strong> (the same question pulled different documents), and <strong>a model change</strong> (served model or settings differ). The evidence to tell them apart is designed in: each model call records its context composition — which items were included, summarized or dropped, by ID and hash — plus the retrieval results by document ID and version, and the requested and served model with its settings. Compare the two runs' records: if the constraint's item ID is missing after compaction, it's lost state — and the fix is moving that constraint into typed workflow state enforced at dispatch, not a better summary. If the document IDs differ, it's retrieval; if only the served model differs, it's the model. None of this needs the raw prompt text.</p>
+</details>
+<p><strong>W13 [Principal] [Original] Support has a dispute ID, but the original request's trace was sampled out. Reconstruct what happened.</strong> (Ch 16 §5, §5b)</p>
+<details>
+<summary>Model answer</summary>
+<p>Walk backwards from the provider's receipt through records that are not sampled. The dispute ID is in the <strong>action record</strong>, which holds the action ID, the idempotency key, the state history and the tool contract version executed. The action record points to the <strong>workflow ID</strong> and the <strong>approval record</strong> — who approved, what digest of inputs, when. The workflow record holds the routing decision (registry version, selected agent, reason code) and the agent version and configuration fingerprint. The change ledger explains that configuration. So the evidence that must be retained independently of debug traces is: action records, approvals, routing decisions, and the IDs linking them — with retention set by record-keeping rules, not trace sampling.</p>
+</details>
+<p><strong>W14 [Principal] [Original] The agent confirms receipt of every request, yet few reach a confirmed outcome. How do you measure and fix the gap?</strong> (Ch 4 §3b, Ch 17, Ch 43)</p>
+<details>
+<summary>Model answer</summary>
+<p>Measure two numbers separately. <strong>Conversational success</strong> — the agent acknowledged the request and the customer didn't complain in-session — and <strong>business completion</strong> — the action reached <code>confirmed</code> with an authoritative ID within its SLA. The funnel between them (<code>requested → accepted → pending → confirmed</code>, with typed rejections) shows where requests stall. I'd investigate first where the drop is largest: requests rejected for a typed reason the agent could have handled (missing information, pending transactions), requests stuck in <code>accepted</code> because nobody polls or listens for the result, and requests the agent told customers were done. Then fix the transitions, put business completion on the dashboard next to conversational metrics, and make "said done, not confirmed" an alert.</p>
+</details>
 </div><div class="track-block" data-title="7. Rapid-fire round (answer in one breath)" data-tracks="beginner engineer senior principal architect"><h2>7. Rapid-fire round (answer in one breath)</h2>
 <table>
 <thead>
@@ -15873,7 +16165,7 @@ def call_with_retry(fn, *, idempotency_key, max_attempts=4, base=0.2, cap=5.0):
 
 </blockquote><blockquote class="freshness"><p>Last verified: 9 Dec 2026 · Ages fastest: named products in the options. The reasoning patterns are stable.</p></blockquote>
 <div class="track-block section-card section-start" data-title="Start here: how the lab works" data-tracks="beginner engineer senior principal architect manager"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">Start here: how the lab works</span></div><div class="section-card-body">
-<p><em>Provenance: all ten challenges are </em><em>[Original]</em><em> architecture challenges written for this course (Ch 40's labels).</em></p>
+<p><em>Provenance: all eleven challenges are </em><em>[Original]</em><em> architecture challenges written for this course (Ch 40's labels).</em></p>
 <p>Architects are judged on decisions, not on knowing technology names. Each challenge below follows the same seven parts:</p>
 <ol>
 <li><strong>Business requirements</strong> — what the bank needs.</li>
@@ -15937,7 +16229,7 @@ def call_with_retry(fn, *, idempotency_key, max_attempts=4, base=0.2, cap=5.0):
 <ul>
 <li><strong>Prerequisites:</strong> Ch 27 (decision frameworks), plus the chapters each challenge links.</li>
 <li><strong>You will be able to:</strong> make and defend architecture decisions under stated constraints; write ADRs; present a design to a CTO or architecture review board.</li>
-<li><strong>Assessment:</strong> complete all ten challenges before opening the answers; write ADRs for the three you got "wrong" or found closest; present one to a peer in five minutes and answer three follow-ups.</li>
+<li><strong>Assessment:</strong> complete all eleven challenges before opening the answers; write ADRs for the three you got "wrong" or found closest; present one to a peer in five minutes and answer three follow-ups.</li>
 </ul>
 </div></div><div class="track-block" data-title="Challenge 1 — Orchestration: LangGraph or a custom state machine?" data-tracks="beginner engineer senior principal architect"><h2>Challenge 1 — Orchestration: LangGraph or a custom state machine?</h2>
 <p><strong>Business requirements</strong>: a loan pre-approval flow with eight steps, two of which need language understanding (document summary, exception reasoning); auditors must be able to see every path.<br/>
@@ -16039,8 +16331,18 @@ def call_with_retry(fn, *, idempotency_key, max_attempts=4, base=0.2, cap=5.0):
 <p><strong>Failure scenarios</strong>: worker killed after the provider commits → resume marks unknown, finds the receipt by key, no second call (<a href="#ch16/crash-after-commit">Ch 16's lab</a>); provider ignores idempotency keys → reconcile by business key (charge ID and time window) or route to review, and raise it as a provider requirement; approval given, then the worker dies before the call → intent exists, no receipt, provider confirms nothing — safe to call.</p>
 <p><strong>Follow-ups</strong>: Which of your tools need action records and which are safe to retry? What does an auditor see if the trace was sampled out? Where does the review queue go, and who owns it?</p>
 </details>
+</div><div class="track-block" data-title="Challenge 11 — In-flight runs: when tool v2 ships, do paused workflows pin, migrate or re-plan?" data-tracks="beginner engineer senior principal architect"><h2>Challenge 11 — In-flight runs: when tool v2 ships, do paused workflows pin, migrate or re-plan?</h2>
+<p><strong>Business requirements</strong>: the disputes API moves to v2, which requires evidence attachments and changes how the disputed amount is calculated for partial refunds. 300 dispute workflows are paused waiting for a reviewer's approval; some have been waiting three days.<br/>
+<strong>NFRs</strong>: no customer loses their place in the queue; every execution must be attributable to the contract version that ran it; v1 will be switched off in 30 days.<br/>
+<strong>Alternatives</strong>: (A) switch every run to v2 immediately; (B) pin each run to the versions it started with and let all of them drain on v1; (C) decide per run — migrate at a safe point when the v2 contract accepts the run's state and nothing the approver saw changes, otherwise re-plan and re-approve; v1 serves only the remaining population until the deadline.</p>
+<details>
+<summary>Recommended design and analysis</summary>
+<p><strong>Recommended</strong>: (C). (A) executes approvals against inputs the approver never saw — v2 calculates partial-refund amounts differently — and fails on runs with no evidence attachments. (B) is safe but keeps v1 alive indefinitely for slow runs and ignores the fact that some v1 runs would now produce an answer the bank no longer considers correct. (C) treats the version as part of each run's state: runs whose approval digest is unaffected migrate between steps after a contract check; runs whose material inputs change go back to the reviewer; the rest drain on v1 with a hard deadline, after which they re-plan.</p>
+<p><strong>Failure scenarios</strong>: the gateway silently falls back from v2 to v1 under load → requested and executed versions on every span, and a contract error instead of an unsafe fallback (Ch 13 §3c); a migrated run is missing a v2 field → the contract check before migration routes it to re-plan; v1 is switched off with runs still pinned to it → a drain dashboard and an owner for the deadline.</p>
+<p><strong>Follow-ups</strong>: How do you prove after the fact which contract each dispute used? Who decides that a change is "immaterial" to an approval, and is that rule written down before the release? What does the customer see while their run re-plans?</p>
+</details>
 </div><div class="track-block" data-title="Workflow design worksheet" data-tracks="beginner engineer senior principal architect"><h2>Workflow design worksheet</h2>
-<p>Use this before you write a prompt or choose a framework. List every agent, tool and handoff in the workflow as a row, and fill in every column. A blank cell is a decision you haven't made yet — and an empty <strong>failure test</strong> cell is a failure you will meet in production first.</p>
+<p>Use this before you write a prompt or choose a framework. List every agent, tool and handoff in the workflow as a column, and answer every question for each. A blank cell is a decision you haven't made yet — and an empty <strong>failure test</strong> cell is a failure you will meet in production first.</p>
 <table>
 <thead>
 <tr>
@@ -16051,7 +16353,11 @@ def call_with_retry(fn, *, idempotency_key, max_attempts=4, base=0.2, cap=5.0):
 <tbody>
 <tr>
 <td><strong>Contract</strong></td>
-<td>What goes in and what comes out — typed, with the errors it can return?</td>
+<td>What goes in and what comes out — typed, with the errors it can return, and which version?</td>
+</tr>
+<tr>
+<td><strong>Source of truth</strong></td>
+<td>Which system is authoritative for each input, and how old may its value be when this node acts?</td>
 </tr>
 <tr>
 <td><strong>State transition</strong></td>
@@ -16070,6 +16376,10 @@ def call_with_retry(fn, *, idempotency_key, max_attempts=4, base=0.2, cap=5.0):
 <td>Is it safe to retry? If it writes, what happens when the outcome is unknown?</td>
 </tr>
 <tr>
+<td><strong>Completion evidence</strong></td>
+<td>What authoritative evidence moves this node to done — and what is the customer told before then?</td>
+</tr>
+<tr>
 <td><strong>Observable evidence</strong></td>
 <td>Which span, action record, audit entry or external receipt proves what happened?</td>
 </tr>
@@ -16079,11 +16389,19 @@ def call_with_retry(fn, *, idempotency_key, max_attempts=4, base=0.2, cap=5.0):
 </tr>
 </tbody>
 </table>
-<pre><code class="language-markdown">| Node | Contract | State transition | Permission | Deadline | Retry behaviour | Observable evidence | Failure test |
-|------|----------|------------------|------------|----------|-----------------|---------------------|--------------|
-|      |          |                  |            |          |                 |                     |              |
+<pre><code class="language-markdown">| Question            | Node 1 | Node 2 | Node 3 |
+|---------------------|--------|--------|--------|
+| Contract            |        |        |        |
+| Source of truth     |        |        |        |
+| State transition    |        |        |        |
+| Permission          |        |        |        |
+| Deadline            |        |        |        |
+| Retry behaviour     |        |        |        |
+| Completion evidence |        |        |        |
+| Observable evidence |        |        |        |
+| Failure test        |        |        |        |
 </code></pre>
-<p>The worksheet runs through the course as one learner journey: <a href="#ch16/design-the-workflow">Ch 16 §5b</a> shows a completed example for the dispute-and-EMI request, <a href="#ch16/crash-after-commit">Ch 16's lab</a> and <a href="#ch29/hands-on-lab">Ch 29's game day</a> supply the broken execution, and <a href="#ch40/simulation-5">Ch 40's Simulation 5</a> asks you to defend every row in front of a panel. Attach the filled worksheet to the ADR for any workflow that writes to another system.</p>
+<p>The worksheet runs through the course as one learner journey: <a href="#ch16/design-the-workflow">Ch 16 §5b</a> shows a completed example for the dispute-and-EMI request, <a href="#ch16/crash-after-commit">Ch 16's lab</a>, <a href="#ch04/green-spans">Ch 4's green-spans lab</a> and <a href="#ch29/hands-on-lab">Ch 29's game day</a> supply the broken executions, and <a href="#ch40/simulation-5">Ch 40's Simulation 5</a> asks you to defend every row in front of a panel. Attach the filled worksheet to the ADR for any workflow that writes to another system.</p>
 </div><div class="track-block" data-title="Architecture Decision Records" data-tracks="beginner engineer senior principal architect"><h2>Architecture Decision Records</h2>
 <p>Record every significant decision so future teams — and auditors — know what was decided, why, and what was rejected.</p>
 <pre><code class="language-markdown"># ADR-017: Use a router with graph, vector and SQL retrieval for the RM knowledge assistant
@@ -16696,7 +17014,7 @@ const META = [
 ];
 const LEGACY_IDS = ["overview", "ch01", "ch02", "ch03", "ch04", "ch05", "ch06", "ch07", "ch08", "ch09", "ch10", "ch11", "ch12", "ch13", "ch14", "ch15", "ch16", "ch17", "ch18", "ch19", "ch20", "ch21", "ch22", "ch23", "ch24", "ch25", "ch26", "ch27", "ch28"];
 const TRACKS = [{"id": "all", "label": "Everything"}, {"id": "beginner", "label": "Beginner"}, {"id": "engineer", "label": "AI Engineer"}, {"id": "senior", "label": "Senior AI Engineer"}, {"id": "principal", "label": "Principal AI Engineer"}, {"id": "architect", "label": "Architect"}, {"id": "manager", "label": "Manager / Leader"}];
-const DASH = {"modules": [{"key": "Start Here", "letter": "", "name": "Start Here", "stage": "Start", "blurb": "Orientation, the changelog and a primer for newcomers."}, {"key": "Module A — Foundations", "letter": "A", "name": "Foundations", "stage": "Build agents", "blurb": "What an agent is, how it works, and when not to use one."}, {"key": "Module B — Orchestration & Harness", "letter": "B", "name": "Orchestration & Harness", "stage": "Build agents", "blurb": "Graphs, harnesses, backends, deployment, context and memory."}, {"key": "Module C — Knowledge Architecture", "letter": "C", "name": "Knowledge Architecture", "stage": "Knowledge and tools", "blurb": "RAG, knowledge graphs, routing and the data platform underneath."}, {"key": "Module D — Tools, MCP & Multi-Agent", "letter": "D", "name": "Tools, MCP & Multi-Agent", "stage": "Knowledge and tools", "blurb": "Tool design, MCP and A2A, and when multi-agent is worth it."}, {"key": "Module E — Production AI", "letter": "E", "name": "Production AI", "stage": "Run in production", "blurb": "Observability, evaluation, reliability, cost and agent SLOs."}, {"key": "Module F — Governance & Platform", "letter": "F", "name": "Governance & Platform", "stage": "Run in production", "blurb": "Security, autonomy and governance, and the reference architecture."}, {"key": "Module G — The Architect's Toolkit", "letter": "G", "name": "The Architect's Toolkit", "stage": "Run in production", "blurb": "Model strategy, failure modes, distributed agents and decisions."}, {"key": "Module H — Operate & Recover", "letter": "H", "name": "Operate & Recover", "stage": "Run in production", "blurb": "Incident response, rescuing broken systems, coding agents."}, {"key": "Module I — Advanced AI Engineering", "letter": "I", "name": "Advanced AI Engineering", "stage": "Scale the platform", "blurb": "Inference and GPUs, advanced evaluation, voice and multimodal."}, {"key": "Module J — Enterprise Agent Platform Engineering", "letter": "J", "name": "Enterprise Agent Platform Engineering", "stage": "Scale the platform", "blurb": "Control plane, threat modelling, FinOps and the operating model."}, {"key": "Module K — Architect Interview & Leadership Lab", "letter": "K", "name": "Architect Interview & Leadership Lab", "stage": "Prove it", "blurb": "System design interviews, case studies, decisions and strategy."}], "paths": [{"id": "beginner", "label": "Beginner", "blurb": "New to agents. Start with the primer and the foundations.", "chapters": ["ch00", "ch01", "ch02", "ch03"]}, {"id": "engineer", "label": "AI Engineer", "blurb": "Build RAG, agents and LLM features that work.", "chapters": ["ch10", "ch24", "ch40"]}, {"id": "senior", "label": "Senior AI Engineer", "blurb": "Run agents in production: incidents, inference, reliability.", "chapters": ["ch29", "ch32", "ch18", "ch40"]}, {"id": "principal", "label": "Principal AI Engineer", "blurb": "Platform, security and technical defence.", "chapters": ["ch36", "ch37", "ch40"]}, {"id": "architect", "label": "Architect", "blurb": "Enterprise design end to end, then defend it.", "chapters": ["ch21", "ch41", "ch42"]}, {"id": "manager", "label": "Manager / Leader", "blurb": "Operating model, risk, value and what to ask your teams.", "chapters": ["ch39", "ch43"]}], "projects": [{"name": "Enterprise Banking Agent Platform", "what": "Router and domain agents with graph orchestration, MCP tools, guardrails, evals and a deployed async backend.", "proves": "can take an agent from prototype to a governed production service.", "chapters": ["ch04", "ch06", "ch07", "ch14", "ch21", "ch37"], "link": ""}, {"name": "Enterprise Knowledge Intelligence Platform", "what": "Routes questions across vector search, a knowledge graph and SQL, with permission-aware retrieval and citations.", "proves": "can design retrieval that is measurably correct and permission-safe.", "chapters": ["ch10", "ch11", "ch12"], "link": ""}, {"name": "Agent Evaluation & Observability Platform", "what": "Traces, change ledger, pass^k eval gates, calibrated judges and correctness SLOs.", "proves": "can tell which agent failed, why and at what cost — and prove a change was safe.", "chapters": ["ch16", "ch17", "ch18", "ch29", "ch33"], "link": ""}, {"name": "Enterprise Agent Control Plane", "what": "Registry, gateways, delegation, policy as code, budgets, deployed as two statically stable cells.", "proves": "understand the platform behind the agents, not just the agents.", "chapters": ["ch36", "ch37", "ch38", "ch39"], "link": ""}, {"name": "Real-Time Voice AI Platform", "what": "Streaming Hindi-English ASR, routed LLM inference, streaming TTS, barge-in, GPU sizing and cost model.", "proves": "can size and run latency-critical AI infrastructure.", "chapters": ["ch32", "ch34"], "link": ""}], "interview": {"questions": 90, "cases": 8, "decisions": 10}, "chapters": 44};
+const DASH = {"modules": [{"key": "Start Here", "letter": "", "name": "Start Here", "stage": "Start", "blurb": "Orientation, the changelog and a primer for newcomers."}, {"key": "Module A — Foundations", "letter": "A", "name": "Foundations", "stage": "Build agents", "blurb": "What an agent is, how it works, and when not to use one."}, {"key": "Module B — Orchestration & Harness", "letter": "B", "name": "Orchestration & Harness", "stage": "Build agents", "blurb": "Graphs, harnesses, backends, deployment, context and memory."}, {"key": "Module C — Knowledge Architecture", "letter": "C", "name": "Knowledge Architecture", "stage": "Knowledge and tools", "blurb": "RAG, knowledge graphs, routing and the data platform underneath."}, {"key": "Module D — Tools, MCP & Multi-Agent", "letter": "D", "name": "Tools, MCP & Multi-Agent", "stage": "Knowledge and tools", "blurb": "Tool design, MCP and A2A, and when multi-agent is worth it."}, {"key": "Module E — Production AI", "letter": "E", "name": "Production AI", "stage": "Run in production", "blurb": "Observability, evaluation, reliability, cost and agent SLOs."}, {"key": "Module F — Governance & Platform", "letter": "F", "name": "Governance & Platform", "stage": "Run in production", "blurb": "Security, autonomy and governance, and the reference architecture."}, {"key": "Module G — The Architect's Toolkit", "letter": "G", "name": "The Architect's Toolkit", "stage": "Run in production", "blurb": "Model strategy, failure modes, distributed agents and decisions."}, {"key": "Module H — Operate & Recover", "letter": "H", "name": "Operate & Recover", "stage": "Run in production", "blurb": "Incident response, rescuing broken systems, coding agents."}, {"key": "Module I — Advanced AI Engineering", "letter": "I", "name": "Advanced AI Engineering", "stage": "Scale the platform", "blurb": "Inference and GPUs, advanced evaluation, voice and multimodal."}, {"key": "Module J — Enterprise Agent Platform Engineering", "letter": "J", "name": "Enterprise Agent Platform Engineering", "stage": "Scale the platform", "blurb": "Control plane, threat modelling, FinOps and the operating model."}, {"key": "Module K — Architect Interview & Leadership Lab", "letter": "K", "name": "Architect Interview & Leadership Lab", "stage": "Prove it", "blurb": "System design interviews, case studies, decisions and strategy."}], "paths": [{"id": "beginner", "label": "Beginner", "blurb": "New to agents. Start with the primer and the foundations.", "chapters": ["ch00", "ch01", "ch02", "ch03"]}, {"id": "engineer", "label": "AI Engineer", "blurb": "Build RAG, agents and LLM features that work.", "chapters": ["ch10", "ch24", "ch40"]}, {"id": "senior", "label": "Senior AI Engineer", "blurb": "Run agents in production: incidents, inference, reliability.", "chapters": ["ch29", "ch32", "ch18", "ch40"]}, {"id": "principal", "label": "Principal AI Engineer", "blurb": "Platform, security and technical defence.", "chapters": ["ch36", "ch37", "ch40"]}, {"id": "architect", "label": "Architect", "blurb": "Enterprise design end to end, then defend it.", "chapters": ["ch21", "ch41", "ch42"]}, {"id": "manager", "label": "Manager / Leader", "blurb": "Operating model, risk, value and what to ask your teams.", "chapters": ["ch39", "ch43"]}], "projects": [{"name": "Enterprise Banking Agent Platform", "what": "Router and domain agents with graph orchestration, MCP tools, guardrails, evals and a deployed async backend.", "proves": "can take an agent from prototype to a governed production service.", "chapters": ["ch04", "ch06", "ch07", "ch14", "ch21", "ch37"], "link": ""}, {"name": "Enterprise Knowledge Intelligence Platform", "what": "Routes questions across vector search, a knowledge graph and SQL, with permission-aware retrieval and citations.", "proves": "can design retrieval that is measurably correct and permission-safe.", "chapters": ["ch10", "ch11", "ch12"], "link": ""}, {"name": "Agent Evaluation & Observability Platform", "what": "Traces, change ledger, pass^k eval gates, calibrated judges and correctness SLOs.", "proves": "can tell which agent failed, why and at what cost — and prove a change was safe.", "chapters": ["ch16", "ch17", "ch18", "ch29", "ch33"], "link": ""}, {"name": "Enterprise Agent Control Plane", "what": "Registry, gateways, delegation, policy as code, budgets, deployed as two statically stable cells.", "proves": "understand the platform behind the agents, not just the agents.", "chapters": ["ch36", "ch37", "ch38", "ch39"], "link": ""}, {"name": "Real-Time Voice AI Platform", "what": "Streaming Hindi-English ASR, routed LLM inference, streaming TTS, barge-in, GPU sizing and cost model.", "proves": "can size and run latency-critical AI infrastructure.", "chapters": ["ch32", "ch34"], "link": ""}], "interview": {"questions": 98, "cases": 8, "decisions": 11}, "chapters": 44};
 
 const secs = document.querySelectorAll('.chapter');
 let cur = 0;

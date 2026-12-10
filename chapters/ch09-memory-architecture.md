@@ -99,6 +99,16 @@ The governance catch, and it's the same lesson §2 taught the hard way: a system
 
 Wrong personalization (acting on stale or misattributed facts) destroys trust faster than forgetfulness — §2's customer would have been better served by an agent with no memory of the fraud-pattern moment at all than by one that carried it forward uncritically. Memory is also an attack surface — a poisoned memory persists across sessions, unlike a poisoned context (Ch8), which is scoped to one call. And every stored personal fact is a data-protection liability with a lifecycle. The bar for writing to memory should be *higher* than the bar for using context, precisely because a bad context decision costs one call and a bad memory decision, per §2, can cost eight months and an ombudsman complaint.
 
+## 8b. Memory is not a system of record
+
+As a memory store grows, it starts to hold facts that *used to be true*: an account status, a deprecated tool's result, a limit that has since changed. Retrieval doesn't know the difference — the old fact is relevant, well-phrased and confidently recalled. The rule that prevents the damage is an **authority map**: for every field an agent might use, name its authoritative source and whether memory may supply it.
+
+- **Memory is for preferences and context** — how the customer likes to be contacted, what they asked last week, open follow-ups (Ch 42 Challenge 8's typed records).
+- **Mutable state that gates an action is re-read from its system of record before the action** — account status, balances, limits, posting state. Memory may *prompt* the re-read ("last time this account had a hold"); it may never replace it.
+- **Record the source and timestamp** of every fact used in a consequential decision, so a reviewer can see that the agent acted on core banking's "frozen at 09:05", not memory's "active as of Sunday".
+
+[Ch 4's green-spans lab](#ch04/green-spans) has the case: memory says active, the account was frozen an hour ago, and a card replacement goes out with every span green.
+
 ## 9. Industry implementation
 
 Consumer assistants (ChatGPT memory, Claude memory) converge on the same short list:

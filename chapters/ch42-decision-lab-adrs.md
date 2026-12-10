@@ -6,7 +6,7 @@
 
 ## 🟢 Start here: how the lab works
 
-*Provenance: all ten challenges are **[Original]** architecture challenges written for this course (Ch 40's labels).*
+*Provenance: all eleven challenges are **[Original]** architecture challenges written for this course (Ch 40's labels).*
 
 Architects are judged on decisions, not on knowing technology names. Each challenge below follows the same seven parts:
 
@@ -26,7 +26,7 @@ Write your choice and one-sentence reason *before* opening the recommendation. D
 
 - **Prerequisites:** Ch 27 (decision frameworks), plus the chapters each challenge links.
 - **You will be able to:** make and defend architecture decisions under stated constraints; write ADRs; present a design to a CTO or architecture review board.
-- **Assessment:** complete all ten challenges before opening the answers; write ADRs for the three you got "wrong" or found closest; present one to a peer in five minutes and answer three follow-ups.
+- **Assessment:** complete all eleven challenges before opening the answers; write ADRs for the three you got "wrong" or found closest; present one to a peer in five minutes and answer three follow-ups.
 
 ## Challenge 1 — Orchestration: LangGraph or a custom state machine?
 
@@ -188,27 +188,53 @@ Write your choice and one-sentence reason *before* opening the recommendation. D
 
 </details>
 
+## Challenge 11 — In-flight runs: when tool v2 ships, do paused workflows pin, migrate or re-plan?
+
+**Business requirements**: the disputes API moves to v2, which requires evidence attachments and changes how the disputed amount is calculated for partial refunds. 300 dispute workflows are paused waiting for a reviewer's approval; some have been waiting three days.  
+**NFRs**: no customer loses their place in the queue; every execution must be attributable to the contract version that ran it; v1 will be switched off in 30 days.  
+**Alternatives**: (A) switch every run to v2 immediately; (B) pin each run to the versions it started with and let all of them drain on v1; (C) decide per run — migrate at a safe point when the v2 contract accepts the run's state and nothing the approver saw changes, otherwise re-plan and re-approve; v1 serves only the remaining population until the deadline.
+
+<details markdown="1"><summary>Recommended design and analysis</summary>
+
+**Recommended**: (C). (A) executes approvals against inputs the approver never saw — v2 calculates partial-refund amounts differently — and fails on runs with no evidence attachments. (B) is safe but keeps v1 alive indefinitely for slow runs and ignores the fact that some v1 runs would now produce an answer the bank no longer considers correct. (C) treats the version as part of each run's state: runs whose approval digest is unaffected migrate between steps after a contract check; runs whose material inputs change go back to the reviewer; the rest drain on v1 with a hard deadline, after which they re-plan.
+
+**Failure scenarios**: the gateway silently falls back from v2 to v1 under load → requested and executed versions on every span, and a contract error instead of an unsafe fallback (Ch 13 §3c); a migrated run is missing a v2 field → the contract check before migration routes it to re-plan; v1 is switched off with runs still pinned to it → a drain dashboard and an owner for the deadline.
+
+**Follow-ups**: How do you prove after the fact which contract each dispute used? Who decides that a change is "immaterial" to an approval, and is that rule written down before the release? What does the customer see while their run re-plans?
+
+</details>
+
 ## Workflow design worksheet
 
-Use this before you write a prompt or choose a framework. List every agent, tool and handoff in the workflow as a row, and fill in every column. A blank cell is a decision you haven't made yet — and an empty **failure test** cell is a failure you will meet in production first.
+Use this before you write a prompt or choose a framework. List every agent, tool and handoff in the workflow as a column, and answer every question for each. A blank cell is a decision you haven't made yet — and an empty **failure test** cell is a failure you will meet in production first.
 
 | Column | The question it answers |
 |---|---|
-| **Contract** | What goes in and what comes out — typed, with the errors it can return? |
+| **Contract** | What goes in and what comes out — typed, with the errors it can return, and which version? |
+| **Source of truth** | Which system is authoritative for each input, and how old may its value be when this node acts? |
 | **State transition** | Which state does this node move the workflow (or the action) from and to? |
 | **Permission** | Which identity calls it, with which scope, on whose behalf — and what must it never be able to do? |
 | **Deadline** | How long before it counts as failed, and what is the end-to-end budget it eats into? |
 | **Retry behaviour** | Is it safe to retry? If it writes, what happens when the outcome is unknown? |
+| **Completion evidence** | What authoritative evidence moves this node to done — and what is the customer told before then? |
 | **Observable evidence** | Which span, action record, audit entry or external receipt proves what happened? |
 | **Failure test** | Which injected fault proves the design works — and does it run in CI? |
 
 ```markdown
-| Node | Contract | State transition | Permission | Deadline | Retry behaviour | Observable evidence | Failure test |
-|------|----------|------------------|------------|----------|-----------------|---------------------|--------------|
-|      |          |                  |            |          |                 |                     |              |
+| Question            | Node 1 | Node 2 | Node 3 |
+|---------------------|--------|--------|--------|
+| Contract            |        |        |        |
+| Source of truth     |        |        |        |
+| State transition    |        |        |        |
+| Permission          |        |        |        |
+| Deadline            |        |        |        |
+| Retry behaviour     |        |        |        |
+| Completion evidence |        |        |        |
+| Observable evidence |        |        |        |
+| Failure test        |        |        |        |
 ```
 
-The worksheet runs through the course as one learner journey: [Ch 16 §5b](#ch16/design-the-workflow) shows a completed example for the dispute-and-EMI request, [Ch 16's lab](#ch16/crash-after-commit) and [Ch 29's game day](#ch29/hands-on-lab) supply the broken execution, and [Ch 40's Simulation 5](#ch40/simulation-5) asks you to defend every row in front of a panel. Attach the filled worksheet to the ADR for any workflow that writes to another system.
+The worksheet runs through the course as one learner journey: [Ch 16 §5b](#ch16/design-the-workflow) shows a completed example for the dispute-and-EMI request, [Ch 16's lab](#ch16/crash-after-commit), [Ch 4's green-spans lab](#ch04/green-spans) and [Ch 29's game day](#ch29/hands-on-lab) supply the broken executions, and [Ch 40's Simulation 5](#ch40/simulation-5) asks you to defend every row in front of a panel. Attach the filled worksheet to the ADR for any workflow that writes to another system.
 
 ## Architecture Decision Records
 

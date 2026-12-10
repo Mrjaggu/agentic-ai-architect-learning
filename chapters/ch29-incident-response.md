@@ -213,6 +213,21 @@ Engineers keep describing the same handful of agent failures in public. Treat ea
 | **The eval suite passes while users report failures.** | A LinkedIn interview exercise | From a failed trace, find the **first incorrect transition** — bad retrieval, a wrong tool argument, stale state, a duplicated action or a missing eval case — then turn the incident into a regression case and choose the release gate it belongs in (Ch 17, §4b) |
 | **An agent working in staging destroys production.** | The PocketOS founder (§6b) | Environment-scoped identity, tool permissions, approval boundaries and independent recovery (§6b's table) |
 
+## 6d. Six more failures — a valid tool, a successful call, the wrong outcome
+
+These go one level deeper than §6c: the agent picks a valid tool, the call succeeds, the trace is green, and the outcome is still wrong. **Provenance:** each is an individual practitioner account on LinkedIn or Reddit, collected by an external review of this course; we couldn't open them to verify, so they are reported, not verified. The banking exercises are adaptations written for this course.
+
+| Failure | Reported by | Banking exercise | What the design must include |
+|---|---|---|---|
+| **A tool upgrade silently falls back to the older version.** Both versions pass schema validation; traces show success; a downstream field stays stale. | A LinkedIn practitioner | Change the dispute tool's contract while older workflows still run. From two successful traces, say which version handled each call | Explicit contract versions; requested and executed versions on every span; declared-safe fallbacks only, otherwise a contract error (Ch 13 §3c) |
+| **Persistent memory retrieves facts that used to be true.** | An r/LangChain builder | Memory says the account is active; core banking froze it an hour ago; the agent is about to raise a service request | An authority map per field; re-read mutable state before consequential actions; record source and timestamp (Ch 9 §8b) |
+| **A long tool response pushes a constraint out of context.** | A LinkedIn practitioner | After a long transaction history and compaction, does the agent still know the customer approved disputing only one charge? | Action constraints in typed workflow state, enforced at dispatch; context composition recorded per call (Ch 4 §3b) |
+| **A tool error gives the agent too little to recover.** | An r/LangChain experiment | The provider rejects the dispute because the charge is pending: compare "Bad Request" with a typed outcome listing valid next transitions | Failure outcomes in the tool contract, so the orchestrator chooses wait, collect, escalate or stop (Ch 13 §3c) |
+| **A paused workflow resumes after its assumptions changed.** | An r/LangChain discussion | Approved on Friday; on Monday the amount or the policy has changed | Approval bound to a digest of the material inputs, with expiry and revalidation on resume; a version policy for in-flight runs (Ch 4 §3b) |
+| **The workflow declares success before the business action happens.** | A LinkedIn discussion of a support agent | The agent says "Your dispute has been raised" when the tool only queued the request | Separate accepted, pending and confirmed states; customer-facing completion tied to a confirmed dispute ID (Ch 4 §3b) |
+
+Five of the six are runnable, broken and fixed, in [Ch 4's green-spans lab](#ch04/green-spans); the context-compaction case is the lab's suggested sixth scenario.
+
 ## 7. The runbook template
 
 Every production agent gets a one-page runbook *before* launch:
@@ -270,13 +285,15 @@ Mature teams adapt their existing incident management (incident commander, sever
 
 ## 11. Hands-on lab — a game day
 
-Run a two-hour game day on the Project 1 banking agent with four injected incidents, one team as responders and one as "chaos":
+Run a two-hour game day on the Project 1 banking agent with five injected incidents, one team as responders and one as "chaos":
 
 1. **Quality drift** — swap in a superseded policy document in the index (the §5 scenario).
 2. **Runaway action** — make a write tool succeed but return an error string, so the agent retries and duplicates actions (Ch6's double refund).
 3. **Scope violation** — give the agent's identity an extra permission and plant a prompt-injection in a retrieved document that asks it to use it (Ch19).
 
 4. **Crash after commit** — run [Ch 16's lab](#ch16/crash-after-commit) with `--naive` and hand the responders only its trace and audit output. They must find the first incorrect transition (attempt 2 calling `create_dispute` with no idempotency key and no reconciliation), say how many customers a real version would have hit, and write the regression case and release gate that would have stopped it.
+
+5. **Every span is green** — hand the responders only the broken output of [Ch 4's green-spans lab](#ch04/green-spans) for one scenario they haven't seen, plus the customer's complaint. No dashboard shows an error. They must find the first incorrect transition, estimate how many customers a real version reached, and name the evidence that would have alerted on it (the gap between conversational and business completion).
 
 For each, measure **time to detect, time to contain, time to root cause, time to verified recovery**, and score the response against the runbook. Deliverables: the filled runbook for the agent, the four postmortem artifacts per incident, and a list of runbook lines that turned out to be wrong.
 

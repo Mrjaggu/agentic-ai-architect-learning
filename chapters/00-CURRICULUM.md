@@ -51,7 +51,7 @@ ReAct, Plan-and-Execute, Reflection, Router, Supervisor, Hierarchical, Human-in-
 ## Module B — Orchestration, Harness & Backend Systems
 
 ### Chapter 4: Agent Graphs & State Machines
-Nodes, edges, conditional routing, loops, checkpoints, interrupts, retries, durable execution. The central design question: should intelligence control the workflow, or should deterministic software control the workflow? Lab: LangGraph deep dive; then the same orchestration sketched in OpenAI Agents SDK and CrewAI to compare orchestration philosophies.
+Nodes, edges, conditional routing, loops, checkpoints, interrupts, retries, durable execution. The central design question: should intelligence control the workflow, or should deterministic software control the workflow? Lab: LangGraph deep dive; then the same orchestration sketched in OpenAI Agents SDK and CrewAI to compare orchestration philosophies. **Release 3.10:** design state, contracts and completion before the graph — an authority map per field, accepted/pending/confirmed states, approvals bound to their inputs, constraints in state, a version policy for in-flight runs (§3b) — and the runnable "green spans, wrong outcome" lab (§9b).
 
 ### Chapter 5: Agent Harness Engineering
 The environment around the agent that makes it reliable. Core principle: *put a frontier model into a badly designed agent system and you get a more articulate failure* — model quality matters less than the scaffolding around it. The five harness components as one interconnected design: tools, prompts, memory, orchestration, and human-in-the-loop placement. Plus: context assembly, tool policies, execution sandboxing, permissions, retries, timeouts, state persistence, cost control. Why the industry shifted from "clever prompts" to "reliable agent infrastructure."
@@ -86,7 +86,7 @@ The agent decides which knowledge source to use: vector DB vs knowledge graph vs
 ## Module D — Tools, MCP & Multi-Agent
 
 ### Chapter 13: Tools, Function Calling & Agent Skills
-Tool schemas as API design, structured outputs, tool selection failure modes, idempotency, tool result design (what the model should see back). Designing tools an LLM can actually use well. Plus Agent Skills (the SKILL.md open standard): packaged procedural knowledge with progressive disclosure — MCP connects, skills instruct — and their governance as a capability class.
+Tool schemas as API design, structured outputs, tool selection failure modes, idempotency, tool result design (what the model should see back). Designing tools an LLM can actually use well. Plus Agent Skills (the SKILL.md open standard): packaged procedural knowledge with progressive disclosure — MCP connects, skills instruct — and their governance as a capability class. **Release 3.10:** contracts that tell the truth about outcomes — requested and executed versions, typed failure outcomes with valid next transitions, and acknowledgement versus completion (§3c).
 
 ### Chapter 14: MCP, A2A & the Agent Protocol Stack
 MCP architecture: servers, clients, resources, tools, prompts, discovery, auth. Then the wider 2026 protocol stack an architect must be able to map: A2A (agent-to-agent), plus the emerging edges — AG-UI/A2UI (agent-to-user-interface), WebMCP, ACP/ANP — and which will matter for enterprises vs which are noise. The enterprise pattern: an MCP gateway in front of CRM / core banking / data platforms, with authentication, authorization, and audit at the gateway. Lab: build an MCP server for a mock core-banking API and put a policy-enforcing gateway in front of it.
@@ -205,13 +205,13 @@ Inventory and risk tiers, roles and forums, lifecycle gates with evidence, shado
 Converting technical knowledge into architect-level decision-making.
 
 ### Chapter 40: The AI System Design Interview — Framework & Graded Question Bank
-A 45-minute design framework, seven interview formats, a scoring rubric, and 90 graded questions (Senior AI Engineer → AI Architect → Staff/Principal) with model answers to reveal after you try — including a breadth round on data, ML, cloud, identity, change management and product — plus architecture review simulations, interview-report questions from public 2026 accounts (§6d), a 75-minute live build / POC round (§6e), a five-round project deep-dive simulator for each portfolio project (§6f), a rapid-fire round, an interview-intelligence log with provenance rules (§8b) and a practice plan.
+A 45-minute design framework, seven interview formats, a scoring rubric, and 98 graded questions (Senior AI Engineer → AI Architect → Staff/Principal) with model answers to reveal after you try — including a breadth round on data, ML, cloud, identity, change management and product — plus architecture review simulations, interview-report questions from public 2026 accounts (§6d), a 75-minute live build / POC round (§6e), a five-round project deep-dive simulator for each portfolio project (§6f), a rapid-fire round, an interview-intelligence log with provenance rules (§8b) and a practice plan.
 
 ### Chapter 41: Enterprise Architecture Case Studies
 Eight full design exercises — four in banking (customer service at 10M customers, knowledge intelligence over 10M documents, real-time voice at 1,500 calls, autonomous financial operations), three cross-industry (healthcare prior authorization, retail at sale-day peak, telecom network operations) and a capstone: the complete AI platform for a large bank — each with deliverables, a reference solution, rejected alternatives and follow-ups.
 
 ### Chapter 42: Architecture Decision Lab, ADRs & Technical Defence
-Ten decision challenges (requirements → alternatives → trade-offs → hidden recommendation → failure scenarios → follow-ups), a reusable workflow design worksheet, the ADR template, and how to defend a design to a review board.
+Eleven decision challenges (requirements → alternatives → trade-offs → hidden recommendation → failure scenarios → follow-ups), a reusable workflow design worksheet, the ADR template, and how to defend a design to a review board.
 
 ### Chapter 43: AI Strategy, ROI & Executive Communication
 Use-case prioritization, honest ROI models, board-level risk framing, the one-page executive memo, and the questions executives always ask. **Release 3.2:** agent product management and adoption — build vs buy vs partner, process redesign, productivity vs automation ROI, cost of errors, resistance, product vs model metrics, realized benefits (§8b).

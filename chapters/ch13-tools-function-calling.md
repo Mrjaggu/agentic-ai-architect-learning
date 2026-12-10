@@ -56,6 +56,31 @@ class GetTransactions(BaseModel):
           "swap the arguments and retry."}
 ```
 
+## 3c. Contracts that tell the truth about outcomes
+
+§3 makes results useful to the model. In a workflow that changes other systems, results also have to be truthful to the **orchestrator** — the deterministic code that decides the next state. Three rules close the gap between "the call succeeded" and "the outcome happened":
+
+**1. Version the contract, and record both versions.** A tool contract is its input schema, its output schema *and* its behaviour. Give it an explicit version, pin it per workflow run, and record on every call the version **requested** and the version **executed**. A gateway that silently falls back from v2 to v1 can produce a call that passes schema validation, returns success, and drops a field the caller relied on — evidence attachments, a reason code. Declare which fallbacks are safe; for any other mismatch, return a contract error instead of a success.
+
+**2. Make failure outcomes part of the contract.** "Bad Request" gives an agent nothing to act on, so it retries a permanent condition or gives up on a temporary one. Return a typed outcome the orchestrator can branch on:
+
+```json
+{
+  "outcome": "rejected",
+  "reason": "TRANSACTION_PENDING",
+  "retryable": false,
+  "retry_after": "on_posting_event",
+  "valid_next": ["wait_for_posting", "notify_customer"],
+  "contract": {"requested": "disputes-api@2", "executed": "disputes-api@2"}
+}
+```
+
+With `reason`, `retryable` and `valid_next`, the orchestrator — not the model — chooses between waiting, collecting missing information, escalating and stopping. The model can still explain the situation to the customer, but it no longer decides whether a payment-adjacent action is retried.
+
+**3. Separate acknowledgement from completion.** Many enterprise APIs accept a request and process it later. `accepted` with a request ID means "queued", not "done". Return the state explicitly — `accepted`, `pending`, `confirmed`, `rejected` — with the authoritative identifier for each, and never let a customer-facing "done" depend on anything weaker than `confirmed` plus the provider's record ID (Ch 4 §3b).
+
+All three are exercised, broken and fixed, in [Ch 4's green-spans lab](#ch04/green-spans): the tool-version, typed-error and false-confirmation scenarios.
+
 ## 4. Structured outputs at the boundary
 
 The same schema machinery, pointed at final answers: constrain outputs to a typed schema (native structured-output modes or grammar-constrained decoding) so downstream systems consume types, not prose (Ch6's workers persist typed results). Validate at the boundary; on failure, one repair pass with the validation error, then fail closed. Schema-first output design is what makes agents composable with ordinary software.

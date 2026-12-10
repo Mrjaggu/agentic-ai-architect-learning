@@ -69,6 +69,45 @@ class DisputeState(TypedDict):
 
 **Edges.** `START → fetch_transaction → fetch_profile → check_policy → validate`, then a **conditional edge** out of `validate`: if criteria incomplete and `attempts < 3`, loop back to whichever fetch is missing (a rule-owned edge — deterministic, because "did we get the data" is a factual check, not a judgment call); if criteria complete, proceed to `create_case → END`. Notice only one edge in this entire graph is remotely judgment-shaped (which fetch to retry), and even that's resolvable by a rule (check which field in state is still `None`). This is normal and good: most real graphs are mostly deterministic plumbing around one or two genuinely intelligent nodes (here, `check_policy`'s interpretation of which policy clause applies).
 
+## 3b. Design state, contracts and completion before you draw the graph
+
+The graph in §3 is the easy part. The failures that reach customers in production are usually not a wrong tool or a crashed node — they are runs where **the agent picks a valid tool, the tool returns successfully, every span is green, and the workflow still reaches the wrong outcome.** A queued request is reported as done. A Friday approval is used on Monday for a different amount. A memory says an account is active an hour after it was frozen. Those are state and contract failures, and you prevent them before drawing a single edge.
+
+Use one evolving dispute workflow and revise it as the world changes. Five steps, in order:
+
+1. **Draw the normal flow.** Mark every step as a *model decision*, *deterministic*, or *changes external state*. In the dispute flow only intent and policy interpretation are model decisions; fetching, checking eligibility and creating the dispute are deterministic, and only the last one changes another system.
+2. **Write the contract for each transition** — the source of truth for its inputs, the allowed inputs, the expected output, the deadline, and **what counts as completion**.
+3. **Draw the failure branches** — stale state, an unclear tool outcome, an expired approval, partial completion, an incompatible tool version — and say which state each one moves the workflow to.
+4. **Design the trace before implementing the graph** — the evidence that answers which agent decided, which tool version ran, which state it saw, and what the external system confirmed ([Ch 16 §5b](#ch16/design-the-workflow)).
+5. **Break it on purpose.** Take a trace where every span succeeded and the outcome is wrong, find the first incorrect transition, fix it, and prove the fix with a regression check — the [§9b lab](#ch04/green-spans).
+
+**Every field has an authoritative source.** Memory and context are for preferences and conversation; mutable facts that gate an action are re-read from their system of record before the action, and the trace records which source and timestamp were used.
+
+| Field | Authoritative source | May come from memory? | Maximum age before an action |
+|---|---|---|---|
+| Account status (active, frozen) | Core banking | For conversation, never for an action | 0 — read it at dispatch |
+| Charge amount and posting state | Card system | No | 0 — read it at dispatch |
+| Preferred contact channel | Customer profile (memory may cache it) | Yes | 30 days |
+| Applicable dispute policy | Policy service, by version | No | The version pinned to the run |
+
+**Completion is a state, not a sentence.** A tool that *accepts* a request has not *done* it. Give the action separate states and tie what the customer is told to the evidence for each:
+
+| Action state | Evidence | What the customer may be told |
+|---|---|---|
+| `requested` | The workflow's own record | "We're working on it" |
+| `accepted` | The provider's request ID (an acknowledgement) | "We've sent your request; reference req-3301" |
+| `pending` / `waiting_for_posting` | A typed provider status | "This can be raised once the charge posts; we'll do it then" |
+| `confirmed` | A dispute ID with confirmed status from the provider | "Your dispute dsp-9120 has been raised" |
+| `rejected` / `blocked` / `in_review` | A typed reason | What happens next, and when |
+
+**Approvals bind to what was approved.** An approval is evidence about a specific action with specific material inputs — the charge, the amount, the policy version — not a flag on the run. Store a digest of those inputs with the approval and an expiry. On resume, recompute the digest from current data; if anything material changed or the approval expired, move to `awaiting_reapproval` instead of executing. "Approved on Friday" does not cover a different amount on Monday.
+
+**Constraints live in state, not in the context window.** "The customer approved disputing only charge chg-55120" belongs in a typed field that the dispatch step enforces — not in a transcript that context compaction (Ch 8) may summarize away after a long transaction history. Record which context items were included or dropped for each model call, by ID and hash rather than full text, so a reviewer can tell whether an answer changed because state was lost, retrieval differed or the model changed — without logging the customer's full prompt.
+
+**In-flight runs need a version policy.** Pin the workflow version and every tool contract version to the run when it starts. When tool v2 ships while 300 runs are paused for approval, decide per change: let them **drain** on v1, **migrate at a safe point** (only between steps, only when the v2 contract accepts the run's state), or **re-plan** (start a new run and close the old one with a reason). Record the contract version each execution actually used — the trace is how you prove which runs took which path.
+
+**Parallel branches need a partial-completion rule.** If three branches run and one exceeds the response deadline, decide in advance whether a partial answer is valid, which branch may continue in the background, and how its eventual result reaches the customer — correlated by the workflow ID and the branch's action ID, not by hoping the conversation is still open.
+
 ## 4. The durability layer — what turns a diagram into a system
 
 Four features separate a graph on a whiteboard from a graph in production, and each solves a specific failure you will hit without it.
@@ -123,6 +162,41 @@ None of these is "better" in the abstract; the comparison question for any frame
 ## 9. Hands-on lab
 
 Build the dispute-investigation graph from §3 as a LangGraph: five nodes, the conditional retry edge with a state-based bound, a checkpointer (Postgres or SQLite for the lab), and an interrupt before `create_case` when the recommended action exceeds a mock threshold. Then run three deliberate breakages and observe the recovery: (1) kill the process mid-run after `fetch_profile` — resume and confirm `fetch_transaction`'s result wasn't re-fetched; (2) force `check_policy` to fail twice — confirm the retry edge fires and the third attempt succeeds or escalates cleanly at the bound; (3) trigger the interrupt — confirm the graph genuinely halts (no background continuation) and resumes correctly once you supply an approval. Deliverable: a short write-up of what each break would have looked like in the Chapter 2 raw-loop version, and why the graph made it recoverable instead of catastrophic.
+
+## 9b. Hands-on lab: green spans, wrong outcome
+
+**What you'll do:** read five traces from the dispute workflow in which every span reports OK and the customer is still let down — a false confirmation, a stale approval, stale memory, a silent tool-version fallback and an untyped error. For each, find the **first incorrect transition** before looking at the answer, then run the fixed design and confirm its regression check passes. **What you'll produce:** for each scenario, the first incorrect transition, the design rule that prevents it, and the regression check you'd keep in CI. About 60 minutes; Python 3's standard library only. The checks are real assertions over the recorded spans, not hard-coded results.
+
+### Run it
+
+From the repository root ([download the lab](labs/green-spans.py)):
+
+```bash
+python3 labs/green-spans.py              # five broken designs
+python3 labs/green-spans.py --explain    # reveal the answers
+python3 labs/green-spans.py --fixed      # the fixed designs
+```
+
+### Expected output
+
+The broken run shows only OK spans and fails every check, and the script exits with an error. The first scenario:
+
+```console
+== false-confirmation (broken): The tool only acknowledges that the request was queued; ...
+  s1  OK  tool.create_dispute        {"charge_id": "chg-55120", "result": {"request_id": "req-3301", "status": "accepted"}, ...}
+  s2  OK  agent.compose_reply        {"template": "dispute_raised"}
+  customer sees     : "Your dispute has been raised."
+  system of record  : req-3301 REJECTED by provider at 10:42: TRANSACTION_PENDING
+  regression check  : FAIL  customer-facing completion requires a confirmed dispute ID
+...
+0/5 regression checks pass
+```
+
+With `--fixed`, each design records the evidence it relied on — an approval digest, an authoritative read, the executed contract version, a typed outcome — and the run ends `5/5 regression checks pass` with exit code 0.
+
+**What to notice.** No span is red in any broken trace, so error-rate dashboards stay flat while customers are misinformed. In every case the bug is a **transition** the workflow should not have taken: `accepted` treated as `confirmed`, an approval used without revalidation, a memory read standing in for an authoritative one, an unrecorded version fallback, a permanent rejection retried. And in every fixed trace, the evidence that makes the right transition possible is also the evidence a reviewer needs afterwards.
+
+**Deliverable.** Add a sixth scenario of your own from Ch 29 §6d — for example, a child agent that reports success while the provider has no matching record — with a broken design, a fixed design and a check that tells them apart. Then fill in the [workflow design worksheet](#ch42/workflow-design-worksheet) for the dispute flow, including the source-of-truth and completion-evidence columns.
 
 ## 10. Architect's take: the banking read
 

@@ -162,6 +162,14 @@ Traceability fails most often for a reason no dashboard can fix: the workflow wa
 | **Resume safely** | Persist the **intent** (action ID, idempotency key, approval) *before* calling the tool. If the call times out or the worker dies, mark the action **unknown** — not failed — and reconcile against the provider before any retry. Use the provider's idempotency support where it exists. If the outcome cannot be established safely, route the case to a person rather than guess. |
 | **Keep audit evidence separate from debug traces** | Authorization, human approval and confirmed business outcomes go into a durable audit record, correlated with the trace by `workflow_id` and `action_id`. Traces are sampled and expire; the audit record is not and does not. Store redacted metadata and controlled references for sensitive payloads, so a reviewer can establish who approved the action and which version executed it even when the debug trace was sampled out. |
 
+**Three more pieces of evidence that green spans won't give you.** A run can succeed at every span and still mislead the customer ([Ch 4's green-spans lab](#ch04/green-spans)), so record:
+
+- **The contract version requested and executed** on every tool call. A silent fallback to an older version is invisible unless both are on the span (Ch 13 §3c).
+- **The context composition of each model call** — which items were included, summarized or dropped, by ID and hash rather than full text. Then "the answer changed after compaction" can be traced to lost state, different retrieval or a model change without logging the customer's full prompt.
+- **The action state and its authoritative evidence** — `accepted` with a request ID is not `confirmed` with a dispute ID. Business completion is measured from these states, not from the conversation: the gap between "the agent said it was done" and "the provider confirmed it" is a metric worth alerting on.
+
+If support only has the provider's dispute ID and the request's trace was sampled out, the audit record must still let them walk backwards — receipt → action → approval → workflow → agent and tool version — which is why those IDs live in the audit record, not only in spans.
+
 **Why a checkpoint alone can't prove a write happened.** A workflow engine checkpoints *its own* state. The provider commits *its* state. Between the two there is always a window: the dispute API commits, then the worker dies before the checkpoint records the result. The restarted workflow sees "dispute not done" and, if it simply retries, raises a second dispute. Both runs look normal in isolation; only the customer sees two. The fix is not a faster checkpoint — it's making the action itself durable and checkable: intent first, a stable idempotency key, and reconciliation before retry.
 
 **A completed worksheet for the running case.** Ch 42 has the blank [workflow design worksheet](#ch42/workflow-design-worksheet); this is what a finished one looks like for the two tool nodes.
@@ -169,10 +177,12 @@ Traceability fails most often for a reason no dashboard can fix: the workflow wa
 | | `loan_emi_lookup` | `create_dispute` |
 |---|---|---|
 | **Contract** | In: customer ID. Out: due date and amount | In: charge ID, reason, idempotency key. Out: the provider's dispute ID |
+| **Source of truth** | Loans system, read at call time | Card system for the charge and its posting state, read at dispatch; disputes provider for the outcome |
 | **State transition** | `emi: pending → done` | `action: intended → attempting → confirmed`, or `attempting → unknown → confirmed` (or `→ review`) |
 | **Permission** | Read-only, loans scope, on behalf of the customer | Write, disputes scope, only after the customer confirms; a non-production identity can never reach production data |
 | **Deadline** | 2 s | 10 s |
 | **Retry behaviour** | Up to two retries with backoff — safe, because it only reads | Never blind. On a timeout or crash: mark unknown, look up by idempotency key, and retry only if the provider confirms nothing exists |
+| **Completion evidence** | The loans system's response | A confirmed dispute ID from the provider — an `accepted` request ID is not completion (Ch 4 §3b) |
 | **Observable evidence** | A `tool.loan_emi_lookup` span with tool version and outcome | Audit: approval, intent, outcome, receipt. Trace: one span per attempt, a `reconcile` span on resume, and a link from the resumed trace to the first |
 | **Failure test** | The loans API returns 503 twice, then succeeds; the dispute branch is unaffected | Kill the worker after the provider commits and before the result is saved; resume; exactly one dispute exists ([§12b lab](#ch16/crash-after-commit)) |
 
