@@ -122,13 +122,48 @@ Build §3's relationship-opportunity pipeline, then prove the fix for §4's fail
 
 Deliverable: a before/after table (like §4/§5's fix) plus the cost-multiplier comparison from Stage 4, written as the design-review memo you'd actually bring to defend the multi-agent decision.
 
-## 8b. Routing across 50 agents
+## 8b. Hands-on lab: routing across 50 agents
 
-**Discover → shortlist → select → authorize → invoke.** Put each capability in a versioned registry with a stable ID, owner, scope, input schema, examples and counterexamples. Filter by caller and tenant before scoring candidates. Retrieve a small shortlist with lexical or semantic matching, then let the selector choose an allowed ID, request clarification, or return unsupported. The gateway checks the current permission and input contract again before dispatch.
+**What you'll do:** run an offline routing benchmark over 50 synthetic banking capabilities, register an overlapping capability, and explain what changed. **What you'll produce:** a before-and-after results table and a one-page routing decision. About 45 minutes; Python 3's standard library only — no model, no API key.
+
+**The pattern: discover → shortlist → select → authorize → invoke.** Put each capability in a versioned registry with a stable ID, owner, scope, input schema, examples and counterexamples. Filter by caller and tenant before scoring candidates. Retrieve a small shortlist with lexical or semantic matching, then let the selector choose an allowed ID, request clarification, or return unsupported. The gateway checks the current permission and input contract again before dispatch.
 
 **Worked example.** “I was charged twice and don’t recognise the merchant. When is my loan EMI due?” Decompose it into a card concern and an independent loan lookup. Ask a targeted question before taking any card action because duplicate billing and suspected fraud overlap. The loan lookup can proceed independently after authorization. Validate every dispatch against the eligible shortlist. This rejects an invented ID. An existing but unsuitable ID can still pass, so measure wrong invocations against labelled scenarios.
 
-**Run the benchmark.** From the repository root, run `python3 labs/agent-routing.py` and then `python3 labs/agent-routing.py --overlap`. The [downloadable lab](labs/agent-routing.py) uses Python’s standard library and synthetic records. Compare exact outcomes, wrong invocations, candidate recall, and local routing p95 by query type. The 100 template-generated clear cases check coverage. Add independently written paraphrases and held-out ambiguous requests before drawing quality conclusions.
+### Run it
+
+From the repository root ([download the lab](labs/agent-routing.py)):
+
+```bash
+python3 labs/agent-routing.py            # baseline
+python3 labs/agent-routing.py --overlap  # add an overlapping capability
+```
+
+### Expected output
+
+Each run prints one line per strategy and query type. The percentages should match exactly; the µs latencies depend on your machine. The baseline run:
+
+```console
+rules     clear        n=100 exact=100.0% wrong=  0.0% candidate_recall=100.0% p95=3.4µs
+rules     multi        n=  2 exact=100.0% wrong=  0.0% candidate_recall=100.0% p95=5.0µs
+rules     clarify      n=  1 exact=100.0% wrong=  0.0% candidate_recall=n/a    p95=0.7µs
+rules     unsupported  n=  1 exact=100.0% wrong=  0.0% candidate_recall=n/a    p95=3.1µs
+rules     paraphrase   n=  1 exact=  0.0% wrong=  0.0% candidate_recall=0.0%   p95=2.8µs
+shortlist clear        n=100 exact=100.0% wrong=  0.0% candidate_recall=100.0% p95=23.3µs
+shortlist multi        n=  2 exact=100.0% wrong=  0.0% candidate_recall=100.0% p95=42.0µs
+shortlist clarify      n=  1 exact=100.0% wrong=  0.0% candidate_recall=n/a    p95=0.5µs
+shortlist unsupported  n=  1 exact=100.0% wrong=  0.0% candidate_recall=n/a    p95=19.8µs
+shortlist paraphrase   n=  1 exact=100.0% wrong=  0.0% candidate_recall=100.0% p95=19.7µs
+```
+
+With `--overlap`, only the clear rows change, for both strategies:
+
+```console
+rules     clear        n=100 exact= 98.0% wrong=  0.0% candidate_recall=100.0% p95=3.0µs
+shortlist clear        n=100 exact= 98.0% wrong=  0.0% candidate_recall=100.0% p95=15.4µs
+```
+
+**What to notice.** The rules router misses the paraphrase ("when is my instalment due") with candidate recall 0% — a *discovery* failure: the right agent never reached the shortlist. The overlap run is a different failure: recall stays at 100%, but the two duplicate-charge requests now match two capabilities and end in clarification — a *selection* failure caused by an ambiguous registry, not by search. Wrong invocations stay at 0% because every dispatch is checked against the shortlist. The 100 template-generated clear cases check coverage only; add independently written paraphrases and held-out ambiguous requests before drawing quality conclusions.
 
 **Deliverable.** Explain which route failed and why. Extend the comparison with a flat 50-definition model prompt and a constrained model selector over the same shortlist. Use the same held-out queries and model settings, record input and output tokens, and include model and handler latency when calculating cost per successful task. Choose a design based on the measured trade-off.
 

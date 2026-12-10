@@ -238,8 +238,33 @@ function show(i, push) {
   document.getElementById('sidebar').classList.remove('open');
 }
 
+function slugify(t) {
+  return (t || '').toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-');
+}
+function hashFragment() {
+  const h = decodeURIComponent(location.hash.replace('#', ''));
+  return h.includes('/') ? h.split('/').slice(1).join('/') : '';
+}
+function jumpTo(frag) {
+  if (!frag) return;
+  const sec = secs[cur];
+  const want = slugify(frag);
+  const target = [...sec.querySelectorAll('.section-card-title, h2, h3')].find(h => slugify(h.textContent).includes(want));
+  if (!target) return;
+  const box = target.matches('h3') ? target : (target.closest('.section-card') || target);
+  const blk = box.closest('.track-block');
+  if (blk) blk.classList.remove('track-collapsed');
+  setTimeout(() => box.scrollIntoView({ behavior: 'auto', block: 'start' }), 60);
+}
+function openSection(id, frag) {
+  const i = idxOf(id);
+  if (i < 0) return;
+  history.replaceState(null, '', '#' + id + '/' + frag);
+  show(i, false);
+  jumpTo(frag);
+}
 function fromHash() {
-  const h = location.hash.replace('#', '');
+  const h = decodeURIComponent(location.hash.replace('#', '')).split('/')[0];
   const i = META.findIndex(m => m.id === h);
   return i >= 0 ? i : 0;
 }
@@ -298,7 +323,7 @@ function applyTrack() {
 
 document.getElementById('prevBtn').onclick = () => show(cur - 1);
 document.getElementById('nextBtn').onclick = () => show(cur + 1);
-window.addEventListener('hashchange', () => show(fromHash(), false));
+window.addEventListener('hashchange', () => { show(fromHash(), false); jumpTo(hashFragment()); });
 
 // Wrap Code blocks with Copy Buttons
 secs.forEach(sec => {
@@ -312,7 +337,12 @@ secs.forEach(sec => {
 
     const header = document.createElement('div');
     header.className = 'code-header';
-    header.innerHTML = '<span>Snippet</span>';
+    const lang = ((pre.querySelector('code') || pre).className.match(/language-(\w+)/) || [])[1];
+    const LABELS = { bash: 'Terminal', sh: 'Terminal', shell: 'Terminal', console: 'Output', python: 'Python', py: 'Python', json: 'JSON', yaml: 'YAML', yml: 'YAML', sql: 'SQL', ts: 'TypeScript', typescript: 'TypeScript', js: 'JavaScript', javascript: 'JavaScript' };
+    const lab = document.createElement('span');
+    lab.textContent = LABELS[lang] || 'Code';
+    header.appendChild(lab);
+    if (lang === 'console') wrapper.classList.add('is-output');
 
     const copyBtn = document.createElement('button');
     copyBtn.className = 'copy-code-btn';
@@ -566,8 +596,9 @@ function buildToc() {
   toc.innerHTML = '';
   const sec = secs[cur];
   const heads = [...sec.querySelectorAll('h2, .section-card-title')].filter(h => !h.closest('.dashboard') && !h.closest('details:not([open])') && !h.closest('.up-next'));
-  if (cur === 0 || heads.length < 4) { toc.hidden = true; return; }
+  if (cur === 0 || heads.length < 4) { toc.hidden = true; document.body.classList.remove('has-toc'); closeTocPop(); return; }
   toc.hidden = false;
+  document.body.classList.add('has-toc');
   const title = document.createElement('div');
   title.className = 'toc-title';
   title.textContent = 'On this page';
@@ -583,7 +614,26 @@ function buildToc() {
   });
   tocState = { heads, links };
   updateTocActive();
+  tocPop.innerHTML = '';
+  heads.forEach((h, k) => {
+    const a = document.createElement('a');
+    a.href = '#' + META[cur].id;
+    a.textContent = links[k].textContent;
+    a.onclick = (e) => { e.preventDefault(); closeTocPop(); links[k].onclick(e); };
+    tocPop.appendChild(a);
+  });
 }
+const tocBtn = document.createElement('button');
+tocBtn.type = 'button'; tocBtn.id = 'tocToggle'; tocBtn.textContent = 'On this page';
+tocBtn.setAttribute('aria-expanded', 'false'); tocBtn.setAttribute('aria-controls', 'tocPop');
+const tocPop = document.createElement('nav');
+tocPop.id = 'tocPop'; tocPop.className = 'toc-pop'; tocPop.hidden = true; tocPop.setAttribute('aria-label', 'On this page');
+document.getElementById('posIndicator').after(tocBtn);
+document.body.appendChild(tocPop);
+function closeTocPop() { tocPop.hidden = true; tocBtn.setAttribute('aria-expanded', 'false'); }
+tocBtn.onclick = () => { const open = tocPop.hidden; tocPop.hidden = !open; tocBtn.setAttribute('aria-expanded', String(open)); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTocPop(); });
+document.addEventListener('click', e => { if (!tocPop.hidden && !tocPop.contains(e.target) && e.target !== tocBtn) closeTocPop(); });
 let tocState = null;
 function updateTocActive() {
   if (!tocState || toc.hidden) return;
@@ -681,6 +731,7 @@ function archVisual() {
   fig.appendChild(grid);
   return fig;
 }
+const openMapMods = new Set();
 function renderDashboard() {
   const root = document.getElementById('dashboard');
   if (!root) return;
@@ -707,15 +758,32 @@ function renderDashboard() {
     const i = idxOf(nextId);
     const b = el('button', 'btn-primary', 'Continue: ' + META[i].label + ' — ' + META[i].title); b.type = 'button'; b.onclick = () => show(i); ctas.appendChild(b);
   }
-  const build = el('button', 'btn-quiet', 'Build the banking agent');
-  build.type = 'button';
-  build.onclick = () => show(idxOf('ch15'));
-  ctas.appendChild(build);
   heroText.appendChild(ctas);
   heroText.appendChild(milestone(doneN, labsN, readyN, chapters.length, nextId));
   const stats = archVisual();
   hero.append(heroText, stats);
   root.appendChild(hero);
+
+  // Flagship exercise: what you do, what you produce, one button
+  const fx = el('section', 'flagship');
+  const fxMain = el('div', 'flagship-main');
+  fxMain.appendChild(el('div', 'flagship-label', 'Start with a real exercise'));
+  fxMain.appendChild(el('h2', 'flagship-title', 'Run the 50-agent routing lab'));
+  fxMain.appendChild(el('p', 'flagship-what', 'Route banking requests across 50 registered agents, then break the router on purpose and explain the failure from the numbers.'));
+  const steps = el('ol', 'flagship-steps');
+  ['Run the offline baseline over 50 capabilities and 105 test requests.',
+   'Register an overlapping capability and run it again.',
+   'Explain which route failed and why, using the benchmark output.'].forEach(t => steps.appendChild(el('li', null, t)));
+  fxMain.appendChild(steps);
+  fxMain.appendChild(el('p', 'flagship-produce', 'You produce a before-and-after results table and a one-page routing decision you can defend in an architecture review.'));
+  const fxSide = el('div', 'flagship-side');
+  const facts = el('dl', 'flagship-facts');
+  [['Chapter', 'Ch 15, Multi-Agent Systems'], ['Time', 'About 45 minutes'], ['You need', 'Python 3, no API key']].forEach(([k, v]) => { facts.append(el('dt', null, k), el('dd', null, v)); });
+  const go = el('button', 'btn-primary', 'Open the lab'); go.type = 'button';
+  go.onclick = () => openSection('ch15', 'routing');
+  fxSide.append(facts, go);
+  fx.append(fxMain, fxSide);
+  root.appendChild(fx);
 
   // Reading paths
   const paths = el('section', 'dash-block'); paths.id = 'dash-paths';
@@ -748,9 +816,10 @@ function renderDashboard() {
     const n = idxs.filter(isDone).length;
     const layer = el('div', 'map-layer' + (n === idxs.length ? ' complete' : ''));
     const lead = el('button', 'map-lead'); lead.type = 'button';
-    lead.title = 'Open the first unread chapter in ' + mod.name;
-    lead.append(el('span', 'map-letter', mod.letter || '0'), el('span', 'map-name', mod.name));
-    lead.onclick = () => { const t = idxs.find(i => !isDone(i)); show(t != null ? t : idxs[0]); };
+    const isOpen = openMapMods.has(mod.key);
+    lead.setAttribute('aria-expanded', String(isOpen));
+    lead.append(el('span', 'map-letter', mod.letter || '0'), el('span', 'map-name', mod.name), el('span', 'map-caret', isOpen ? 'Hide chapters' : 'Show chapters'));
+    lead.onclick = () => { if (openMapMods.has(mod.key)) openMapMods.delete(mod.key); else openMapMods.add(mod.key); renderDashboard(); };
     const body = el('div', 'map-body');
     body.appendChild(el('span', 'map-blurb', mod.blurb));
     const ticks = el('div', 'map-ticks');
@@ -764,6 +833,20 @@ function renderDashboard() {
     });
     body.appendChild(ticks);
     layer.append(lead, body, el('span', 'map-count', n + '/' + idxs.length));
+    if (isOpen) {
+      layer.classList.add('open');
+      const list = el('ol', 'map-chapters');
+      idxs.forEach(i => {
+        const li = el('li', isDone(i) ? 'done' : null);
+        const b = el('button', null, META[i].label + ' — ' + META[i].title); b.type = 'button';
+        b.onclick = () => show(i);
+        li.appendChild(b);
+        if (isDone(i)) li.appendChild(el('span', 'map-ch-state', 'Read'));
+        else if (labSet.has(META[i].id)) li.appendChild(el('span', 'map-ch-state', 'Lab done'));
+        list.appendChild(li);
+      });
+      layer.appendChild(list);
+    }
     stack.appendChild(layer);
   });
   map.appendChild(stack);
@@ -828,4 +911,5 @@ function renderDashboard() {
 }
 
 show(fromHash(), false);
+jumpTo(hashFragment());
 </script>

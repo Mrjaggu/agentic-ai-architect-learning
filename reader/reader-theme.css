@@ -388,3 +388,55 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
   .chapter p, .chapter li, .chapter blockquote { font-size: 16.5px; }
   .section-card.section-lab, .section-card.section-failure, .section-card.section-interview { padding-left: 16px !important; padding-right: 16px !important; }
 }
+
+/* ===================== Release 3.8: next action, findable exercises ===================== */
+/* flagship exercise */
+.flagship { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 36px; margin-top: 36px; padding: 24px 28px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--panel); }
+.flagship-label { font-size: 0.84rem; font-weight: 600; color: var(--accent); }
+.dashboard .flagship-title { font-size: 1.45rem !important; font-weight: 600; margin: 4px 0 8px !important; letter-spacing: -0.01em; }
+.flagship-what { margin: 0 0 12px; max-width: 64ch; }
+.flagship-steps { margin: 0 0 12px; padding-left: 22px; }
+.flagship-steps li { margin-bottom: 4px; }
+.flagship-produce { margin: 0; color: var(--muted); max-width: 64ch; }
+.flagship-side { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.flagship-facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 0.88rem; }
+.flagship-facts dt { color: var(--muted); }
+.flagship-facts dd { margin: 0; font-family: var(--font) !important; font-size: 0.88rem !important; }
+.flagship-side .btn-primary { align-self: stretch; text-align: center; }
+
+/* course map: expandable modules */
+.map-lead { flex-wrap: wrap; }
+.map-caret { flex-basis: 100%; padding-left: calc(1.3em + 14px); font-size: 0.78rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.map-lead:hover .map-caret { color: var(--accent); }
+.map-lead .map-letter { font-size: 1.7rem; }
+.map-layer.open { border-left-color: var(--accent); }
+.map-chapters { grid-column: 1 / -1; list-style: none; margin: 4px 0 2px; padding: 10px 0 0 calc(1.3em + 26px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 20px; }
+.map-chapters li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-left: 2px solid var(--border-strong); padding-left: 10px; }
+.map-chapters li.done { border-left-color: var(--amber); }
+.map-chapters button { background: none; border: 0; padding: 4px 0; text-align: left; font-family: var(--font); font-size: 0.88rem; color: var(--ink); cursor: pointer; }
+.map-chapters button:hover { color: var(--accent); }
+.map-ch-state { font-size: 0.76rem; color: var(--amber); white-space: nowrap; }
+
+/* compact "On this page" below 1300px */
+#tocToggle { display: none; font-family: var(--font); font-size: 0.82rem; font-weight: 500; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--ink); cursor: pointer; }
+@media (max-width: 1299px) {
+  body.has-toc:not(.is-home) #tocToggle { display: inline-block; }
+  body.has-toc:not(.is-home) #posIndicator { display: none; }
+}
+.toc-pop { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: 54px; width: min(420px, calc(100vw - 24px)); max-height: 60vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--border-strong); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); padding: 8px; }
+.toc-pop a { display: block; padding: 8px 10px; border-radius: 5px; color: var(--ink); text-decoration: none; font-size: 0.9rem; line-height: 1.35; }
+.toc-pop a:hover, .toc-pop a:focus-visible { background: var(--accent-light); color: var(--accent); }
+@media (min-width: 1300px) { .toc-pop { display: none !important; } }
+
+@media (max-width: 760px) {
+  .flagship { grid-template-columns: 1fr; gap: 18px; padding: 20px 18px; }
+  .map-chapters { padding-left: 0; grid-template-columns: 1fr; }
+  .map-caret { padding-left: calc(1.3em + 14px); }
+}
+/* diagrams carry their own titles; the all-caps badge was a second label */
+.diagram-badge { display: none !important; }
+.chapter .section-card, .chapter h2, .chapter h3, .section-card-title { scroll-margin-top: 84px; }
+.chapter a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.chapter a:hover { color: var(--accent-hover); }
+.code-container.is-output pre { font-size: 0.74rem; line-height: 1.55; }
+.code-container.is-output .code-header span { color: var(--amber); }

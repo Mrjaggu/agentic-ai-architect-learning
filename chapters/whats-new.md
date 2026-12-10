@@ -13,6 +13,17 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.8: One clear next step
+
+The course now has a runnable flagship exercise, and the reader makes it — and every other exercise — easy to find.
+
+- **New lab: routing across 50 agents** (Ch 15 §8b, with `labs/agent-routing.py`). Run an offline benchmark over 50 synthetic banking capabilities, register an overlapping capability, and explain from the output whether discovery or selection failed. Python 3's standard library only — no model or API key. The section now reads like a lab: what you'll do and produce, the pattern, a worked example, the commands to run, the expected output, what to notice, and the deliverable. Ch 29, 33, 36 and 40 link straight to it — a game day, an evaluation note, a platform note and an interview simulation.
+- **The homepage has one primary action** — start or continue, based on your progress — and a compact card for the flagship exercise: what you'll do, what you'll produce, the time it takes and one button that opens the lab itself, not the top of the chapter.
+- **Links can now land on a section**, not just a chapter (for example `#ch15/routing`), even when your reading path has folded that section away.
+- **"On this page" on tablets and phones**: a button in the bottom bar opens the chapter's section list, so the lab, worked example and interview questions are one tap away on any screen.
+- **The course map names its chapters.** Each module has "Show chapters", which lists every chapter by name with what you've read — no more guessing from squares on a touch screen.
+- **One visual language.** Leftover emoji on labels and headings are gone, as are the all-caps diagram badges. Code blocks say what they are — Terminal, Output, Python, YAML — instead of "Snippet", and in-text links use the accent colour.
+
 ## December 2026 — Release 3.7: Built for reading
 
 A typography and chapter-layout release, modelled on how the best technical course sites present long lessons. Still no chapter content changes.

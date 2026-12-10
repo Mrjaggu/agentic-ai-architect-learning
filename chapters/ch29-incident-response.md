@@ -275,7 +275,7 @@ Agent incidents carry the governance weight of both a conduct event and a techno
 
 ## Game day — overlapping routing capabilities
 
-Run the [Chapter 15 benchmark](#ch15) with and without `--overlap`. For a duplicate-charge query, capture the candidate IDs, selector outcome, and dispatched IDs. Identify whether discovery missed a candidate, selection became ambiguous, or invocation failed. Assign an owner to clarify the capability boundaries, replay the same cases, and document a canary gate and rollback to the prior registry version.
+Run the [Chapter 15 benchmark](#ch15/routing) with and without `--overlap`. For a duplicate-charge query, capture the candidate IDs, selector outcome, and dispatched IDs. Identify whether discovery missed a candidate, selection became ambiguous, or invocation failed. Assign an owner to clarify the capability boundaries, replay the same cases, and document a canary gate and rollback to the prior registry version.
 
 ## Interview-ready lines
 

@@ -407,6 +407,19 @@ def style_freshness(soup):
 ALL_TRACK_PAGES = {"overview", "whats-new", "ch00", "ch39", "ch43"}
 
 
+LABEL_EMOJI = re.compile("^[\\s\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u23E9-\u23FA\uFE0F]+")
+
+
+def strip_label_emoji(soup):
+    """Presentation only: drop a leading emoji from headings and bold labels,
+    so the reader keeps one quiet visual language. The markdown is unchanged."""
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "strong", "summary", "span"]):
+        first = next((n for n in el.descendants if isinstance(n, NavigableString) and n.strip()), None)
+        if first is not None and LABEL_EMOJI.match(first):
+            first.replace_with(LABEL_EMOJI.sub("", first, count=1))
+    return soup
+
+
 def chapter_to_html(md_path, extra_prefix_html=None, all_tracks=False):
     with open(md_path, "r", encoding="utf-8") as f:
         text = f.read()
@@ -415,6 +428,7 @@ def chapter_to_html(md_path, extra_prefix_html=None, all_tracks=False):
     soup = embed_svg_diagrams(soup)
     soup = style_freshness(soup)
     soup = wrap_section_cards(soup, all_tracks=all_tracks)
+    soup = strip_label_emoji(soup)
     body_html = "".join(str(c) for c in soup.contents)
     if extra_prefix_html:
         body_html = extra_prefix_html + body_html

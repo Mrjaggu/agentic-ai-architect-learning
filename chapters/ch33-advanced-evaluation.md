@@ -199,7 +199,7 @@ Evaluation data inherits the classification of the production data it came from;
 
 ## Scalable agent routing
 
-Compare shortlist recall, wrong dispatches and end-to-end outcomes independently. Tune abstention thresholds on validation cases and assess them on a held-out set. See the [50-agent lab](#ch15).
+Compare shortlist recall, wrong dispatches and end-to-end outcomes independently. Tune abstention thresholds on validation cases and assess them on a held-out set. See the [50-agent lab](#ch15/routing).
 
 ## Interview-ready lines
 

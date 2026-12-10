@@ -198,7 +198,7 @@ The platform concentrates both control and risk. Controls: registry as the autho
 
 ## Scalable agent routing
 
-Use versioned capability records for discovery and apply caller eligibility before ranking. Recheck policy and capability status at dispatch. See the [50-agent lab](#ch15).
+Use versioned capability records for discovery and apply caller eligibility before ranking. Recheck policy and capability status at dispatch. See the [50-agent lab](#ch15/routing).
 
 ## Interview-ready lines
 
