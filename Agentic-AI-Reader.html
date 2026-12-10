@@ -6,7 +6,7 @@
 <title>Enterprise AI Architect — GenAI, Agentic Systems & AI Platforms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <style>
 :root {
@@ -1145,6 +1145,83 @@ main.content-area { padding-bottom: 96px; }
   .arch-chs { display: none; }
 }
 
+/* ===================== Release 3.7: reading experience ===================== */
+:root, html.dark { --serif: 'IBM Plex Serif', Charter, Georgia, serif; --warn: #d9785f; --takeaway-bg: #e6edf2; --takeaway-ink: #13212c; }
+html.light { --warn: #b14a32; --takeaway-bg: #13212c; --takeaway-ink: #eef3f6; }
+
+/* serif for reading, sans for everything you operate */
+main.content-area { max-width: 820px; }
+.chapter p, .chapter li, .chapter blockquote, .chapter dd {
+  font-family: var(--serif); font-size: 17.5px; line-height: 1.72; max-width: 66ch;
+}
+.chapter li { margin-bottom: 0.35em; }
+.chapter td, .chapter th, .chapter td p, .chapter td li, .dashboard, .dashboard p, .dashboard li,
+.chapter-glance li, .chapter-glance p, .qa-tools, .chapter .track-peek, .chapter .track-peek * { font-family: var(--font) !important; }
+.dashboard p, .dashboard li { font-size: inherit; line-height: 1.6; }
+.chapter h2, .section-card-title { font-family: var(--font); font-size: 1.5rem !important; font-weight: 600 !important; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); border: 0 !important; padding: 0 !important; margin: 2.2em 0 0.6em !important; display: block; }
+.chapter h3 { font-size: 1.15rem; margin-top: 1.8em; }
+
+/* chapter head */
+.chapter-head { margin: 4px 0 12px; }
+.chapter-crumb { gap: 4px 14px; }
+.crumb-pos { font-size: 0.84rem; }
+.mod-segs { display: flex; gap: 3px; margin-top: 10px; max-width: 360px; }
+.mod-seg { flex: 1; height: 3px; border-radius: 2px; background: var(--border); }
+.mod-seg.done { background: var(--amber); }
+.mod-seg.current { background: var(--accent); }
+.chapter h1 { margin-top: 8px; }
+.chapter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 22px; }
+.chapter-pills span { font-size: 0.8rem; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; }
+#readTime { display: none; }
+.chapter-glance { padding: 18px 20px; }
+.learn-title { font-size: 0.86rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+ul.learn-list { list-style: none; padding: 0; margin: 0 0 14px; }
+ul.learn-list li { position: relative; padding-left: 26px; font-size: 0.97rem; line-height: 1.55; margin-bottom: 6px; max-width: none; }
+ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0; color: var(--accent); font-weight: 600; }
+
+/* opening quote and freshness line */
+.chapter blockquote { background: none !important; border: 0 !important; border-left: 2px solid var(--border-strong) !important; border-radius: 0 !important; padding: 2px 0 2px 18px !important; margin: 22px 0 !important; font-style: normal !important; box-shadow: none !important; }
+.chapter blockquote p, .chapter blockquote em { font-style: normal !important; color: var(--ink); }
+.chapter blockquote.freshness { border-left: 0 !important; padding: 0 !important; margin: 0 0 26px !important; }
+.chapter blockquote.freshness p, .chapter blockquote.freshness em { font-family: var(--font) !important; font-size: 0.84rem !important; color: var(--muted) !important; line-height: 1.5; }
+
+/* most sections are plain prose: no boxes, no icons */
+.section-card { border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.section-card-header { padding: 0 !important; display: block; }
+.section-card-icon { display: none !important; }
+
+/* three sections keep a distinct look */
+.section-card.section-lab { border: 1px solid var(--border) !important; border-left: 3px solid var(--accent) !important; background: var(--panel) !important; border-radius: 8px !important; padding: 2px 24px 20px !important; margin: 2.2em 0 !important; }
+.section-card.section-failure { border-left: 3px solid var(--warn) !important; background: var(--panel) !important; border-radius: 0 8px 8px 0 !important; padding: 2px 24px 20px !important; margin: 2.2em 0 !important; }
+.section-lab .section-card-title, .section-failure .section-card-title { margin-top: 0.9em !important; font-size: 1.3rem !important; }
+.section-card.section-interview { background: var(--takeaway-bg) !important; color: var(--takeaway-ink); border-radius: 8px !important; padding: 4px 26px 22px !important; margin: 2.6em 0 0 !important; }
+.section-interview .section-card-title { color: var(--takeaway-ink); font-size: 1.15rem !important; margin-top: 0.9em !important; }
+.section-interview ul.interview-list { display: block; padding-left: 20px; }
+.section-interview ul.interview-list li { list-style: disc; background: none; border: 0; padding: 0; margin-bottom: 8px; font-style: normal; color: var(--takeaway-ink); font-size: 1.02rem; }
+.section-interview ul.interview-list li::before { content: none; }
+.section-interview p { color: var(--takeaway-ink); }
+
+/* tables: sans, quiet frame */
+.chapter table { font-size: 0.9rem; border: 1px solid var(--border); border-collapse: collapse; }
+.chapter th { background: var(--panel-2) !important; font-weight: 600; text-align: left; }
+.chapter th, .chapter td { border: 1px solid var(--border) !important; padding: 9px 12px !important; }
+
+/* Q&A: try first, then reveal */
+.qa-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--muted); padding: 10px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+.section-qa .section-card-body p.qa-q { font-family: var(--font) !important; font-size: 1.02rem !important; line-height: 1.5; margin: 22px 0 8px !important; color: var(--ink) !important; }
+.section-qa .section-card-body p.qa-q strong { color: var(--ink); font-weight: 600; }
+.qa-reveal { font-family: var(--font); font-size: 0.82rem; font-weight: 500; padding: 4px 11px; border-radius: 5px; border: 1px solid var(--border-strong); background: none; color: var(--ink); cursor: pointer; }
+.qa-reveal:hover { border-color: var(--accent); color: var(--accent); }
+.qa-answer { border-left: 2px solid var(--border); padding-left: 18px; margin: 12px 0 6px; }
+
+/* the up-next card follows the takeaway */
+.up-next { margin-top: 28px; }
+
+@media (max-width: 760px) {
+  .chapter p, .chapter li, .chapter blockquote { font-size: 16.5px; }
+  .section-card.section-lab, .section-card.section-failure, .section-card.section-interview { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1558,7 +1635,18 @@ main.content-area { padding-bottom: 96px; }
 <li><strong>Last verified</strong> — facts re-checked against current sources on that date.</li>
 <li><strong>Last reviewed</strong> — chapter last edited then; double-check named products and figures.</li>
 </ul>
-</div></div><div class="track-block" data-title="December 2026 — Release 3.6: Reading experience" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.6: Reading experience</h2>
+</div></div><div class="track-block" data-title="December 2026 — Release 3.7: Built for reading" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.7: Built for reading</h2>
+<p>A typography and chapter-layout release, modelled on how the best technical course sites present long lessons. Still no chapter content changes.</p>
+<ul>
+<li><strong>Serif for reading, sans for everything you operate.</strong> Chapter prose is now set in IBM Plex Serif at a comfortable size, in a column of about 66 characters a line. Headings, navigation, tables, buttons and code stay in IBM Plex Sans and Mono.</li>
+<li><strong>A clearer chapter header</strong>: the module, "Chapter 2 of 6 in this module" and a segmented bar showing which chapters of the module you have finished; then the title; then the reading time, whether there is a hands-on lab and how many interview questions there are.</li>
+<li><strong>"What you'll learn" as a checklist</strong>, split from the chapter's own outcomes, with buttons that jump to the diagram, worked example, failure story, lab, interview questions and takeaway.</li>
+<li><strong>Calmer sections.</strong> The coloured cards and emoji icons are gone: most sections are now plain headed prose. Only three keep a distinct look — the hands-on lab, the failure story and the takeaway — so they stand out when you scan.</li>
+<li><strong>Try first, then check.</strong> In the interview Q&amp;A of 38 chapters, each answer is now behind "Show answer", with a "Show all answers" button for review. Search still finds text inside folded answers.</li>
+<li><strong>Every chapter ends with a takeaway</strong>: the interview-ready lines now sit in a single box at the end, just before "Up next".</li>
+<li>Tables have a quieter frame, and the opening quote and "last verified" note are lighter.</li>
+</ul>
+</div><div class="track-block" data-title="December 2026 — Release 3.6: Reading experience" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.6: Reading experience</h2>
 <p>A second visual pass, from a review of Release 3.5. Still no chapter content changes.</p>
 <ul>
 <li><strong>Every chapter now opens with an at-a-glance panel</strong>: what you will be able to do afterwards (taken from the chapter's own outcomes) and buttons that jump straight to the architecture diagram, worked example, failure story, hands-on lab and interview questions.</li>
@@ -16307,6 +16395,7 @@ function updateProgressUI() {
     cb.textContent = done ? '✓' : '';
   });
 
+  document.querySelectorAll('.mod-seg').forEach(sg => sg.classList.toggle('done', isDone(+sg.dataset.idx)));
   const upBtn = secs[cur].querySelector('.up-next-btn');
   if (upBtn) upBtn.textContent = isDone(cur) ? 'Next chapter' : 'Mark complete and continue';
   const card = document.querySelector('.progress-card');
@@ -16348,11 +16437,8 @@ function show(i, push) {
 
   // Calculate read time
   const currentSec = secs[cur];
-  const clone = currentSec.cloneNode(true);
-  clone.querySelectorAll('.visual-diagram-card, .diagram-box').forEach(n => n.remove());
-  const text = clone.innerText || '';
-  const wordCount = text.split(/\s+/).filter(Boolean).length;
-  const readMins = Math.max(1, Math.round(wordCount / 200));
+  const readMins = readMinutes(cur);
+  const wordCount = readMins * 200;
   document.getElementById('readTime').textContent = `~${readMins} min read`;
   document.getElementById('readTime').title = wordCount.toLocaleString() + ' words';
   document.body.classList.toggle('is-home', cur === 0);
@@ -16502,7 +16588,7 @@ searchInput.oninput = () => {
 
   let matches = [];
   secs.forEach((sec, idx) => {
-    const text = sec.innerText;
+    const text = sec.textContent;
     if (text.toLowerCase().includes(q)) {
       const matchPos = text.toLowerCase().indexOf(q);
       const snippet = text.substring(Math.max(0, matchPos - 40), Math.min(text.length, matchPos + 80)).replace(/\n/g, ' ');
@@ -16554,33 +16640,113 @@ secs.forEach((sec, i) => {
   if (!m.label.startsWith('Ch ')) return;
   const h1 = sec.querySelector('h1');
   if (!h1) return;
+  // module position + segmented module progress
+  const grp = modGroups[m.module];
+  const inMod = grp ? grp.idxs.filter(k => META[k].label.startsWith('Ch ')) : [i];
+  const head = document.createElement('div');
+  head.className = 'chapter-head';
   const crumb = document.createElement('div');
   crumb.className = 'chapter-crumb';
   const mod = document.createElement('span');
   mod.className = 'crumb-module';
   mod.textContent = m.module.replace(' — ', ': ');
-  crumb.append(mod);
-  h1.parentNode.insertBefore(crumb, h1);
+  const pos = document.createElement('span');
+  pos.className = 'crumb-pos';
+  pos.textContent = 'Chapter ' + (inMod.indexOf(i) + 1) + ' of ' + inMod.length + ' in this module';
+  crumb.append(mod, pos);
+  const segs = document.createElement('div');
+  segs.className = 'mod-segs';
+  segs.setAttribute('aria-hidden', 'true');
+  inMod.forEach(k => {
+    const sg = document.createElement('span');
+    sg.className = 'mod-seg' + (k === i ? ' current' : '');
+    sg.dataset.idx = k;
+    segs.appendChild(sg);
+  });
+  head.append(crumb, segs);
+  h1.parentNode.insertBefore(head, h1);
 
+  // takeaway: the interview-ready lines move to the end of the chapter
+  const take = sec.querySelector('.section-interview');
+  if (take) {
+    const t = take.querySelector('.section-card-title');
+    if (t) t.textContent = 'Takeaway: say it in an interview';
+    (take.closest('.track-block') || take).remove();
+    sec.appendChild(take.closest('.track-block') || take);
+  }
+
+  // Q&A: answers behind "Show answer"
+  const qaBody = sec.querySelector('.section-qa .section-card-body');
+  let qN = 0;
+  if (qaBody) {
+    let ans = null;
+    [...qaBody.children].forEach(node => {
+      const st = node.matches('p') && node.querySelector(':scope > strong:first-child');
+      if (st && /^Q\d/.test(st.textContent)) {
+        qN++;
+        node.classList.add('qa-q');
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'qa-reveal'; btn.textContent = 'Show answer';
+        btn.setAttribute('aria-expanded', 'false');
+        ans = document.createElement('div');
+        ans.className = 'qa-answer'; ans.hidden = true;
+        const box = ans;
+        btn.onclick = () => { box.hidden = !box.hidden; btn.textContent = box.hidden ? 'Show answer' : 'Hide answer'; btn.setAttribute('aria-expanded', String(!box.hidden)); };
+        node.after(btn, ans);
+      } else if (ans && node !== ans && !node.classList.contains('qa-reveal')) {
+        ans.appendChild(node);
+      }
+    });
+    if (qN) {
+      const tools = document.createElement('div');
+      tools.className = 'qa-tools';
+      const note = document.createElement('span');
+      note.textContent = 'Answer each question yourself first, then check.';
+      const all = document.createElement('button');
+      all.type = 'button'; all.className = 'qa-reveal'; all.textContent = 'Show all answers';
+      all.onclick = () => {
+        const open = all.textContent === 'Show all answers';
+        qaBody.querySelectorAll('.qa-answer').forEach(x => { x.hidden = !open; });
+        qaBody.querySelectorAll('.qa-q + .qa-reveal').forEach(x => { x.textContent = open ? 'Hide answer' : 'Show answer'; x.setAttribute('aria-expanded', String(open)); });
+        all.textContent = open ? 'Hide all answers' : 'Show all answers';
+      };
+      tools.append(note, all);
+      qaBody.prepend(tools);
+    }
+  }
+
+  // pills: time, lab, questions
+  const pills = document.createElement('div');
+  pills.className = 'chapter-pills';
+  const pill = (t) => { const p = document.createElement('span'); p.textContent = t; pills.appendChild(p); };
+  pill('~' + readMinutes(i) + ' min read');
+  if (sec.querySelector('.section-lab')) pill('Hands-on lab');
+  if (qN) pill(qN + ' interview questions');
+
+  // what you'll learn
   const glance = document.createElement('div');
   glance.className = 'chapter-glance';
   const outLi = [...sec.querySelectorAll('.section-path li')].find(li => /You will be able to/.test(li.textContent));
   if (outLi) {
-    const p = document.createElement('p');
-    p.className = 'glance-outcome';
-    const lead = document.createElement('strong');
-    lead.textContent = 'After this chapter you can ';
-    p.append(lead, document.createTextNode(outLi.textContent.replace(/^\s*You will be able to:?\s*/, '')));
-    glance.appendChild(p);
+    const lt = document.createElement('div');
+    lt.className = 'learn-title'; lt.textContent = "What you'll learn";
+    const ul = document.createElement('ul');
+    ul.className = 'learn-list';
+    outLi.textContent.replace(/^\s*You will be able to:?\s*/, '').replace(/\.\s*$/, '').split(/;\s+/).forEach(x => {
+      const li = document.createElement('li');
+      li.textContent = x.charAt(0).toUpperCase() + x.slice(1);
+      ul.appendChild(li);
+    });
+    glance.append(lt, ul);
   }
-  const qN = [...sec.querySelectorAll('.section-qa p > strong:first-child')].filter(s => /^Q\d/.test(s.textContent)).length;
   const figN = sec.querySelectorAll('.svg-figure').length;
   const jumps = [
     ['.svg-figure', figN > 1 ? figN + ' diagrams' : 'Architecture diagram'],
     ['.section-worked', 'Worked example'],
     ['.section-failure', 'Failure story'],
     ['.section-lab', 'Hands-on lab'],
-    ['.section-qa', qN ? qN + ' interview questions' : 'Interview questions'],
+    ['.section-qa', 'Interview questions'],
+    ['.section-interview', 'Takeaway'],
   ];
   const nav = document.createElement('nav');
   nav.className = 'glance-links';
@@ -16599,7 +16765,8 @@ secs.forEach((sec, i) => {
     nav.appendChild(b);
   });
   if (nav.children.length) glance.appendChild(nav);
-  if (glance.children.length) h1.after(glance);
+  h1.after(pills);
+  if (glance.children.length) pills.after(glance);
 
   const nxt = META[i + 1];
   if (nxt) {
@@ -16667,7 +16834,9 @@ function nextUnread(ids) {
   return list.find(id => !completedSet.has(id)) || null;
 }
 function readMinutes(i) {
-  const words = (secs[i].innerText || secs[i].textContent || '').split(/\s+/).filter(Boolean).length;
+  const c = secs[i].cloneNode(true);
+  c.querySelectorAll('.svg-figure, .visual-diagram-card, .diagram-box, svg, .chapter-glance, .up-next').forEach(n => n.remove());
+  const words = (c.textContent || '').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
 }
 function milestone(doneN, labsN, readyN, total, nextId) {

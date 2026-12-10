@@ -13,6 +13,18 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.7: Built for reading
+
+A typography and chapter-layout release, modelled on how the best technical course sites present long lessons. Still no chapter content changes.
+
+- **Serif for reading, sans for everything you operate.** Chapter prose is now set in IBM Plex Serif at a comfortable size, in a column of about 66 characters a line. Headings, navigation, tables, buttons and code stay in IBM Plex Sans and Mono.
+- **A clearer chapter header**: the module, "Chapter 2 of 6 in this module" and a segmented bar showing which chapters of the module you have finished; then the title; then the reading time, whether there is a hands-on lab and how many interview questions there are.
+- **"What you'll learn" as a checklist**, split from the chapter's own outcomes, with buttons that jump to the diagram, worked example, failure story, lab, interview questions and takeaway.
+- **Calmer sections.** The coloured cards and emoji icons are gone: most sections are now plain headed prose. Only three keep a distinct look — the hands-on lab, the failure story and the takeaway — so they stand out when you scan.
+- **Try first, then check.** In the interview Q&A of 38 chapters, each answer is now behind "Show answer", with a "Show all answers" button for review. Search still finds text inside folded answers.
+- **Every chapter ends with a takeaway**: the interview-ready lines now sit in a single box at the end, just before "Up next".
+- Tables have a quieter frame, and the opening quote and "last verified" note are lighter.
+
 ## December 2026 — Release 3.6: Reading experience
 
 A second visual pass, from a review of Release 3.5. Still no chapter content changes.

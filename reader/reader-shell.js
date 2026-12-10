@@ -171,6 +171,7 @@ function updateProgressUI() {
     cb.textContent = done ? '✓' : '';
   });
 
+  document.querySelectorAll('.mod-seg').forEach(sg => sg.classList.toggle('done', isDone(+sg.dataset.idx)));
   const upBtn = secs[cur].querySelector('.up-next-btn');
   if (upBtn) upBtn.textContent = isDone(cur) ? 'Next chapter' : 'Mark complete and continue';
   const card = document.querySelector('.progress-card');
@@ -212,9 +213,8 @@ function show(i, push) {
 
   // Calculate read time
   const currentSec = secs[cur];
-  const text = currentSec.innerText || '';
-  const wordCount = text.split(/\s+/).length;
-  const readMins = Math.max(1, Math.round(wordCount / 200));
+  const readMins = readMinutes(cur);
+  const wordCount = readMins * 200;
   document.getElementById('readTime').textContent = `~${readMins} min read`;
   document.getElementById('readTime').title = wordCount.toLocaleString() + ' words';
   document.body.classList.toggle('is-home', cur === 0);
@@ -363,7 +363,7 @@ searchInput.oninput = () => {
 
   let matches = [];
   secs.forEach((sec, idx) => {
-    const text = sec.innerText;
+    const text = sec.textContent;
     if (text.toLowerCase().includes(q)) {
       const matchPos = text.toLowerCase().indexOf(q);
       const snippet = text.substring(Math.max(0, matchPos - 40), Math.min(text.length, matchPos + 80)).replace(/\n/g, ' ');
@@ -415,33 +415,113 @@ secs.forEach((sec, i) => {
   if (!m.label.startsWith('Ch ')) return;
   const h1 = sec.querySelector('h1');
   if (!h1) return;
+  // module position + segmented module progress
+  const grp = modGroups[m.module];
+  const inMod = grp ? grp.idxs.filter(k => META[k].label.startsWith('Ch ')) : [i];
+  const head = document.createElement('div');
+  head.className = 'chapter-head';
   const crumb = document.createElement('div');
   crumb.className = 'chapter-crumb';
   const mod = document.createElement('span');
   mod.className = 'crumb-module';
   mod.textContent = m.module.replace(' — ', ': ');
-  crumb.append(mod);
-  h1.parentNode.insertBefore(crumb, h1);
+  const pos = document.createElement('span');
+  pos.className = 'crumb-pos';
+  pos.textContent = 'Chapter ' + (inMod.indexOf(i) + 1) + ' of ' + inMod.length + ' in this module';
+  crumb.append(mod, pos);
+  const segs = document.createElement('div');
+  segs.className = 'mod-segs';
+  segs.setAttribute('aria-hidden', 'true');
+  inMod.forEach(k => {
+    const sg = document.createElement('span');
+    sg.className = 'mod-seg' + (k === i ? ' current' : '');
+    sg.dataset.idx = k;
+    segs.appendChild(sg);
+  });
+  head.append(crumb, segs);
+  h1.parentNode.insertBefore(head, h1);
 
+  // takeaway: the interview-ready lines move to the end of the chapter
+  const take = sec.querySelector('.section-interview');
+  if (take) {
+    const t = take.querySelector('.section-card-title');
+    if (t) t.textContent = 'Takeaway: say it in an interview';
+    (take.closest('.track-block') || take).remove();
+    sec.appendChild(take.closest('.track-block') || take);
+  }
+
+  // Q&A: answers behind "Show answer"
+  const qaBody = sec.querySelector('.section-qa .section-card-body');
+  let qN = 0;
+  if (qaBody) {
+    let ans = null;
+    [...qaBody.children].forEach(node => {
+      const st = node.matches('p') && node.querySelector(':scope > strong:first-child');
+      if (st && /^Q\d/.test(st.textContent)) {
+        qN++;
+        node.classList.add('qa-q');
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'qa-reveal'; btn.textContent = 'Show answer';
+        btn.setAttribute('aria-expanded', 'false');
+        ans = document.createElement('div');
+        ans.className = 'qa-answer'; ans.hidden = true;
+        const box = ans;
+        btn.onclick = () => { box.hidden = !box.hidden; btn.textContent = box.hidden ? 'Show answer' : 'Hide answer'; btn.setAttribute('aria-expanded', String(!box.hidden)); };
+        node.after(btn, ans);
+      } else if (ans && node !== ans && !node.classList.contains('qa-reveal')) {
+        ans.appendChild(node);
+      }
+    });
+    if (qN) {
+      const tools = document.createElement('div');
+      tools.className = 'qa-tools';
+      const note = document.createElement('span');
+      note.textContent = 'Answer each question yourself first, then check.';
+      const all = document.createElement('button');
+      all.type = 'button'; all.className = 'qa-reveal'; all.textContent = 'Show all answers';
+      all.onclick = () => {
+        const open = all.textContent === 'Show all answers';
+        qaBody.querySelectorAll('.qa-answer').forEach(x => { x.hidden = !open; });
+        qaBody.querySelectorAll('.qa-q + .qa-reveal').forEach(x => { x.textContent = open ? 'Hide answer' : 'Show answer'; x.setAttribute('aria-expanded', String(open)); });
+        all.textContent = open ? 'Hide all answers' : 'Show all answers';
+      };
+      tools.append(note, all);
+      qaBody.prepend(tools);
+    }
+  }
+
+  // pills: time, lab, questions
+  const pills = document.createElement('div');
+  pills.className = 'chapter-pills';
+  const pill = (t) => { const p = document.createElement('span'); p.textContent = t; pills.appendChild(p); };
+  pill('~' + readMinutes(i) + ' min read');
+  if (sec.querySelector('.section-lab')) pill('Hands-on lab');
+  if (qN) pill(qN + ' interview questions');
+
+  // what you'll learn
   const glance = document.createElement('div');
   glance.className = 'chapter-glance';
   const outLi = [...sec.querySelectorAll('.section-path li')].find(li => /You will be able to/.test(li.textContent));
   if (outLi) {
-    const p = document.createElement('p');
-    p.className = 'glance-outcome';
-    const lead = document.createElement('strong');
-    lead.textContent = 'After this chapter you can ';
-    p.append(lead, document.createTextNode(outLi.textContent.replace(/^\s*You will be able to:?\s*/, '')));
-    glance.appendChild(p);
+    const lt = document.createElement('div');
+    lt.className = 'learn-title'; lt.textContent = "What you'll learn";
+    const ul = document.createElement('ul');
+    ul.className = 'learn-list';
+    outLi.textContent.replace(/^\s*You will be able to:?\s*/, '').replace(/\.\s*$/, '').split(/;\s+/).forEach(x => {
+      const li = document.createElement('li');
+      li.textContent = x.charAt(0).toUpperCase() + x.slice(1);
+      ul.appendChild(li);
+    });
+    glance.append(lt, ul);
   }
-  const qN = [...sec.querySelectorAll('.section-qa p > strong:first-child')].filter(s => /^Q\d/.test(s.textContent)).length;
   const figN = sec.querySelectorAll('.svg-figure').length;
   const jumps = [
     ['.svg-figure', figN > 1 ? figN + ' diagrams' : 'Architecture diagram'],
     ['.section-worked', 'Worked example'],
     ['.section-failure', 'Failure story'],
     ['.section-lab', 'Hands-on lab'],
-    ['.section-qa', qN ? qN + ' interview questions' : 'Interview questions'],
+    ['.section-qa', 'Interview questions'],
+    ['.section-interview', 'Takeaway'],
   ];
   const nav = document.createElement('nav');
   nav.className = 'glance-links';
@@ -460,7 +540,8 @@ secs.forEach((sec, i) => {
     nav.appendChild(b);
   });
   if (nav.children.length) glance.appendChild(nav);
-  if (glance.children.length) h1.after(glance);
+  h1.after(pills);
+  if (glance.children.length) pills.after(glance);
 
   const nxt = META[i + 1];
   if (nxt) {
@@ -528,7 +609,9 @@ function nextUnread(ids) {
   return list.find(id => !completedSet.has(id)) || null;
 }
 function readMinutes(i) {
-  const words = (secs[i].innerText || secs[i].textContent || '').split(/\s+/).filter(Boolean).length;
+  const c = secs[i].cloneNode(true);
+  c.querySelectorAll('.svg-figure, .visual-diagram-card, .diagram-box, svg, .chapter-glance, .up-next').forEach(n => n.remove());
+  const words = (c.textContent || '').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
 }
 function milestone(doneN, labsN, readyN, total, nextId) {
