@@ -1,0 +1,55 @@
+# Copy to .github/workflows/ to enable. Tests and milestones gate the build; OIDC, not stored keys.
+# Pin each action to the current major version when you adopt this file.
+name: bank-agent
+on:
+  push:
+    branches: [main]
+    paths: ["bank-agent/**"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # OIDC token for AWS
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: bank-agent}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m unittest discover -s tests -v
+      - run: for n in 1 2 3 4 5 6; do python -m bankagent milestone $n; done
+      - run: python ../labs/green-spans.py --fixed && python ../labs/dispute-workflow.py
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production          # required reviewers on this environment = the promotion gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push
+        run: |
+          IMAGE=${{ steps.ecr.outputs.registry }}/bankagent:${GITHUB_SHA::7}
+          docker build --platform linux/amd64 -t $IMAGE bank-agent/
+          docker push $IMAGE
+          echo "IMAGE=$IMAGE" >> $GITHUB_ENV
+      - id: render
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: bank-agent/deploy/aws/task-definition.json
+          container-name: bankagent
+          image: ${{ env.IMAGE }}
+      - uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render.outputs.task-definition }}
+          cluster: bankagent
+          service: bankagent
+          wait-for-service-stability: true

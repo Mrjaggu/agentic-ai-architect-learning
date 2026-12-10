@@ -25,6 +25,7 @@ Serving engines such as vLLM, SGLang and TensorRT-LLM exist to keep GPUs busy wi
 - **You will be able to:** estimate GPU memory, throughput and cost for a given model and load; choose between managed and self-hosted serving; explain batching, KV caching, quantization and speculative decoding to a review board; present a sizing with its assumptions and a sensitivity table.
 - **Assessment:** produce a one-page sizing sheet for the §6 scenario with your own assumptions, then defend which assumption, if wrong, would hurt the most.
 - **📦 Required deliverable — Capacity and cost spreadsheet:** a sizing sheet with assumptions, a sensitivity table and measured throughput from your own load test, compared with managed-API pricing. Feeds Project 5.
+- **Build it:** Milestone 5 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — compare a latency-first and a quality-first configuration, with time split into retrieval, tools and model.
 
 ## 1. Why the industry needed it
 

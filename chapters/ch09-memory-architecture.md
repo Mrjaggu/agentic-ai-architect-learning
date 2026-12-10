@@ -16,6 +16,7 @@ The hard question isn't *how* to remember but *what*, *for how long*, *visible t
 - **Prerequisites:** Ch 2, Ch 8.
 - **You will be able to:** distinguish memory types and their lifetimes; design governed memory records with provenance and expiry; decide when an agent should not remember.
 - **Assessment:** design the memory schema for an RM assistant, including deletion on request, and justify every stored field.
+- **Build it:** Milestone 3 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — store a preference across sessions, and prove account status is re-read from core banking, never from memory.
 
 ## 1. The taxonomy
 

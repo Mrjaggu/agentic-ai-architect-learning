@@ -23,7 +23,7 @@
 
 ---
 
-**Build the banking agent.** Start with the [runnable 50-agent routing exercise](#ch15/routing). Run the offline baseline, register an overlapping capability, and explain the change using the benchmark output.
+**Build the Enterprise Banking Agent.** The course's flagship project is [one Python application](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) you grow over six milestones, from a designed workflow to a deployed service: (1) design the workflow, (2) ground it in bank policy, (3) add tools, memory and approval, (4) trace and break it, (5) evaluate and tune it, (6) deploy and defend it. Each milestone has a starting point, a design decision, a failure you reproduce on purpose and an observable result a command checks — `python -m bankagent milestone N`. It runs offline with Python's standard library, in Colab or locally, and deploys to AWS or Azure. The [50-agent routing exercise](#ch15/routing), the [crash-after-commit lab](#ch16/crash-after-commit) and the [green-spans lab](#ch04/green-spans) are the focused drills alongside it.
 
 ## Start Here
 

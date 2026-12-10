@@ -1274,6 +1274,26 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
 .code-container.is-output pre { font-size: 0.74rem; line-height: 1.55; }
 .code-container.is-output .code-header span { color: var(--amber); }
 
+/* ===================== Release 3.11: the build path ===================== */
+.build-steps { list-style: none; counter-reset: ms; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--border); }
+.build-step { counter-increment: ms; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center;
+  padding: 10px 0 10px 40px; border-bottom: 1px solid var(--border); position: relative; }
+.build-step::before { content: counter(ms); position: absolute; left: 2px; top: 10px; width: 24px; height: 24px; border-radius: 50%;
+  border: 1.5px solid var(--accent); color: var(--accent); font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.build-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.build-title { font-weight: 600; font-size: 0.95rem; }
+.build-result { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+.build-chapters { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.flagship-buttons { display: flex; flex-direction: column; gap: 8px; }
+.flagship-buttons a { text-decoration: none; text-align: center; }
+@media (min-width: 761px) { .flagship { grid-template-columns: minmax(0, 1fr) 270px; } }
+.flagship-buttons a.btn-primary, .flagship-buttons a.btn-primary:hover { color: var(--accent-ink); }
+.flagship-buttons a.btn-quiet { color: var(--ink); }
+@media (max-width: 760px) {
+  .build-step { grid-template-columns: 1fr; }
+  .build-chapters { justify-content: flex-start; }
+}
+
 </style>
 </head>
 <body>
@@ -1348,7 +1368,7 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
 <p><strong>Original per-chapter format:</strong>
 🟢 Start here (plain language, for every reader) → Concept → Why the industry needed it → Architecture → Design decisions → Trade-offs → How companies actually implement it → Hands-on lab → <strong>Architect's take: how would you design this for a regulated bank?</strong> → <strong>Governance &amp; security lens</strong> — every chapter, not just Module F, closes by asking what can go wrong at this layer, which controls apply, and what question a risk review would ask — so governance and security are design-time habits, weighed in the same breath as scaling → <strong>Lead it</strong> (questions, metrics and decisions for managers). Every chapter carries a <strong>freshness stamp</strong> (<em>Last verified</em> = facts re-checked on that date; <em>Last reviewed</em> = last edited) and fast-ageing product names live in dated <strong>Current examples</strong> boxes, so the concepts stay stable while the examples are refreshed quarterly. Chapters stay architect-level but each core concept carries a small code/config snippet to visualize it; full runnable implementations live in the labs (specs in each chapter) and in Gulli's book (see Reference Shelf).</p>
 <hr/>
-<p><strong>Build the banking agent.</strong> Start with the <a href="#ch15/routing">runnable 50-agent routing exercise</a>. Run the offline baseline, register an overlapping capability, and explain the change using the benchmark output.</p>
+<p><strong>Build the Enterprise Banking Agent.</strong> The course's flagship project is <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">one Python application</a> you grow over six milestones, from a designed workflow to a deployed service: (1) design the workflow, (2) ground it in bank policy, (3) add tools, memory and approval, (4) trace and break it, (5) evaluate and tune it, (6) deploy and defend it. Each milestone has a starting point, a design decision, a failure you reproduce on purpose and an observable result a command checks — <code>python -m bankagent milestone N</code>. It runs offline with Python's standard library, in Colab or locally, and deploys to AWS or Azure. The <a href="#ch15/routing">50-agent routing exercise</a>, the <a href="#ch16/crash-after-commit">crash-after-commit lab</a> and the <a href="#ch04/green-spans">green-spans lab</a> are the focused drills alongside it.</p>
 <div class="track-block section-card section-start" data-title="Start Here" data-tracks="beginner engineer senior principal architect manager"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">Start Here</span></div><div class="section-card-body">
 <h3>What's New</h3>
 <p>The changelog: what changed in each release and how the course is kept current (quarterly Radar review, freshness stamps, Current-examples boxes).</p>
@@ -1688,7 +1708,18 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
 <li><strong>Last verified</strong> — facts re-checked against current sources on that date.</li>
 <li><strong>Last reviewed</strong> — chapter last edited then; double-check named products and figures.</li>
 </ul>
-</div></div><div class="track-block" data-title="December 2026 — Release 3.10: Green spans, wrong outcome" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.10: Green spans, wrong outcome</h2>
+</div></div><div class="track-block" data-title="December 2026 — Release 3.11: Build the Enterprise Banking Agent" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.11: Build the Enterprise Banking Agent</h2>
+<p>The course's labs now add up to <strong>one application you build</strong>. An external comparison with a build-first course found the topics covered but the build experience scattered; this release ties the architecture depth to a single, deployable project.</p>
+<ul>
+<li><strong><a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent"><code>bank-agent/</code></a></strong> — a Python application grown over six milestones: design the workflow, ground it in policy, add tools, memory and approval, trace and break it, evaluate and tune it, deploy and defend it. Each milestone has a starting point, a design decision, a failure to reproduce and an observable result that <code>python -m bankagent milestone N</code> checks. Nine acceptance tests run in about three seconds.</li>
+<li><strong>Runs anywhere</strong>: standard library only, offline by default with a deterministic model, or any OpenAI-compatible LLM through three environment variables. <strong><a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/blob/main/bank-agent/SETUP.md">SETUP.md</a></strong> has a Colab path (a ready notebook) and a local path.</li>
+<li><strong>What the application includes</strong>: a workflow with explicit action states; versioned, permission-filtered retrieval; the bank's tools behind a small MCP server (2026-07-28 and 2025-11-25); memory with an authority map; approvals bound to their inputs, with expiry and revalidation; reconciliation after a timeout; OTel-shaped traces and a hash-chained audit log; an HTTP service with separate approver identity.</li>
+<li><strong>Experiments</strong>: the retrieval ladder (filters take superseded or staff-only results from 55% of queries to 0%; rewrite and reranking take section MRR from 0.67 to 1.00), a hand-written router versus an optimised one on held-out messages (DSPy with the optional extras and an LLM), and latency-first versus quality-first with time split into retrieval, tools and model.</li>
+<li><strong>Evaluation from the same app</strong>: a before-and-after report (task success 56% → 94% on 36 cases, driven by the top failure mode) and a judge checked against 24 human-labelled answers — with the answers it wrongly passes listed.</li>
+<li><strong>Deployment</strong>: a Dockerfile, an AWS ECS on Fargate guide (task definition, secrets, circuit-breaker rollback, an OIDC pipeline) and an Azure Container Apps appendix (revisions, traffic splitting, rollback).</li>
+<li>The homepage now leads with the build path, Project 1 links to the code, and the chapters each milestone draws on say so in their opening checklist.</li>
+</ul>
+</div><div class="track-block" data-title="December 2026 — Release 3.10: Green spans, wrong outcome" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.10: Green spans, wrong outcome</h2>
 <p>One level deeper than routing and crashes: <strong>the agent picks a valid tool, the tool returns successfully, every span is green — and the customer is still let down.</strong> The same evolving dispute workflow now teaches learners to design state, contracts, approvals and completion before they draw the graph.</p>
 <table>
 <thead>
@@ -3445,6 +3476,7 @@ return fail_closed("iteration budget exhausted")   # never loop on hope
 <li><strong>You will be able to:</strong> model a flow as nodes, edges and typed state; decide per edge whether code or the model routes; use checkpoints and interrupts for durability and approval.</li>
 <li><strong>Assessment:</strong> build the lab graph with a human-approval interrupt and show it resuming correctly after a simulated crash.</li>
 <li><strong>Required deliverable — Working agent workflow:</strong> a LangGraph (or equivalent) workflow for one banking task with typed state, checkpoints, a human-approval interrupt and tests for every branch; repo + README with a run recording. Feeds Project 1.</li>
+<li><strong>Build it:</strong> Milestone 1 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — design the dispute-and-EMI workflow — which steps are model decisions, which are deterministic, and what counts as completion.</li>
 </ul>
 </div></div><div class="track-block" data-title="1. The architecture" data-tracks="beginner engineer senior principal architect"><h2>1. The architecture</h2>
 <div class="visual-diagram-card"><span class="diagram-badge">DIAGRAM</span><div class="mermaid">flowchart TD
@@ -4024,6 +4056,7 @@ while True:
 <li><strong>You will be able to:</strong> deploy with Terraform workspaces and CI/CD; use workload identity instead of keys; verify a deployment with a real end-to-end job; map the design across AWS, Azure and GCP; release AI changes through manifests, shadow and canary with rollback.</li>
 <li><strong>Assessment:</strong> deploy the Ch 6 stack to two environments with a gated promotion and show one real job succeeding in each.</li>
 <li><strong>Required deliverable — Deployed stack and release manifest:</strong> Terraform + CI/CD that deploys the agent to dev and prod, the five verification checks passing, and one release manifest taken through an eval gate and a rollback. Feeds Project 1.</li>
+<li><strong>Build it:</strong> Milestone 6 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — deploy the agent as a container to AWS ECS or Azure Container Apps, with a one-command rollback.</li>
 </ul>
 </div></div><div class="track-block" data-title="1. The deployment shape" data-tracks="beginner engineer senior principal architect"><h2>1. The deployment shape</h2>
 <p>The Ch6 fast-path/slow-path split, made physical — three containers on ECS/Fargate behind a load balancer:</p>
@@ -4598,6 +4631,7 @@ def assemble(state) -&gt; list[Message]:
 <li><strong>Prerequisites:</strong> Ch 2, Ch 8.</li>
 <li><strong>You will be able to:</strong> distinguish memory types and their lifetimes; design governed memory records with provenance and expiry; decide when an agent should not remember.</li>
 <li><strong>Assessment:</strong> design the memory schema for an RM assistant, including deletion on request, and justify every stored field.</li>
+<li><strong>Build it:</strong> Milestone 3 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — store a preference across sessions, and prove account status is re-read from core banking, never from memory.</li>
 </ul>
 </div></div><div class="track-block" data-title="1. The taxonomy" data-tracks="beginner engineer senior principal architect"><h2>1. The taxonomy</h2>
 <table>
@@ -4799,6 +4833,7 @@ def recall(customer_id, query, purpose):
 <li><strong>You will be able to:</strong> choose chunking, hybrid search, reranking and metadata filters; keep indexes fresh and permission-aware; evaluate retrieval separately from generation; design the data platform underneath — ingestion, contracts, lakehouse, feature store and row-level security.</li>
 <li><strong>Assessment:</strong> build the policy-document leg with structure-aware chunking and report recall@5 before and after.</li>
 <li><strong>Required deliverable — Retrieval benchmark report:</strong> an eval set with known source passages, recall@k / precision@k and groundedness before and after your chunking and retrieval choices, plus permission tests per role. Feeds Project 2.</li>
+<li><strong>Build it:</strong> Milestone 2 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — ground the agent in versioned, permission-filtered policy, and measure each retrieval layer with the retrieval ladder.</li>
 </ul>
 </div></div><div class="track-block" data-title="1. The architecture" data-tracks="beginner engineer senior principal architect"><h2>1. The architecture</h2>
 <div class="visual-diagram-card"><span class="diagram-badge">DIAGRAM</span><div class="mermaid">flowchart TD
@@ -5273,6 +5308,7 @@ ORDER BY exposure DESC LIMIT 10
 <li><strong>Prerequisites:</strong> Ch 10, Ch 11.</li>
 <li><strong>You will be able to:</strong> route questions across documents, graph, SQL and APIs; design self-correcting retrieval; measure routing accuracy.</li>
 <li><strong>Assessment:</strong> build the cascade router and report routing accuracy on 50 labeled questions.</li>
+<li><strong>Build it:</strong> Milestone 2 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — query rewriting and reranking, measured layer by layer on the same questions.</li>
 </ul>
 </div></div><div class="track-block" data-title="1. Concept" data-tracks="beginner engineer senior principal architect"><h2>1. Concept</h2>
 <div class="diagram-box"><pre>                USER QUESTION
@@ -5459,6 +5495,7 @@ if not grade(evidence, q).sufficient:   # self-correction: check before generati
 <li><strong>Prerequisites:</strong> Ch 2.</li>
 <li><strong>You will be able to:</strong> design tool schemas and results an LLM uses well; validate structured outputs at the boundary; package procedural knowledge as skills.</li>
 <li><strong>Assessment:</strong> redesign three overlapping tools into clearer ones and show tool-selection accuracy improve on a labeled set.</li>
+<li><strong>Build it:</strong> Milestone 1 and 3 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — typed tool outcomes, contract versions, and a gateway that refuses unsafe fallbacks.</li>
 </ul>
 </div></div><div class="track-block" data-title="1. The mechanics, quickly" data-tracks="beginner engineer senior principal architect"><h2>1. The mechanics, quickly</h2>
 <p>The model never executes anything. It emits a structured request — <code>{name, arguments}</code> conforming to a declared JSON schema — and the harness validates, authorizes, executes, and returns a result into context (Ch2/Ch5). Everything interesting is in the design of the schemas and the results.</p>
@@ -5701,6 +5738,7 @@ if not grade(evidence, q).sufficient:   # self-correction: check before generati
 <li><strong>You will be able to:</strong> explain MCP servers, clients, tools and resources; place A2A and adjacent protocols; design a policy-enforcing MCP gateway.</li>
 <li><strong>Assessment:</strong> build an MCP server for a mock core-banking API behind a gateway that enforces per-agent grants and logs every call.</li>
 <li><strong>Required deliverable — Secured MCP server:</strong> an MCP server for a mock core-banking API behind a gateway enforcing authentication, per-tool authorization, audit logging and pinned versions, with tests that prove unauthorized calls fail. Feeds Project 1.</li>
+<li><strong>Build it:</strong> Milestone 3 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — the bank's tools behind a small MCP server you can read line by line (2026-07-28 and 2025-11-25 revisions).</li>
 </ul>
 </div></div><div class="track-block" data-title="1. MCP — the tool-side standard" data-tracks="beginner engineer senior principal architect"><h2>1. MCP — the tool-side standard</h2>
 <p>The Model Context Protocol standardizes how an agent host connects to capability providers:</p>
@@ -6018,6 +6056,7 @@ shortlist clear        n=100 exact= 98.0% wrong=  0.0% candidate_recall=100.0% p
 <li><strong>You will be able to:</strong> instrument agents with OTel GenAI spans and fingerprints; build traceability with a change ledger; observe agents you didn't build; find slice-shaped regressions.</li>
 <li><strong>Assessment:</strong> complete the lab's two-minute drill and catch the long-idle-session regression from telemetry alone.</li>
 <li><strong>Required deliverable — Trace dashboard:</strong> OpenTelemetry-instrumented agent with a dashboard showing traces, cost, latency and quality proxies segmented by version, plus a change-ledger annotation. Feeds Project 3.</li>
+<li><strong>Build it:</strong> Milestone 4 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — answer, from the trace alone, which agent decided, which tool version ran, what state it saw and what the provider confirmed.</li>
 </ul>
 </div></div><div class="track-block" data-title="1. Why traditional observability isn't enough" data-tracks="beginner engineer senior principal architect"><h2>1. Why traditional observability isn't enough</h2>
 <p>Logs, metrics and APM answer "is the service healthy?" Agents add a failure class those tools cannot see: <em>the service was healthy and the answer was wrong</em> — wrong tool, garbage retrieval faithfully summarized, a loop that converged on the wrong goal. You need visibility into the <strong>decision sequence</strong>, not just the request.</p>
@@ -6698,6 +6737,7 @@ ACCEPTANCE TEST
 <li><strong>You will be able to:</strong> build tasks, trials, graders and suites; grade outcome state; report pass@k and pass^k; gate releases, including harness and prompt changes.</li>
 <li><strong>Assessment:</strong> build a 60-task suite with k=5 trials and show it catching a deliberately introduced consistency regression.</li>
 <li><strong>Required deliverable — Evaluation dataset and report:</strong> a versioned dataset of real-shaped tasks with outcome graders, pass^k results, a regression gate in CI and a one-page findings report. Feeds Project 3.</li>
+<li><strong>Build it:</strong> Milestone 5 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — a before-and-after evaluation report from the same application, driven by its top failure mode.</li>
 </ul>
 </div></div><div class="track-block" data-title="1. Why testing breaks and evals replace it" data-tracks="beginner engineer senior principal architect"><h2>1. Why testing breaks and evals replace it</h2>
 <p>Traditional testing assumes <code>input → expected output</code>. Agents give you many valid paths, many valid answers, and non-determinism at every step. So CI tests only the machinery (Ch7: state transitions, parsing, truncation — never what the model says), and <em>quality</em> is measured statistically over datasets: run N cases, several trials each, score them, compare against baseline, gate on the delta. An eval is: <strong>dataset + scoring method + baseline + decision rule.</strong> Missing any of the four, you have a demo, not an eval.</p>
@@ -10032,6 +10072,7 @@ def route(step_type: str, risk_tier: str):
 <li><strong>You will be able to:</strong> run the seven-step agent incident playbook; contain with the autonomy ladder and gateway freezes; bisect the change ledger and verify fixes; localize a post-upgrade quality drop to model, prompt, retrieval, tools or orchestration.</li>
 <li><strong>Assessment:</strong> run the game day from the lab and report time to detect, contain, root-cause and recover for each incident.</li>
 <li><strong>Required deliverable — Runbook and game-day report:</strong> a filled one-page runbook for one agent and a game-day report with time-to-detect, time-to-contain and the four postmortem artifacts. Feeds Project 3.</li>
+<li><strong>Build it:</strong> Milestone 4 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — inject a fault, diagnose it from the trace and the hash-chained audit log.</li>
 </ul>
 </div></div><div class="track-block" data-title="1. What makes agent incidents different" data-tracks="beginner engineer senior principal architect"><h2>1. What makes agent incidents different</h2>
 <p>Classic incident response (detect → mitigate → resolve → postmortem) assumes a deterministic service whose failures announce themselves. Agents break five of those assumptions:</p>
@@ -11610,6 +11651,7 @@ fi
 <li><strong>You will be able to:</strong> estimate GPU memory, throughput and cost for a given model and load; choose between managed and self-hosted serving; explain batching, KV caching, quantization and speculative decoding to a review board; present a sizing with its assumptions and a sensitivity table.</li>
 <li><strong>Assessment:</strong> produce a one-page sizing sheet for the §6 scenario with your own assumptions, then defend which assumption, if wrong, would hurt the most.</li>
 <li><strong>Required deliverable — Capacity and cost spreadsheet:</strong> a sizing sheet with assumptions, a sensitivity table and measured throughput from your own load test, compared with managed-API pricing. Feeds Project 5.</li>
+<li><strong>Build it:</strong> Milestone 5 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — compare a latency-first and a quality-first configuration, with time split into retrieval, tools and model.</li>
 </ul>
 </div></div><div class="track-block section-card section-why" data-title="1. Why the industry needed it" data-tracks="beginner engineer senior principal architect manager"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">1. Why the industry needed it</span></div><div class="section-card-body">
 <p>For two years most enterprise teams treated models as an API price list. Three pressures changed that in 2025–26. Agent workloads multiplied tokens per task (a 20-step agent re-sends context 20 times), so inference became the dominant line in AI budgets. Regulated industries — banks among them — needed models inside their own boundary for residency and confidentiality, which meant running GPUs. And open-weight models became good enough for many agent sub-tasks, making self-hosting a real option rather than a research project. The result: architects are now asked questions that used to belong to ML-infrastructure specialists — <em>how many GPUs, at what latency, for what cost, and when does self-hosting beat the API?</em></p>
@@ -12123,6 +12165,7 @@ max_concurrent_seqs = free_kv_gb / seq_kv_gb                  # ≈ 120 sequence
 <li><strong>You will be able to:</strong> choose metrics per layer; compute and interpret retrieval and tool metrics; calibrate an LLM judge; size an eval set for a target confidence; run pairwise comparisons; design the production feedback loop.</li>
 <li><strong>Assessment:</strong> given the §8 scenario (95% execution success, rising complaints), write the diagnostic plan and the metrics you would add, with the sample sizes needed.</li>
 <li><strong>Required deliverable — Evaluation dataset and report:</strong> per-layer metrics with confidence intervals and a judge-calibration report (agreement with human labels). Feeds Project 3.</li>
+<li><strong>Build it:</strong> Milestone 5 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — validate the judge against human labels (agreement and kappa), and compare a hand-written routing prompt with a DSPy-optimised one on held-out messages.</li>
 </ul>
 </div></div><div class="track-block section-card section-why" data-title="1. Why the industry needed it" data-tracks="beginner engineer senior principal architect manager"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">1. Why the industry needed it</span></div><div class="section-card-body">
 <p>As agents moved into production, teams discovered three gaps in first-generation evals. <strong>Metric gaps</strong>: dashboards tracked completion and latency, not whether decisions were right. <strong>Trust gaps</strong>: LLM judges produced numbers nobody had checked against experts. <strong>Statistical gaps</strong>: teams shipped "improvements" measured on 30 examples where the difference was noise. Model providers' own guidance now stresses tasks, trials, grader calibration and reading transcripts (Ch 17), and agent platforms ship evaluation services alongside runtime and observability — a sign that evaluation has become an engineering discipline of its own.</p>
@@ -14858,6 +14901,7 @@ false_pass_rate = fp / (fp + tn)                    # judge says "ok" when exper
 <li><strong>You will be able to:</strong> run a 45-minute AI system design interview end to end; answer graded questions at the right depth; defend rejected alternatives.</li>
 <li><strong>Assessment:</strong> record yourself answering one question per level without notes; score each against the §3 rubric; repeat after a week.</li>
 <li><strong>Required deliverable — Interview-ready design document:</strong> a written design for one Level 3 question using the §1 framework — requirements, architecture, sizing with sensitivity, failure handling, security and rejected alternatives. Feeds Portfolio.</li>
+<li><strong>Build it:</strong> Milestone 6 of the <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent">Enterprise Banking Agent</a> — bring the deployed service's traces, audit records and evaluation report to Simulation 5.</li>
 </ul>
 </div></div><div class="track-block" data-title="1. The system design framework (45 minutes)" data-tracks="beginner engineer senior principal architect"><h2>1. The system design framework (45 minutes)</h2>
 <table>
@@ -17014,7 +17058,7 @@ const META = [
 ];
 const LEGACY_IDS = ["overview", "ch01", "ch02", "ch03", "ch04", "ch05", "ch06", "ch07", "ch08", "ch09", "ch10", "ch11", "ch12", "ch13", "ch14", "ch15", "ch16", "ch17", "ch18", "ch19", "ch20", "ch21", "ch22", "ch23", "ch24", "ch25", "ch26", "ch27", "ch28"];
 const TRACKS = [{"id": "all", "label": "Everything"}, {"id": "beginner", "label": "Beginner"}, {"id": "engineer", "label": "AI Engineer"}, {"id": "senior", "label": "Senior AI Engineer"}, {"id": "principal", "label": "Principal AI Engineer"}, {"id": "architect", "label": "Architect"}, {"id": "manager", "label": "Manager / Leader"}];
-const DASH = {"modules": [{"key": "Start Here", "letter": "", "name": "Start Here", "stage": "Start", "blurb": "Orientation, the changelog and a primer for newcomers."}, {"key": "Module A — Foundations", "letter": "A", "name": "Foundations", "stage": "Build agents", "blurb": "What an agent is, how it works, and when not to use one."}, {"key": "Module B — Orchestration & Harness", "letter": "B", "name": "Orchestration & Harness", "stage": "Build agents", "blurb": "Graphs, harnesses, backends, deployment, context and memory."}, {"key": "Module C — Knowledge Architecture", "letter": "C", "name": "Knowledge Architecture", "stage": "Knowledge and tools", "blurb": "RAG, knowledge graphs, routing and the data platform underneath."}, {"key": "Module D — Tools, MCP & Multi-Agent", "letter": "D", "name": "Tools, MCP & Multi-Agent", "stage": "Knowledge and tools", "blurb": "Tool design, MCP and A2A, and when multi-agent is worth it."}, {"key": "Module E — Production AI", "letter": "E", "name": "Production AI", "stage": "Run in production", "blurb": "Observability, evaluation, reliability, cost and agent SLOs."}, {"key": "Module F — Governance & Platform", "letter": "F", "name": "Governance & Platform", "stage": "Run in production", "blurb": "Security, autonomy and governance, and the reference architecture."}, {"key": "Module G — The Architect's Toolkit", "letter": "G", "name": "The Architect's Toolkit", "stage": "Run in production", "blurb": "Model strategy, failure modes, distributed agents and decisions."}, {"key": "Module H — Operate & Recover", "letter": "H", "name": "Operate & Recover", "stage": "Run in production", "blurb": "Incident response, rescuing broken systems, coding agents."}, {"key": "Module I — Advanced AI Engineering", "letter": "I", "name": "Advanced AI Engineering", "stage": "Scale the platform", "blurb": "Inference and GPUs, advanced evaluation, voice and multimodal."}, {"key": "Module J — Enterprise Agent Platform Engineering", "letter": "J", "name": "Enterprise Agent Platform Engineering", "stage": "Scale the platform", "blurb": "Control plane, threat modelling, FinOps and the operating model."}, {"key": "Module K — Architect Interview & Leadership Lab", "letter": "K", "name": "Architect Interview & Leadership Lab", "stage": "Prove it", "blurb": "System design interviews, case studies, decisions and strategy."}], "paths": [{"id": "beginner", "label": "Beginner", "blurb": "New to agents. Start with the primer and the foundations.", "chapters": ["ch00", "ch01", "ch02", "ch03"]}, {"id": "engineer", "label": "AI Engineer", "blurb": "Build RAG, agents and LLM features that work.", "chapters": ["ch10", "ch24", "ch40"]}, {"id": "senior", "label": "Senior AI Engineer", "blurb": "Run agents in production: incidents, inference, reliability.", "chapters": ["ch29", "ch32", "ch18", "ch40"]}, {"id": "principal", "label": "Principal AI Engineer", "blurb": "Platform, security and technical defence.", "chapters": ["ch36", "ch37", "ch40"]}, {"id": "architect", "label": "Architect", "blurb": "Enterprise design end to end, then defend it.", "chapters": ["ch21", "ch41", "ch42"]}, {"id": "manager", "label": "Manager / Leader", "blurb": "Operating model, risk, value and what to ask your teams.", "chapters": ["ch39", "ch43"]}], "projects": [{"name": "Enterprise Banking Agent Platform", "what": "Router and domain agents with graph orchestration, MCP tools, guardrails, evals and a deployed async backend.", "proves": "can take an agent from prototype to a governed production service.", "chapters": ["ch04", "ch06", "ch07", "ch14", "ch21", "ch37"], "link": ""}, {"name": "Enterprise Knowledge Intelligence Platform", "what": "Routes questions across vector search, a knowledge graph and SQL, with permission-aware retrieval and citations.", "proves": "can design retrieval that is measurably correct and permission-safe.", "chapters": ["ch10", "ch11", "ch12"], "link": ""}, {"name": "Agent Evaluation & Observability Platform", "what": "Traces, change ledger, pass^k eval gates, calibrated judges and correctness SLOs.", "proves": "can tell which agent failed, why and at what cost — and prove a change was safe.", "chapters": ["ch16", "ch17", "ch18", "ch29", "ch33"], "link": ""}, {"name": "Enterprise Agent Control Plane", "what": "Registry, gateways, delegation, policy as code, budgets, deployed as two statically stable cells.", "proves": "understand the platform behind the agents, not just the agents.", "chapters": ["ch36", "ch37", "ch38", "ch39"], "link": ""}, {"name": "Real-Time Voice AI Platform", "what": "Streaming Hindi-English ASR, routed LLM inference, streaming TTS, barge-in, GPU sizing and cost model.", "proves": "can size and run latency-critical AI infrastructure.", "chapters": ["ch32", "ch34"], "link": ""}], "interview": {"questions": 98, "cases": 8, "decisions": 11}, "chapters": 44};
+const DASH = {"modules": [{"key": "Start Here", "letter": "", "name": "Start Here", "stage": "Start", "blurb": "Orientation, the changelog and a primer for newcomers."}, {"key": "Module A — Foundations", "letter": "A", "name": "Foundations", "stage": "Build agents", "blurb": "What an agent is, how it works, and when not to use one."}, {"key": "Module B — Orchestration & Harness", "letter": "B", "name": "Orchestration & Harness", "stage": "Build agents", "blurb": "Graphs, harnesses, backends, deployment, context and memory."}, {"key": "Module C — Knowledge Architecture", "letter": "C", "name": "Knowledge Architecture", "stage": "Knowledge and tools", "blurb": "RAG, knowledge graphs, routing and the data platform underneath."}, {"key": "Module D — Tools, MCP & Multi-Agent", "letter": "D", "name": "Tools, MCP & Multi-Agent", "stage": "Knowledge and tools", "blurb": "Tool design, MCP and A2A, and when multi-agent is worth it."}, {"key": "Module E — Production AI", "letter": "E", "name": "Production AI", "stage": "Run in production", "blurb": "Observability, evaluation, reliability, cost and agent SLOs."}, {"key": "Module F — Governance & Platform", "letter": "F", "name": "Governance & Platform", "stage": "Run in production", "blurb": "Security, autonomy and governance, and the reference architecture."}, {"key": "Module G — The Architect's Toolkit", "letter": "G", "name": "The Architect's Toolkit", "stage": "Run in production", "blurb": "Model strategy, failure modes, distributed agents and decisions."}, {"key": "Module H — Operate & Recover", "letter": "H", "name": "Operate & Recover", "stage": "Run in production", "blurb": "Incident response, rescuing broken systems, coding agents."}, {"key": "Module I — Advanced AI Engineering", "letter": "I", "name": "Advanced AI Engineering", "stage": "Scale the platform", "blurb": "Inference and GPUs, advanced evaluation, voice and multimodal."}, {"key": "Module J — Enterprise Agent Platform Engineering", "letter": "J", "name": "Enterprise Agent Platform Engineering", "stage": "Scale the platform", "blurb": "Control plane, threat modelling, FinOps and the operating model."}, {"key": "Module K — Architect Interview & Leadership Lab", "letter": "K", "name": "Architect Interview & Leadership Lab", "stage": "Prove it", "blurb": "System design interviews, case studies, decisions and strategy."}], "paths": [{"id": "beginner", "label": "Beginner", "blurb": "New to agents. Start with the primer and the foundations.", "chapters": ["ch00", "ch01", "ch02", "ch03"]}, {"id": "engineer", "label": "AI Engineer", "blurb": "Build RAG, agents and LLM features that work.", "chapters": ["ch10", "ch24", "ch40"]}, {"id": "senior", "label": "Senior AI Engineer", "blurb": "Run agents in production: incidents, inference, reliability.", "chapters": ["ch29", "ch32", "ch18", "ch40"]}, {"id": "principal", "label": "Principal AI Engineer", "blurb": "Platform, security and technical defence.", "chapters": ["ch36", "ch37", "ch40"]}, {"id": "architect", "label": "Architect", "blurb": "Enterprise design end to end, then defend it.", "chapters": ["ch21", "ch41", "ch42"]}, {"id": "manager", "label": "Manager / Leader", "blurb": "Operating model, risk, value and what to ask your teams.", "chapters": ["ch39", "ch43"]}], "build": {"url": "https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent", "setup": "https://github.com/Mrjaggu/agentic-ai-architect-learning/blob/main/bank-agent/SETUP.md", "milestones": [{"title": "Design the workflow", "result": "Only routing and wording are model decisions; every action ends in an explicit state.", "chapters": ["ch04", "ch13"]}, {"title": "Ground it in bank policy", "result": "Only current, permitted policy reaches the model, and the trace proves which version.", "chapters": ["ch10", "ch12"]}, {"title": "Add tools, memory and approval", "result": "Tools over MCP, preferences across sessions, approvals that revalidate, exactly one dispute.", "chapters": ["ch09", "ch13", "ch14"]}, {"title": "Trace and break it", "result": "The trace says who decided, which tool version ran, and what the provider confirmed.", "chapters": ["ch16", "ch29"]}, {"title": "Evaluate and tune it", "result": "A before-and-after report from the same app, and a judge checked against human labels.", "chapters": ["ch17", "ch33", "ch32"]}, {"title": "Deploy and defend it", "result": "A running service on AWS or Azure, a one-command rollback, and evidence for the review.", "chapters": ["ch07", "ch40"]}]}, "projects": [{"name": "Enterprise Banking Agent Platform", "what": "Router and domain agents with graph orchestration, MCP tools, guardrails, evals and a deployed async backend.", "proves": "can take an agent from prototype to a governed production service.", "chapters": ["ch04", "ch06", "ch07", "ch14", "ch21", "ch37"], "link": "https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent"}, {"name": "Enterprise Knowledge Intelligence Platform", "what": "Routes questions across vector search, a knowledge graph and SQL, with permission-aware retrieval and citations.", "proves": "can design retrieval that is measurably correct and permission-safe.", "chapters": ["ch10", "ch11", "ch12"], "link": ""}, {"name": "Agent Evaluation & Observability Platform", "what": "Traces, change ledger, pass^k eval gates, calibrated judges and correctness SLOs.", "proves": "can tell which agent failed, why and at what cost — and prove a change was safe.", "chapters": ["ch16", "ch17", "ch18", "ch29", "ch33"], "link": ""}, {"name": "Enterprise Agent Control Plane", "what": "Registry, gateways, delegation, policy as code, budgets, deployed as two statically stable cells.", "proves": "understand the platform behind the agents, not just the agents.", "chapters": ["ch36", "ch37", "ch38", "ch39"], "link": ""}, {"name": "Real-Time Voice AI Platform", "what": "Streaming Hindi-English ASR, routed LLM inference, streaming TTS, barge-in, GPU sizing and cost model.", "proves": "can size and run latency-critical AI infrastructure.", "chapters": ["ch32", "ch34"], "link": ""}], "interview": {"questions": 98, "cases": 8, "decisions": 11}, "chapters": 44};
 
 const secs = document.querySelectorAll('.chapter');
 let cur = 0;
@@ -17742,24 +17786,38 @@ function renderDashboard() {
   hero.append(heroText, stats);
   root.appendChild(hero);
 
-  // Flagship exercise: what you do, what you produce, one button
+  // The flagship project: one application, six milestones
+  const B = DASH.build;
   const fx = el('section', 'flagship');
   const fxMain = el('div', 'flagship-main');
-  fxMain.appendChild(el('div', 'flagship-label', 'Start with a real exercise'));
-  fxMain.appendChild(el('h2', 'flagship-title', 'Run the 50-agent routing lab'));
-  fxMain.appendChild(el('p', 'flagship-what', 'Route banking requests across 50 registered agents, then break the router on purpose and explain the failure from the numbers.'));
-  const steps = el('ol', 'flagship-steps');
-  ['Run the offline baseline over 50 capabilities and 105 test requests.',
-   'Register an overlapping capability and run it again.',
-   'Explain which route failed and why, using the benchmark output.'].forEach(t => steps.appendChild(el('li', null, t)));
+  fxMain.appendChild(el('div', 'flagship-label', 'The project you build'));
+  fxMain.appendChild(el('h2', 'flagship-title', 'Build the Enterprise Banking Agent'));
+  fxMain.appendChild(el('p', 'flagship-what', 'One Python application, grown over six milestones — from a designed workflow to a deployed service. Each milestone has a design decision, a failure you reproduce on purpose, and a result a command checks for you.'));
+  const steps = el('ol', 'build-steps');
+  B.milestones.forEach(m => {
+    const li = el('li', 'build-step');
+    const txt = el('div', 'build-text');
+    txt.append(el('span', 'build-title', m.title), el('span', 'build-result', m.result));
+    const chs = el('div', 'build-chapters');
+    m.chapters.forEach(id => {
+      const i = idxOf(id);
+      if (i < 0) return;
+      const b = el('button', 'mini' + (isDone(i) ? ' done' : ''), META[i].label); b.type = 'button';
+      b.title = META[i].title; b.onclick = () => show(i);
+      chs.appendChild(b);
+    });
+    li.append(txt, chs);
+    steps.appendChild(li);
+  });
   fxMain.appendChild(steps);
-  fxMain.appendChild(el('p', 'flagship-produce', 'You produce a before-and-after results table and a one-page routing decision you can defend in an architecture review.'));
   const fxSide = el('div', 'flagship-side');
   const facts = el('dl', 'flagship-facts');
-  [['Chapter', 'Ch 15, Multi-Agent Systems'], ['Time', 'About 45 minutes'], ['You need', 'Python 3, no API key']].forEach(([k, v]) => { facts.append(el('dt', null, k), el('dd', null, v)); });
-  const go = el('button', 'btn-primary', 'Open the lab'); go.type = 'button';
-  go.onclick = () => openSection('ch15', 'routing');
-  fxSide.append(facts, go);
+  [['Code', 'Python 3.10+, standard library'], ['Runs', 'Offline, in Colab or locally'], ['Model', 'Deterministic, or any OpenAI-compatible LLM'],
+   ['Deploys to', 'AWS ECS or Azure Container Apps'], ['Checks', 'python -m bankagent milestone 1–6']].forEach(([k, v]) => { facts.append(el('dt', null, k), el('dd', null, v)); });
+  const go = el('a', 'btn-primary', 'Open the project'); go.href = B.url; go.target = '_blank'; go.rel = 'noopener';
+  const setup = el('a', 'btn-quiet', 'Setup: Colab or local'); setup.href = B.setup; setup.target = '_blank'; setup.rel = 'noopener';
+  const btns = el('div', 'flagship-buttons'); btns.append(go, setup);
+  fxSide.append(facts, btns);
   fx.append(fxMain, fxSide);
   root.appendChild(fx);
 
@@ -17844,7 +17902,7 @@ function renderDashboard() {
     const cl = el('div', 'project-chapters');
     p.chapters.forEach(id => { const i = idxOf(id); if (i < 0) return; const b = el('button', 'mini', META[i].label); b.type = 'button'; b.title = META[i].title; if (isDone(i)) b.classList.add('done'); b.onclick = () => show(i); cl.appendChild(b); });
     side.appendChild(cl);
-    if (p.link) { const a = el('a', 'project-link', 'Code and demo'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; side.appendChild(a); }
+    if (p.link) { const a = el('a', 'project-link', 'Open the code'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; side.appendChild(a); }
     else side.appendChild(el('div', 'project-status', 'Repository not published yet'));
     li.append(main, side); plist.appendChild(li);
   });

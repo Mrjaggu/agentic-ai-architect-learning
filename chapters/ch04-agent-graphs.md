@@ -17,6 +17,7 @@ Graphs let you decide, step by step, where the model has freedom and where the p
 - **You will be able to:** model a flow as nodes, edges and typed state; decide per edge whether code or the model routes; use checkpoints and interrupts for durability and approval.
 - **Assessment:** build the lab graph with a human-approval interrupt and show it resuming correctly after a simulated crash.
 - **📦 Required deliverable — Working agent workflow:** a LangGraph (or equivalent) workflow for one banking task with typed state, checkpoints, a human-approval interrupt and tests for every branch; repo + README with a run recording. Feeds Project 1.
+- **Build it:** Milestone 1 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — design the dispute-and-EMI workflow — which steps are model decisions, which are deterministic, and what counts as completion.
 
 ## 1. The architecture
 

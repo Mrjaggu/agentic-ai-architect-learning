@@ -19,6 +19,7 @@ For an enterprise, the key pattern is the **MCP gateway**: one controlled entry 
 - **You will be able to:** explain MCP servers, clients, tools and resources; place A2A and adjacent protocols; design a policy-enforcing MCP gateway.
 - **Assessment:** build an MCP server for a mock core-banking API behind a gateway that enforces per-agent grants and logs every call.
 - **📦 Required deliverable — Secured MCP server:** an MCP server for a mock core-banking API behind a gateway enforcing authentication, per-tool authorization, audit logging and pinned versions, with tests that prove unauthorized calls fail. Feeds Project 1.
+- **Build it:** Milestone 3 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — the bank's tools behind a small MCP server you can read line by line (2026-07-28 and 2025-11-25 revisions).
 
 ## 1. MCP — the tool-side standard
 

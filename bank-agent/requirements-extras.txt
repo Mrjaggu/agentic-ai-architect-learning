@@ -1,0 +1,3 @@
+# Optional extras. The core milestones run without them; each has an offline fallback.
+dspy>=3.0                  # experiments/prompt_vs_dspy.py --dspy (needs an LLM endpoint)
+sentence-transformers>=3.0 # BANKAGENT_RERANKER=cross-encoder (downloads a small model on first use)

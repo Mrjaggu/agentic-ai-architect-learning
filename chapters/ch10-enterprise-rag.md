@@ -19,6 +19,7 @@ The chapter's failure story shows why this matters: a policy clause split in hal
 - **You will be able to:** choose chunking, hybrid search, reranking and metadata filters; keep indexes fresh and permission-aware; evaluate retrieval separately from generation; design the data platform underneath — ingestion, contracts, lakehouse, feature store and row-level security.
 - **Assessment:** build the policy-document leg with structure-aware chunking and report recall@5 before and after.
 - **📦 Required deliverable — Retrieval benchmark report:** an eval set with known source passages, recall@k / precision@k and groundedness before and after your chunking and retrieval choices, plus permission tests per role. Feeds Project 2.
+- **Build it:** Milestone 2 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — ground the agent in versioned, permission-filtered policy, and measure each retrieval layer with the retrieval ladder.
 
 ## 1. The architecture
 

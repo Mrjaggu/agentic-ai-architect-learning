@@ -1,0 +1,9 @@
+.bankagent/
+reports/
+**/__pycache__/
+tests/
+notebooks/
+deploy/
+experiments/
+/README.md
+/SETUP.md

@@ -18,6 +18,7 @@ A bank's knowledge lives in different places: policy documents (searched with RA
 - **Prerequisites:** Ch 10, Ch 11.
 - **You will be able to:** route questions across documents, graph, SQL and APIs; design self-correcting retrieval; measure routing accuracy.
 - **Assessment:** build the cascade router and report routing accuracy on 50 labeled questions.
+- **Build it:** Milestone 2 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — query rewriting and reranking, measured layer by layer on the same questions.
 
 ## 1. Concept
 

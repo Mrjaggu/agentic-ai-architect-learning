@@ -201,7 +201,16 @@ PROJECTS = [
      "can size and run latency-critical AI infrastructure.", ["ch32", "ch34"]),
 ]
 # Public links for each project's code or demo, once published. Empty = not yet.
-PROJECT_LINKS = {}
+GH_PROJECT = "https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent"
+PROJECT_LINKS = {"Enterprise Banking Agent Platform": GH_PROJECT}
+BUILD_PATH = [
+    ("Design the workflow", "Only routing and wording are model decisions; every action ends in an explicit state.", ["ch04", "ch13"]),
+    ("Ground it in bank policy", "Only current, permitted policy reaches the model, and the trace proves which version.", ["ch10", "ch12"]),
+    ("Add tools, memory and approval", "Tools over MCP, preferences across sessions, approvals that revalidate, exactly one dispute.", ["ch09", "ch13", "ch14"]),
+    ("Trace and break it", "The trace says who decided, which tool version ran, and what the provider confirmed.", ["ch16", "ch29"]),
+    ("Evaluate and tune it", "A before-and-after report from the same app, and a judge checked against human labels.", ["ch17", "ch33", "ch32"]),
+    ("Deploy and defend it", "A running service on AWS or Azure, a one-command rollback, and evidence for the review.", ["ch07", "ch40"]),
+]
 
 
 def find_chapter_file(pattern_name):
@@ -454,6 +463,8 @@ def dash_data():
     return {
         "modules": modules,
         "paths": [{"id": i, "label": l, "blurb": b, "chapters": c} for i, l, b, c in PATHS],
+        "build": {"url": GH_PROJECT, "setup": GH_PROJECT.replace("/tree/", "/blob/") + "/SETUP.md",
+                  "milestones": [{"title": t, "result": r, "chapters": c} for t, r, c in BUILD_PATH]},
         "projects": [{"name": n, "what": w, "proves": p, "chapters": c, "link": PROJECT_LINKS.get(n, "")}
                      for n, w, p, c in PROJECTS],
         "interview": {"questions": n_q, "cases": n_cases, "decisions": n_dec},

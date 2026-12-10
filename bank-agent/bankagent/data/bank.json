@@ -1,0 +1,17 @@
+{
+  "_note": "Synthetic data for the course. No real customers.",
+  "customers": {
+    "c-101": {"name": "Asha", "account": "acc-7701", "account_status": "active", "status_changed_at": "2026-10-02T10:00:00+05:30"},
+    "c-102": {"name": "Ravi", "account": "acc-7781", "account_status": "frozen", "status_changed_at": "2026-12-10T09:05:00+05:30", "freeze_reason": "FRAUD_HOLD"}
+  },
+  "loans": {
+    "c-101": {"loan_id": "ln-3301", "emi_inr": 18450, "next_due": "2026-12-15"},
+    "c-102": {"loan_id": "ln-3302", "emi_inr": 9200, "next_due": "2026-12-05"}
+  },
+  "charges": {
+    "chg-55120": {"customer": "c-101", "merchant": "QuickMart Online", "amount_inr": 4999, "state": "posted", "posted_on": "2026-12-01"},
+    "chg-55121": {"customer": "c-101", "merchant": "SkyFly Travels", "amount_inr": 12400, "state": "pending", "posted_on": null},
+    "chg-55122": {"customer": "c-101", "merchant": "ElectroHub", "amount_inr": 49990, "state": "posted", "posted_on": "2026-11-28"},
+    "chg-55130": {"customer": "c-102", "merchant": "CityFuel", "amount_inr": 2300, "state": "posted", "posted_on": "2026-12-02"}
+  }
+}

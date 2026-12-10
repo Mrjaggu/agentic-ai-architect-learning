@@ -764,24 +764,38 @@ function renderDashboard() {
   hero.append(heroText, stats);
   root.appendChild(hero);
 
-  // Flagship exercise: what you do, what you produce, one button
+  // The flagship project: one application, six milestones
+  const B = DASH.build;
   const fx = el('section', 'flagship');
   const fxMain = el('div', 'flagship-main');
-  fxMain.appendChild(el('div', 'flagship-label', 'Start with a real exercise'));
-  fxMain.appendChild(el('h2', 'flagship-title', 'Run the 50-agent routing lab'));
-  fxMain.appendChild(el('p', 'flagship-what', 'Route banking requests across 50 registered agents, then break the router on purpose and explain the failure from the numbers.'));
-  const steps = el('ol', 'flagship-steps');
-  ['Run the offline baseline over 50 capabilities and 105 test requests.',
-   'Register an overlapping capability and run it again.',
-   'Explain which route failed and why, using the benchmark output.'].forEach(t => steps.appendChild(el('li', null, t)));
+  fxMain.appendChild(el('div', 'flagship-label', 'The project you build'));
+  fxMain.appendChild(el('h2', 'flagship-title', 'Build the Enterprise Banking Agent'));
+  fxMain.appendChild(el('p', 'flagship-what', 'One Python application, grown over six milestones — from a designed workflow to a deployed service. Each milestone has a design decision, a failure you reproduce on purpose, and a result a command checks for you.'));
+  const steps = el('ol', 'build-steps');
+  B.milestones.forEach(m => {
+    const li = el('li', 'build-step');
+    const txt = el('div', 'build-text');
+    txt.append(el('span', 'build-title', m.title), el('span', 'build-result', m.result));
+    const chs = el('div', 'build-chapters');
+    m.chapters.forEach(id => {
+      const i = idxOf(id);
+      if (i < 0) return;
+      const b = el('button', 'mini' + (isDone(i) ? ' done' : ''), META[i].label); b.type = 'button';
+      b.title = META[i].title; b.onclick = () => show(i);
+      chs.appendChild(b);
+    });
+    li.append(txt, chs);
+    steps.appendChild(li);
+  });
   fxMain.appendChild(steps);
-  fxMain.appendChild(el('p', 'flagship-produce', 'You produce a before-and-after results table and a one-page routing decision you can defend in an architecture review.'));
   const fxSide = el('div', 'flagship-side');
   const facts = el('dl', 'flagship-facts');
-  [['Chapter', 'Ch 15, Multi-Agent Systems'], ['Time', 'About 45 minutes'], ['You need', 'Python 3, no API key']].forEach(([k, v]) => { facts.append(el('dt', null, k), el('dd', null, v)); });
-  const go = el('button', 'btn-primary', 'Open the lab'); go.type = 'button';
-  go.onclick = () => openSection('ch15', 'routing');
-  fxSide.append(facts, go);
+  [['Code', 'Python 3.10+, standard library'], ['Runs', 'Offline, in Colab or locally'], ['Model', 'Deterministic, or any OpenAI-compatible LLM'],
+   ['Deploys to', 'AWS ECS or Azure Container Apps'], ['Checks', 'python -m bankagent milestone 1–6']].forEach(([k, v]) => { facts.append(el('dt', null, k), el('dd', null, v)); });
+  const go = el('a', 'btn-primary', 'Open the project'); go.href = B.url; go.target = '_blank'; go.rel = 'noopener';
+  const setup = el('a', 'btn-quiet', 'Setup: Colab or local'); setup.href = B.setup; setup.target = '_blank'; setup.rel = 'noopener';
+  const btns = el('div', 'flagship-buttons'); btns.append(go, setup);
+  fxSide.append(facts, btns);
   fx.append(fxMain, fxSide);
   root.appendChild(fx);
 
@@ -866,7 +880,7 @@ function renderDashboard() {
     const cl = el('div', 'project-chapters');
     p.chapters.forEach(id => { const i = idxOf(id); if (i < 0) return; const b = el('button', 'mini', META[i].label); b.type = 'button'; b.title = META[i].title; if (isDone(i)) b.classList.add('done'); b.onclick = () => show(i); cl.appendChild(b); });
     side.appendChild(cl);
-    if (p.link) { const a = el('a', 'project-link', 'Code and demo'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; side.appendChild(a); }
+    if (p.link) { const a = el('a', 'project-link', 'Open the code'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; side.appendChild(a); }
     else side.appendChild(el('div', 'project-status', 'Repository not published yet'));
     li.append(main, side); plist.appendChild(li);
   });

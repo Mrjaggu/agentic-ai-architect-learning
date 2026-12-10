@@ -13,6 +13,18 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.11: Build the Enterprise Banking Agent
+
+The course's labs now add up to **one application you build**. An external comparison with a build-first course found the topics covered but the build experience scattered; this release ties the architecture depth to a single, deployable project.
+
+- **[`bank-agent/`](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent)** — a Python application grown over six milestones: design the workflow, ground it in policy, add tools, memory and approval, trace and break it, evaluate and tune it, deploy and defend it. Each milestone has a starting point, a design decision, a failure to reproduce and an observable result that `python -m bankagent milestone N` checks. Nine acceptance tests run in about three seconds.
+- **Runs anywhere**: standard library only, offline by default with a deterministic model, or any OpenAI-compatible LLM through three environment variables. **[SETUP.md](https://github.com/Mrjaggu/agentic-ai-architect-learning/blob/main/bank-agent/SETUP.md)** has a Colab path (a ready notebook) and a local path.
+- **What the application includes**: a workflow with explicit action states; versioned, permission-filtered retrieval; the bank's tools behind a small MCP server (2026-07-28 and 2025-11-25); memory with an authority map; approvals bound to their inputs, with expiry and revalidation; reconciliation after a timeout; OTel-shaped traces and a hash-chained audit log; an HTTP service with separate approver identity.
+- **Experiments**: the retrieval ladder (filters take superseded or staff-only results from 55% of queries to 0%; rewrite and reranking take section MRR from 0.67 to 1.00), a hand-written router versus an optimised one on held-out messages (DSPy with the optional extras and an LLM), and latency-first versus quality-first with time split into retrieval, tools and model.
+- **Evaluation from the same app**: a before-and-after report (task success 56% → 94% on 36 cases, driven by the top failure mode) and a judge checked against 24 human-labelled answers — with the answers it wrongly passes listed.
+- **Deployment**: a Dockerfile, an AWS ECS on Fargate guide (task definition, secrets, circuit-breaker rollback, an OIDC pipeline) and an Azure Container Apps appendix (revisions, traffic splitting, rollback).
+- The homepage now leads with the build path, Project 1 links to the code, and the chapters each milestone draws on say so in their opening checklist.
+
 ## December 2026 — Release 3.10: Green spans, wrong outcome
 
 One level deeper than routing and crashes: **the agent picks a valid tool, the tool returns successfully, every span is green — and the customer is still let down.** The same evolving dispute workflow now teaches learners to design state, contracts, approvals and completion before they draw the graph.

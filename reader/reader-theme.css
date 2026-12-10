@@ -440,3 +440,23 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
 .chapter a:hover { color: var(--accent-hover); }
 .code-container.is-output pre { font-size: 0.74rem; line-height: 1.55; }
 .code-container.is-output .code-header span { color: var(--amber); }
+
+/* ===================== Release 3.11: the build path ===================== */
+.build-steps { list-style: none; counter-reset: ms; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--border); }
+.build-step { counter-increment: ms; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center;
+  padding: 10px 0 10px 40px; border-bottom: 1px solid var(--border); position: relative; }
+.build-step::before { content: counter(ms); position: absolute; left: 2px; top: 10px; width: 24px; height: 24px; border-radius: 50%;
+  border: 1.5px solid var(--accent); color: var(--accent); font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.build-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.build-title { font-weight: 600; font-size: 0.95rem; }
+.build-result { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+.build-chapters { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.flagship-buttons { display: flex; flex-direction: column; gap: 8px; }
+.flagship-buttons a { text-decoration: none; text-align: center; }
+@media (min-width: 761px) { .flagship { grid-template-columns: minmax(0, 1fr) 270px; } }
+.flagship-buttons a.btn-primary, .flagship-buttons a.btn-primary:hover { color: var(--accent-ink); }
+.flagship-buttons a.btn-quiet { color: var(--ink); }
+@media (max-width: 760px) {
+  .build-step { grid-template-columns: 1fr; }
+  .build-chapters { justify-content: flex-start; }
+}

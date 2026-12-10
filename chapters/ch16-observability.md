@@ -24,6 +24,7 @@ Three words to carry through the rest of the chapter:
 - **You will be able to:** instrument agents with OTel GenAI spans and fingerprints; build traceability with a change ledger; observe agents you didn't build; find slice-shaped regressions.
 - **Assessment:** complete the lab's two-minute drill and catch the long-idle-session regression from telemetry alone.
 - **📦 Required deliverable — Trace dashboard:** OpenTelemetry-instrumented agent with a dashboard showing traces, cost, latency and quality proxies segmented by version, plus a change-ledger annotation. Feeds Project 3.
+- **Build it:** Milestone 4 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — answer, from the trace alone, which agent decided, which tool version ran, what state it saw and what the provider confirmed.
 
 ## 1. Why traditional observability isn't enough
 

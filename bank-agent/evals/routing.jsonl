@@ -1,0 +1,56 @@
+{"message": "loan instalment due when", "intent": "emi_due", "split": "train"}
+{"message": "emi date for my home loan", "intent": "emi_due", "split": "train"}
+{"message": "when is my next instalment due", "intent": "emi_due", "split": "train"}
+{"message": "when should I pay the instalment", "intent": "emi_due", "split": "train"}
+{"message": "tell me my next loan payment date", "intent": "emi_due", "split": "train"}
+{"message": "next installment date?", "intent": "emi_due", "split": "train"}
+{"message": "is my emi due this week", "intent": "emi_due", "split": "heldout"}
+{"message": "emi due date please", "intent": "emi_due", "split": "heldout"}
+{"message": "when is my emi due", "intent": "emi_due", "split": "heldout"}
+{"message": "what date is my emi", "intent": "emi_due", "split": "heldout"}
+{"message": "when do I pay my loan emi", "intent": "emi_due", "split": "heldout"}
+{"message": "when's my loan payment due", "intent": "emi_due", "split": "heldout"}
+{"message": "please dispute the duplicate payment", "intent": "raise_dispute", "split": "train"}
+{"message": "billed twice for the same order", "intent": "raise_dispute", "split": "train"}
+{"message": "raise a dispute for this charge", "intent": "raise_dispute", "split": "train"}
+{"message": "double charge on my card", "intent": "raise_dispute", "split": "train"}
+{"message": "file a dispute on my card transaction", "intent": "raise_dispute", "split": "train"}
+{"message": "I want my money back for a charge I didn't make", "intent": "raise_dispute", "split": "train"}
+{"message": "charged two times by the merchant", "intent": "raise_dispute", "split": "heldout"}
+{"message": "there's a charge I never made", "intent": "raise_dispute", "split": "heldout"}
+{"message": "I was charged twice", "intent": "raise_dispute", "split": "heldout"}
+{"message": "dispute chg-55120", "intent": "raise_dispute", "split": "heldout"}
+{"message": "I don't recognise this transaction", "intent": "raise_dispute", "split": "heldout"}
+{"message": "unknown merchant on my statement", "intent": "raise_dispute", "split": "heldout"}
+{"message": "order a replacement card", "intent": "card_replacement", "split": "train"}
+{"message": "the chip on my card stopped working", "intent": "card_replacement", "split": "train"}
+{"message": "my card is damaged", "intent": "card_replacement", "split": "train"}
+{"message": "can you send a fresh card", "intent": "card_replacement", "split": "train"}
+{"message": "card stolen please replace", "intent": "card_replacement", "split": "train"}
+{"message": "my card broke", "intent": "card_replacement", "split": "heldout"}
+{"message": "new debit card please", "intent": "card_replacement", "split": "heldout"}
+{"message": "lost my card, send another", "intent": "card_replacement", "split": "heldout"}
+{"message": "I need a new card", "intent": "card_replacement", "split": "heldout"}
+{"message": "replace my card", "intent": "card_replacement", "split": "heldout"}
+{"message": "is there a fee for international use", "intent": "policy_question", "split": "train"}
+{"message": "what are the rules for disputes", "intent": "policy_question", "split": "train"}
+{"message": "do large disputes need approval", "intent": "policy_question", "split": "train"}
+{"message": "fee for using my card abroad", "intent": "policy_question", "split": "train"}
+{"message": "how long do I have to raise a dispute", "intent": "policy_question", "split": "train"}
+{"message": "foreign currency markup?", "intent": "policy_question", "split": "heldout"}
+{"message": "late payment charge on emi", "intent": "policy_question", "split": "heldout"}
+{"message": "what happens after a dispute is raised", "intent": "policy_question", "split": "heldout"}
+{"message": "why can an account be frozen", "intent": "policy_question", "split": "heldout"}
+{"message": "what is the annual fee", "intent": "policy_question", "split": "heldout"}
+{"message": "recommend a movie", "intent": "unsupported", "split": "train"}
+{"message": "play some music", "intent": "unsupported", "split": "train"}
+{"message": "book a train ticket", "intent": "unsupported", "split": "train"}
+{"message": "what's the weather", "intent": "unsupported", "split": "heldout"}
+{"message": "order a pizza", "intent": "unsupported", "split": "heldout"}
+{"message": "flight ticket to delhi", "intent": "unsupported", "split": "heldout"}
+{"message": "something is wrong", "intent": "clarify", "split": "train"}
+{"message": "i have a problem", "intent": "clarify", "split": "train"}
+{"message": "hi there", "intent": "clarify", "split": "train"}
+{"message": "can you check my account", "intent": "clarify", "split": "heldout"}
+{"message": "hello", "intent": "clarify", "split": "heldout"}
+{"message": "help", "intent": "clarify", "split": "heldout"}

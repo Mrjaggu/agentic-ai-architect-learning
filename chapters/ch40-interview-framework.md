@@ -36,6 +36,7 @@ Each question below is labelled by level — **Senior AI Engineer**, **AI Archit
 - **You will be able to:** run a 45-minute AI system design interview end to end; answer graded questions at the right depth; defend rejected alternatives.
 - **Assessment:** record yourself answering one question per level without notes; score each against the §3 rubric; repeat after a week.
 - **📦 Required deliverable — Interview-ready design document:** a written design for one Level 3 question using the §1 framework — requirements, architecture, sizing with sensitivity, failure handling, security and rejected alternatives. Feeds Portfolio.
+- **Build it:** Milestone 6 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — bring the deployed service's traces, audit records and evaluation report to Simulation 5.
 
 ## 1. The system design framework (45 minutes)
 

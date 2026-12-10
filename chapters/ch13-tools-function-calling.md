@@ -18,6 +18,7 @@ The often-forgotten half is the **result**: what the tool sends back. Returning 
 - **Prerequisites:** Ch 2.
 - **You will be able to:** design tool schemas and results an LLM uses well; validate structured outputs at the boundary; package procedural knowledge as skills.
 - **Assessment:** redesign three overlapping tools into clearer ones and show tool-selection accuracy improve on a labeled set.
+- **Build it:** Milestone 1 and 3 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — typed tool outcomes, contract versions, and a gateway that refuses unsafe fallbacks.
 
 ## 1. The mechanics, quickly
 

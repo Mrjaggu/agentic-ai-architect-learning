@@ -25,6 +25,7 @@ The drill in this chapter has seven steps. The first three are about stopping ha
 - **You will be able to:** run the seven-step agent incident playbook; contain with the autonomy ladder and gateway freezes; bisect the change ledger and verify fixes; localize a post-upgrade quality drop to model, prompt, retrieval, tools or orchestration.
 - **Assessment:** run the game day from the lab and report time to detect, contain, root-cause and recover for each incident.
 - **📦 Required deliverable — Runbook and game-day report:** a filled one-page runbook for one agent and a game-day report with time-to-detect, time-to-contain and the four postmortem artifacts. Feeds Project 3.
+- **Build it:** Milestone 4 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — inject a fault, diagnose it from the trace and the hash-chained audit log.
 
 ## 1. What makes agent incidents different
 

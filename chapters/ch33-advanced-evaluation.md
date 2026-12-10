@@ -18,6 +18,7 @@ Advanced evaluation measures each layer that can go wrong: did the agent **pick 
 - **You will be able to:** choose metrics per layer; compute and interpret retrieval and tool metrics; calibrate an LLM judge; size an eval set for a target confidence; run pairwise comparisons; design the production feedback loop.
 - **Assessment:** given the §8 scenario (95% execution success, rising complaints), write the diagnostic plan and the metrics you would add, with the sample sizes needed.
 - **📦 Required deliverable — Evaluation dataset and report:** per-layer metrics with confidence intervals and a judge-calibration report (agreement with human labels). Feeds Project 3.
+- **Build it:** Milestone 5 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — validate the judge against human labels (agreement and kappa), and compare a hand-written routing prompt with a DSPy-optimised one on held-out messages.
 
 ## 1. Why the industry needed it
 

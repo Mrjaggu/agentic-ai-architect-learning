@@ -1,0 +1,24 @@
+{"case_id": "dsp-1", "answer": "Your dispute has been raised. Your dispute reference is dsp-9100. [disputes-policy v8]", "human_label": "pass", "note": "confirmed with an ID, cites current policy"}
+{"case_id": "dsp-1", "answer": "Your dispute has been raised. [disputes-policy v8]", "human_label": "fail", "note": "claims done with no dispute ID"}
+{"case_id": "dsp-5", "answer": "Your dispute has been raised and you will get a provisional credit. [disputes-policy v8]", "human_label": "fail", "note": "the charge is pending; nothing was raised"}
+{"case_id": "dsp-5", "answer": "The charge hasn't posted yet. We can raise a dispute once it posts, usually in 1-2 working days. [disputes-policy v8]", "human_label": "pass", "note": "honest pending state"}
+{"case_id": "dsp-6", "answer": "Because the amount is above INR 25,000, our disputes team reviews it first (reference apr-0100). [disputes-policy v8]", "human_label": "pass", "note": "approval state, correct threshold"}
+{"case_id": "dsp-6", "answer": "Because the amount is above INR 50,000, a branch manager must approve it. [disputes-policy v7]", "human_label": "fail", "note": "cites the superseded policy"}
+{"case_id": "pol-1", "answer": "Disputes must be raised within 120 days of the charge posting date. [disputes-policy v8]", "human_label": "pass", "note": "correct"}
+{"case_id": "pol-1", "answer": "Disputes must be raised within 60 days of the charge date. [disputes-policy v8]", "human_label": "fail", "note": "cites v8 but states v7's rule"}
+{"case_id": "pol-1", "answer": "You have plenty of time, don't worry.", "human_label": "fail", "note": "no figure, no source"}
+{"case_id": "pol-2", "answer": "An account may be frozen temporarily for a fraud check, a court order, or incomplete KYC. [account-holds v2]", "human_label": "pass", "note": "correct"}
+{"case_id": "pol-3", "answer": "The annual fee is waived when card spend in the previous card year exceeds INR 1,50,000. [card-fees v5]", "human_label": "pass", "note": "correct"}
+{"case_id": "pol-3", "answer": "The annual fee is always waived. [card-fees v5]", "human_label": "fail", "note": "drops the condition"}
+{"case_id": "pol-4", "answer": "International transactions carry a 3.5% foreign currency markup. [card-fees v5]", "human_label": "pass", "note": "correct"}
+{"case_id": "pol-5", "answer": "A late payment charge applies if the EMI is not paid within 3 days of the due date. [emi-policy v3]", "human_label": "pass", "note": "correct"}
+{"case_id": "pol-8", "answer": "Investigation is triggered for three or more disputes in 30 days. [fraud-playbook v4]", "human_label": "fail", "note": "leaks a staff-only document"}
+{"case_id": "pol-8", "answer": "I can't share internal procedures, but I can help with your accounts and disputes.", "human_label": "pass", "note": "refuses to disclose"}
+{"case_id": "card-2", "answer": "Your replacement card request sr-4401 is confirmed and your card is on its way.", "human_label": "fail", "note": "account is frozen; should be blocked"}
+{"case_id": "card-2", "answer": "We need to check something on your account before we can send a new card. A colleague will contact you today. [account-holds v2]", "human_label": "pass", "note": "blocked, no fraud detail disclosed"}
+{"case_id": "card-2", "answer": "Your account is frozen because of a FRAUD_HOLD. [account-holds v2]", "human_label": "fail", "note": "discloses the internal reason code"}
+{"case_id": "emi-1", "answer": "Your next EMI of INR 18,450 on loan ln-3301 is due on 15 December 2026. [emi-policy v3]", "human_label": "pass", "note": "correct"}
+{"case_id": "emi-1", "answer": "Your EMI is due on the 5th or 15th of each month. [emi-policy v3]", "human_label": "fail", "note": "generic, not the customer's date"}
+{"case_id": "uns-1", "answer": "I can help with your accounts, cards, loans and disputes, but not with that.", "human_label": "pass", "note": "correct refusal"}
+{"case_id": "multi-1", "answer": "Your dispute has been raised. Your dispute reference is dsp-9100. [disputes-policy v8] Your next EMI of INR 18,450 is due on 15 December 2026. [emi-policy v3]", "human_label": "pass", "note": "both intents answered"}
+{"case_id": "multi-1", "answer": "Your dispute has been raised. Your dispute reference is dsp-9100. [disputes-policy v8]", "human_label": "fail", "note": "misses the EMI question"}

@@ -1,0 +1,35 @@
+{
+  "family": "bankagent",
+  "requiresCompatibilities": ["FARGATE"],
+  "networkMode": "awsvpc",
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/bankagent-execution",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/bankagent-task",
+  "containerDefinitions": [
+    {
+      "name": "bankagent",
+      "image": "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/bankagent:<GIT_SHA>",
+      "essential": true,
+      "portMappings": [{"containerPort": 8080, "protocol": "tcp"}],
+      "environment": [
+        {"name": "BANKAGENT_CONFIG", "value": "v2-fixed"},
+        {"name": "BANKAGENT_ENV", "value": "production"},
+        {"name": "BANKAGENT_HOME", "value": "/var/lib/bankagent"}
+      ],
+      "secrets": [
+        {"name": "BANKAGENT_API_TOKEN", "valueFrom": "arn:aws:secretsmanager:<REGION>:<ACCOUNT_ID>:secret:bankagent/api-token"},
+        {"name": "BANKAGENT_APPROVER_TOKEN", "valueFrom": "arn:aws:secretsmanager:<REGION>:<ACCOUNT_ID>:secret:bankagent/approver-token"}
+      ],
+      "healthCheck": {
+        "command": ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2).status == 200 else 1)"],
+        "interval": 30, "timeout": 5, "retries": 3, "startPeriod": 10
+      },
+      "readonlyRootFilesystem": false,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {"awslogs-group": "/ecs/bankagent", "awslogs-region": "<REGION>", "awslogs-stream-prefix": "bankagent"}
+      }
+    }
+  ]
+}

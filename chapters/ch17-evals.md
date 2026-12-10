@@ -25,6 +25,7 @@ An **eval** is the same idea for an AI agent: a set of realistic tasks, run seve
 - **You will be able to:** build tasks, trials, graders and suites; grade outcome state; report pass@k and pass^k; gate releases, including harness and prompt changes.
 - **Assessment:** build a 60-task suite with k=5 trials and show it catching a deliberately introduced consistency regression.
 - **📦 Required deliverable — Evaluation dataset and report:** a versioned dataset of real-shaped tasks with outcome graders, pass^k results, a regression gate in CI and a one-page findings report. Feeds Project 3.
+- **Build it:** Milestone 5 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — a before-and-after evaluation report from the same application, driven by its top failure mode.
 
 ## 1. Why testing breaks and evals replace it
 

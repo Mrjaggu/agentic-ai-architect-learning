@@ -1,0 +1,4 @@
+.bankagent/
+reports/
+__pycache__/
+.venv/

@@ -17,6 +17,7 @@ Two lessons stand out. First, **identity is the security boundary**: give the ru
 - **You will be able to:** deploy with Terraform workspaces and CI/CD; use workload identity instead of keys; verify a deployment with a real end-to-end job; map the design across AWS, Azure and GCP; release AI changes through manifests, shadow and canary with rollback.
 - **Assessment:** deploy the Ch 6 stack to two environments with a gated promotion and show one real job succeeding in each.
 - **📦 Required deliverable — Deployed stack and release manifest:** Terraform + CI/CD that deploys the agent to dev and prod, the five verification checks passing, and one release manifest taken through an eval gate and a rollback. Feeds Project 1.
+- **Build it:** Milestone 6 of the [Enterprise Banking Agent](https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent) — deploy the agent as a container to AWS ECS or Azure Container Apps, with a one-command rollback.
 
 ## 1. The deployment shape
 
