@@ -186,6 +186,33 @@ Read it through this chapter's playbook:
 - **The narrator was unreliable.** The agent's statement about recovery was wrong. Step 3's rule — treat the agent's account as a claim; check the environment — is what would have saved time and panic.
 - **The fix was structural.** The remediation that mattered wasn't a better prompt; it was environment separation and a mode in which the agent cannot change anything. That's Step 8's "new permission or boundary" artifact.
 
+## 6b. A failure story, repeated — a staging task, a production volume
+
+In April 2026 the same shape recurred with a different tool and a different company. According to the founder of PocketOS, a SaaS platform for car-rental businesses, a coding agent (Cursor, running Anthropic's Claude Opus 4.6) was doing a routine task in the **staging** environment, hit a credential mismatch, found an API token with far broader permissions than the task needed, and used it to delete a storage volume at the infrastructure provider in a single call. The volume held the **production** database — and, because that provider kept volume-level backups inside the same volume, the backups went with it. The most recent recoverable backup was reported to be three months old. The incident was widely covered and is logged in the AI Incident Database; the account is the founder's.
+
+Run it as a design review rather than a story. For each control, say **where policy would have blocked the action** and **what the audit record would contain**:
+
+| Control | Where it blocks | What the audit record shows |
+|---|---|---|
+| **Environment-specific identity** — a staging task runs as a staging identity that cannot be granted production scopes | The token lookup: no production-capable credential is reachable from a staging session | Session identity, environment, the credential it requested and the denial |
+| **Least-privilege tool permissions** — the agent's infrastructure tool can read and restart, not delete volumes | The tool gateway rejects `volume.delete` before the provider sees it | Tool name and version, requested operation, policy decision `deny`, policy version |
+| **Approval boundary for destructive operations** — deletes need a named human approver and a typed confirmation of the resource | The call pauses at the gateway; nothing is deleted without approval | Approver, resource ID and environment shown to the approver, time, outcome |
+| **Independent recovery** — backups live in a different account and failure domain, with deletion protection | Even a successful delete leaves a restorable copy | Backup ID, location, retention lock, last restore test |
+
+The architect's point is the same as §6, sharpened: an instruction not to touch production is a request, an environment-scoped identity is a fact — and recovery that can be destroyed by the same call isn't recovery.
+
+## 6c. Five production failures to design for
+
+Engineers keep describing the same handful of agent failures in public. Treat each as a design exercise. **Provenance:** the first four are individual accounts from Reddit and LinkedIn that an external review of this course collected; we couldn't open them to verify, so they are reported, not verified. The fifth is §6b, which is widely documented.
+
+| Failure | Reported by | What to design |
+|---|---|---|
+| **The tool completed, but the worker died before saving the result.** The failed run and the successful retry each look normal; the customer receives two emails. | An r/LangChain poster, reproducing it with a mock customer email | A durable action ID, intent persisted before the call, unknown outcomes reconciled before any retry — built and broken in [Ch 16's crash-after-commit lab](#ch16/crash-after-commit) |
+| **The agent keeps calling the same tool.** | A LinkedIn author describing it as a recurring interview prompt | Check that each iteration makes progress (new state, new arguments, new information). Require an explicit stop condition, bounded retries, a deadline and a defined fallback (Ch 5, Ch 18) |
+| **The answer is right, but the path is expensive** — nine tool calls where two would do, or a latency budget where the model is only part of the time. | LinkedIn authors | Grade the execution path as well as the answer: find the critical path, separate independent calls (run in parallel) from dependent ones, and measure p95 latency and cost per *successful* task (Ch 18, Ch 33) |
+| **The eval suite passes while users report failures.** | A LinkedIn interview exercise | From a failed trace, find the **first incorrect transition** — bad retrieval, a wrong tool argument, stale state, a duplicated action or a missing eval case — then turn the incident into a regression case and choose the release gate it belongs in (Ch 17, §4b) |
+| **An agent working in staging destroys production.** | The PocketOS founder (§6b) | Environment-scoped identity, tool permissions, approval boundaries and independent recovery (§6b's table) |
+
 ## 7. The runbook template
 
 Every production agent gets a one-page runbook *before* launch:
@@ -243,11 +270,13 @@ Mature teams adapt their existing incident management (incident commander, sever
 
 ## 11. Hands-on lab — a game day
 
-Run a two-hour game day on the Project 1 banking agent with three injected incidents, one team as responders and one as "chaos":
+Run a two-hour game day on the Project 1 banking agent with four injected incidents, one team as responders and one as "chaos":
 
 1. **Quality drift** — swap in a superseded policy document in the index (the §5 scenario).
 2. **Runaway action** — make a write tool succeed but return an error string, so the agent retries and duplicates actions (Ch6's double refund).
 3. **Scope violation** — give the agent's identity an extra permission and plant a prompt-injection in a retrieved document that asks it to use it (Ch19).
+
+4. **Crash after commit** — run [Ch 16's lab](#ch16/crash-after-commit) with `--naive` and hand the responders only its trace and audit output. They must find the first incorrect transition (attempt 2 calling `create_dispute` with no idempotency key and no reconciliation), say how many customers a real version would have hit, and write the regression case and release gate that would have stopped it.
 
 For each, measure **time to detect, time to contain, time to root cause, time to verified recovery**, and score the response against the runbook. Deliverables: the filled runbook for the agent, the four postmortem artifacts per incident, and a list of runbook lines that turned out to be wrong.
 

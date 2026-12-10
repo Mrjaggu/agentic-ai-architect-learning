@@ -6,7 +6,7 @@
 
 ## 🟢 Start here: how the lab works
 
-*Provenance: all nine challenges are **[Original]** architecture challenges written for this course (Ch 40's labels).*
+*Provenance: all ten challenges are **[Original]** architecture challenges written for this course (Ch 40's labels).*
 
 Architects are judged on decisions, not on knowing technology names. Each challenge below follows the same seven parts:
 
@@ -26,7 +26,7 @@ Write your choice and one-sentence reason *before* opening the recommendation. D
 
 - **Prerequisites:** Ch 27 (decision frameworks), plus the chapters each challenge links.
 - **You will be able to:** make and defend architecture decisions under stated constraints; write ADRs; present a design to a CTO or architecture review board.
-- **Assessment:** complete all nine challenges before opening the answers; write ADRs for the three you got "wrong" or found closest; present one to a peer in five minutes and answer three follow-ups.
+- **Assessment:** complete all ten challenges before opening the answers; write ADRs for the three you got "wrong" or found closest; present one to a peer in five minutes and answer three follow-ups.
 
 ## Challenge 1 — Orchestration: LangGraph or a custom state machine?
 
@@ -171,6 +171,44 @@ Write your choice and one-sentence reason *before* opening the recommendation. D
 **Follow-ups**: How do cold starts affect chat latency? How do you share code between the three shapes?
 
 </details>
+
+## Challenge 10 — Side effects: checkpoint-and-retry, or action records with reconciliation?
+
+**Business requirements**: a servicing agent raises card disputes, sends customer emails and books branch appointments — all through other teams' APIs. A customer must never get two disputes or two emails for one request.  
+**NFRs**: 30,000 write actions/day; workers are pre-emptible and restart without warning; every write needs an audit trail an auditor can read without the debug traces.  
+**Alternatives**: (A) rely on the workflow engine's checkpoints and retry failed steps; (B) a durable action record per logical write — intent persisted first, idempotency key, unknown outcomes reconciled before retry; (C) make every write synchronous and never retry.
+
+<details markdown="1"><summary>Recommended design and analysis</summary>
+
+**Recommended**: (B). Checkpoints record the workflow's state, not the provider's, so (A) duplicates any write that commits after the last checkpoint — and both runs look normal in isolation. (C) trades duplicates for lost work and silent failures whenever a worker dies mid-call. (B) makes each write a first-class object: `intended → attempting → confirmed`, with `unknown` when an attempt's outcome wasn't recorded, reconciliation by idempotency key, and a human review queue when the provider can't answer. Read-only steps stay on plain retry.
+
+**Failure scenarios**: worker killed after the provider commits → resume marks unknown, finds the receipt by key, no second call ([Ch 16's lab](#ch16/crash-after-commit)); provider ignores idempotency keys → reconcile by business key (charge ID and time window) or route to review, and raise it as a provider requirement; approval given, then the worker dies before the call → intent exists, no receipt, provider confirms nothing — safe to call.
+
+**Follow-ups**: Which of your tools need action records and which are safe to retry? What does an auditor see if the trace was sampled out? Where does the review queue go, and who owns it?
+
+</details>
+
+## Workflow design worksheet
+
+Use this before you write a prompt or choose a framework. List every agent, tool and handoff in the workflow as a row, and fill in every column. A blank cell is a decision you haven't made yet — and an empty **failure test** cell is a failure you will meet in production first.
+
+| Column | The question it answers |
+|---|---|
+| **Contract** | What goes in and what comes out — typed, with the errors it can return? |
+| **State transition** | Which state does this node move the workflow (or the action) from and to? |
+| **Permission** | Which identity calls it, with which scope, on whose behalf — and what must it never be able to do? |
+| **Deadline** | How long before it counts as failed, and what is the end-to-end budget it eats into? |
+| **Retry behaviour** | Is it safe to retry? If it writes, what happens when the outcome is unknown? |
+| **Observable evidence** | Which span, action record, audit entry or external receipt proves what happened? |
+| **Failure test** | Which injected fault proves the design works — and does it run in CI? |
+
+```markdown
+| Node | Contract | State transition | Permission | Deadline | Retry behaviour | Observable evidence | Failure test |
+|------|----------|------------------|------------|----------|-----------------|---------------------|--------------|
+|      |          |                  |            |          |                 |                     |              |
+```
+
+The worksheet runs through the course as one learner journey: [Ch 16 §5b](#ch16/design-the-workflow) shows a completed example for the dispute-and-EMI request, [Ch 16's lab](#ch16/crash-after-commit) and [Ch 29's game day](#ch29/hands-on-lab) supply the broken execution, and [Ch 40's Simulation 5](#ch40/simulation-5) asks you to defend every row in front of a panel. Attach the filled worksheet to the ADR for any workflow that writes to another system.
 
 ## Architecture Decision Records
 

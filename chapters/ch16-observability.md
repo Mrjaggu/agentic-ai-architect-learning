@@ -144,6 +144,38 @@ Walking it **backwards** explains one bad output ("this fee waiver came from pol
 
 For **coding agents**, traceability extends into the codebase: commits and pull requests that an agent authored should say so (co-author trailers, a link to the session that produced them), pass the same branch protection and review rules as human changes, and carry the session's trace ID — so a production defect can be walked back to the agent session, the prompt that drove it, and the reviewer who approved the merge (Ch31).
 
+## 5b. Design the workflow and its evidence together
+
+Traceability fails most often for a reason no dashboard can fix: the workflow was designed first and the evidence bolted on later. Design them together. For **every agent, tool and handoff**, answer three questions before you write a prompt or pick a framework:
+
+1. **What can go wrong here?** (a timeout, a wrong candidate, a crash after a write, a repeated call, a stale read)
+2. **What does the workflow do next?** (retry, ask, pause, reconcile, escalate, stop)
+3. **What evidence proves what happened?** (a span, an action record, an audit entry, an external receipt)
+
+**The running case.** A customer writes: *"Raise a dispute for this card charge and tell me when my loan EMI is due."* Two branches with very different failure behaviour come out of one request. The **EMI lookup** is read-only — if it fails, run it again. **Raising a dispute** changes state at another system, may need the customer's confirmation, and must happen exactly once — if it fails, you first have to find out whether it already happened.
+
+| Design decision | What you specify |
+|---|---|
+| **Correlate the workflow** | One durable `workflow_id` for the whole request. Propagate trace context through agent calls, tool gateways and queue messages. Use parent–child spans for work done directly on behalf of a caller, and **span links** where causality crosses a deliberate trace boundary or has several sources — a resumed run, a batch consumer, an approval that arrives the next day. In OpenTelemetry a link records a causal relationship *without* making the two spans one trace, which is exactly what a resume after a crash needs. |
+| **Explain the routing decision** | Record the registry version, the shortlisted capability IDs, the selected agent (or "clarify" or "unsupported") and a short reason code. That is what lets a reviewer tell "the right agent was never shortlisted" from "the selector picked the wrong candidate" — Ch 15's discovery-versus-selection distinction, made visible ([the routing lab](#ch15/routing)). |
+| **Separate an action from its attempts** | One `action_id` for the logical request ("dispute charge chg-55120"), and a separate span for every attempt to carry it out. Each attempt records the tool version, the policy decision, the outcome, the timing and the provider's receipt or record reference when there is one. |
+| **Resume safely** | Persist the **intent** (action ID, idempotency key, approval) *before* calling the tool. If the call times out or the worker dies, mark the action **unknown** — not failed — and reconcile against the provider before any retry. Use the provider's idempotency support where it exists. If the outcome cannot be established safely, route the case to a person rather than guess. |
+| **Keep audit evidence separate from debug traces** | Authorization, human approval and confirmed business outcomes go into a durable audit record, correlated with the trace by `workflow_id` and `action_id`. Traces are sampled and expire; the audit record is not and does not. Store redacted metadata and controlled references for sensitive payloads, so a reviewer can establish who approved the action and which version executed it even when the debug trace was sampled out. |
+
+**Why a checkpoint alone can't prove a write happened.** A workflow engine checkpoints *its own* state. The provider commits *its* state. Between the two there is always a window: the dispute API commits, then the worker dies before the checkpoint records the result. The restarted workflow sees "dispute not done" and, if it simply retries, raises a second dispute. Both runs look normal in isolation; only the customer sees two. The fix is not a faster checkpoint — it's making the action itself durable and checkable: intent first, a stable idempotency key, and reconciliation before retry.
+
+**A completed worksheet for the running case.** Ch 42 has the blank [workflow design worksheet](#ch42/workflow-design-worksheet); this is what a finished one looks like for the two tool nodes.
+
+| | `loan_emi_lookup` | `create_dispute` |
+|---|---|---|
+| **Contract** | In: customer ID. Out: due date and amount | In: charge ID, reason, idempotency key. Out: the provider's dispute ID |
+| **State transition** | `emi: pending → done` | `action: intended → attempting → confirmed`, or `attempting → unknown → confirmed` (or `→ review`) |
+| **Permission** | Read-only, loans scope, on behalf of the customer | Write, disputes scope, only after the customer confirms; a non-production identity can never reach production data |
+| **Deadline** | 2 s | 10 s |
+| **Retry behaviour** | Up to two retries with backoff — safe, because it only reads | Never blind. On a timeout or crash: mark unknown, look up by idempotency key, and retry only if the provider confirms nothing exists |
+| **Observable evidence** | A `tool.loan_emi_lookup` span with tool version and outcome | Audit: approval, intent, outcome, receipt. Trace: one span per attempt, a `reconcile` span on resume, and a link from the resumed trace to the first |
+| **Failure test** | The loans API returns 503 twice, then succeeds; the dispute branch is unaffected | Kill the worker after the provider commits and before the result is saved; resume; exactly one dispute exists ([§12b lab](#ch16/crash-after-commit)) |
+
 ## 6. A failure story — six weeks of "it feels worse"
 
 This one is real and public. Between March and April 2026, users of Anthropic's Claude Code reported that quality had dropped — but the reports were inconsistent: some users saw it, others didn't, and symptoms varied by time and feature. Anthropic's postmortem (23 April 2026) traced it to **three separate product-layer changes, none of them to the model or the API**:
@@ -241,6 +273,64 @@ Refresh this box quarterly; the concepts above do not depend on any of these nam
 **Stage 4 — The slice-shaped regression (deliberate break).** Recreate §6's hardest pattern: ship a harness change that only misbehaves in sessions idle for more than an hour (e.g., drop prior tool results from context after idle). Show that the fleet-wide quality and cost graphs barely move, then show the same metrics **segmented by session age and build** exposing it clearly. Write the alert that would have paged.
 
 **Stage 5 — An agent you didn't build.** Route a coding agent's native telemetry to the same collector with team and cost-centre attributes; build one dashboard showing spend, tool denials and approval rates by team.
+
+## 12b. Hands-on lab: crash after commit
+
+**What you'll do:** run the dispute-and-EMI workflow from §5b, kill the worker at the worst possible moment — after the dispute API commits, before the workflow saves the result — resume on a second worker, and prove from the evidence what happened. **What you'll produce:** the trace, the action record and the audit record for three designs, and a one-page note on which design you'd ship and why. About 45 minutes; Python 3's standard library only. The worker is a real process that really dies.
+
+### Run it
+
+From the repository root ([download the lab](labs/dispute-workflow.py)):
+
+```bash
+python3 labs/dispute-workflow.py              # safe design
+python3 labs/dispute-workflow.py --naive      # blind retry
+python3 labs/dispute-workflow.py --no-lookup  # no provider lookup
+```
+
+### Expected output
+
+The default run passes the acceptance test. The output is deterministic — every ID is fixed — so yours should match line for line (long attribute lists are shortened here with `...`):
+
+```console
+TRACE
+  trace-1.s1  workflow.run                 {"attempt": 1, "workflow_id": "wf-7f3a"}
+    trace-1.s2  agent.route                  {"reason_code": "two_independent_intents", ...}
+    trace-1.s3  tool.loan_emi_lookup         {"outcome": "ok", "tool_version": "loans-api@3.2"}
+    trace-1.s4  tool.create_dispute          {"action_id": "act-wf-7f3a-dispute", "attempt": 1, ...}
+  trace-2.s1  workflow.run                  link->trace-1.s1 {"attempt": 2, "workflow_id": "wf-7f3a"}
+    trace-2.s2  branch.emi.skip              {"reason": "already_completed"}
+    trace-2.s3  action.dispute.reconcile     {"action_id": "act-wf-7f3a-dispute", ...}
+    trace-2.s4  action.dispute.reconciled    {"receipt": "dsp-9001", "write_retried": false}
+ACTION RECORD
+  act-wf-7f3a-dispute  state=confirmed  receipt=dsp-9001  idempotency_key=wf-7f3a:dispute:chg-55120
+AUDIT
+  approval                     {"approved_by": "customer (in-app confirmation)", "scope": "dispute chg-55120"}
+  intent_recorded              {"idempotency_key": "wf-7f3a:dispute:chg-55120"}
+  outcome_unknown              {"previous_state": "attempting", "resumed_attempt": 2}
+  confirmed_by_reconciliation  {"receipt": "dsp-9001"}
+ACCEPTANCE TEST
+  PASS  disputes at the provider for chg-55120 == 1        (found 1)
+  PASS  EMI branch completed once, in attempt 1            (state=done attempt=1)
+  PASS  dispute action resolved (confirmed or in review)   (state=confirmed)
+```
+
+With `--naive`, the acceptance test fails and the script exits with an error, as a CI gate would:
+
+```console
+  FAIL  disputes at the provider for chg-55120 == 1        (found 2)
+```
+
+With `--no-lookup`, there is still one dispute, but the action ends in `state=review` with a `routed_to_review` audit entry: the workflow cannot prove the outcome, so a person decides.
+
+**What to notice.**
+
+- **Trace 2 is a new trace with a link back to trace 1** — the resume is a lifecycle boundary, so it starts a new trace instead of pretending to continue the dead one, and the link keeps the causal chain.
+- **The EMI branch ran once**, in attempt 1, and was skipped on resume: read-only work and the write have independent state.
+- **The first attempt has no result span.** In the naive run that silence is all you get, and a second `tool.create_dispute` follows. In the safe run, the action record says `attempting`, so the resumed worker knows the outcome is unknown and reconciles instead of retrying.
+- **The audit record tells the story without the trace**: approval, intent, unknown outcome, confirmation by reconciliation. If the trace had been sampled out, an auditor could still establish who approved the dispute and that exactly one exists.
+
+**Deliverable.** Run all three modes and fill in a before-and-after table: disputes created, final action state, evidence available to an auditor. Then change the provider to ignore idempotency keys (`honour_idempotency=False` in the safe path) and explain why reconciliation by key no longer protects you and what you'd need from the provider instead. Finish with the release gate you'd add to CI for any tool that writes.
 
 ## 13. Architect's take: the banking read
 

@@ -13,6 +13,20 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.9: Design the flow and its evidence
+
+One banking case now runs through four chapters — learners design it, instrument it, break it and defend it. The request: *"Raise a dispute for this card charge and tell me when my loan EMI is due."* One branch only reads; the other changes another system's state and must happen exactly once.
+
+| What | Where |
+|---|---|
+| **Design the workflow and its evidence together**: for every agent, tool and handoff — what can go wrong, what the workflow does next, what proves what happened. Workflow IDs and span links, routing decision records, one action versus its attempts, safe resume through an *unknown* state and reconciliation, and audit records that survive trace sampling — with a completed worksheet for the case | Ch 16 §5b |
+| **New lab: crash after commit** (`labs/dispute-workflow.py`). A real worker process is killed after the dispute API commits and before the workflow saves the result; a second worker resumes. The safe design proves exactly one dispute from the action record, the audit record and a linked trace; `--naive` creates a duplicate and fails its acceptance test; `--no-lookup` routes the unknown outcome to a person. Standard library only | Ch 16 §12b |
+| **PocketOS as a design review**: a staging task that deleted a production volume and its backups (April 2026) — where environment identity, tool permissions, approvals and independent recovery would each have blocked it, and what the audit record shows | Ch 29 §6b |
+| **Five production failures to design for**: a crash after a tool commits, the repeated tool call, the expensive correct path, evals passing while users fail, and staging reaching production — the first four marked as reported, not verified | Ch 29 §6c |
+| **Game day, incident 4**: responders get only the naive run's trace and audit output and must find the first incorrect transition | Ch 29 §11 |
+| **Six workflow-evidence scenarios** (W1–W6) from Senior to Principal, with model answers — two paraphrased from individual candidate accounts, four original — and **Simulation 5: defend the dispute workflow**. The bank now holds 90 graded questions | Ch 40 §6g, §6b |
+| **A reusable workflow design worksheet** — contract, state transition, permission, deadline, retry behaviour, observable evidence and failure test for every node — and **Challenge 10: checkpoint-and-retry or action records** | Ch 42 |
+
 ## December 2026 — Release 3.8: One clear next step
 
 The course now has a runnable flagship exercise, and the reader makes it — and every other exercise — easy to find.

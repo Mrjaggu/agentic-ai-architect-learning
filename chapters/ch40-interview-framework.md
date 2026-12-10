@@ -12,7 +12,7 @@ Answers here come in three depths:
 - **Deep technical** — internals, debugging and failure analysis ("what happens when the context window is exhausted?"). Answer with mechanism, consequence and fix.
 - **System design** — open-ended design ("design an enterprise agent platform for a bank"). Answer with the framework in §1.
 
-A full interview loop also has screening, live-build, project deep-dive, architecture-review and leadership rounds — §1b maps all seven formats. The bank now holds **84 graded questions**: 30 core in §4–6, 33 breadth questions on data, ML, cloud, identity, change management and product in §6c, and 21 interview-report questions in §6d. Alongside them are the **architecture review simulations** (§6b), a **live build round** (§6e) and a **project deep-dive simulator** for each portfolio project (§6f). It will grow toward 100–120 over time, but only with questions that meet the same bar: a real decision, a model answer, and a link to the depth.
+A full interview loop also has screening, live-build, project deep-dive, architecture-review and leadership rounds — §1b maps all seven formats. The bank now holds **90 graded questions**: 30 core in §4–6, 33 breadth questions on data, ML, cloud, identity, change management and product in §6c, 21 interview-report questions in §6d, and 6 workflow-evidence scenarios in §6g. Alongside them are the **architecture review simulations** (§6b), a **live build round** (§6e) and a **project deep-dive simulator** for each portfolio project (§6f). It will grow toward 100–120 over time, but only with questions that meet the same bar: a real decision, a model answer, and a link to the depth.
 
 For every topic, the test this chapter applies is the same: **can you explain it, implement it, debug it, scale it, and defend the decision in front of an interviewer?** The question bank covers explaining and defending; the live build round (§6e) covers implementing; the debugging questions (§6d) and incident chapters cover debugging; the deep dives (§6f) cover all five against your own work.
 
@@ -23,7 +23,7 @@ Each question below is labelled by level — **Senior AI Engineer**, **AI Archit
 | Label | Meaning | In this course |
 |---|---|---|
 | **[Verified — public self-report]** | A first-hand public account of a real interview (candidate or interviewer) that you have read and linked yourself. It means someone publicly reported it, not that the employer confirmed it | None yet; add your own from the interview log (§8b) |
-| **[Paraphrased]** | Paraphrased from public interview material, including reports we couldn't re-open to verify | §6d, Ch 22's bank and the "Common phrasing" questions in chapter Q&A sections |
+| **[Paraphrased]** | Paraphrased from public interview material, including reports we couldn't re-open to verify | §6d, two §6g scenarios, Ch 22's bank and the "Common phrasing" questions in chapter Q&A sections |
 | **[Representative]** | Representative industry practice question, drawn from recurring themes in interview guides, role descriptions and external reviews | Most questions in this chapter |
 | **[Original]** | Original architecture challenge written for this course | Scenario questions here, Ch 41 cases, Ch 42 decision challenges |
 
@@ -396,6 +396,10 @@ Agrees that a central team must not become a bottleneck, then separates **what m
 ### Simulation 4 — defend a 50-agent router
 
 Bring the before-and-after results from [Chapter 15](#ch15/routing). Explain which signal distinguishes a missed shortlist from a wrong selection. Defend how the platform rolls out overlapping capability records, when it asks for clarification, and what quality or latency threshold would justify a simpler router. Score the answer on evidence from a trace and a labelled regression case, a defensible routing decision, and a safe rollout and rollback plan.
+
+### Simulation 5 — defend the dispute workflow
+
+Bring your filled [workflow design worksheet](#ch42/workflow-design-worksheet) for the dispute-and-EMI request and your results from [Ch 16's crash-after-commit lab](#ch16/crash-after-commit). The panel kills the worker at a moment of its choosing — before the call, after the provider commits, after the approval but before the call — and asks what happens next and what evidence proves it. Defend why the EMI branch can retry and the dispute branch can't, what you'd require from a provider that ignores idempotency keys, and which release gate stops a blind retry from shipping. Score the answer on the evidence it can point to, a safe resume decision for each crash point, and a gate that would have caught the naive design.
 
 ### How these are scored
 
@@ -997,6 +1001,58 @@ Interviewers increasingly start from your resume: *"Explain the platform you bui
 ### What strong answers have in common
 
 They contain **your numbers** (and say how they were measured), name **what you rejected**, admit **what you'd do differently**, and separate **what you built** from what the team built. If a round exposes a gap — no measured recall, no load test — say so plainly and describe how you'd measure it. Interviewers forgive a gap far more readily than a bluff, and the deliverables in each chapter are designed so these numbers exist.
+
+## 6g. Workflow evidence round — design the flow, then prove what happened
+
+Six scenarios built on one idea: a strong candidate designs the workflow **and its evidence** together, so that after any failure they can say what went wrong, what the system did next, and what proves it. They use the dispute-and-EMI case from [Ch 16 §5b](#ch16/design-the-workflow) and its [crash-after-commit lab](#ch16/crash-after-commit). Two are paraphrased from individual candidate accounts on Reddit, which an external review of this course collected and we couldn't open to verify; four were written for this course.
+
+**W1 [Senior] [Original] The agent calls the same tool six times with identical arguments. How do you find the cause?** (Ch 5, Ch 16, Ch 18)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Open the trace and compare the six iterations rather than guessing. Three different causes look identical from outside: **retry behaviour** (the tool or gateway retries on an error the agent never sees — the spans share a parent and differ only in attempt number), **unchanged state** (the tool returns the same result and nothing in the agent's state records that it already tried — the context at each step is the same), and **a repeated model decision** (the model gets new information but keeps choosing the same action — usually an unclear tool result or a missing "done" signal). The fix follows the cause: surface tool errors as structured results, record attempts in state, and make results say what changed. Either way, add an explicit stop condition: a progress check per iteration (new arguments or new information), a cap on identical calls, a deadline and a defined fallback — ask the user, escalate or stop. Then add the six-call trace as a regression case that fails if the loop repeats more than twice.
+
+</details>
+
+**W2 [Architect] [Original] The dispute API times out after committing. The job resumes on another worker. How do you prove the dispute was created exactly once?** (Ch 6, Ch 16 §5b)
+
+<details markdown="1"><summary>Model answer</summary>
+
+A checkpoint can't prove it — the provider committed after the last checkpoint, so the workflow's own state says "not done". The proof comes from four things designed in advance. A **durable action ID and idempotency key** for the logical request, with the intent and the customer's approval persisted *before* the call. An **unknown state**: the resumed worker sees the action was `attempting` and marks it unknown instead of failed. **Reconciliation before retry**: look the dispute up at the provider by idempotency key; retry only if the provider confirms nothing exists, and send it to a person if the provider can't answer. And **evidence on both sides**: the audit record (approval, intent, unknown, confirmed by reconciliation, receipt) and the trace (one span per attempt, a reconcile span, a link from the resumed trace to the first). The proof I'd show is the provider's record count for that charge, the receipt in the action record, and the absence of a second `create_dispute` span.
+
+</details>
+
+**W3 [Architect] [Paraphrased] Design an internal document-search agent for about 100,000 employees with private documents and a latency budget. What do you measure first?** (Ch 10, Ch 18, Ch 38)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Clarify before sizing: peak concurrent users (100,000 employees is perhaps a few hundred queries per second at peak, not 100,000), the latency budget end to end, and — first of all — the **access rules**, because permission-aware retrieval decides the architecture: filter by the user's entitlements at query time, never after generation. Then measure the path against quality, latency and cost: retrieval recall on a labelled set of real questions, answer quality with citations, p95 for retrieval, reranking and generation separately, and cost per answered question. Size the index and the model tier from those numbers — a smaller model often meets the quality bar once retrieval is good — and add caching for repeated questions. The first thing I'd measure is retrieval recall with permissions applied, because a fast, cheap answer from the wrong or forbidden document is worse than none. *(Reported in an individual candidate account of a 2026 phone screen.)*
+
+</details>
+
+**W4 [Architect] [Original] A request spans three agents, a queue, two tools and an approval that happens the next day. Reconstruct who did what.** (Ch 16 §5b, Ch 19, Ch 20)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Draw the trace boundaries first. Everything shares one `workflow_id`. Work done directly for a caller is parent–child inside a trace; the queue hop and the next-day approval are deliberate boundaries, so the consumer and the resumed workflow start new traces with **span links** back to the producer and the approval — links keep causality without pretending one trace lasted a day. The logical write carries an `action_id`, every attempt its own span, and the approval its own record with the approver's identity, what they saw and when. Then I'd walk it: the router's decision (registry version, shortlist, selection, reason), each agent's identity and on-behalf-of user, each tool call's policy decision and version, the approval, and the provider's receipt. The audit record carries the same IDs, so the chain survives even if the debug traces were sampled or expired.
+
+</details>
+
+**W5 [Principal] [Original] A registry release leaves overall routing accuracy flat, but fraud escalations rise. How do you diagnose it, and do you roll back?** (Ch 15 §8b, Ch 17, Ch 29)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Flat overall accuracy with a rising slice means the change hurt a small group of queries while improving or not touching the rest — so slice by intent and by the registry diff. For the fraud-adjacent queries, separate the three stages: **discovery** (did the fraud capability still reach the shortlist — candidate recall), **selection** (was it shortlisted but beaten by an overlapping capability, the way the routing lab's `--overlap` does) and **dispatch** (was it selected but rejected or mis-invoked downstream). The routing decision record with registry version and reason code makes this a query, not an investigation. On rollback: the release should have shipped with a canary and a per-slice gate, and a rise in fraud escalations is a customer-harm signal, so I'd roll the registry back to the prior version first and diagnose on the replay — the decision criterion is pre-agreed per-slice thresholds, not overall accuracy.
+
+</details>
+
+**W6 [Principal] [Paraphrased] The bank requires the whole agent workflow to run in a private environment with no internet egress. What changes?** (Ch 24, Ch 32, Ch 38)
+
+<details markdown="1"><summary>Model answer</summary>
+
+Everything that quietly assumed the internet. **Models**: self-hosted serving on the bank's GPUs (Ch 32) with a model choice driven by what fits and converges on that hardware, and a documented gap against frontier quality. **Retrieval**: embedding and reranking models hosted locally, indexes inside the boundary. **Tools**: internal APIs only, each through the gateway with workload identity — no API keys. **Memory and state**: the bank's own databases. **Telemetry**: a self-hosted OTel collector and backend, with redaction before storage. **Evaluation**: local judge models, calibrated against human labels, because you can't call an external judge. **Operations**: an internal model registry, offline update and vulnerability-patching process, and capacity planning, since you can't burst to an API. The trade-off to state plainly is higher fixed cost and slower access to new models in exchange for data residency and control — and the design should keep a seam so a provider can be added later if policy changes. *(Reported in an individual candidate account of an on-premises agentic AI interview.)*
+
+</details>
 
 ## 7. Rapid-fire round (answer in one breath)
 
