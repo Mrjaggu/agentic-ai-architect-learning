@@ -410,6 +410,6 @@ function renderCourse(course,[lessonId,topicId]) {
     const retry=el('button','btn-quiet','Retry');
     retry.onclick=route;
     article.replaceChildren(el('p',null,'Unable to load this topic. For offline reading, open Agentic-AI-Reader.html.'),retry);
-    if (course.source) article.append(link(course.source+'#ch'+String(lesson.id).padStart(2,'0'),' Open original lesson ↗'));
+    if (course.source && lesson.id <= (course.sourceLessons ?? Infinity)) article.append(link(course.source+'#ch'+String(lesson.id).padStart(2,'0'),' Open original lesson ↗'));
   });
 }

@@ -10,13 +10,14 @@
   {
     "id": "rag",
     "title": "Retrieval-Augmented Generation (RAG)",
-    "description": "Follow a document from ingestion to a cited answer. Use the Deep dive filter for worked examples, from MaxSim scoring to historical policy replay.",
+    "description": "Follow a document from ingestion to a cited answer. Explore Part IX for retrieval training, GraphRAG, scale planning and a runnable policy assistant.",
+    "sourceLessons": 28,
     "source": "https://mrjaggu.github.io/RAG-learning/",
     "highlights": ["Retrieval pipelines", "Design rounds", "Agent memory"],
     "practice": {"lesson": 23, "title": "RAG interview practice", "label": "Debugging scenarios"},
     "connections": {
-      "ch08": [10,11], "ch09": [28], "ch10": [3,4,7,8], "ch11": [15], "ch12": [9,14],
-      "ch17": [17], "ch18": [20], "ch19": [21], "ch33": [17], "ch40": [23,24], "ch41": [25,26,27]
+      "ch08": [10,11], "ch09": [28], "ch10": [3,4,7,8,29,30,32,34], "ch11": [15,31], "ch12": [9,14],
+      "ch17": [17], "ch18": [20,33], "ch19": [21], "ch33": [17], "ch40": [23,24], "ch41": [25,26,27]
     }
   }
 ]

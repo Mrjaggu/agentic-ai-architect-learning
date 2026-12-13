@@ -116,4 +116,6 @@ assert score("ABC") == (1, .75, 1, True)"""
         'Run each call twice with a human transcript and the ASR transcript. If the same system finds the correct clause for 46 of 50 reference transcripts but only 39 of 50 ASR transcripts, the observed difference is 14 percentage points. Review matched pairs to find which errors caused losses or accidental gains.',
         'Report product-code preservation, complete evidence coverage, answer language and added latency separately. A fluent response in Hindi can still cite the wrong English policy.'
     ],'What if both transcripts miss the clause?', 'Check index coverage and the expected product mapping first. Then compare lexical and vector candidates before fusion. Improving ASR alone cannot repair a missing indexed policy.',tags=['Lab'])
+    from rag_engineering import extend
+    extend(lessons)
     return lessons

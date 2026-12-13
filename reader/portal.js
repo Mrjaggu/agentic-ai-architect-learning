@@ -212,7 +212,7 @@ function resources() {
   }
 }
 function labs() {
-  choices(['agent-routing','dispute-workflow','green-spans'].map(name=>[
+  choices(['agent-routing','dispute-workflow','green-spans','rag-platform'].map(name=>[
     DASH.build.url.replace('/tree/','/blob/').replace('/bank-agent','/labs/')+name+'.py',name+'.py','View on GitHub ↗']));
   portal.append(el('h2',null,'Chapter exercises'));
   choices(catalog.flatMap(m=>{

@@ -1426,5 +1426,204 @@
         "body": "<div class=\"section-card section-interview\"><div class=\"section-card-header\"><span class=\"section-card-icon\">🎤</span><span class=\"section-card-title\">Interview Corner</span></div><div class=\"section-card-body\">\n<p><strong>Q: \"How is an agent memory platform different from RAG over a document corpus?\"</strong>\n<em>Tests:</em> whether the candidate sees this as a new retrieval flavor or actually understands the structural difference.\n<em>Answer core:</em> the corpus is agent-generated, not curated; facts get superseded, not just added; retrieval needs recency and importance alongside similarity; and writes are as security-sensitive as reads because a bad memory write corrupts every future session, not just one query.\n<em>Fails when:</em> describing it as \"RAG but for chat history\" with no mention of conflict detection or versioning.</p>\n<p><strong>Q: \"Two memories about the same subject conflict — walk me through what happens.\"</strong>\n<em>Tests:</em> whether conflict handling is a designed system or an afterthought.\n<em>Answer core:</em> detect same-subject collision → compare recency and source trustworthiness, not date alone → supersede (mark old as superseded, keep it in history, never hard-delete) if the new fact clearly wins, otherwise flag for review rather than auto-resolving a genuine contradiction.\n<em>Fails when:</em> \"just keep the newest one\" with no source-trust check, or deleting the old fact outright.</p>\n<p><strong>Q: \"How do you guarantee tenant A's memory never reaches tenant B?\"</strong>\n<em>Tests:</em> whether isolation is designed into every store or bolted onto one.\n<em>Answer core:</em> tenant-scoped partition keys and per-tenant indices/subgraphs at every store (canonical, vector, graph) — never a shared index with an application-level filter as the only boundary — plus audit logging on every write, because in a memory system a leak is a standing liability, not a single bad answer.\n<em>Fails when:</em> relying on a single filtered query at the retrieval layer as the only isolation mechanism.</p>\n<p><strong>Q: \"A customer wants graph memory, cross-agent sharing, and a human review UI on day one. How do you respond?\"</strong>\n<em>Tests:</em> whether the candidate can scope an MVP under real customer pressure, or just builds whatever was asked for.\n<em>Answer core:</em> separate what the customer's actual pain point requires (usually canonical store + semantic recall) from what they're asking for by extrapolation; ship the narrow v1 (<code>remember</code>/<code>recall</code>/<code>forget</code>) that solves the stated problem, and say explicitly which requirements are deferred and why — a graph earns its place once relationship questions actually show up in usage, not because it sounds architecturally complete.\n<em>Fails when:</em> agreeing to build every requested feature in v1, or refusing to explain the deferral to the customer.</p>\n<p><strong>Q: \"Should writing a memory (<code>remember()</code>) and reading one (<code>recall()</code>) have the same latency budget?\"</strong>\n<em>Tests:</em> whether the candidate treats the API as one undifferentiated surface or understands the two paths have opposite constraints.\n<em>Answer core:</em> no — writes go async through a queue and return as soon as the raw turn is durably captured, because blocking the agent on an LLM extraction call defeats the purpose; recall is synchronous and latency-critical, because the agent is blocked on it mid-task exactly like any other tool call, so it needs its own tight P95/P99 budget and a fast-fail fallback rather than a retry that doubles the wait.\n<em>Fails when:</em> proposing one uniform timeout/retry policy for both paths.</p>\n<p><strong>Spoken compression:</strong> <em>\"Agent memory isn't document RAG with a new name — the corpus is agent-generated and facts get superseded, not just added. Extract with an importance score, store as polyglot persistence (canonical, vector, graph, raw evidence), retrieve on similarity plus recency plus importance, and detect conflicts instead of blindly upserting. Isolate every store per tenant, audit every write, and measure cost and eval at the level of 'did memory actually help this session' — not just total spend. Ship a narrow MVP — remember, recall, forget — defer the graph and cross-agent sharing until usage demands them, split the API into an async write path and a synchronous recall path, and when a customer reports a bad memory, don't just fix it — add it to the golden set so it never regresses.\"</em></p>\n</div></div>"
       }
     ]
+  },
+  {
+    "id": 29,
+    "title": "Vector indexes · HNSW, IVF-PQ and sharding",
+    "module": "Part IX — Production RAG engineering",
+    "topics": [
+      {
+        "id": "hnsw",
+        "title": "29.1 How HNSW finds a neighbor",
+        "tags": [
+          "Deep dive"
+        ],
+        "body": "<p>A synthetic bank holds millions of policy clauses. The query “P7 replacement waiver” has a vector. Exact search compares it with every eligible vector. Use this slower result as your reference before introducing approximation.</p><p><strong>Trace the walk.</strong> Imagine an upper layer where the entry node is 0.82 units from the query. A shortcut reaches a node at 0.31. Descend when no neighboring node improves the distance. At the bottom, maintain promising candidates and a bounded set of best results. A slightly worse candidate at 0.34 may lead to a neighbor at 0.05. A greedy walk that discards it too early can miss that neighbor.</p><p><strong>Separate three controls.</strong> M influences connectivity and memory. efConstruction controls how widely the builder explores when adding nodes. efSearch controls query-time exploration. Increasing efSearch can improve recall on an existing graph. Changing construction parameters generally requires rebuilding it.</p><p>Hold the embeddings, metric and authorized candidate pool constant. If approximate and exact results agree but neither retrieves the waiver, investigate representation and chunking before increasing the search budget.</p><details class=\"recap\"><summary>Check yourself · Exact and ANN share 9 of 10 results. Is the answer supported?</summary><p>ANN recall is 90%. The missing item might be the only waiver clause. Measure fact coverage separately.</p></details><p>Further reading · <a href=\"https://github.com/facebookresearch/faiss/wiki/Faiss-indexes\" target=\"_blank\" rel=\"noopener\">Faiss index families ↗</a></p>"
+      },
+      {
+        "id": "ivfpq",
+        "title": "29.2 IVF and product quantization by hand",
+        "tags": [
+          "Deep dive"
+        ],
+        "body": "<p><strong>IVF narrows the scan.</strong> Train coarse centroids on representative vectors and assign each vector to a list. At query time search the nearest nprobe lists. With 800 million vectors and 65,536 balanced lists, 32 probes examine roughly 390,625 codes. A popular product can make the actual list distribution highly uneven.</p><p><strong>PQ reduces the bytes per comparison.</strong> Split a 768-dimensional vector into 96 groups of eight dimensions. Each group has a learned codebook of 256 representative subvectors. Store one byte per group. In residual IVF-PQ, encode the difference from the coarse centroid. At query time, look up distances to codewords and sum them instead of reconstructing every full vector.</p><p><strong>Two independent failure modes.</strong> If the correct vector lives in an unvisited list, increase probes or revise the coarse partition. If it was scanned but quantization displaced it, retrieve a larger shortlist and rescore from original vectors. Budget for those originals wherever they live.</p><p>Compare Flat, IVFFlat and IVFPQ using the same training sample and coarse centroids. Match nprobe and record recall before and after rescoring.</p><details class=\"recap\"><summary>Check yourself · How many bytes does one 96-group, 8-bit code use?</summary><p>96 bytes, plus an ID and index overhead. A 64-bit ID adds eight bytes. This excludes codebooks and any original vectors.</p></details><p>Further reading · <a href=\"https://github.com/facebookresearch/faiss/wiki/Faiss-indexes\" target=\"_blank\" rel=\"noopener\">Faiss index families ↗</a></p>"
+      },
+      {
+        "id": "shards",
+        "title": "29.3 Lab · merging distributed top-k",
+        "tags": [
+          "Deep dive",
+          "Lab",
+          "Code"
+        ],
+        "body": "<p>With comparable exact scores, the global top k must be inside the union of each shard’s local top k. A missing item would have at least k better items on its own shard. Use a stable tie-breaker and apply the same eligibility rules before selection.</p><p>Run this example. The two strongest results live on the same shard. A coordinator that splits k evenly across shards loses one of them. Replicas can also return duplicate IDs, so deduplicate before final ranking and refill when necessary.</p><p>At scale, compare routing by tenant with scatter-gather. Measure the slowest shard per request. A missing shard makes the result partial. For a fee decision, return an explicit incomplete result if the missing partition could contain a governing exception.</p><pre><code class=\"language-python\">shards = [[(.99,&#x27;fee&#x27;),(.98,&#x27;waiver&#x27;)],[(.85,&#x27;faq&#x27;),(.61,&#x27;terms&#x27;)]]\ndef merge(local_k):\n    return sorted([r for s in shards for r in s[:local_k]], reverse=True)[:2]\nprint(merge(1), merge(2))\nassert merge(2)[1][1] == &#x27;waiver&#x27;</code></pre><details class=\"recap\"><summary>Check yourself · Can increasing the merge size repair an unvisited shard?</summary><p>No. Route to a healthy replica or return a partial result. Approximate local search also weakens the exact top-k guarantee.</p></details><p>Further reading · <a href=\"https://github.com/facebookresearch/faiss/wiki/Faiss-indexes\" target=\"_blank\" rel=\"noopener\">Faiss index families ↗</a></p>"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Training retrievers · contrastive learning and distillation",
+    "module": "Part IX — Production RAG engineering",
+    "topics": [
+      {
+        "id": "contrast",
+        "title": "30.1 What a hard negative changes",
+        "tags": [
+          "Deep dive"
+        ],
+        "body": "<p>Train on a query, a supporting passage and competing passages. For one positive, the contrastive loss is <code>log(1 + Σ exp((negative_score − positive_score) / temperature))</code>. It rewards separation within the candidate set.</p><p>Take a positive score of 0.80 and temperature 0.10. A parking policy scoring 0.10 yields loss 0.0009. A similar P8 policy scoring 0.75 yields 0.4741. The second pair gives the model a stronger reason to distinguish product codes. Run the loss function in Lesson 34.</p><p>In-batch negatives reuse other queries’ positives as competitors. If two questions share the same waiver clause, naive batching teaches the model to push valid evidence away. Mask known positives or train with multiple positives. Lowering temperature magnifies both useful distinctions and labeling errors.</p><details class=\"recap\"><summary>Check yourself · Why can a larger batch hurt?</summary><p>It can introduce more unrecognized positives, especially when templates repeat. Audit candidate collisions by canonical policy and clause ID.</p></details><p>Further reading · <a href=\"https://arxiv.org/abs/2010.08191\" target=\"_blank\" rel=\"noopener\">RocketQA ↗</a></p>"
+      },
+      {
+        "id": "mining",
+        "title": "30.2 Mine negatives without teaching the wrong rule",
+        "tags": [
+          "Deep dive",
+          "Diagram"
+        ],
+        "body": "<p><strong>Freeze a split first.</strong> Keep near-duplicate policies and paraphrases together. Hold out a later publication window and an unseen product family. Split before mining so validation examples never enter the training pool.</p><p>Mine the top 50 lexical and dense candidates for each training query. Remove known positives. Label confusions by product, date, geography and exception. A P7 fee paragraph may be useful partial evidence for a waiver question. Mark it as a complementary passage rather than an automatic negative.</p><p>Mix reviewed hard examples with random negatives. Retrain, remine and inspect the errors newly introduced by each round. Keep effective-date filtering deterministic even when the model learns temporal language. Score exact codes and multilingual paraphrases separately.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nA[Training queries] --&gt; B[Lexical candidates]\nA --&gt; C[Dense candidates]\nB --&gt; D[Remove known positives]\nC --&gt; D\nD --&gt; E{Review label}\nE --&gt;|Relevant| F[Add positive]\nE --&gt;|Ambiguous| G[Hold out]\nE --&gt;|Wrong clause| H[Hard negative]</div></div><details class=\"recap\"><summary>Check yourself · What if the candidate is an identical clause from another edition?</summary><p>Check effective dates and equivalence. Mask valid alternatives. Do not force the encoder to infer a hidden version field.</p></details><p>Further reading · <a href=\"https://arxiv.org/abs/2010.08191\" target=\"_blank\" rel=\"noopener\">RocketQA ↗</a></p>"
+      },
+      {
+        "id": "distill",
+        "title": "30.3 Lab · distill a cross-encoder into a retriever",
+        "tags": [
+          "Deep dive",
+          "Lab",
+          "Code"
+        ],
+        "body": "<p>A cross-encoder jointly reads a query and passage. Use it offline to score reviewed pairs. A student bi-encoder can learn the difference between teacher scores for a positive and a negative. Margin MSE squares the gap between the student and teacher margins.</p><p>Here the teacher prefers the waiver by 0.6 while the student prefers it by 0.1. The squared error is 0.25. The code performs one gradient step on the scores to expose the direction of learning. A training framework would backpropagate through the encoder weights.</p><p>Match score scales before training. A cosine student cannot reproduce arbitrarily large logit margins. Compare the frozen baseline, hard-negative training and distillation on the same held-out set. Re-embed the corpus for each changed document encoder and keep the matching query encoder with the index.</p><pre><code class=\"language-python\">positive, negative = .5, .4\ntarget = .9 - .3\nerror = (positive - negative) - target\nprint(round(error**2, 3))\npositive -= .1 * 2 * error\nnegative += .1 * 2 * error\nassert abs((positive - negative) - target) &lt; abs(error)</code></pre><details class=\"recap\"><summary>Check yourself · Does lower training loss prove better search?</summary><p>No. Evaluate held-out evidence recall, downstream answer support and latency. A teacher can encode systematic errors.</p></details><p>Further reading · <a href=\"https://arxiv.org/abs/2010.08191\" target=\"_blank\" rel=\"noopener\">RocketQA ↗</a></p>"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "title": "GraphRAG · communities, query planning and updates",
+    "module": "Part IX — Production RAG engineering",
+    "topics": [
+      {
+        "id": "communities",
+        "title": "31.1 From extracted entities to communities",
+        "tags": [
+          "Deep dive"
+        ],
+        "body": "<p>Suppose complaint reports connect P7 cards, replacement requests and missed waivers. Another group links delivery delays, branch handoffs and courier failures. A shared “card” node can make these look like one topic.</p><p>Normalize aliases against product IDs before merging entities. Store every relationship with supporting document version, span, effective interval and extraction confidence. Keep the directed typed graph for factual paths. For community detection, explicitly choose a weighted projection and document what direction or type information is lost.</p><p>Leiden alternates local node moves, refinement and aggregation to improve a partition objective. Hierarchical pipelines can recursively partition large groups. Compare resolutions by inspecting whether reviewers can name coherent themes and trace each summary back to evidence. Downweight ubiquitous hub terms and rerun to check stability.</p><details class=\"recap\"><summary>Check yourself · Does community membership prove a causal connection?</summary><p>No. A cluster reflects the projection and edge weights. Verify causal claims against source passages.</p></details><p>Further reading · <a href=\"https://microsoft.github.io/graphrag/cli/\" target=\"_blank\" rel=\"noopener\">Microsoft GraphRAG ↗</a></p>"
+      },
+      {
+        "id": "scope",
+        "title": "31.2 Route local, global and mixed questions",
+        "tags": [
+          "Deep dive",
+          "Diagram"
+        ],
+        "body": "<p><strong>Local.</strong> “Which exception applies to P7?” Resolve P7, traverse the relevant waiver edges and fetch the supporting text. Cap depth and relation types. Verify the final wording against the original clause.</p><p><strong>Global.</strong> “What themes recur across complaints?” Select a community level, generate evidence-backed partial summaries, deduplicate overlapping cases and reduce the supported themes. Retain minority findings even if they do not win a frequency vote.</p><p><strong>Mixed.</strong> “Which common failure affects P7?” Discover candidate themes globally, then validate them against P7-specific paths. If the request asks for exact counts, use a deduplicated structured aggregation. Summaries alone are a poor counting mechanism.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nA[Question] --&gt; B{Scope}\nB --&gt;|Entity| C[Local graph paths]\nB --&gt;|Corpus| D[Community reports]\nB --&gt;|Count| E[Structured aggregation]\nC --&gt; F[Verify sources]\nD --&gt; F\nE --&gt; F</div></div><details class=\"recap\"><summary>Check yourself · What should the evaluation set contain?</summary><p>Local questions with labeled paths, global questions with expected themes and mixed questions with a deliberately misleading popular theme.</p></details><p>Further reading · <a href=\"https://microsoft.github.io/graphrag/cli/\" target=\"_blank\" rel=\"noopener\">Microsoft GraphRAG ↗</a></p>"
+      },
+      {
+        "id": "updates",
+        "title": "31.3 Lab · invalidate graph evidence after a correction",
+        "tags": [
+          "Deep dive",
+          "Lab",
+          "Code"
+        ],
+        "body": "<p>A circular changes its waiver rule. A stale answer can survive in an edge, an entity description, a community report or a cached response. Maintain a reverse dependency index from each source version to the derived objects that cite it.</p><p>The example computes the transitive set of objects to recheck. It does not delete each object blindly. A second source may still support the edge. Recompute from remaining valid evidence, flag dependent reports as stale and serve verified passages until replacement reports are ready.</p><p>A new edge can change the partition itself. Compare membership and report coverage before publishing the replacement graph. Rebuild a wider region when the affected community changes substantially. A permission change must also invalidate derived summaries that expose restricted facts.</p><pre><code class=\"language-python\">dependents = {&#x27;policy-v1&#x27;: [&#x27;edge&#x27;], &#x27;edge&#x27;: [&#x27;report&#x27;,&#x27;answer&#x27;],\n              &#x27;report&#x27;: [&#x27;answer&#x27;]}\npending, seen = [&#x27;policy-v1&#x27;], set()\nwhile pending:\n    key = pending.pop()\n    if key not in seen:\n        seen.add(key)\n        pending.extend(dependents.get(key, []))\nassert seen == {&#x27;policy-v1&#x27;,&#x27;edge&#x27;,&#x27;report&#x27;,&#x27;answer&#x27;}\nprint(sorted(seen))</code></pre><details class=\"recap\"><summary>Check yourself · Why keep a visited set?</summary><p>Shared dependencies and cycles otherwise schedule duplicate work or never terminate.</p></details><p>Further reading · <a href=\"https://microsoft.github.io/graphrag/cli/\" target=\"_blank\" rel=\"noopener\">Microsoft GraphRAG ↗</a></p>"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Distributed ingestion · CDC, replay and document versions",
+    "module": "Part IX — Production RAG engineering",
+    "topics": [
+      {
+        "id": "snapshot",
+        "title": "32.1 Close the gap between snapshot and stream",
+        "tags": [
+          "Deep dive"
+        ],
+        "body": "<p>A full policy export starts at noon. At 12:03 a waiver is deleted while its old row is still waiting to be embedded. Starting change capture only after the export finishes can lose that deletion.</p><p>Use the source connector’s coordinated snapshot and log position protocol. Establish a consistent boundary, retain changes from that boundary and replay them after the baseline. Monitor log retention against the worst-case snapshot and recovery duration. If the required log range expires, rebuild from a fresh boundary.</p><p>Carry source, document ID, operation, revision, event ID and access-policy version in each event. Keep event ordering per document where supported. Broker offsets across partitions do not establish global order. A content hash detects duplicate bytes but cannot distinguish which version is newer.</p><details class=\"recap\"><summary>Check yourself · The same PDF now has different permissions. Can you skip it?</summary><p>The embedding may be reusable. Propagate the new access metadata, invalidate affected results and verify visibility before acknowledging the change.</p></details><p>Further reading · <a href=\"https://debezium.io/documentation/reference/stable/transformations/event-flattening.html\" target=\"_blank\" rel=\"noopener\">Debezium event handling ↗</a></p>"
+      },
+      {
+        "id": "workers",
+        "title": "32.2 Separate parallel processing from publication",
+        "tags": [
+          "Deep dive",
+          "Diagram"
+        ],
+        "body": "<p>Parsing a 500-page scan and processing a two-line correction have different resource needs. Put durable queues between extraction, embedding and publication. Batch embeddings by token count, record retries and measure the oldest waiting event, not only the queue length.</p><p>Stage chunks under a versioned key such as <code>policy/42/v7/chunk/3</code>. A manifest records expected chunks and checksums. Publish only after vector, lexical and metadata writes are verified. A conditional update advances the active version only if no newer revision has already won.</p><p>Independent stores cannot all switch atomically by assumption. Resolve the active manifest at read time, reject stale candidates and refill if necessary. Fence late workers using the current source revision. Track partial failures in a repair queue.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nA[Change log] --&gt; B[Versioned jobs]\nB --&gt; C[Parse and embed]\nC --&gt; D[Verify all stores]\nD --&gt; E{Revision still current?}\nE --&gt;|Yes| F[Publish manifest]\nE --&gt;|No| G[Discard staged version]</div></div><details class=\"recap\"><summary>Check yourself · Version 8 finishes before version 7. What should the slow worker do?</summary><p>Its publication check fails. Keep v8 active, record the skipped revision and collect orphan staging data later.</p></details><p>Further reading · <a href=\"https://debezium.io/documentation/reference/stable/transformations/event-flattening.html\" target=\"_blank\" rel=\"noopener\">Debezium event handling ↗</a></p>"
+      },
+      {
+        "id": "deletes",
+        "title": "32.3 Rehearse deletion and recovery",
+        "tags": [
+          "Deep dive"
+        ],
+        "body": "<p>Process revisions 1, 2, delete 3, delayed update 2. If deletion removes the high-water mark as well as the document, the replay can resurrect old content. Persist the most recent revision and deletion status separately from the searchable payload.</p><p>Distinguish a source deletion event from a Kafka tombstone used for log compaction. Check what the configured connector and transformations actually emit. Preserve enough revision metadata for consumers to reject a stale update. Define retention with the source replay window and organizational deletion requirements in mind.</p><p><strong>Exercise.</strong> Modify the lab in Lesson 34 to apply a delete before the first create event. Replay the create and verify no clause returns. Then simulate a process restart. The in-memory example loses its revision map. A durable implementation must restore that state before accepting replay.</p><details class=\"recap\"><summary>Check yourself · Which freshness metric catches a failing shard?</summary><p>Track per-partition time from source commit to verified query visibility, including deletion probes. A global average can hide a stalled partition.</p></details><p>Further reading · <a href=\"https://debezium.io/documentation/reference/stable/transformations/event-flattening.html\" target=\"_blank\" rel=\"noopener\">Debezium event handling ↗</a></p>"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Capacity planning · 100 million documents",
+    "module": "Part IX — Production RAG engineering",
+    "topics": [
+      {
+        "id": "storage",
+        "title": "33.1 Translate documents into a storage budget",
+        "tags": [
+          "Deep dive"
+        ],
+        "body": "<p>Use decimal units and explicit assumptions. A corpus of 100 million documents averaging eight chunks produces 800 million vectors. At 768 dimensions and four bytes per component, one uncompressed copy needs 2,457.6 GB. A primary and one replica need 4,915.2 GB.</p><p>For a graph with 64 allocated base-layer neighbor slots of four bytes each, the illustrative base links add 204.8 GB per copy. Upper layers, allocator overhead, IDs, metadata and text are additional. Measure actual resident bytes with representative data.</p><p>With 96-byte PQ codes and 8-byte IDs, two copies require 166.4 GB for those fields alone. Keep original vectors in the budget if you rescore. A blue/green migration with two fully replicated raw-vector generations temporarily needs 9,830.4 GB just for vectors.</p><details class=\"recap\"><summary>Check yourself · What if overlap increases the average to ten chunks?</summary><p>One billion vectors. Raw storage for two copies rises to 6,144 GB, a 25% increase. Recheck build time and retrieval duplication too.</p></details><p>Further reading · <a href=\"https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index\" target=\"_blank\" rel=\"noopener\">Faiss tuning ↗</a></p>"
+      },
+      {
+        "id": "throughput",
+        "title": "33.2 Size ingestion and query workers independently",
+        "tags": [
+          "Deep dive"
+        ],
+        "body": "<p>At an assumed sustained 20,000 chunks per second, embedding 800 million chunks takes 40,000 seconds, about 11.1 hours. This is a lower bound for a full build when embedding is the bottleneck. An eight-hour window requires at least 27,778 chunks per second across every sustained stage.</p><p>Now assume 500 logical queries per second, four shard searches per query and 100 shard searches per second per worker at saturation. At a target 70% utilization, the arithmetic minimum is <code>ceil(500 × 4 / 70) = 29</code> workers. A replica serves an alternative copy. Do not multiply traffic by replication unless the system actually sends duplicate reads.</p><p>If a zone failure removes one third of capacity, 15 workers in each of three zones leave 30 in the surviving two. This estimate assumes balanced routing and eligible replicas. Placement or memory may require more. Benchmark under concurrent updates and cold caches.</p><details class=\"recap\"><summary>Check yourself · What if 20% of requests issue two extra searches each?</summary><p>Average query plans rise from 1 to 1.4 searches before sharding. Demand becomes 2,800 shard searches per second and requires 40 workers at the same target utilization.</p></details><p>Further reading · <a href=\"https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index\" target=\"_blank\" rel=\"noopener\">Faiss tuning ↗</a></p>"
+      },
+      {
+        "id": "tail",
+        "title": "33.3 Lab · why shard p95 is not request p95",
+        "tags": [
+          "Deep dive",
+          "Lab",
+          "Code"
+        ],
+        "body": "<p>A request waits for the slowest of four independent shards. If each shard finishes within 80 ms with probability 0.95, all four do so with probability 0.95 raised to the fourth power, about 81.45%. This is already below a 95% request target before network and merge time.</p><p>Run the calculation for 1, 4 and 16 shards. Shared queues, network events and cache invalidation violate independence. Use actual end-to-end traces for the production estimate.</p><p><strong>Load-test deliverable.</strong> Replay normal, hot-product, selective-filter and ingestion-burst workloads. For each, record p50, p95, p99, timeout rate, complete evidence coverage, cost per supported answer and index lag. Repeat after losing one replica. Find where latency or coverage first breaches the agreed target.</p><pre><code class=\"language-python\">for shards in (1, 4, 16):\n    print(shards, round(.95**shards, 4), round(.95**(1/shards), 5))\n# Columns: fan-out, probability all meet deadline,\n# required per-shard probability for a 95% request target.</code></pre><details class=\"recap\"><summary>Check yourself · Can you add the individual stage p95 values to obtain end-to-end p95?</summary><p>No. The slowest observations need not occur on the same requests. Measure the distribution of request-level totals.</p></details><p>Further reading · <a href=\"https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index\" target=\"_blank\" rel=\"noopener\">Faiss tuning ↗</a></p>"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Capstone · build and evaluate a policy assistant",
+    "module": "Part IX — Production RAG engineering",
+    "topics": [
+      {
+        "id": "contract",
+        "title": "34.1 Define the evidence contract before coding",
+        "tags": [
+          "Deep dive"
+        ],
+        "body": "<p>A synthetic bank receives “What is the P7 replacement fee and when is it waived?” The answer needs two facts. A P8 rule is out of scope. An older P7 version is superseded. Two copies of the same fee do not establish the waiver.</p><p><strong>Expected behavior.</strong> Return an extractive answer with a versioned citation per required fact. If the selected evidence is missing or contradictory, return REVIEW. The lab takes a validated product and required fact list as inputs. It uses token-set overlap, measured as intersection divided by union, so every decision can be inspected.</p><p>Before running the code, predict the output at k=2 and k=3. The index contains two identical fee passages and one waiver. Inspect which query terms give the duplicates a higher score. Then ask whether increasing k always solves this failure.</p><details class=\"recap\"><summary>Check yourself · Where is the generation step?</summary><p>The program assembles exact evidence sentences and citations. This deterministic generator establishes a baseline against which to test a later LLM.</p></details><p>Further reading · <a href=\"https://arxiv.org/abs/2004.12832\" target=\"_blank\" rel=\"noopener\">ColBERT ↗</a></p>"
+      },
+      {
+        "id": "run",
+        "title": "34.2 Lab · run the complete Python reference implementation",
+        "tags": [
+          "Deep dive",
+          "Lab",
+          "Code"
+        ],
+        "body": "<p>Copy the code into <code>rag-platform.py</code> and run <code>python3 rag-platform.py</code> with Python 3.10 or later. It uses only the standard library and synthetic records. The repository also contains <code>labs/rag-platform.py</code>.</p><p>The first lines reproduce Lessons 30 and 33. At k=2 expect REVIEW. At k=3 expect INR 200 and the first-replacement waiver with separate citations. After deleting the waiver, a replay of its earlier revision must leave the answer incomplete.</p><p>Read the returned IDs before reading the answer. A correct amount from the wrong product is a retrieval failure even if the text sounds convincing.</p><pre><code class=\"language-python\">&quot;&quot;&quot;Synthetic policy RAG lab. Python 3.10+, no network, packages or credentials.&quot;&quot;&quot;\nfrom math import exp, log, ceil\nimport re\n\ndef tokens(text):\n    return set(re.findall(r&#x27;[a-z0-9]+&#x27;, text.lower()))\n\nclass Index:\n    def __init__(self):\n        self.versions = {}\n        self.docs = {}\n\n    def apply(self, doc, version, clauses):\n        # Ordered source revision per document. None is a deletion.\n        if version &lt;= self.versions.get(doc, -1):\n            return False\n        self.versions[doc] = version\n        if clauses is None:\n            self.docs.pop(doc, None)\n        else:\n            self.docs[doc] = list(clauses)\n        return True\n\n    def search(self, product, question, k):\n        query = tokens(question)\n        rows = [(f&#x27;{doc}@{self.versions[doc]}:{i}&#x27;, kind, text)\n                for doc, clauses in self.docs.items()\n                for i, (code, kind, text) in enumerate(clauses)\n                if code == product]\n        def score(row):\n            words = tokens(row[2])\n            return len(query &amp; words) / len(query | words)\n        return sorted((r for r in rows if score(r) &gt; 0),\n                      key=lambda r: (-score(r), r[0]))[:k]\n\n    def answer(self, product, question, required, k=3):\n        # Caller supplies a validated intent and product in this lab.\n        hits = self.search(product, question, k)\n        evidence = {kind: set() for kind in required}\n        for ref, kind, text in hits:\n            if kind in evidence:\n                evidence[kind].add(text)\n        if any(len(values) != 1 for values in evidence.values()):\n            return &#x27;REVIEW&#x27;, hits\n        # Extractive generation with a citation for each selected fact.\n        lines = []\n        for kind in required:\n            ref, _, text = next(row for row in hits if row[1] == kind)\n            lines.append(f&#x27;{text} [{ref}]&#x27;)\n        return &#x27; &#x27;.join(lines), hits\n\ndef sizing(documents=100_000_000, chunks=8, dimension=768, copies=2):\n    n = documents * chunks\n    return dict(vectors=n, raw_GB=n*dimension*4*copies/1e9,\n                pq_GB=n*(96+8)*copies/1e9,\n                build_hours=n/20_000/3600,\n                workers=ceil(500*4/(100*.7)))\n\ndef loss(positive, *negatives, temperature=.1):\n    return log(1 + sum(exp((n-positive)/temperature) for n in negatives))\n\ndef run():\n    print(&#x27;Sizing:&#x27;, sizing())\n    print(&#x27;Easy vs hard loss:&#x27;, round(loss(.8,.1),4), round(loss(.8,.75),4))\n    idx = Index()\n    fee = (&#x27;P7&#x27;,&#x27;fee&#x27;,&#x27;P7 replacement fee is INR 200.&#x27;)\n    waiver = (&#x27;P7&#x27;,&#x27;waiver&#x27;,&#x27;First replacement fee waiver applies once.&#x27;)\n    idx.apply(&#x27;fees&#x27;,1,[(&#x27;P7&#x27;,&#x27;fee&#x27;,&#x27;P7 replacement fee is INR 300.&#x27;)])\n    idx.apply(&#x27;fees&#x27;,2,[fee,fee])\n    idx.apply(&#x27;terms&#x27;,1,[waiver])\n    idx.apply(&#x27;other&#x27;,1,[(&#x27;P8&#x27;,&#x27;fee&#x27;,&#x27;P8 replacement fee is INR 900.&#x27;)])\n    question = &#x27;P7 replacement fee and waiver&#x27;\n    def ask(k):\n        return idx.answer(&#x27;P7&#x27;,question,[&#x27;fee&#x27;,&#x27;waiver&#x27;],k)\n    for k in (2,3):\n        answer,hits = ask(k)\n        print(&#x27;k =&#x27;,k,[r[0] for r in hits],answer)\n        assert all(&#x27;other&#x27; not in r[0] for r in hits)\n    assert ask(2)[0]==&#x27;REVIEW&#x27;\n    assert &#x27;INR 200&#x27; in ask(3)[0] and &#x27;terms@1:0&#x27; in ask(3)[0]\n    assert not idx.apply(&#x27;fees&#x27;,2,[waiver])\n    idx.apply(&#x27;terms&#x27;,2,None)\n    assert not idx.apply(&#x27;terms&#x27;,1,[waiver])\n    assert ask(3)[0]==&#x27;REVIEW&#x27;\n    assert idx.answer(&#x27;P9&#x27;,question,[&#x27;fee&#x27;])[0]==&#x27;REVIEW&#x27;\n    print(&#x27;PASS: scope, coverage, citations, replay and deletion&#x27;)\n\nif __name__ == &#x27;__main__&#x27;:\n    run()</code></pre><details class=\"recap\"><summary>Check yourself · Why keep the failed k=2 case in the tests?</summary><p>It captures the baseline failure. After implementing deduplication, update the expected behavior and retain a test that still requires REVIEW when the waiver truly is absent.</p></details><p>Further reading · <a href=\"https://arxiv.org/abs/2004.12832\" target=\"_blank\" rel=\"noopener\">ColBERT ↗</a></p>"
+      },
+      {
+        "id": "release",
+        "title": "34.3 Extend the lab and defend a release decision",
+        "tags": [
+          "Deep dive"
+        ],
+        "body": "<p><strong>Experiment 1 · duplicates.</strong> Overfetch, collapse exact duplicates within a product and version, then take the first k distinct passages. Preserve all provenance IDs. Verify the fee and waiver now fit at k=2. Repeat with near-duplicates that differ by a negation. A similarity threshold alone can discard the exception.</p><p><strong>Experiment 2 · contradiction.</strong> Add a second active fee of INR 250 under a different document ID. Set k high enough to expose both. The current answer function should return REVIEW. Shrink k until the conflicting passage falls outside the window. This demonstrates why absence of contradiction in top-k cannot certify the truth of a policy. Consult the authoritative version registry.</p><p><strong>Experiment 3 · production path.</strong> Replace the toy retriever with lexical and vector candidates, combine rankings and rescore the shortlist. Enforce permissions before retrieval and verify source versions at answer time. Keep the extractive path as a control. Add an LLM only after defining claim-level citation checks, timeout handling and an abstention path.</p><p><strong>Submit a design review.</strong> Include the index and model versions, replay tests, unsupported-answer counts, coverage by language, latency percentiles, capacity assumptions and a rollback trigger. The toy corpus cannot establish production quality or throughput.</p><details class=\"recap\"><summary>Check yourself · What should trigger an immediate investigation?</summary><p>Examples include a revoked clause still being returned, conflicting policy versions being silently combined or a citation pointing to a different product. Reproduce the exact trace and add a regression case before release.</p></details><p>Further reading · <a href=\"https://arxiv.org/abs/2004.12832\" target=\"_blank\" rel=\"noopener\">ColBERT ↗</a></p>"
+      }
+    ]
   }
 ]

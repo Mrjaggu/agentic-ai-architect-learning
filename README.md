@@ -160,3 +160,9 @@ Use a full build after editing Agentic Markdown or diagrams. The catalog-only bu
 The RAG import applies the editorial additions in `reader/rag_depth.py` after parsing the companion handbook. Edit that file for the integrated course, then repeat the import and catalog build above. Existing topic links remain stable. The standalone RAG repository retains its original content.
 
 For a practical starting point, open the [evidence lab](https://mrjaggu.github.io/agentic-ai-architect-learning/#rag/17/evidence-lab). Use the Deep dive filter on the course overview to find the extended topics.
+
+### Part IX · Production RAG engineering
+
+Lessons 29–34 cover vector indexing, retriever training, GraphRAG, distributed ingestion, capacity planning and a policy assistant. The integrated reader adds them from `reader/rag_engineering.py` during import. The original companion repository stays independent.
+
+Run `python3 labs/rag-platform.py` with Python 3.10+ for the synthetic, package-free evidence and replay lab. The import embeds this file in Lesson 34. Re-import and rebuild after editing it. The sample sizes are assumptions, not measured production results.
