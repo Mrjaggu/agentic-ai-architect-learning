@@ -727,6 +727,10 @@ blockquote.freshness p { margin: 0; }
     course_index, offline_data = course_data()
     with open(f"{SCRIPT_DIR}/courses.css", encoding="utf-8") as f:
         theme_css += "\n" + f.read()
+    with open(f"{SCRIPT_DIR}/visuals.css", encoding="utf-8") as f:
+        theme_css += "\n" + f.read()
+    with open(f"{SCRIPT_DIR}/visuals.js", encoding="utf-8") as f:
+        orig_script = orig_script.replace("// Shared diagram renderer", f.read())
     with open(f"{SCRIPT_DIR}/portal.js", encoding="utf-8") as f:
         portal_js = f.read()
     with open(f"{SCRIPT_DIR}/courses.js", encoding="utf-8") as f:

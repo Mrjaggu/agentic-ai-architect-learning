@@ -1,0 +1,98 @@
+/* One surface for inline SVG, Mermaid and structured walkthroughs. */
+.visual-frame:is(.svg-figure,.visual-diagram-card,.diagram-box,.flow-figure) {
+  --wire:color-mix(in srgb,var(--muted) 78%,var(--accent));
+  --wash:color-mix(in srgb,var(--teal) 8%,var(--panel));
+  display:block; margin:24px 0; padding:0; max-width:100%; min-width:0;
+  border:1px solid var(--border); border-radius:14px; background:var(--panel);
+  color:var(--ink); box-shadow:none; overflow:hidden; font:400 1rem/1.5 var(--font);
+}
+.visual-toolbar,.visual-tools,.flow-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+.visual-toolbar { padding:12px 16px; border-bottom:1px solid var(--border); justify-content:space-between }
+.visual-toolbar strong { font:600 .94rem/1.4 var(--font); color:var(--ink) }
+.visual-tools { gap:4px }
+.visual-tools button { cursor:pointer; border:1px solid var(--border); background:var(--bg); border-radius:6px; color:var(--muted); padding:5px 9px; min-width:32px; min-height:32px; font:500 .83rem var(--font) }
+.visual-tools button:is(:first-child,:nth-child(3)) { font:500 1.1rem/1 var(--font) }
+.visual-tools button:last-child { margin-left:5px; color:var(--accent) }
+.visual-tools button:hover:not(:disabled) { color:var(--accent); border-color:var(--accent) }
+.visual-tools button:disabled { opacity:.45; cursor:default }
+.visual-scroll { padding:16px; overflow:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin }
+.visual-scroll:focus-visible { outline-offset:-3px }
+.visual-frame figcaption { padding:12px 20px; margin:0; text-align:left; border-top:1px solid var(--border) }
+.visual-frame .visual-scroll > svg { min-width:640px; max-width:1100px; width:100%; margin:auto }
+.visual-frame .visual-scroll > pre,.flow-source pre { margin:0; color:var(--ink); background:var(--panel); padding:8px; width:max-content; max-width:none; font:400 .9rem/1.65 var(--mono); white-space:pre; overflow:visible }
+.flow-source { overflow:auto }
+.flow-source summary { font-size:.9rem }
+.visual-dialog { margin:auto; padding:0; border:none; border-radius:14px; background:var(--panel); color:var(--ink); width:96vw; max-width:96vw; max-height:94dvh }
+.visual-dialog::backdrop { background:rgba(5,10,22,.78); backdrop-filter:blur(4px) }
+body:has(.visual-dialog[open]) { overflow:hidden }
+.visual-dialog .visual-frame { margin:0; display:flex; flex-direction:column; max-height:92dvh }
+.visual-dialog .visual-toolbar { flex-shrink:0 }
+.visual-dialog .visual-scroll { min-height:0; overflow:auto }
+.visual-dialog .visual-scroll>svg { max-width:1450px }
+.visual-dialog .flow-canvas { max-width:1180px; margin:auto }
+.visual-dialog figcaption { max-height:16vh; overflow:auto }
+.visual-frame .mermaid { display:block; width:auto; white-space:pre; font:400 .85rem/1.55 var(--mono); color:var(--muted) }
+.visual-frame .mermaid[data-rendered] { white-space:normal }
+.visual-frame .mermaid svg { display:block; margin:auto; height:auto; background:transparent!important }
+.visual-frame .mermaid .cluster rect { fill:var(--panel-2)!important; stroke:var(--border-strong)!important; rx:12; ry:12 }
+.visual-frame .mermaid .node rect { rx:8; ry:8 }
+.visual-frame .mermaid .node :is(rect,path,circle,polygon,ellipse),.visual-frame .mermaid rect.actor {
+  fill:var(--accent-light)!important; stroke:var(--accent)!important; stroke-width:1.3px!important
+}
+.visual-frame .mermaid .node :is(path,polygon),.visual-frame .mermaid .note {
+  fill:var(--wash)!important; stroke:var(--teal)!important
+}
+.visual-frame .mermaid svg :is(text,tspan,.nodeLabel,.label,.edgeLabel,.messageText,.actor) {
+  font-family:var(--font)!important; color:var(--ink)!important
+}
+.visual-frame .mermaid svg :is(text,tspan,.label text,.cluster-label text,.nodeLabel,.messageText) { fill:var(--ink)!important }
+.visual-frame .mermaid svg .cluster-label text { font-weight:600!important }
+.visual-frame .mermaid svg .edgeLabel rect { fill:var(--panel)!important; opacity:1!important }
+.visual-frame .mermaid svg :is(.flowchart-link,.edgePath path,.messageLine0,.messageLine1,.actor-line) { stroke:var(--wire)!important; stroke-width:1.6px!important }
+.visual-frame .mermaid svg marker path { fill:var(--wire)!important; stroke:var(--wire)!important }
+.visual-frame .mermaid svg .node:hover :is(rect,path,polygon) { stroke-width:2.5px!important }
+
+/* Flow rows reflow vertically when the reading column narrows. */
+.flow-figure .visual-scroll { container-type:inline-size; padding:clamp(12px,2vw,22px) }
+.flow-lane { --lane:var(--accent) }
+.flow-lane:has(.parallel-stores),.flow-lane:nth-child(2) { --lane:var(--teal) }
+.flow-lane:last-of-type,.flow-lane:nth-child(5) { --lane:var(--amber) }
+.flow-lane+.flow-lane { border-top:1px solid var(--border); padding-top:16px; margin-top:18px }
+.flow-heading { justify-content:space-between; margin-bottom:10px; gap:4px 12px }
+.flow-heading strong { font:600 1rem var(--font); color:var(--lane) }
+.flow-heading span { color:var(--muted); font-size:.85rem }
+.flow-steps { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:22px }
+.flow-step {
+  font:400 .86rem/1.4 var(--font); color:var(--muted); text-align:left; position:relative;
+  background:color-mix(in srgb,var(--lane) 6%,var(--panel)); border:1px solid color-mix(in srgb,var(--lane) 35%,var(--panel));
+  padding:12px; border-radius:9px; overflow-wrap:anywhere; min-width:0
+}
+.flow-step strong { display:block; color:var(--ink); font:600 .95rem/1.3 var(--font); margin-bottom:4px }
+button.flow-step { cursor:pointer }
+button.flow-step:is(:hover,[aria-pressed=true]) { border-color:var(--lane); box-shadow:inset 0 0 0 1px var(--lane) }
+.flow-steps:not(.parallel-stores,.alternatives) .flow-step+.flow-step::before {
+  content:'→'; position:absolute; left:-23px; width:22px; text-align:center; top:50%;
+  transform:translateY(-50%); color:var(--lane); font:500 1.1rem var(--font); pointer-events:none
+}
+.flow-bridge { display:flex; gap:10px; align-items:center; margin:14px 0; font:500 .82rem/1.35 var(--font); color:var(--muted) }
+.flow-bridge::after { content:''; height:1px; flex:1; background:var(--border) }
+.flow-explanation { margin-top:18px; border-top:1px solid var(--border); padding-top:14px; font-size:.95rem; color:var(--muted) }
+.flow-explanation strong { display:block; color:var(--ink); margin-bottom:4px }
+@container (max-width:590px) {
+  .flow-steps { grid-auto-flow:row; grid-template-columns:1fr; gap:16px }
+  .flow-step { display:flex; gap:10px; align-items:baseline; padding:10px }
+  .flow-step strong { flex:0 0 37%; margin:0 }
+  .flow-steps:not(.parallel-stores,.alternatives) .flow-step+.flow-step::before { content:'↓'; left:12px; top:-10px; font-size:.9rem }
+  .parallel-stores,.alternatives { gap:6px }
+}
+.visual-frame .visual-scroll > svg[style*="zoom"] { max-width:none }
+.visual-frame .visual-scroll > svg .dg-e { stroke:var(--wire); stroke-width:1.6px }
+.visual-frame .visual-scroll > svg .dg-el { fill:var(--ink) }
+.visual-frame .visual-scroll > svg rect[stroke-width] { stroke-width:1.5px }
+.visual-frame .visual-scroll > svg marker path { stroke:var(--wire) }
+.visual-frame .mermaid:not([data-rendered]) { width:max-content; min-width:100% }
+@media(max-width:600px) {
+  .visual-toolbar { padding:10px 12px }
+  .visual-tools button { min-height:36px }
+  .visual-scroll { padding:12px }
+}

@@ -439,7 +439,7 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     openSearchModal();
   }
-  if (!portal.hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (document.querySelector('dialog.visual-dialog[open]') || !portal.hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === 'ArrowLeft') stepReader(-1);
   if (e.key === 'ArrowRight') stepReader(1);
 });
@@ -951,30 +951,7 @@ function addPractice(root, readyN, chapters) {
 }
 
 // Keep navigation available while the optional diagram renderer loads.
-let diagramReady = false;
-function renderDiagrams(section) {
-  const nodes = section.querySelectorAll('.mermaid:not([data-processed])');
-  if (diagramReady && nodes.length) {
-    mermaid.run({nodes}).catch(error => console.warn('Diagram rendering failed', error));
-  }
-}
-document.addEventListener('DOMContentLoaded', () => {
-  if (!window.mermaid) return;
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: 'dark',
-    themeVariables: {
-      fontFamily: 'IBM Plex Sans, sans-serif',
-      primaryColor: '#1f6f7f',
-      primaryTextColor: '#ffffff',
-      lineColor: '#5fb8c8',
-      secondaryColor: '#1b2a36',
-      tertiaryColor: '#171b26'
-    }
-  });
-  diagramReady = true;
-  renderDiagrams(topicNavigation ? coursePage : portal.hidden ? secs[cur] : portal);
-});
+// Shared diagram renderer
 
 // Portal entry
 connectCourses();

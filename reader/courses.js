@@ -400,6 +400,7 @@ function renderCourse(course,[lessonId,topicId]) {
     const selected=lessons.find(l=>l.id===lesson.id)?.topics.find(t=>t.id===topic.id);
     if (!selected) throw new Error('Topic unavailable');
     article.innerHTML=selected.body;
+    enhanceTopicFlows(article,item);
     prepareTopic(article);
     complete.disabled=advance.disabled=false;
     localStorage.setItem(courseKey(course,'last'),url);

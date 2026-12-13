@@ -1507,6 +1507,105 @@ header .header-right { margin:0 }
   .course-card .actions { gap:8px }
 }
 
+/* One surface for inline SVG, Mermaid and structured walkthroughs. */
+.visual-frame:is(.svg-figure,.visual-diagram-card,.diagram-box,.flow-figure) {
+  --wire:color-mix(in srgb,var(--muted) 78%,var(--accent));
+  --wash:color-mix(in srgb,var(--teal) 8%,var(--panel));
+  display:block; margin:24px 0; padding:0; max-width:100%; min-width:0;
+  border:1px solid var(--border); border-radius:14px; background:var(--panel);
+  color:var(--ink); box-shadow:none; overflow:hidden; font:400 1rem/1.5 var(--font);
+}
+.visual-toolbar,.visual-tools,.flow-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+.visual-toolbar { padding:12px 16px; border-bottom:1px solid var(--border); justify-content:space-between }
+.visual-toolbar strong { font:600 .94rem/1.4 var(--font); color:var(--ink) }
+.visual-tools { gap:4px }
+.visual-tools button { cursor:pointer; border:1px solid var(--border); background:var(--bg); border-radius:6px; color:var(--muted); padding:5px 9px; min-width:32px; min-height:32px; font:500 .83rem var(--font) }
+.visual-tools button:is(:first-child,:nth-child(3)) { font:500 1.1rem/1 var(--font) }
+.visual-tools button:last-child { margin-left:5px; color:var(--accent) }
+.visual-tools button:hover:not(:disabled) { color:var(--accent); border-color:var(--accent) }
+.visual-tools button:disabled { opacity:.45; cursor:default }
+.visual-scroll { padding:16px; overflow:auto; overscroll-behavior-x:contain; min-width:0; scrollbar-width:thin }
+.visual-scroll:focus-visible { outline-offset:-3px }
+.visual-frame figcaption { padding:12px 20px; margin:0; text-align:left; border-top:1px solid var(--border) }
+.visual-frame .visual-scroll > svg { min-width:640px; max-width:1100px; width:100%; margin:auto }
+.visual-frame .visual-scroll > pre,.flow-source pre { margin:0; color:var(--ink); background:var(--panel); padding:8px; width:max-content; max-width:none; font:400 .9rem/1.65 var(--mono); white-space:pre; overflow:visible }
+.flow-source { overflow:auto }
+.flow-source summary { font-size:.9rem }
+.visual-dialog { margin:auto; padding:0; border:none; border-radius:14px; background:var(--panel); color:var(--ink); width:96vw; max-width:96vw; max-height:94dvh }
+.visual-dialog::backdrop { background:rgba(5,10,22,.78); backdrop-filter:blur(4px) }
+body:has(.visual-dialog[open]) { overflow:hidden }
+.visual-dialog .visual-frame { margin:0; display:flex; flex-direction:column; max-height:92dvh }
+.visual-dialog .visual-toolbar { flex-shrink:0 }
+.visual-dialog .visual-scroll { min-height:0; overflow:auto }
+.visual-dialog .visual-scroll>svg { max-width:1450px }
+.visual-dialog .flow-canvas { max-width:1180px; margin:auto }
+.visual-dialog figcaption { max-height:16vh; overflow:auto }
+.visual-frame .mermaid { display:block; width:auto; white-space:pre; font:400 .85rem/1.55 var(--mono); color:var(--muted) }
+.visual-frame .mermaid[data-rendered] { white-space:normal }
+.visual-frame .mermaid svg { display:block; margin:auto; height:auto; background:transparent!important }
+.visual-frame .mermaid .cluster rect { fill:var(--panel-2)!important; stroke:var(--border-strong)!important; rx:12; ry:12 }
+.visual-frame .mermaid .node rect { rx:8; ry:8 }
+.visual-frame .mermaid .node :is(rect,path,circle,polygon,ellipse),.visual-frame .mermaid rect.actor {
+  fill:var(--accent-light)!important; stroke:var(--accent)!important; stroke-width:1.3px!important
+}
+.visual-frame .mermaid .node :is(path,polygon),.visual-frame .mermaid .note {
+  fill:var(--wash)!important; stroke:var(--teal)!important
+}
+.visual-frame .mermaid svg :is(text,tspan,.nodeLabel,.label,.edgeLabel,.messageText,.actor) {
+  font-family:var(--font)!important; color:var(--ink)!important
+}
+.visual-frame .mermaid svg :is(text,tspan,.label text,.cluster-label text,.nodeLabel,.messageText) { fill:var(--ink)!important }
+.visual-frame .mermaid svg .cluster-label text { font-weight:600!important }
+.visual-frame .mermaid svg .edgeLabel rect { fill:var(--panel)!important; opacity:1!important }
+.visual-frame .mermaid svg :is(.flowchart-link,.edgePath path,.messageLine0,.messageLine1,.actor-line) { stroke:var(--wire)!important; stroke-width:1.6px!important }
+.visual-frame .mermaid svg marker path { fill:var(--wire)!important; stroke:var(--wire)!important }
+.visual-frame .mermaid svg .node:hover :is(rect,path,polygon) { stroke-width:2.5px!important }
+
+/* Flow rows reflow vertically when the reading column narrows. */
+.flow-figure .visual-scroll { container-type:inline-size; padding:clamp(12px,2vw,22px) }
+.flow-lane { --lane:var(--accent) }
+.flow-lane:has(.parallel-stores),.flow-lane:nth-child(2) { --lane:var(--teal) }
+.flow-lane:last-of-type,.flow-lane:nth-child(5) { --lane:var(--amber) }
+.flow-lane+.flow-lane { border-top:1px solid var(--border); padding-top:16px; margin-top:18px }
+.flow-heading { justify-content:space-between; margin-bottom:10px; gap:4px 12px }
+.flow-heading strong { font:600 1rem var(--font); color:var(--lane) }
+.flow-heading span { color:var(--muted); font-size:.85rem }
+.flow-steps { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:22px }
+.flow-step {
+  font:400 .86rem/1.4 var(--font); color:var(--muted); text-align:left; position:relative;
+  background:color-mix(in srgb,var(--lane) 6%,var(--panel)); border:1px solid color-mix(in srgb,var(--lane) 35%,var(--panel));
+  padding:12px; border-radius:9px; overflow-wrap:anywhere; min-width:0
+}
+.flow-step strong { display:block; color:var(--ink); font:600 .95rem/1.3 var(--font); margin-bottom:4px }
+button.flow-step { cursor:pointer }
+button.flow-step:is(:hover,[aria-pressed=true]) { border-color:var(--lane); box-shadow:inset 0 0 0 1px var(--lane) }
+.flow-steps:not(.parallel-stores,.alternatives) .flow-step+.flow-step::before {
+  content:'→'; position:absolute; left:-23px; width:22px; text-align:center; top:50%;
+  transform:translateY(-50%); color:var(--lane); font:500 1.1rem var(--font); pointer-events:none
+}
+.flow-bridge { display:flex; gap:10px; align-items:center; margin:14px 0; font:500 .82rem/1.35 var(--font); color:var(--muted) }
+.flow-bridge::after { content:''; height:1px; flex:1; background:var(--border) }
+.flow-explanation { margin-top:18px; border-top:1px solid var(--border); padding-top:14px; font-size:.95rem; color:var(--muted) }
+.flow-explanation strong { display:block; color:var(--ink); margin-bottom:4px }
+@container (max-width:590px) {
+  .flow-steps { grid-auto-flow:row; grid-template-columns:1fr; gap:16px }
+  .flow-step { display:flex; gap:10px; align-items:baseline; padding:10px }
+  .flow-step strong { flex:0 0 37%; margin:0 }
+  .flow-steps:not(.parallel-stores,.alternatives) .flow-step+.flow-step::before { content:'↓'; left:12px; top:-10px; font-size:.9rem }
+  .parallel-stores,.alternatives { gap:6px }
+}
+.visual-frame .visual-scroll > svg[style*="zoom"] { max-width:none }
+.visual-frame .visual-scroll > svg .dg-e { stroke:var(--wire); stroke-width:1.6px }
+.visual-frame .visual-scroll > svg .dg-el { fill:var(--ink) }
+.visual-frame .visual-scroll > svg rect[stroke-width] { stroke-width:1.5px }
+.visual-frame .visual-scroll > svg marker path { stroke:var(--wire) }
+.visual-frame .mermaid:not([data-rendered]) { width:max-content; min-width:100% }
+@media(max-width:600px) {
+  .visual-toolbar { padding:10px 12px }
+  .visual-tools button { min-height:36px }
+  .visual-scroll { padding:12px }
+}
+
 </style>
 </head>
 <body>
@@ -17856,7 +17955,7 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     openSearchModal();
   }
-  if (!portal.hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (document.querySelector('dialog.visual-dialog[open]') || !portal.hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === 'ArrowLeft') stepReader(-1);
   if (e.key === 'ArrowRight') stepReader(1);
 });
@@ -18368,30 +18467,317 @@ function addPractice(root, readyN, chapters) {
 }
 
 // Keep navigation available while the optional diagram renderer loads.
-let diagramReady = false;
-function renderDiagrams(section) {
-  const nodes = section.querySelectorAll('.mermaid:not([data-processed])');
-  if (diagramReady && nodes.length) {
-    mermaid.run({nodes}).catch(error => console.warn('Diagram rendering failed', error));
+// The source remains in the lesson snapshot. Enhance it only in the visible reader.
+const pipelineRows = [
+  ['Build the index', 'Offline · when documents change', [
+    ['Ingest', 'Read the source', 'A revised card policy arrives in SharePoint. A worker reads the PDF, records its version and checks whether the file has changed.'],
+    ['Parse & chunk', 'Keep clauses intact', 'The parser keeps the fee table with its column headings. The chunk for replacement cards retains its section title and page number.'],
+    ['Embed', 'Model v3', 'The embedding model encodes the passage as a vector. Record the model version so searches use the same vector space.'],
+    ['Write', 'Publish a version', 'Write the vector, searchable text and metadata under the same chunk ID. Publish the new index version when all three are consistent.']
+  ]],
+  ['Shared index', 'Three stores linked by chunk ID', [
+    ['Vector index', 'Semantic matches', '“I lost my card” can match “replacement after loss” even when the wording differs.'],
+    ['Keyword index', 'BM25 matches', 'Exact names such as “Platinum” help distinguish cards with similar benefits but different fees.'],
+    ['Metadata', 'Source & access', 'Document ID, page, access rules, content hash and version keep retrieval scoped and citations traceable.']
+  ]],
+  ['Answer a question', 'Online · every request', [
+    ['Prepare query', 'Rewrite & embed', '“What if I lose my Platinum card?” can be rewritten as a replacement-fee query. Encode it with the same v3 model used for the documents.'],
+    ['Retrieve', 'Hybrid top-k', 'Search vectors and keywords within the allowed documents. Combine the ranked results and keep the strongest candidates.'],
+    ['Build context', 'Rerank & assemble', 'An optional reranker puts the most relevant clauses first. Assemble the passages with source references within the prompt budget.'],
+    ['Respond', 'Generate & cite', 'Use the current policy clause to explain the fee and cite the document and page. If the evidence is missing, say so.']
+  ]]
+];
+
+function flowFigure(title, rows, interactive=false) {
+  const figure=el('figure','flow-figure');
+  const canvas=el('div','flow-canvas');
+  const explanation=el('div','flow-explanation');
+  explanation.setAttribute('aria-live','polite');
+  let selected;
+  rows.forEach(([name,note,steps,parallel],index)=>{
+    const lane=el('div','flow-lane');
+    const header=el('div','flow-heading');
+    header.append(el('strong',null,name),el('span',null,note));
+    const nodes=el('div','flow-steps');
+    if(parallel || ['Operations','Decision','Quality gate','Lost in the middle','Generation time','Deployment cloud'].includes(name)) nodes.classList.add('alternatives');
+    if (name==='Shared index') nodes.classList.add('parallel-stores');
+    steps.forEach(([label,detail,example])=>{
+      const step=el(interactive?'button':'div','flow-step');
+      step.append(el('strong',null,label),el('span',null,detail));
+      if(interactive) {
+        step.type='button';
+        step.setAttribute('aria-pressed','false');
+        step.onclick=()=>{
+          selected?.setAttribute('aria-pressed','false');
+          step.setAttribute('aria-pressed','true');
+          selected=step;
+          explanation.replaceChildren(el('strong',null,label),el('span',null,example));
+        };
+      }
+      nodes.append(step);
+    });
+    if(interactive && index>0) {
+      const bridge=el('div','flow-bridge',index===1?'↓  Writes to all three stores':'↓  Supplies matches and permissions to retrieval');
+      canvas.append(bridge);
+    }
+    lane.append(header,nodes);
+    canvas.append(lane);
+  });
+  if(interactive) {
+    explanation.append(el('strong',null,'Try a card policy example'),el('span',null,'Select a stage to follow a revised policy from PDF to cited answer.'));
+    canvas.append(explanation);
+  }
+  figure.append(canvas);
+  visualFrame(figure,canvas,title);
+  return figure;
+}
+
+// Compact diagrams for flows that previously depended on monospace alignment.
+const textFlows = {
+  '3-6':['Ingestion under load',[
+    ['Intake','Control the rate',[['Source events','Arrive in bursts'],['Durable queue','Survives restarts'],['Workers','Pull at a sustainable rate']]],
+    ['Quality gate','Check each document',[['Pass','Chunk and embed'],['Fail','Quarantine for review']]],
+    ['Transient errors','429 or 5xx responses',[['Retry','Back off between attempts'],['Retries exhausted','Dead-letter queue'],['Alert','Inspect failed events']]]
+  ]],
+  '4-4':['Parent and child retrieval',[
+    ['Index time','Preserve the original context',[['Document','Split into parent sections'],['Parent store','Keep full sections'],['Child index','Embed small chunks with parent IDs']]],
+    ['Query time','Match narrowly, read broadly',[['Search','Match child vectors'],['Look up','Fetch parents by ID'],['Generate','Use full parent sections']]]
+  ]],
+  '10-1':['Context placement',[
+    ['Lost in the middle','Illustrative attention pattern',[['Start','Higher use · rank 1'],['Middle','Lower use'],['End','Higher use · rank 2']]],
+    ['Pack from both ends','Place the strongest evidence first and last',[['First position','Rank 1'],['Last position','Rank 2'],['Second position','Rank 3']]]
+  ]],
+  '14-1':['Agent reasoning loop',[
+    ['Repeat until ready','Stop when evidence is sufficient',[['Think','Choose a next step'],['Act','Call a tool'],['Observe','Review the result'],['Decide','Repeat or answer']]]
+  ]],
+  '20-2':['Request latency',[
+    ['Typical request','Illustrative timings',[['Retrieval','10–50 ms'],['Reranking','50 ms–1 s, depending on candidate count and model'],['Generation','Often seconds, usually the largest share']]],
+    ['Generation time','Two sources of delay',[['Time to first token','Grows with input length'],['Decoding','Output tokens × time per token']]]
+  ]],
+  '28-6':['Resolving a conflicting memory',[
+    ['Deployment cloud','Two observations',[['AWS · 14 Jan 2026','Confidence 0.90'],['Azure · 2 Mar 2026','Confidence 0.85']]],
+    ['Decision','Compare subject, date and source trust',[['Different subject','Keep both facts'],['Newer and at least as trustworthy','Supersede the old fact and retain its history'],['Uncertain conflict','Request human review']]]
+  ]],
+  '28-9':['Agent memory SDK',[
+    ['Operations','Three independent calls',[['remember','Write a fact with scope and optional importance'],['recall','Read by query, scope and optional filters'],['forget','Delete by memory ID and audit the action']]]
+  ]],
+  '28-10':['Memory service',[
+    ['Entry point','Every request',[['AI agent','Calls the SDK'],['Memory SDK','Auth token, retries and batching'],['API gateway','Authentication, tenant limits and validation']]],
+    ['Write','Asynchronous · 202 Accepted',[['POST /memories','Queue in SQS'],['Extract','Worker processes facts'],['Persist','DynamoDB']]],
+    ['Recall','Synchronous · agent waits',[['POST /recall','Send query'],['Retrieve','Search OpenSearch'],['Resolve','Read facts from DynamoDB']]]
+  ]],
+  '28-11':['From incident to regression test',[
+    ['Reproduce','Capture the exact case',[['User report','Identify failure'],['Golden set','Add the example'],['Regression test','Check new and prior cases']]],
+    ['Release','After tests pass',[['Deploy','Update the extraction prompt'],['Verify','Check production traces for recurrence']]]
+  ]]
+};
+function enhanceTopicFlows(article,item) {
+  if(item.course.id!=='rag') return;
+  const id=item.topic.id;
+  if(id==='2-1') {
+    const diagram=article.querySelector('.visual-diagram-card');
+    const table=article.querySelector('table');
+    if(!diagram || !table || !diagram.textContent.includes('INDEXING LIFECYCLE')) return;
+    const intro=el('p',null,'Indexing prepares documents when they change. Querying uses the published index to answer each request. The two pipelines can scale independently.');
+    const figure=flowFigure('Two pipelines, one shared index',pipelineRows,true);
+    const note=el('p',null,'Indexing is throughput-bound. Its workers can process updates in batches or as a stream. Querying is latency-bound because the user waits for every step. Both sides must agree on the embedding model and index version.');
+    const toggle=el('details','flow-source');
+    toggle.append(el('summary',null,'Original pipeline definitions'),el('pre',null,diagram.querySelector('.mermaid').textContent));
+    article.replaceChildren(intro,figure,note,table,toggle);
+    return;
+  }
+  const spec=textFlows[id];
+  if(!spec) return;
+  const box=article.querySelectorAll('.diagram-box')[id==='10-1'?1:0];
+  if(!box) return;
+  replaceSketch(box,spec);
+}
+
+// Enhance known sketches without guessing whether arbitrary text is a flow.
+const agentSketches=[
+  ['Deterministic code owns it','Control of execution',[
+    ['Who chooses the next step?','Trade-offs',[['Deterministic code','Predictable, auditable and testable'],['Model','Flexible and adaptive, with less predictable execution']],true]
+  ]],
+  ['USER QUESTION','Knowledge routing',[
+    ['Request','Choose the right source',[['User question','Identify the information needed'],['Knowledge router','Select a retrieval strategy']]],
+    ['Destinations','One or more sources',[['Vector search','Documents · Ch 10'],['Graph','Relationships · Ch 11'],['SQL','Defined metrics'],['Live APIs','Current state']],true]
+  ]],
+  ['HOST (agent app)','MCP connections',[
+    ['Request path','One client per server',[['Host','Agent app'],['MCP client','Connection'],['MCP server','Capabilities'],['System','Backend']]],
+    ['Server capabilities','Available to the client',[['Tools','Actions'],['Resources','Readable data'],['Prompts','Reusable templates']],true]
+  ]],
+  ['Agent platform ─','MCP gateway',[
+    ['Tool request','Every invocation',[['Agent platform','User and agent identity'],['MCP gateway','Check each call'],['Systems','CRM, core banking or data platform']]],
+    ['Controls','Enforced at the gateway',[['Authenticate','Who is calling?'],['Authorize','Check entitlements'],['Policy','Rate, budget and data class'],['Audit','Mask arguments and log']]]
+  ]],
+  ['USER/CONTENT','Where guardrails apply',[
+    ['Input','Before execution',[['User content','Incoming request'],['Guardrails','Classify and mark untrusted content'],['Agent','Operate within harness limits']]],
+    ['Action','Sandbox and audit each call',[['Authorize','Check user scope'],['Tools','Perform the action'],['Output checks','Leakage, policy and grounding']]]
+  ]],
+  ['doc-intake NHI','Delegated tool access',[
+    ['Identity exchange','A five-minute grant',[['Workload identity','Low-privilege document intake agent'],['Token exchange','Agent token plus user token'],['Delegated call','create_case for operations, on behalf of user U']]],
+    ['Expiry','The delegated token records the grant',[['5 minutes','Access expires even without manual revocation']]]
+  ]],
+  ['L0  Assist','Levels of autonomy',[
+    ['Increasing autonomy','From information to bounded action',[['L0 · Assist','AI informs, human acts'],['L1 · Suggest','AI proposes, human decides'],['L2 · Approve','AI waits for approval'],['L3 · Autonomous','AI acts in scope, humans audit']]]
+  ]],
+  ['Channels (app / web / branch console)','Enterprise request flow',[
+    ['Entry','Carry identity and entitlements',[['Channels','App, web or branch'],['API','Serve fast requests directly'],['Queue and workers','Persist slow jobs and stream progress']]],
+    ['Routing','Rules first, model fallback',[['RAG','Policy and product questions'],['Workflow','Card blocks or disputes'],['Agent','Checkpointed investigations']],true],
+    ['Shared services','Guardrails, traces, evaluations, budgets and a kill switch',[['Knowledge','Hybrid search, graph, SQL and live APIs'],['Tools','MCP gateway checks identity, permissions and audit']],true]
+  ]]
+];
+function replaceSketch(box,spec) {
+  const original=el('details','flow-source');
+  original.append(el('summary',null,'View original example'));
+  box.replaceWith(flowFigure(...spec),original);
+  original.append(box);
+}
+
+// Move the actual figure into the dialog so marker IDs and interactive state stay unique.
+function visualFrame(card,content,label) {
+  if(card.classList.contains('visual-frame')) return;
+  card.classList.add('visual-frame');
+  const bar=el('div','visual-toolbar');
+  const viewport=el('div','visual-scroll');
+  viewport.tabIndex=0;
+  viewport.setAttribute('role','region');
+  viewport.setAttribute('aria-label',label);
+  const controls=el('div','visual-tools');
+  function tool(text,title,action) {
+    const btn=el('button',null,text);
+    btn.type='button';
+    btn.title=title;
+    btn.setAttribute('aria-label',title);
+    btn.onclick=action;
+    controls.append(btn);
+    return btn;
+  }
+  let zoom=1;
+  function scale(value) {
+    zoom=Math.min(3,Math.max(.5,value));
+    if(zoom===1) {
+      content.style.removeProperty('width');
+      content.style.removeProperty('zoom');
+    } else {
+      if (!content.style.width) content.style.width=content.getBoundingClientRect().width+'px';
+      content.style.zoom=String(zoom);
+    }
+    reset.textContent=Math.round(zoom*100)+'%';
+    minus.disabled=zoom<=.5;
+    plus.disabled=zoom>=3;
+  }
+  const minus=tool('−','Zoom out',()=>scale(zoom-.25));
+  const reset=tool('100%','Reset zoom',()=>scale(1));
+  const plus=tool('+','Zoom in',()=>scale(zoom+.25));
+  const expand=tool('Expand','Expand diagram',()=>{
+    const modal=card.closest('dialog');
+    if(modal) {modal.close();return;}
+    scale(1);
+    const dialog=el('dialog','visual-dialog');
+    dialog.setAttribute('aria-label',label);
+    const anchor=document.createComment('figure');
+    card.before(anchor);
+    document.body.append(dialog);
+    dialog.append(card);
+    expand.textContent='Close';
+    expand.setAttribute('aria-label','Close diagram');
+    expand.title='Close diagram';
+    dialog.onclose=()=>{
+      scale(1);
+      anchor.replaceWith(card);
+      expand.textContent='Expand';
+      expand.setAttribute('aria-label','Expand diagram');
+      expand.title='Expand diagram';
+      dialog.remove();
+      if(card.isConnected) expand.focus({preventScroll:true});
+    };
+    dialog.onclick=e=>{if(e.target===dialog) dialog.close();};
+    dialog.showModal();
+    expand.focus({preventScroll:true});
+  });
+  bar.append(el('strong',null,label),controls);
+  content.before(bar,viewport);
+  viewport.append(content);
+}
+function prepareVisuals(section) {
+  section.querySelectorAll('.svg-figure, .visual-diagram-card, .diagram-box').forEach(card=>{
+    if(card.classList.contains('visual-frame') || card.closest('.flow-source')) return;
+    const content=card.querySelector('.mermaid, svg, pre');
+    if(!content) return;
+    if(content.matches('pre')) {
+      const sketch=agentSketches.find(([start])=>content.textContent.trim().startsWith(start));
+      if(sketch) {replaceSketch(card,sketch.slice(1));return;}
+    }
+    const kind=content.matches('svg')?'Architecture diagram':content.matches('pre')?'Worked example':
+      content.textContent.trim().startsWith('sequenceDiagram')?'Sequence diagram':'Flow diagram';
+    visualFrame(card,content,kind);
+  });
+}
+function diagramSource(raw) {
+  // Mermaid renders literal backslash-n in legacy labels. Split long cluster
+  // captions at a semantic boundary instead of letting them cover the next group.
+  return raw.trim().replace(/\\n/g,'<br/>').replace(
+    /^(\s*subgraph\s+\w+)\["?([^"\]\n]+)"?\]\s*$/gm,
+    (_,prefix,name)=>prefix+'["'+(name.length>26?name.replace(' — ','<br/>'):name)+'"]');
+}
+let diagramReady=false;
+let diagramSerial=0;
+async function drawChart(node) {
+  const raw=node.textContent;
+  node.dataset.rendering='true';
+  try {
+    const {svg}=await mermaid.render('courseChart'+(++diagramSerial),diagramSource(raw));
+    node.innerHTML=svg;
+    const graphic=node.querySelector('svg');
+    const natural=graphic.viewBox.baseVal.width;
+    graphic.style.width='100%';
+    graphic.style.minWidth=Math.ceil(natural*.82)+'px';
+    graphic.style.maxWidth=Math.ceil(natural*1.12)+'px';
+    graphic.removeAttribute('height');
+    node.dataset.rendered='true';
+  } catch (error) {
+    node.textContent=raw;
+    node.classList.add('diagram-fallback');
+    console.warn('Showing original diagram source',error);
+  } finally {
+    delete node.dataset.rendering;
   }
 }
-document.addEventListener('DOMContentLoaded', () => {
-  if (!window.mermaid) return;
+// A reader track can hide a whole section until it is explicitly opened.
+const pendingCharts=new ResizeObserver(entries=>{
+  for(const {target,contentRect} of entries) {
+    if(!contentRect.width || !target.isConnected) continue;
+    pendingCharts.unobserve(target);
+    if(!target.dataset.rendered && !target.dataset.rendering) drawChart(target);
+  }
+});
+function renderDiagrams(section) {
+  prepareVisuals(section);
+  if(!diagramReady) return;
+  for(const node of section.querySelectorAll('.mermaid:not([data-rendered]):not([data-rendering])')) {
+    if(node.getClientRects().length) drawChart(node);
+    else pendingCharts.observe(node);
+  }
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  if(!window.mermaid) return;
   mermaid.initialize({
-    startOnLoad: false,
-    theme: 'dark',
-    themeVariables: {
-      fontFamily: 'IBM Plex Sans, sans-serif',
-      primaryColor: '#1f6f7f',
-      primaryTextColor: '#ffffff',
-      lineColor: '#5fb8c8',
-      secondaryColor: '#1b2a36',
-      tertiaryColor: '#171b26'
-    }
+    startOnLoad:false,theme:'base',suppressErrorRendering:true,
+    themeVariables:{fontFamily:'IBM Plex Sans, Arial, sans-serif',fontSize:'16px',
+      primaryColor:'#eef0ff',primaryTextColor:'#172033',lineColor:'#687b96',
+      secondaryColor:'#e6f6f4',tertiaryColor:'#f4f6fa'},
+    flowchart:{htmlLabels:false,curve:'basis',nodeSpacing:38,rankSpacing:48,diagramPadding:16,padding:14},
+    sequence:{wrap:true,actorMargin:42,messageMargin:38}
   });
-  diagramReady = true;
+  diagramReady=true;
   renderDiagrams(topicNavigation ? coursePage : portal.hidden ? secs[cur] : portal);
 });
+document.addEventListener('toggle',event=>{
+  if(event.target.matches('details[open]')) renderDiagrams(event.target);
+},true);
+window.addEventListener('hashchange',()=>document.querySelector('dialog.visual-dialog[open]')?.close());
+
 
 const COURSES = [{"id": "agentic", "title": "Agentic AI", "description": "Design and deploy a banking agent. Practise orchestration, evaluation, governance and system design.", "reader": "enterprise", "route": "overview", "highlights": ["Banking project", "Role-based paths", "Interview practice"]}, {"id": "rag", "title": "Retrieval-Augmented Generation (RAG)", "description": "Follow a document from ingestion to a cited answer. Test retrieval quality and design a production system.", "source": "https://mrjaggu.github.io/RAG-learning/", "highlights": ["Retrieval pipelines", "Design rounds", "Agent memory"], "practice": {"lesson": 23, "title": "RAG interview practice", "label": "Debugging scenarios"}, "connections": {"ch08": [10, 11], "ch09": [28], "ch10": [3, 4, 7, 8], "ch11": [15], "ch12": [9, 14], "ch17": [17], "ch18": [20], "ch19": [21], "ch33": [17], "ch40": [23, 24], "ch41": [25, 26, 27]}, "lessons": [{"id": 1, "title": "Why RAG Exists — LLM Limitations and the RAG Answer", "module": "Part I — Foundations", "topics": [{"id": "1-1", "title": "1.1 The three problems with a bare LLM", "tags": []}, {"id": "1-2", "title": "1.2 What RAG actually does", "tags": ["Diagram"]}, {"id": "1-3", "title": "1.3 RAG vs fine-tuning vs long-context — the decision framework", "tags": ["Diagram", "Table"]}, {"id": "1-4", "title": "1.4 When NOT to use RAG", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 2, "title": "RAG Architecture — The Two Lifecycles", "module": "Part I — Foundations", "topics": [{"id": "2-1", "title": "2.1 One system, two pipelines", "tags": ["Diagram", "Table"]}, {"id": "2-2", "title": "2.2 Why the separation matters", "tags": []}, {"id": "2-3", "title": "2.3 The correctness rule that lives at the boundary", "tags": []}, {"id": "2-4", "title": "2.4 Anatomy of each stage", "tags": []}, {"id": "2-5", "title": "2.5 A minimal but honest skeleton", "tags": ["Code"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 3, "title": "Ingestion and Parsing — Where Production RAG Fails", "module": "Part II — The Indexing Pipeline", "topics": [{"id": "3-1", "title": "3.1 The industry one-liner", "tags": []}, {"id": "3-2", "title": "3.2 Why naive extraction destroys documents", "tags": []}, {"id": "3-3", "title": "3.3 Layout-aware parsing", "tags": ["Diagram"]}, {"id": "3-4", "title": "3.4 Data-quality checks and ingestion observability", "tags": []}, {"id": "3-5", "title": "3.5 Document diversity: one pipeline per document class", "tags": []}, {"id": "3-6", "title": "3.6 Ingestion resilience: backpressure and dead-letter queues", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 4, "title": "Chunking Strategies", "module": "Part II — The Indexing Pipeline", "topics": [{"id": "4-1", "title": "4.1 Why chunk at all — reason from the embedding mechanism", "tags": []}, {"id": "4-2", "title": "4.2 The core strategies", "tags": ["Diagram", "Code", "Table"]}, {"id": "4-3", "title": "4.3 Contextual chunk headers", "tags": []}, {"id": "4-4", "title": "4.4 Parent-child (small-to-big) retrieval", "tags": ["Code"]}, {"id": "4-5", "title": "4.5 Specialized chunking", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 5, "title": "Embeddings — Mechanism, Selection, and Fine-Tuning", "module": "Part II — The Indexing Pipeline", "topics": [{"id": "5-1", "title": "5.1 What an embedding is", "tags": []}, {"id": "5-2", "title": "5.2 Dense vs sparse — know the blind spot", "tags": ["Table"]}, {"id": "5-3", "title": "5.3 Distance metrics — and why cosine", "tags": []}, {"id": "5-4", "title": "5.4 Choosing an embedding model — the funnel", "tags": ["Diagram"]}, {"id": "5-5", "title": "5.5 Fine-tuning embeddings and dimensionality tricks", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 6, "title": "Vector Stores and ANN Search", "module": "Part II — The Indexing Pipeline", "topics": [{"id": "6-1", "title": "6.1 Why approximate search", "tags": ["Table"]}, {"id": "6-2", "title": "6.2 Filtered search — where naive setups break", "tags": ["Diagram"]}, {"id": "6-3", "title": "6.3 Choosing a vector store — framework, not product", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 7, "title": "Hybrid Search and Fusion", "module": "Part III — The Retrieval Pipeline", "topics": [{"id": "7-1", "title": "7.1 Two retrievers, two failure modes", "tags": []}, {"id": "7-2", "title": "7.2 The hard part is fusion", "tags": ["Diagram", "Code", "Table"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 8, "title": "Reranking and Two-Stage Retrieval", "module": "Part III — The Retrieval Pipeline", "topics": [{"id": "8-1", "title": "8.1 The recall-vs-precision split", "tags": ["Diagram"]}, {"id": "8-2", "title": "8.2 The precompute asymmetry — the part they push on", "tags": ["Diagram", "Code", "Table"]}, {"id": "8-3", "title": "8.3 \"Lost in the middle\"", "tags": []}, {"id": "8-4", "title": "8.4 LLM rerankers and choosing along the spectrum", "tags": []}, {"id": "8-5", "title": "8.5 When to skip the reranker", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 9, "title": "Query Transformation", "module": "Part III — The Retrieval Pipeline", "topics": [{"id": "9-1", "title": "9.1 The premise: the user's words are not the retrieval query", "tags": []}, {"id": "9-2", "title": "9.2 The techniques", "tags": ["Diagram", "Code", "Table"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 10, "title": "Context Assembly and Grounded Prompting", "module": "Part IV — Generation", "topics": [{"id": "10-1", "title": "10.1 The last mile before the LLM", "tags": ["Diagram"]}, {"id": "10-2", "title": "10.2 The grounded system prompt", "tags": []}, {"id": "10-3", "title": "10.3 Conversational context", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 11, "title": "Faithfulness, Hallucination, Abstention, and Citations", "module": "Part IV — Generation", "topics": [{"id": "11-1", "title": "11.1 First, verify the premise", "tags": ["Diagram"]}, {"id": "11-2", "title": "11.2 If context was present: the faithfulness levers", "tags": []}, {"id": "11-3", "title": "11.3 Abstention — engineering \"I don't know\"", "tags": ["Diagram"]}, {"id": "11-4", "title": "11.4 Citations end to end", "tags": ["Code"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 12, "title": "Self-RAG", "module": "Part V — Advanced RAG Patterns", "topics": [{"id": "12-1", "title": "12.1 The idea", "tags": []}, {"id": "12-2", "title": "12.2 What you build in practice", "tags": ["Diagram", "Code"]}, {"id": "12-3", "title": "12.3 Tradeoffs and failure modes", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 13, "title": "Corrective RAG (CRAG)", "module": "Part V — Advanced RAG Patterns", "topics": [{"id": "13-1", "title": "13.1 The idea", "tags": ["Diagram", "Code"]}, {"id": "13-2", "title": "13.2 CRAG vs Self-RAG — the comparison interviewers want", "tags": ["Table"]}, {"id": "13-3", "title": "13.3 Failure modes", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 14, "title": "Agentic RAG", "module": "Part V — Advanced RAG Patterns", "topics": [{"id": "14-1", "title": "14.1 From pipeline to agent", "tags": ["Code"]}, {"id": "14-2", "title": "14.2 The failure mode interviewers wait for: over-retrieval", "tags": ["Diagram"]}, {"id": "14-3", "title": "14.3 Evaluation gets harder", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 15, "title": "GraphRAG", "module": "Part V — Advanced RAG Patterns", "topics": [{"id": "15-1", "title": "15.1 The class of questions vector RAG cannot answer", "tags": []}, {"id": "15-2", "title": "15.2 Building the graph", "tags": ["Diagram", "Table"]}, {"id": "15-3", "title": "15.3 Querying", "tags": ["Code"]}, {"id": "15-4", "title": "15.4 When (not) to use it", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 16, "title": "Other Advanced Patterns — RAPTOR, Multi-hop, Multimodal, Memory, RAFT, CAG", "module": "Part V — Advanced RAG Patterns", "topics": [{"id": "16-1", "title": "16.1 RAPTOR — hierarchical summary trees", "tags": ["Diagram"]}, {"id": "16-2", "title": "16.2 Multi-hop / hierarchical RAG", "tags": []}, {"id": "16-3", "title": "16.3 Multimodal RAG", "tags": []}, {"id": "16-4", "title": "16.4 Conversational memory RAG", "tags": []}, {"id": "16-5", "title": "16.5 RAFT — fine-tuning the generator for RAG", "tags": []}, {"id": "16-6", "title": "16.6 CAG and the long-context-vs-RAG debate", "tags": []}, {"id": "16-7", "title": "16.7 Choosing among all Part-V patterns — the decision reflex", "tags": ["Table"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 17, "title": "Evaluating RAG — Metrics, Golden Sets, LLM-as-Judge, CI", "module": "Part VI — Evaluation", "topics": [{"id": "17-1", "title": "17.1 The single biggest senior filter", "tags": []}, {"id": "17-2", "title": "17.2 Retrieval metrics — measured independently of the LLM", "tags": []}, {"id": "17-3", "title": "17.3 Generation metrics — given the retrieved context", "tags": ["Table"]}, {"id": "17-4", "title": "17.4 The golden set", "tags": []}, {"id": "17-5", "title": "17.5 LLM-as-judge — and calibrating it", "tags": []}, {"id": "17-6", "title": "17.6 Regression in CI + online evaluation", "tags": ["Diagram"]}, {"id": "17-7", "title": "17.7 The diagnostic funnel — walk it in order", "tags": ["Diagram"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 18, "title": "System Design — Production RAG Architecture", "module": "Part VII — Production", "topics": [{"id": "18-1", "title": "18.1 The architectural thesis", "tags": []}, {"id": "18-2", "title": "18.2 The five stages", "tags": ["Diagram"]}, {"id": "18-3", "title": "18.3 Structured + unstructured: route by data type", "tags": ["Diagram"]}, {"id": "18-4", "title": "18.4 Scaling levers, in ROI order", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 19, "title": "Index Operations — Freshness, Incremental Updates, Blue/Green, Drift", "module": "Part VII — Production", "topics": [{"id": "19-1", "title": "19.1 The index is mutable state", "tags": []}, {"id": "19-2", "title": "19.2 Incremental partial update — and the delete trap", "tags": ["Diagram", "Code"]}, {"id": "19-3", "title": "19.3 Model/strategy change → blue/green re-index", "tags": ["Diagram", "Table"]}, {"id": "19-4", "title": "19.4 \"It worked at launch, hallucinates a month later\" — drift", "tags": []}, {"id": "19-5", "title": "19.5 Distributed index architecture — sharding, replication, backups, and the multi-tenant view", "tags": ["Diagram", "Table"]}, {"id": "19-6", "title": "19.6 Freshness architecture", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 20, "title": "Latency, Cost, Caching, and Routing", "module": "Part VII — Production", "topics": [{"id": "20-1", "title": "20.1 Percentiles, not averages", "tags": []}, {"id": "20-2", "title": "20.2 Where RAG latency lives", "tags": []}, {"id": "20-3", "title": "20.3 Holding the median vs holding the tail", "tags": ["Table"]}, {"id": "20-4", "title": "20.4 The cost model", "tags": []}, {"id": "20-5", "title": "20.5 Cost attribution: instrumenting the per-unit numbers", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 21, "title": "Security, Access Control, and Compliance", "module": "Part VII — Production", "topics": [{"id": "21-1", "title": "21.1 Access control — at the data layer, never the prompt", "tags": ["Diagram"]}, {"id": "21-2", "title": "21.2 Prompt injection — RAG's expanded attack surface", "tags": ["Diagram"]}, {"id": "21-3", "title": "21.3 Air-gapped / data-localization deployments", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 22, "title": "Multilingual and Multi-Region RAG", "module": "Part VII — Production", "topics": [{"id": "22-1", "title": "22.1 The governing idea: silent per-segment degradation", "tags": []}, {"id": "22-2", "title": "22.2 Architecture: centralize config, regionalize data + compute", "tags": ["Diagram", "Table"]}, {"id": "22-3", "title": "22.3 Cross-lingual retrieval and the translate-vs-native decision", "tags": []}, {"id": "22-4", "title": "22.4 Latency is language-dependent", "tags": []}, {"id": "22-5", "title": "22.5 Evaluation across languages you don't speak", "tags": []}, {"id": "22-6", "title": "22.6 Observability", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 23, "title": "The Scenario/Debug Playbook", "module": "Part VIII — Interview Mastery", "topics": [{"id": "introduction", "title": "Introduction", "tags": ["Table"]}, {"id": "23-1", "title": "23.1 The playbook", "tags": []}, {"id": "23-2", "title": "23.2 The \"Seven Failure Points\" crosswalk", "tags": ["Table"]}, {"id": "23-3", "title": "23.3 The meta-move", "tags": []}]}, {"id": 24, "title": "Why Candidates Fail, the Build Order, and the Rapid-Fire Glossary", "module": "Part VIII — Interview Mastery", "topics": [{"id": "24-1", "title": "24.1 Why candidates fail — the seven meta-patterns", "tags": []}, {"id": "24-2", "title": "24.2 The hands-on build order — learn by measuring", "tags": ["Diagram"]}, {"id": "24-3", "title": "24.3 Rapid-fire glossary — say these by name", "tags": []}, {"id": "24-4", "title": "24.4 The collected spoken compressions", "tags": []}]}, {"id": 25, "title": "Enterprise RAG — Case Study and the Design Round", "module": "Part VIII — Interview Mastery", "topics": [{"id": "introduction", "title": "Introduction", "tags": []}, {"id": "25-1", "title": "25.1 The case study: \"Design a RAG assistant for a bank\"", "tags": ["Diagram", "Case study"]}, {"id": "25-2", "title": "25.2 Identity integration — how \"who is asking\" reaches retrieval", "tags": []}, {"id": "25-3", "title": "25.3 Connectors and permission sync — the hidden hard problem", "tags": ["Diagram"]}, {"id": "25-4", "title": "25.4 Governance — audit, human-in-the-loop, model risk", "tags": []}, {"id": "25-5", "title": "25.5 Build vs buy, and phased rollout", "tags": []}, {"id": "25-6", "title": "25.6 The pre-production red-team checklist", "tags": ["Table"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 26, "title": "Case Study Workbook — Four Design Rounds, Worked", "module": "Part VIII — Interview Mastery", "topics": [{"id": "introduction", "title": "Introduction", "tags": []}, {"id": "case-study-a-multilingual-customer-chatbot-for-10-countries", "title": "Case Study A: Multilingual customer chatbot for 10+ countries", "tags": ["Diagram", "Case study"]}, {"id": "case-study-b-internal-knowledge-assistant-over-sharepoint-confluence-and-tickets", "title": "Case Study B: Internal knowledge assistant over SharePoint, Confluence, and tickets", "tags": ["Diagram", "Case study"]}, {"id": "case-study-c-fraud-aml-investigation-assistant-graphrag", "title": "Case Study C: Fraud/AML investigation assistant (GraphRAG)", "tags": ["Diagram", "Case study"]}, {"id": "case-study-d-e-commerce-support-over-a-high-churn-catalog", "title": "Case Study D: E-commerce support over a high-churn catalog", "tags": ["Diagram", "Case study"]}, {"id": "the-pattern-across-all-four", "title": "The pattern across all four", "tags": []}]}, {"id": 27, "title": "Production Case Study — How We Built an Enterprise Multilingual Support Chatbot on AWS", "module": "Part VIII — Interview Mastery", "topics": [{"id": "introduction", "title": "Introduction", "tags": []}, {"id": "27-1", "title": "27.1 The problem", "tags": []}, {"id": "27-2", "title": "27.2 The architecture as deployed", "tags": ["Diagram"]}, {"id": "27-3", "title": "27.3 Ingestion and chunking", "tags": []}, {"id": "27-4", "title": "27.4 Embeddings and the per-language decision", "tags": []}, {"id": "27-5", "title": "27.5 Hybrid search and metadata", "tags": []}, {"id": "27-6", "title": "27.6 Evaluation", "tags": []}, {"id": "27-7", "title": "27.7 Cost", "tags": ["Table"]}, {"id": "27-8", "title": "27.8 Latency", "tags": ["Table"]}, {"id": "27-9", "title": "27.9 Lessons learned", "tags": []}, {"id": "closing", "title": "Closing", "tags": []}]}, {"id": 28, "title": "Building an AI Agent Memory Platform", "module": "Bonus", "topics": [{"id": "introduction", "title": "Introduction", "tags": []}, {"id": "28-1", "title": "28.1 The problem: agents that forget", "tags": []}, {"id": "28-2", "title": "28.2 Scoping the product before the architecture", "tags": []}, {"id": "28-3", "title": "28.3 Memory extraction: unstructured interaction into structured fact", "tags": ["Code"]}, {"id": "28-4", "title": "28.4 Storage architecture: polyglot persistence, on AWS", "tags": ["Diagram"]}, {"id": "28-5", "title": "28.5 Retrieval: beyond cosine similarity", "tags": ["Table"]}, {"id": "28-6", "title": "28.6 Conflict detection and memory versioning", "tags": []}, {"id": "28-7", "title": "28.7 Multi-tenancy and the security model", "tags": []}, {"id": "28-8", "title": "28.8 Cost, evaluation, and observability at scale", "tags": []}, {"id": "28-9", "title": "28.9 From architecture to MVP", "tags": []}, {"id": "28-10", "title": "28.10 Deploying and serving the platform", "tags": []}, {"id": "28-11", "title": "28.11 The first real customer", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}]}];
 const embeddedCourses = {};
@@ -19070,6 +19456,7 @@ function renderCourse(course,[lessonId,topicId]) {
     const selected=lessons.find(l=>l.id===lesson.id)?.topics.find(t=>t.id===topic.id);
     if (!selected) throw new Error('Topic unavailable');
     article.innerHTML=selected.body;
+    enhanceTopicFlows(article,item);
     prepareTopic(article);
     complete.disabled=advance.disabled=false;
     localStorage.setItem(courseKey(course,'last'),url);
