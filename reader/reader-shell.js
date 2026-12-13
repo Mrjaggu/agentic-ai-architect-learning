@@ -191,9 +191,12 @@ function show(i, push) {
   closeTocPop();
   portal.hidden = true;
   document.body.classList.remove('in-portal');
-  markNav('overview');
+  markNav('courses');
   document.title = META[i]?.title + ' · Enterprise AI Architect';
-  if (META[i]?.id.startsWith('ch')) localStorage.setItem('lastChapter', META[i].id);
+  if (META[i]?.id.startsWith('ch')) {
+    localStorage.setItem('lastChapter', META[i].id);
+    localStorage.setItem('learning:lastCourse', 'agentic');
+  }
   cur = Math.max(0, Math.min(META.length - 1, i));
   secs.forEach((s, j) => { s.hidden = j !== cur; });
 
@@ -400,12 +403,19 @@ searchInput.oninput = () => {
     }
   });
 
-  if (matches.length === 0) {
+  const topics = searchCourses(q);
+  if (!matches.length && !topics.length) {
     searchResults.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-size:0.9rem;">No matching chapters found.</div>';
     return;
   }
 
   searchResults.innerHTML = '';
+  topics.slice(0, 5).forEach(({course,lesson,topic,url})=>{
+    const item = el('button','search-item course-hit');
+    item.append(el('span','search-item-title',course.title+' · '+lesson.id),el('span','search-item-snippet',topic.title+' · '+lesson.title));
+    item.onclick = () => { closeSearchModal(); location.hash = url; };
+    searchResults.appendChild(item);
+  });
   matches.slice(0, 8).forEach(m => {
     const item = document.createElement('div');
     item.className = 'search-item';
@@ -757,7 +767,7 @@ function renderDashboard() {
     const i = idxOf(nextId);
     const b = el('button', 'btn-primary', 'Continue: ' + META[i].label + ' — ' + META[i].title); b.type = 'button'; b.onclick = () => show(i); ctas.appendChild(b);
   }
-  ctas.appendChild(link('#rag','RAG handbook →','btn-quiet'));
+  ctas.appendChild(link('#courses','All courses','btn-quiet'));
   heroText.appendChild(ctas);
   heroText.appendChild(milestone(doneN, labsN, readyN, chapters.length, nextId));
   const stats = archVisual();
@@ -959,10 +969,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   diagramReady = true;
-  if (portal.hidden) renderDiagrams(secs[cur]);
+  renderDiagrams(portal.hidden ? secs[cur] : portal);
 });
 
 // Portal entry
-connectHandbook();
+connectCourses();
 route();
 </script>

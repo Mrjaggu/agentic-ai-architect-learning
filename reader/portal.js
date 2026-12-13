@@ -4,8 +4,7 @@ const menu = document.getElementById('menuToggle');
 const nav = document.getElementById('siteNav');
 const catalog = META.filter(m => m.id.startsWith('ch'));
 const destinations = {
-  rag: ['The RAG Architect’s Handbook', '27 lessons across eight parts, plus an agent memory capstone. Follow a document from ingestion to a cited answer, then test the system under production conditions.'],
-  overview: ['Courses', 'Choose a reading path or explore the full curriculum.', 'M3 5Q8 3 12 6Q16 3 21 5V19Q16 17 12 20Q8 17 3 19ZM12 6V20'],
+  courses: ['Courses', 'Choose a course or pick up where you left off. Progress is saved in this browser.', 'M3 5Q8 3 12 6Q16 3 21 5V19Q16 17 12 20Q8 17 3 19ZM12 6V20'],
   interview: ['Interview prep', 'Practise by level, reveal model answers and revisit difficult questions.', 'M3 4H21V17H10L5 21V17H3ZM7 9H17M7 13H13'],
   projects: ['Projects', 'Build a banking agent in six milestones or choose a portfolio project.', 'M3 6H10L12 8H21V20H3ZM9 12L7 14L9 16M15 12L17 14L15 16'],
   design: ['System design', 'Work through architecture cases across banking, voice AI, healthcare and retail.', 'M9 3H15V9H9ZM12 9V13M5 16V13H19V16M2 16H8V21H2ZM16 16H22V21H16Z'],
@@ -65,84 +64,23 @@ function stackArt() {
     ${layer(14,'var(--accent)','Routing','ch12','<path d="M106 62H246M176 32V92" stroke-dasharray="4 3"/>'+[[106,62],[246,62],[176,32],[176,92],[176,62]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="var(--panel)"/>`).join(''))}
     </svg>`;
 }
-// The companion reader uses #chNN, including #ch28 for the bonus capstone.
-const ragBase = 'https://mrjaggu.github.io/RAG-learning/';
-const ragParts = [
-  ['Foundations', ['Why RAG exists', 'Indexing and query lifecycles']],
-  ['Indexing', ['Ingestion and parsing', 'Chunking strategies', 'Embeddings and fine-tuning', 'Vector stores and ANN search']],
-  ['Retrieval', ['Hybrid search and fusion', 'Reranking', 'Query transformation']],
-  ['Generation', ['Context assembly and grounded prompting', 'Faithfulness, abstention and citations']],
-  ['Advanced RAG', ['Self-RAG', 'Corrective RAG', 'Agentic RAG', 'GraphRAG', 'RAPTOR, multi-hop and multimodal retrieval']],
-  ['Evaluation', ['RAG metrics, golden sets and LLM judges']],
-  ['Production', ['Production RAG architecture', 'Index freshness and drift', 'Latency, caching and routing', 'Access control and compliance', 'Multilingual and multi-region RAG']],
-  ['Interview mastery', ['Debugging scenarios', 'Rapid-fire glossary and interview pitfalls', 'Enterprise RAG design round', 'Four worked design rounds', 'Multilingual support chatbot on AWS']],
-  ['Bonus capstone', ['Building an AI agent memory platform']]
-];
-const ragLessons = ragParts.flatMap(([,titles])=>titles);
-const relatedRag = {
-  ch08:[10,11], ch09:[28], ch10:[3,4,7,8], ch11:[15], ch12:[9,14],
-  ch17:[17], ch18:[20], ch19:[21], ch33:[17], ch40:[23,24], ch41:[25,26,27]
-};
-function ragUrl(n) { return ragBase + '#ch' + String(n).padStart(2,'0'); }
-function ragLink(n) {
-  return link(ragUrl(n), n + ' · ' + ragLessons[n-1] + ' ↗');
-}
-function connectHandbook() {
-  for (const [id,numbers] of Object.entries(relatedRag)) {
-    const glance = chapter(id).querySelector('.glance-links');
-    if (!glance) continue;
-    const row = el('aside','related-rag');
-    row.append(link('#rag','RAG handbook →'));
-    numbers.forEach(n=>row.append(ragLink(n)));
-    glance.after(row);
-  }
-}
-function handbook() {
-  const actions = el('div','actions');
-  actions.append(link(ragUrl(1),'Start lesson 1 ↗','btn-primary'),link(ragBase,'Open handbook ↗','btn-quiet'));
-  portal.append(actions,el('p',null,'Lessons open in a new tab. The handbook tracks its own reading progress.'));
-  portal.append(el('h2',null,'Where should I start?'));
-  choices([
-    [ragUrl(4),'A policy clause gets cut in half','Lesson 4 · Chunking ↗'],
-    [ragUrl(14),'The agent needs to decide what to retrieve','Lesson 14 · Agentic RAG ↗'],
-    [ragUrl(17),'An answer looks right but lacks evidence','Lesson 17 · Evaluation ↗'],
-    [ragUrl(26),'I have a system design interview','Lesson 26 · Worked design rounds ↗']
-  ]);
-  portal.append(el('h2',null,'Browse all lessons'));
-  let offset = 0;
-  ragParts.forEach(([part,titles],i)=>{
-    const group = el('details','recap rag-part');
-    const first = offset+1;
-    const last = offset+titles.length;
-    const range = first===last ? 'Lesson '+first : 'Lessons '+first+'–'+last;
-    group.append(el('summary',null,part+' · '+range));
-    group.open = i===0;
-    titles.forEach(()=>group.append(ragLink(++offset)));
-    portal.append(group);
-  });
-  portal.append(el('h2',null,'Apply it to the banking agent'));
-  choices(['ch10','ch11','ch12','ch09'].map(id=>['#'+id,META[idxOf(id)].title,'Enterprise AI · '+META[idxOf(id)].label+' →']));
-}
-
 function renderHome() {
-  const last = META[idxOf(localStorage.getItem('lastChapter'))];
+  const last = recentCourse();
   const hero = el('section','welcome');
   const intro = el('div');
   intro.append(el('small',null,'Enterprise AI architecture'), el('h1',null,'Design, build and defend AI systems.'));
-  intro.append(el('p',null,'Follow one banking agent from its first tool call to deployment. Practise the design decisions you’ll face in production and interviews.'));
+  intro.append(el('p',null,'Build a banking agent or explore how retrieval systems turn documents into grounded answers. Practise the design decisions you’ll face in production and interviews.'));
   const actions = el('div','actions');
-  actions.append(link(last ? '#'+last.id : '#overview',last ? 'Resume '+last.label+' →' : 'Start learning →','btn-primary'),link('#projects','Explore projects','btn-quiet'),link('#interview','Interview prep','btn-quiet'));
+  actions.append(link(last ? last.url : '#courses',last ? 'Resume '+last.label+' →' : 'Browse courses →','btn-primary'),link('#projects','Explore projects','btn-quiet'),link('#interview','Interview prep','btn-quiet'));
   intro.append(actions);
   if (last) intro.append(el('p','resume',last.title));
   hero.append(intro);
   hero.insertAdjacentHTML('beforeend',stackArt());
   const counts = el('div','counts');
-  [[catalog.length-1,'chapters + primer'],[DASH.paths.length,'reading paths'],[DASH.interview.questions,'interview questions'],[DASH.projects.length,'portfolio projects']].forEach(([n,t])=>{
+  [[COURSES.length,'courses'],[catalog.length+COURSES.reduce((n,c)=>n+(c.lessons?.length||0),0),'chapters and lessons'],[DASH.interview.questions,'interview questions'],[DASH.projects.length,'portfolio projects']].forEach(([n,t])=>{
     const stat = el('div'); stat.append(el('strong',null,n), t); counts.append(stat);
   });
-  const companion = link('#rag','','companion');
-  companion.append(el('strong',null,'The RAG Architect’s Handbook'),el('span',null,'27 lessons + a bonus capstone'),el('b',null,'Browse lessons →'));
-  portal.append(hero,counts,companion,el('h2',null,'What would you like to do today?'),tiles(['overview','interview','projects','design','labs','challenges']));
+  portal.append(hero,counts,el('h2',null,'What would you like to do today?'),tiles(['courses','interview','projects','design','labs','challenges']));
   const feature = el('section','feature');
   feature.append(el('small',null,'Architecture challenge  /  10 min'),el('h2',null,'One customer, two requests, 50 agents'),
     el('p',null,'“I was charged twice. Can you check and convert the purchase to EMI?” Sketch the routing and decide when a financial action can proceed.'));
@@ -233,7 +171,7 @@ function interview() {
   filter.onchange = again.onclick = draw;
   draw();
   portal.append(box);
-  choices([[ragUrl(23),'RAG interview practice','Debugging scenarios ↗'],['#plan','30-day interview plan'],['#design','System design cases'],['#challenges','Architecture challenges']]);
+  choices([...COURSES.flatMap(c=>c.practice ? [['#'+c.id+'/'+c.practice.lesson,c.practice.title,c.practice.label+' →']] : []),['#plan','30-day interview plan'],['#design','System design cases'],['#challenges','Architecture challenges']]);
   addPractice(portal,catalog.filter(m=>readySet.has(m.id)).length,catalog);
 }
 function plan() {
@@ -263,7 +201,7 @@ function plan() {
   portal.append(list);
 }
 function resources() {
-  choices([['#rag','The RAG Architect’s Handbook'],['#diagrams','Architecture library'],['#plan','30-day interview plan'],['#labs','Hands-on labs'],['#ch22','Quick-recall answers'],['#whats-new','What’s new']]);
+  choices([['#courses','Browse courses'],['#diagrams','Architecture library'],['#plan','30-day interview plan'],['#labs','Hands-on labs'],['#ch22','Quick-recall answers'],['#whats-new','What’s new']]);
   portal.append(el('h2',null,'Chapter cheat sheets'));
   for (const m of catalog) {
     const takeaway = chapter(m.id).querySelector('.section-interview .section-card-body');
@@ -285,7 +223,8 @@ function labs() {
 }
 function route() {
   const key = location.hash.slice(1).split('/')[0] || 'home';
-  if (key !== 'home' && (key === 'overview' || !Object.hasOwn(destinations,key))) {
+  const course = COURSES.find(c=>c.lessons && c.id===key);
+  if (!course && key !== 'home' && !Object.hasOwn(destinations,key)) {
     show(fromHash(),false);
     jumpTo(hashFragment());
     return;
@@ -296,17 +235,18 @@ function route() {
   document.body.classList.add('in-portal');
   document.body.classList.remove('is-home');
   document.getElementById('sidebar').classList.remove('open');
-  markNav(({plan:'interview',diagrams:'resources',design:'interview',challenges:'interview',labs:'projects'})[key] || key);
+  markNav(course ? 'courses' : ({plan:'interview',diagrams:'resources',design:'interview',challenges:'interview',labs:'projects'})[key] || key);
   portal.hidden = false;
   portal.replaceChildren();
   document.title = 'Enterprise AI Architect';
-  if (key === 'home') renderHome();
+  if (course) renderCourse(course,location.hash.slice(1).split('/').slice(1));
+  else if (key === 'home') renderHome();
   else {
     const [title,desc] = destinations[key];
     document.title = title+' · '+document.title;
     portal.append(link('#home','← Home'),el('h1',null,title),el('p','lead',desc));
     switch (key) {
-      case 'rag': handbook(); break;
+      case 'courses': renderCatalog(); break;
       case 'projects': addFlagship(portal); addPortfolio(portal); break;
       case 'interview': interview(); break;
       case 'design': choices(cases('ch41')); break;

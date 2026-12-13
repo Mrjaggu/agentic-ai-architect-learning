@@ -1,0 +1,22 @@
+[
+  {
+    "id": "agentic",
+    "title": "Agentic AI",
+    "description": "Design and deploy a banking agent. Practise orchestration, evaluation, governance and system design.",
+    "reader": "enterprise",
+    "route": "overview",
+    "highlights": ["Banking project", "Role-based paths", "Interview practice"]
+  },
+  {
+    "id": "rag",
+    "title": "Retrieval-Augmented Generation (RAG)",
+    "description": "Follow a document from ingestion to a cited answer. Test retrieval quality and design a production system.",
+    "source": "https://mrjaggu.github.io/RAG-learning/",
+    "highlights": ["Retrieval pipelines", "Design rounds", "Agent memory"],
+    "practice": {"lesson": 23, "title": "RAG interview practice", "label": "Debugging scenarios"},
+    "connections": {
+      "ch08": [10,11], "ch09": [28], "ch10": [3,4,7,8], "ch11": [15], "ch12": [9,14],
+      "ch17": [17], "ch18": [20], "ch19": [21], "ch33": [17], "ch40": [23,24], "ch41": [25,26,27]
+    }
+  }
+]

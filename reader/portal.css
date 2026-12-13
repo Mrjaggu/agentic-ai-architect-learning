@@ -95,15 +95,9 @@ header .header-right { margin:0 }
 }
 
 /* Companion course links */
-.companion,.related-rag { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; padding:16px 20px; margin:20px 0; border:1px solid var(--border); border-radius:12px; background:var(--panel) }
-.companion { color:var(--ink); border-left:4px solid var(--teal) }
-.companion:hover { border-color:var(--teal) }
-.companion span { color:var(--muted); font-size:.92rem }
-.companion b { margin-left:auto; color:var(--accent); font-weight:600 }
-.related-rag { font-size:.9rem; line-height:1.5; padding:12px; margin:14px 0 0 }
-.related-rag a:first-child { font-weight:600; color:var(--teal) }
-.rag-part a { display:block; padding:10px 0; margin-top:6px; border-top:1px solid var(--border) }
+.related-course { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; padding:16px 20px; margin:20px 0; border:1px solid var(--border); border-radius:12px; background:var(--panel) }
+.related-course { font-size:.9rem; line-height:1.5; padding:12px; margin:14px 0 0 }
+.related-course a:first-child { font-weight:600; color:var(--teal) }
 @media(max-width:760px) {
-  .companion,.related-rag { align-items:flex-start; flex-direction:column }
-  .companion b { margin:0 }
+  .related-course { align-items:flex-start; flex-direction:column }
 }

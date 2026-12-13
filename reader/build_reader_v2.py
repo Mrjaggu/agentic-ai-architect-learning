@@ -27,8 +27,13 @@ import json
 import os
 import re
 
-import markdown
-from bs4 import BeautifulSoup, NavigableString
+import argparse
+
+try:
+    import markdown
+    from bs4 import BeautifulSoup, NavigableString
+except ModuleNotFoundError:
+    markdown = None  # A catalog-only rebuild reuses the rendered chapter HTML.
 
 # Repo layout: this script lives in reader/, chapter markdown lives in
 # chapters/, both siblings of the repo root where index.html is published
@@ -472,13 +477,61 @@ def dash_data():
     }
 
 
-def build():
+def course_data():
+    """Publish a lightweight topic index. Only the standalone reader embeds all bodies."""
+    with open(f"{SCRIPT_DIR}/courses.json", encoding="utf-8") as f:
+        courses = json.load(f)
+    reserved = {item[-1] for item in CHAPTER_ORDER} | {
+        "home", "courses", "interview", "projects", "design", "labs", "challenges",
+        "resources", "diagrams", "plan"}
+    offline = {}
+    for course in courses:
+        key = course["id"]
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", key) or key in reserved:
+            raise ValueError(f"Invalid or duplicate course route {key}")
+        reserved.add(key)
+        if course.get("reader") == "enterprise":
+            continue
+        with open(f"{SCRIPT_DIR}/content/{key}.json", encoding="utf-8") as f:
+            lessons = json.load(f)
+        ids = {lesson["id"] for lesson in lessons}
+        if not ids or len(ids) != len(lessons):
+            raise ValueError(f"Missing or duplicate lessons in {key}")
+        for chapter, links in course.get("connections", {}).items():
+            if chapter not in {item[-1] for item in CHAPTER_ORDER} or not set(links) <= ids:
+                raise ValueError(f"Invalid connection {key} / {chapter}")
+        offline[key] = lessons
+        course["lessons"] = []
+        for lesson in lessons:
+            topics = lesson["topics"]
+            if not topics or len(set(t["id"] for t in topics)) != len(topics):
+                raise ValueError(f"Missing or duplicate topics in {key} / {lesson['id']}")
+            summary = [{k: v for k, v in t.items() if k != "body"} for t in topics]
+            course["lessons"].append({**lesson, "topics": summary})
+    def as_js(data):
+        return json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
+    return as_js(courses), as_js(offline)
+
+
+def build(catalog_only=False):
+    cached = {}
+    if catalog_only:
+        with open(f"{REPO_ROOT}/index.html", encoding="utf-8") as f:
+            old = f.read()
+        previous = json.loads(re.search(r"const META = (\[.*?\]);", old, re.S)[1])
+        sections = re.findall(r'<section class="chapter" id="c(\d+)" hidden>\n(.*?)\n</section>(?=\n\n<section class="chapter"|\n  </main>)', old, re.S)
+        if [m["id"] for m in previous] != [row[-1] for row in CHAPTER_ORDER] or [int(i) for i,_ in sections] != list(range(len(previous))):
+            raise SystemExit("Chapter list changed. Run a full build.")
+        cached = {int(i): body for i, body in sections}
+    elif markdown is None:
+        raise SystemExit("Install markdown and beautifulsoup4 for a full build.")
     # Render the SVG diagrams from their specs first, so the reader always
     # embeds the current version (reader/diagram_specs.py is the source).
     import sys
     sys.path.insert(0, SCRIPT_DIR)
-    import diagrams
-    print("Rendered", diagrams.build_all(), "diagrams")
+    if not catalog_only:
+        import diagrams
+        print("Rendered", diagrams.build_all(), "diagrams")
     with open(f"{SCRIPT_DIR}/reader-base.css", "r", encoding="utf-8") as f:
         orig_css = f.read()
     orig_css_body = orig_css.split("\n", 1)[1]  # drop leading "<style>" line
@@ -671,8 +724,14 @@ blockquote.freshness p { margin: 0; }
         theme_css = f.read()
     with open(f"{SCRIPT_DIR}/portal.css", encoding="utf-8") as f:
         theme_css += "\n" + f.read()
+    course_index, offline_data = course_data()
+    with open(f"{SCRIPT_DIR}/courses.css", encoding="utf-8") as f:
+        theme_css += "\n" + f.read()
     with open(f"{SCRIPT_DIR}/portal.js", encoding="utf-8") as f:
-        orig_script = orig_script.replace("// Portal entry", f.read())
+        portal_js = f.read()
+    with open(f"{SCRIPT_DIR}/courses.js", encoding="utf-8") as f:
+        scripts = f"const COURSES = {course_index};\nconst embeddedCourses = {{}};\n" + portal_js + "\n" + f.read()
+    orig_script = orig_script.replace("// Portal entry", scripts)
     full_css = "<style>\n" + orig_css_body.rstrip() + "\n" + extra_css + "\n" + theme_css + "\n</style>"
 
     # Build META for JS + sections HTML
@@ -683,8 +742,8 @@ blockquote.freshness p { margin: 0; }
         path = find_chapter_file(fname)
         if not path:
             raise SystemExit(f"Missing chapter file: {fname}")
-        body_html = chapter_to_html(path, all_tracks=cid in ALL_TRACK_PAGES)
-        if i == 0:
+        body_html = cached[i] if catalog_only else chapter_to_html(path, all_tracks=cid in ALL_TRACK_PAGES)
+        if i == 0 and not catalog_only:
             body_html = ('<div id="dashboard" class="dashboard"></div>\n'
                          '<details class="full-curriculum"><summary>Full curriculum description, module by module</summary>\n'
                          + body_html + '\n</details>')
@@ -747,8 +806,7 @@ blockquote.freshness p { margin: 0; }
 
   <button id="menuToggle" aria-controls="siteNav" aria-expanded="false">Menu</button>
   <nav id="siteNav" aria-label="Main">
-    <a href="#overview">Courses</a>
-    <a href="#rag">RAG handbook</a>
+    <a href="#courses">Courses</a>
     <a href="#projects">Projects</a>
     <a href="#interview">Interview prep</a>
     <a href="#resources">Resources</a>
@@ -824,10 +882,12 @@ blockquote.freshness p { margin: 0; }
     with open(f"{REPO_ROOT}/index.html", "w", encoding="utf-8") as f:
         f.write(doc)
     with open(f"{REPO_ROOT}/Agentic-AI-Reader.html", "w", encoding="utf-8") as f:
-        f.write(doc)
+        f.write(doc.replace("const embeddedCourses = {};", "const embeddedCourses = " + offline_data + ";", 1))
 
     print("Built", len(doc), "bytes;", len(CHAPTER_ORDER), "sections")
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--catalog-only", action="store_true", help="Reuse existing Agentic chapter HTML when only the catalog or shared reader changed")
+    build(parser.parse_args().catalog_only)

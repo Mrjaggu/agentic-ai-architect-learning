@@ -33,7 +33,7 @@ Throughout the chapters, we build and refine one evolving design: **"An Enterpri
 
 ```
 index.html                # Built reader -- what GitHub Pages serves
-Agentic-AI-Reader.html    # Identical copy, for opening locally/offline
+Agentic-AI-Reader.html    # Standalone reader with companion course text embedded
 chapters/                 # All chapters + curriculum index + What's New (source of truth, plain Markdown)
   00-CURRICULUM.md
   whats-new.md
@@ -48,6 +48,11 @@ reader/                   # Build tooling for the interactive reader
   diagram_specs.py        # every diagram, described as editable data
   reader-base.css
   reader-shell.js
+  courses.json            # Course catalog and cross-course links
+  courses.js              # Shared catalog, topic reader, search and progress
+  courses.css
+  content/                # Imported lesson snapshots loaded on demand
+  import_course.py        # Import the chapter-based handbook HTML format
 .github/workflows/        # Auto-deploys index.html to GitHub Pages on push to main
 ```
 
@@ -132,3 +137,18 @@ Read the chapters as plain Markdown right here on GitHub, or open the built read
 3. **Agent Evaluation & Observability Platform** — tracing, evaluation, reliability
 4. **Enterprise Agent Control Plane** — registry, gateway, identity, policy, lifecycle
 5. **Real-Time Voice AI Platform** — ASR, LLM inference, streaming, concurrency, GPU sizing
+
+## Maintaining the course catalog
+
+[Courses](https://mrjaggu.github.io/agentic-ai-architect-learning/#courses) lists every entry in `reader/courses.json`. The Agentic AI reader retains its chapter links and progress. Other courses use `#course-id/lesson-id/topic-id`. For example, `#rag/17/17-2` opens retrieval metrics. Keep these IDs stable because bookmarks and browser-local progress depend on them.
+
+To refresh RAG, rebuild the original handbook in its own repository, then run these commands from this repository.
+
+```bash
+python3 reader/import_course.py rag /path/to/RAG-learning/index.html
+python3 reader/build_reader_v2.py --catalog-only
+```
+
+To add another course, add a catalog entry with a unique lowercase ID, title, description and highlights. Optional fields include the original source URL, related Agentic chapter IDs mapped to lesson numbers, and an interview practice link. Use the importer for trusted local HTML with the same chapter format. For other formats, supply `reader/content/<id>.json` with the same lesson and topic structure as the RAG snapshot. Topic bodies are rendered as HTML, so review imported markup before publishing.
+
+Use a full build after editing Agentic Markdown or diagrams. The catalog-only build reuses the existing Agentic chapter HTML. Publish the updated JSON with both reader outputs. GitHub Pages loads the selected course on demand. For local file use, open `Agentic-AI-Reader.html`, which embeds lesson bodies. Mermaid diagrams and web fonts still use external resources.
