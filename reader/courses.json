@@ -10,7 +10,7 @@
   {
     "id": "rag",
     "title": "Retrieval-Augmented Generation (RAG)",
-    "description": "Follow a document from ingestion to a cited answer. Test retrieval quality and design a production system.",
+    "description": "Follow a document from ingestion to a cited answer. Use the Deep dive filter for worked examples, from MaxSim scoring to historical policy replay.",
     "source": "https://mrjaggu.github.io/RAG-learning/",
     "highlights": ["Retrieval pipelines", "Design rounds", "Agent memory"],
     "practice": {"lesson": 23, "title": "RAG interview practice", "label": "Debugging scenarios"},

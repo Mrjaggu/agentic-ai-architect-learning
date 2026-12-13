@@ -59,6 +59,9 @@ if __name__ == '__main__':
     parser.add_argument('source', type=Path)
     args = parser.parse_args()
     data = convert(args.source.read_text(encoding='utf-8'))
+    if args.course == 'rag':
+        from rag_depth import enrich
+        data = enrich(data)
     (ROOT/'content').mkdir(exist_ok=True)
     (ROOT/'content'/f'{args.course}.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print(len(data), 'lessons,', sum(len(l['topics']) for l in data), 'topics')

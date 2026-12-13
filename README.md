@@ -154,3 +154,9 @@ All courses use the same full-width reading layout. The left sidebar lists modul
 To add another course, add a catalog entry with a unique lowercase ID, title, description and highlights. Optional fields include the original source URL, related Agentic chapter IDs mapped to lesson numbers, and an interview practice link. Use the importer for trusted local HTML with the same chapter format. For other formats, supply `reader/content/<id>.json` with the same lesson and topic structure as the RAG snapshot. Topic bodies are rendered as HTML, so review imported markup before publishing.
 
 Use a full build after editing Agentic Markdown or diagrams. The catalog-only build reuses the existing Agentic chapter HTML. Publish the updated JSON with both reader outputs. GitHub Pages loads the selected course on demand. For local file use, open `Agentic-AI-Reader.html`, which embeds lesson bodies. Mermaid diagrams and web fonts still use external resources.
+
+### RAG deep dives
+
+The RAG import applies the editorial additions in `reader/rag_depth.py` after parsing the companion handbook. Edit that file for the integrated course, then repeat the import and catalog build above. Existing topic links remain stable. The standalone RAG repository retains its original content.
+
+For a practical starting point, open the [evidence lab](https://mrjaggu.github.io/agentic-ai-architect-learning/#rag/17/evidence-lab). Use the Deep dive filter on the course overview to find the extended topics.
