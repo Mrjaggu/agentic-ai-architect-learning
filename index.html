@@ -1447,7 +1447,31 @@ header .header-right { margin:0 }
 .topic-article table { display:block; max-width:100%; overflow:auto }
 .topic-article pre,.topic-article .visual-diagram-card { overflow:auto; max-width:100% }
 .topic-article .section-card-header { display:none!important }
-.practice-question { padding:16px 0; border-bottom:1px solid var(--border) }
+/* Let the page show through between question cards in both themes. */
+.interview-practice .section-card-body { display:grid; gap:12px; grid-template-columns:minmax(0,1fr) }
+.interview-practice .practice-question { padding:0; margin:0; background:var(--panel); border:1px solid var(--border); border-radius:12px }
+.practice-question:hover,.practice-question[open] { border-color:var(--accent) }
+#portal .practice-question > summary {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:14px;
+  padding:18px 20px; color:var(--ink); font:600 1.03rem/1.5 var(--font); border-radius:12px;
+}
+#portal .practice-question > summary::before { content:none }
+.practice-question > summary::after {
+  content:""; width:8px; height:8px; margin:6px 3px; color:var(--accent);
+  border-right:2px solid; border-bottom:2px solid; transform:rotate(45deg);
+}
+.practice-question[open] > summary::after { transform:translateY(4px) rotate(225deg) }
+.question-number { padding:3px 8px; border-radius:6px; font:600 .82rem/1.5 var(--mono); color:var(--accent); background:var(--accent-light) }
+.practice-question > p { max-width:none; margin:0 20px; border-top:1px solid var(--border); padding:0 0 20px }
+.answer-label,.practice-takeaway > strong { display:block; color:var(--teal); font:600 .9rem/1.5 var(--font); margin:16px 0 4px }
+.interview-practice .practice-takeaway { max-width:none; margin:8px 0 0; border-left:3px solid var(--teal); border-radius:0 10px 10px 0; padding:16px 20px; background:var(--panel-2) }
+.practice-takeaway > strong { margin-top:0 }
+.practice-takeaway > em { font-style:normal }
+@media(max-width:600px) {
+  #portal .practice-question > summary { gap:10px; padding:14px 12px; font-size:1rem }
+  .practice-question > p { margin-inline:12px }
+  .interview-practice .practice-takeaway { padding:14px }
+}
 .topic-nav { justify-content:space-between; border-top:1px solid var(--border); padding:18px 0; margin-top:26px }
 .topic-main button:disabled { opacity:.55; cursor:wait }
 .course-hit { display:block; width:100%; text-align:left; background:transparent; font:inherit; border:0; cursor:pointer }
@@ -18789,14 +18813,32 @@ function loadCourse(course) {
   return courseCache.get(course.id);
 }
 function prepareTopic(article) {
-  article.querySelectorAll('.section-interview .section-card-body > p').forEach(p=>{
-    const q = p.querySelector('strong:first-child');
-    if (!q || !q.textContent.startsWith('Q:')) return;
-    const reveal = el('details','practice-question');
-    reveal.append(el('summary',null,q.textContent));
-    q.remove();
-    p.replaceWith(reveal);
-    reveal.append(p);
+  // Interview practice is a list of disclosures, separate from Agentic takeaway banners.
+  article.querySelectorAll('.section-interview').forEach(section=>{
+    section.classList.replace('section-interview','interview-practice');
+    let number = 0;
+    section.querySelectorAll('.section-card-body > p').forEach(p=>{
+      const q = p.querySelector('strong:first-child');
+      if (!q) return;
+      if (q.textContent.startsWith('Spoken compression:')) {
+        p.classList.add('practice-takeaway');
+        q.textContent = 'In a nutshell';
+        return;
+      }
+      if (!q.textContent.startsWith('Q:')) return;
+      const reveal = el('details','practice-question');
+      const summary = el('summary');
+      summary.append(el('span','question-number','Q'+(++number)),
+        el('span',null,q.textContent.slice(2).trim()));
+      q.remove();
+      p.querySelectorAll(':scope > em').forEach(label=>{
+        if (/^(Tests|Answer core|Fails when):$/.test(label.textContent.trim())) {
+          label.classList.add('answer-label');
+        }
+      });
+      p.replaceWith(reveal);
+      reveal.append(summary,p);
+    });
   });
   article.querySelectorAll('pre > code').forEach(code=>{
     const copy = el('button','mini','Copy code');

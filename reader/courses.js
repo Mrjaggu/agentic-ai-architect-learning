@@ -176,14 +176,32 @@ function loadCourse(course) {
   return courseCache.get(course.id);
 }
 function prepareTopic(article) {
-  article.querySelectorAll('.section-interview .section-card-body > p').forEach(p=>{
-    const q = p.querySelector('strong:first-child');
-    if (!q || !q.textContent.startsWith('Q:')) return;
-    const reveal = el('details','practice-question');
-    reveal.append(el('summary',null,q.textContent));
-    q.remove();
-    p.replaceWith(reveal);
-    reveal.append(p);
+  // Interview practice is a list of disclosures, separate from Agentic takeaway banners.
+  article.querySelectorAll('.section-interview').forEach(section=>{
+    section.classList.replace('section-interview','interview-practice');
+    let number = 0;
+    section.querySelectorAll('.section-card-body > p').forEach(p=>{
+      const q = p.querySelector('strong:first-child');
+      if (!q) return;
+      if (q.textContent.startsWith('Spoken compression:')) {
+        p.classList.add('practice-takeaway');
+        q.textContent = 'In a nutshell';
+        return;
+      }
+      if (!q.textContent.startsWith('Q:')) return;
+      const reveal = el('details','practice-question');
+      const summary = el('summary');
+      summary.append(el('span','question-number','Q'+(++number)),
+        el('span',null,q.textContent.slice(2).trim()));
+      q.remove();
+      p.querySelectorAll(':scope > em').forEach(label=>{
+        if (/^(Tests|Answer core|Fails when):$/.test(label.textContent.trim())) {
+          label.classList.add('answer-label');
+        }
+      });
+      p.replaceWith(reveal);
+      reveal.append(summary,p);
+    });
   });
   article.querySelectorAll('pre > code').forEach(code=>{
     const copy = el('button','mini','Copy code');
