@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <style>
 :root {
   --bg: #0d0f14;
@@ -1294,6 +1294,102 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
   .build-chapters { justify-content: flex-start; }
 }
 
+html.light {
+  --bg:#faf9f6; --panel:#fff; --panel-2:#f6f6fc; --ink:#172033; --muted:#475569;
+  --border:#e0e2e8; --panel-border:var(--border); --accent:#4338ca; --accent-hover:#3527aa;
+  --accent-light:#eeecff; --teal:#0f766e; --amber:#a94b08;
+}
+html.dark {
+  --bg:#0f1219; --panel:#171c26; --panel-2:#1d2330; --ink:#f1f5f9; --muted:#b4bfd0;
+  --border:#30384a; --panel-border:var(--border); --accent:#a5b4fc; --accent-hover:#c5ceff;
+  --accent-light:#292b49; --teal:#5eead4; --amber:#fbbf24; --accent-ink:#101429;
+  color-scheme:dark;
+}
+.in-portal :is(.app-container,.bottom-nav,#reading-progress,#sidebarToggle), #menuToggle { display:none }
+.in-portal { padding:0 }
+.in-portal header { padding-inline:max(5%, (100% - 1140px)/2); height:74px }
+#siteNav { display:flex; gap:clamp(14px,2vw,30px); margin:auto; font-size:.92rem; font-weight:500 }
+#siteNav a, #portal a { text-decoration:none }
+#siteNav a { color:var(--muted); white-space:nowrap }
+#siteNav a:is(:hover,[aria-current]) { color:var(--accent) }
+header .search-btn { flex:0 0 auto; padding:8px }
+header .search-btn span { display:none }
+header .header-right { margin:0 }
+#portal { width:min(90%,1140px); margin:0 auto; padding-top:34px; line-height:1.55; color:var(--ink) }
+#portal a:not([class]) { color:var(--accent); font-weight:500 }
+#portal a:not([class]):hover { text-decoration:underline }
+#portal h1,#portal>h2,#portal .feature h2 { font-family:'IBM Plex Serif',Georgia,serif!important; letter-spacing:-.038em; font-weight:600; line-height:1.1 }
+#portal h1 { font-size:clamp(2.45rem,4.7vw,4.2rem); margin:18px 0 }
+#portal>h2 { font-size:clamp(1.75rem,3vw,2.35rem); margin:48px 0 24px }
+.welcome { display:grid; grid-template-columns:1.17fr 1fr; align-items:center; gap:4%; padding:30px 0 48px }
+#portal .welcome h1 { max-width:17ch; text-wrap:balance }
+#portal p { color:var(--muted) }
+#portal .lead,.welcome p { max-width:62ch; font-size:1.12rem; line-height:1.6; margin:12px 0 24px }
+#portal small { display:block; color:var(--teal); font:600 .78rem var(--mono); text-transform:uppercase; letter-spacing:.095em }
+.actions { display:flex; gap:12px; flex-wrap:wrap; margin:20px 0 0 }
+.actions>* { line-height:1.45 }
+#portal .resume { font-size:.92rem; margin-bottom:0 }
+.stack { width:100%; font:500 14px var(--mono) }
+.stack a:hover path:first-child { opacity:1 }
+.stack a:hover text { fill:var(--accent) }
+.counts { display:grid; grid-template-columns:repeat(4,1fr); padding:22px 0; border-block:1px solid var(--border); color:var(--muted) }
+.counts div { display:flex; gap:12px; align-items:center; justify-content:center; font-size:.96rem }
+.counts div+div { border-left:1px solid var(--border) }
+.counts strong { font:600 1.85rem var(--font); color:var(--ink) }
+.tiles,.choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+.tile,.choices a,.recap { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:24px; color:var(--ink); transition:border-color .16s,box-shadow .16s }
+.tile:hover,.choices a:hover { border-color:var(--accent); box-shadow:0 5px 18px #141c4310 }
+.tile svg { width:28px; height:28px; fill:none; stroke:var(--accent); stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
+.tile:nth-child(3n+2) svg { stroke:var(--teal) }
+.tile:nth-child(3n) svg { stroke:var(--amber) }
+.tile span { float:right; color:var(--muted); font-size:1.18rem }
+.tile h3 { margin:0; font-size:1.22rem; font-weight:600 }
+.tile svg~h3 { margin-top:14px }
+.tile p { margin:6px 0 0; font-size:.98rem }
+.feature { margin:38px 0 24px; border-radius:16px; background:var(--panel-2); border:1px solid var(--border); padding:clamp(20px,4vw,44px) }
+#portal .feature h2 { font-size:clamp(1.45rem,2.7vw,2rem); margin:16px 0; line-height:1.3; max-width:50ch }
+.feature p { max-width:76ch }
+.feature .actions:first-child { margin:0 0 24px }
+.feature button[aria-pressed=true] { color:var(--accent); border-color:currentColor; background:var(--accent-light) }
+#portal summary { cursor:pointer; color:var(--accent); font-weight:600 }
+#portal .choices { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:26px }
+#portal .choices a { color:var(--ink); display:flex; flex-direction:column; justify-content:space-between; gap:10px; padding:20px; overflow-wrap:anywhere }
+.choices span { color:var(--accent); font-size:.9rem }
+.recap { margin:8px 0; padding:16px }
+.schedule>div { display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid var(--border) }
+.schedule input { width:20px; height:20px; flex-shrink:0; accent-color:var(--teal) }
+.schedule input:checked+a { text-decoration:line-through!important }
+#portal footer { margin-top:56px; border-top:1px solid var(--border); padding:28px 0; display:flex; gap:20px; flex-wrap:wrap; font-size:.9rem }
+#portal footer a:first-child { margin-right:auto; color:var(--ink) }
+.svg-figure { scroll-margin-top:90px }
+@media(max-width:1000px) {
+  #menuToggle { display:block; margin-left:auto; padding:6px 8px; color:var(--ink); font:500 .9rem var(--font); background:transparent; border:0; cursor:pointer }
+  #siteNav { display:none }
+  #siteNav.open { display:grid; position:absolute; top:100%; left:0; right:0; background:var(--panel); padding:12px 5%; border-block:1px solid var(--border); gap:0; box-shadow:0 12px 22px #1112 }
+  #siteNav a { padding:12px }
+  .counts div { flex-direction:column; gap:0 }
+  .tiles { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:760px) {
+  .welcome { display:block; padding:10px 0 26px }
+  .stack { display:block; width:min(92%,360px); margin:24px auto 0 }
+  #portal { padding-top:22px }
+  #portal .welcome h1 { max-width:21ch }
+  .in-portal header { height:60px; gap:6px; padding-inline:3% }
+  .in-portal .brand-text { display:block; font-size:.92rem; white-space:normal; line-height:1.1 }
+  .in-portal .brand-mark { flex-shrink:0 }
+  header .search-btn kbd { display:none }
+  header .search-btn { width:34px; margin:0 }
+  .counts { grid-template-columns:repeat(2,1fr); row-gap:18px }
+  .counts div:nth-child(3) { border:0 }
+  .counts div { font-size:.85rem }
+  .tiles,#portal .choices { grid-template-columns:1fr; gap:12px }
+  .tile { padding:18px }
+  .actions>* { font-size:.89rem; padding:10px 12px }
+  .welcome p { font-size:1rem }
+  #portal>h2 { margin-top:32px }
+}
+
 </style>
 </head>
 <body>
@@ -1302,12 +1398,20 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
 
 <header>
   <button class="mobile-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">☰</button>
-  <a href="#overview" class="brand" aria-label="Enterprise AI Architect — course home">
+  <a href="#home" class="brand" aria-label="Enterprise AI Architect — course home">
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16.5" width="11" height="4" rx="1"/></svg>
     <span class="brand-text">Enterprise AI Architect</span>
   </a>
 
-  <button class="search-btn" id="openSearch">
+  <button id="menuToggle" aria-controls="siteNav" aria-expanded="false">Menu</button>
+  <nav id="siteNav" aria-label="Main">
+    <a href="#overview">Courses</a>
+    <a href="#projects">Projects</a>
+    <a href="#interview">Interview prep</a>
+    <a href="#resources">Resources</a>
+    <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <button class="search-btn" id="openSearch" aria-label="Search the course">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
     <span>Search the course</span>
     <kbd>/</kbd>
@@ -1318,6 +1422,7 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
   </div>
 </header>
 
+<main id="portal" hidden></main>
 <div class="app-container">
   <aside class="sidebar" id="sidebar">
     <div class="progress-card">
@@ -17166,20 +17271,6 @@ evidence gate).
 </div>
 
 <script>
-window.__mermaidReady = (typeof mermaid !== 'undefined');
-if (window.__mermaidReady) { try { mermaid.initialize({
-  startOnLoad: false,
-  theme: 'dark',
-  themeVariables: {
-    fontFamily: 'IBM Plex Sans, sans-serif',
-    primaryColor: '#1f6f7f',
-    primaryTextColor: '#ffffff',
-    lineColor: '#5fb8c8',
-    secondaryColor: '#1b2a36',
-    tertiaryColor: '#171b26'
-  }
-}); } catch (e) { window.__mermaidReady = false; console.warn('Mermaid init failed:', e); } }
-
 const META = [
   {"id": "overview", "label": "Overview", "title": "Curriculum Overview", "module": "Start Here"},
   {"id": "whats-new", "label": "What's New", "title": "What's New in the Course", "module": "Start Here"},
@@ -17258,7 +17349,7 @@ function setTheme(isDark) {
   themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
   localStorage.setItem('pref_theme', isDark ? 'dark' : 'light');
 }
-setTheme(localStorage.getItem('pref_theme') !== 'light');
+setTheme(localStorage.getItem('pref_theme') === 'dark');
 themeToggle.onclick = () => setTheme(!document.documentElement.classList.contains('dark'));
 
 // Sidebar Construction — collapsible module groups with progress counts
@@ -17393,6 +17484,13 @@ document.getElementById('toggleCompleteBtn').onclick = () => toggleComplete(cur)
 
 // Show Chapter Function
 function show(i, push) {
+  closeMenu();
+  closeTocPop();
+  portal.hidden = true;
+  document.body.classList.remove('in-portal');
+  markNav('overview');
+  document.title = META[i]?.title + ' · Enterprise AI Architect';
+  if (META[i]?.id.startsWith('ch')) localStorage.setItem('lastChapter', META[i].id);
   cur = Math.max(0, Math.min(META.length - 1, i));
   secs.forEach((s, j) => { s.hidden = j !== cur; });
 
@@ -17421,11 +17519,7 @@ function show(i, push) {
   window.scrollTo(0, 0);
 
   // Re-run Mermaid rendering for current visible section
-  try {
-    if (window.__mermaidReady) mermaid.init(undefined, currentSec.querySelectorAll('.mermaid'));
-  } catch (err) {
-    console.log('Mermaid init:', err);
-  }
+  renderDiagrams(currentSec);
 
   // Close sidebar on mobile
   document.getElementById('sidebar').classList.remove('open');
@@ -17441,6 +17535,15 @@ function hashFragment() {
 function jumpTo(frag) {
   if (!frag) return;
   const sec = secs[cur];
+  if (/^visual-\d+$/.test(frag)) {
+    const figure = sec.querySelectorAll('.svg-figure')[Number(frag.slice(7))];
+    if (figure) {
+      figure.closest('.track-block')?.classList.remove('track-collapsed');
+      figure.closest('details')?.setAttribute('open', '');
+      figure.scrollIntoView();
+    }
+    return;
+  }
   const want = slugify(frag);
   const target = [...sec.querySelectorAll('.section-card-title, h2, h3')].find(h => slugify(h.textContent).includes(want));
   if (!target) return;
@@ -17516,7 +17619,7 @@ function applyTrack() {
 
 document.getElementById('prevBtn').onclick = () => show(cur - 1);
 document.getElementById('nextBtn').onclick = () => show(cur + 1);
-window.addEventListener('hashchange', () => { show(fromHash(), false); jumpTo(hashFragment()); });
+window.addEventListener('hashchange', route);
 
 // Wrap Code blocks with Copy Buttons
 secs.forEach(sec => {
@@ -17623,7 +17726,7 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     openSearchModal();
   }
-  if (document.activeElement.tagName === 'INPUT') return;
+  if (!portal.hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === 'ArrowLeft') show(cur - 1);
   if (e.key === 'ArrowRight') show(cur + 1);
 });
@@ -17940,7 +18043,7 @@ function renderDashboard() {
   const hero = el('section', 'dash-hero');
   const heroText = el('div', 'dash-hero-text');
   heroText.appendChild(el('h1', 'dash-title', 'Learn to design, build, run and defend enterprise AI systems.'));
-  heroText.appendChild(el('p', 'dash-lede', DASH.chapters + ' chapters in ' + (DASH.modules.length - 1) +
+  heroText.appendChild(el('p', 'dash-lede', (DASH.chapters - 1) + ' chapters and a primer in ' + (DASH.modules.length - 1) +
     ' modules, built around one running design: an AI platform for a regulated bank. Each chapter ends with something you can build and defend in an interview.'));
   const ctas = el('div', 'dash-ctas');
   const nextId = nextUnread(path ? path.chapters : null) || nextUnread();
@@ -17958,40 +18061,7 @@ function renderDashboard() {
   hero.append(heroText, stats);
   root.appendChild(hero);
 
-  // The flagship project: one application, six milestones
-  const B = DASH.build;
-  const fx = el('section', 'flagship');
-  const fxMain = el('div', 'flagship-main');
-  fxMain.appendChild(el('div', 'flagship-label', 'The project you build'));
-  fxMain.appendChild(el('h2', 'flagship-title', 'Build the Enterprise Banking Agent'));
-  fxMain.appendChild(el('p', 'flagship-what', 'One Python application, grown over six milestones — from a designed workflow to a deployed service. Each milestone has a design decision, a failure you reproduce on purpose, and a result a command checks for you.'));
-  const steps = el('ol', 'build-steps');
-  B.milestones.forEach(m => {
-    const li = el('li', 'build-step');
-    const txt = el('div', 'build-text');
-    txt.append(el('span', 'build-title', m.title), el('span', 'build-result', m.result));
-    const chs = el('div', 'build-chapters');
-    m.chapters.forEach(id => {
-      const i = idxOf(id);
-      if (i < 0) return;
-      const b = el('button', 'mini' + (isDone(i) ? ' done' : ''), META[i].label); b.type = 'button';
-      b.title = META[i].title; b.onclick = () => show(i);
-      chs.appendChild(b);
-    });
-    li.append(txt, chs);
-    steps.appendChild(li);
-  });
-  fxMain.appendChild(steps);
-  const fxSide = el('div', 'flagship-side');
-  const facts = el('dl', 'flagship-facts');
-  [['Code', 'Python 3.10+, standard library'], ['Runs', 'Offline, in Colab or locally'], ['Model', 'Deterministic, or any OpenAI-compatible LLM'],
-   ['Deploys to', 'AWS ECS or Azure Container Apps'], ['Checks', 'python -m bankagent milestone 1–6']].forEach(([k, v]) => { facts.append(el('dt', null, k), el('dd', null, v)); });
-  const go = el('a', 'btn-primary', 'Open the project'); go.href = B.url; go.target = '_blank'; go.rel = 'noopener';
-  const setup = el('a', 'btn-quiet', 'Setup: Colab or local'); setup.href = B.setup; setup.target = '_blank'; setup.rel = 'noopener';
-  const btns = el('div', 'flagship-buttons'); btns.append(go, setup);
-  fxSide.append(facts, btns);
-  fx.append(fxMain, fxSide);
-  root.appendChild(fx);
+  addFlagship(root);
 
   // Reading paths
   const paths = el('section', 'dash-block'); paths.id = 'dash-paths';
@@ -18060,6 +18130,63 @@ function renderDashboard() {
   map.appendChild(stack);
   root.appendChild(map);
 
+  addPortfolio(root);
+
+  addPractice(root, readyN, chapters);
+
+  // Author
+  const au = el('section', 'dash-author');
+  const t = el('div', 'author-text');
+  t.appendChild(el('h2', 'dash-h', 'Who wrote this'));
+  const p1 = el('p', null, 'Ajay Jangid — an AI architect with 7+ years of experience across AI/ML, NLP, search and information retrieval, specializing in designing production-grade generative AI, agentic workflows and multi-agent platforms.');
+  t.appendChild(p1);
+  const links = el('div', 'author-links');
+  [['LinkedIn', 'https://www.linkedin.com/in/ajayjangid21/'], ['Medium', 'https://medium.com/@jangidajay271'], ['Email', 'mailto:jangidajay271@gmail.com']].forEach(([l, h]) => {
+    const a = el('a', null, l); a.href = h; if (!h.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } links.appendChild(a);
+  });
+  t.appendChild(links);
+  au.appendChild(t);
+  root.appendChild(au);
+}
+
+function addFlagship(root) {
+  // The flagship project: one application, six milestones
+  const B = DASH.build;
+  const fx = el('section', 'flagship');
+  const fxMain = el('div', 'flagship-main');
+  fxMain.appendChild(el('div', 'flagship-label', 'The project you build'));
+  fxMain.appendChild(el('h2', 'flagship-title', 'Build the Enterprise Banking Agent'));
+  fxMain.appendChild(el('p', 'flagship-what', 'One Python application, grown over six milestones — from a designed workflow to a deployed service. Each milestone has a design decision, a failure you reproduce on purpose, and a result a command checks for you.'));
+  const steps = el('ol', 'build-steps');
+  B.milestones.forEach(m => {
+    const li = el('li', 'build-step');
+    const txt = el('div', 'build-text');
+    txt.append(el('span', 'build-title', m.title), el('span', 'build-result', m.result));
+    const chs = el('div', 'build-chapters');
+    m.chapters.forEach(id => {
+      const i = idxOf(id);
+      if (i < 0) return;
+      const b = el('button', 'mini' + (isDone(i) ? ' done' : ''), META[i].label); b.type = 'button';
+      b.title = META[i].title; b.onclick = () => show(i);
+      chs.appendChild(b);
+    });
+    li.append(txt, chs);
+    steps.appendChild(li);
+  });
+  fxMain.appendChild(steps);
+  const fxSide = el('div', 'flagship-side');
+  const facts = el('dl', 'flagship-facts');
+  [['Code', 'Python 3.10+, standard library'], ['Runs', 'Offline, in Colab or locally'], ['Model', 'Deterministic, or any OpenAI-compatible LLM'],
+   ['Deploys to', 'AWS ECS or Azure Container Apps'], ['Checks', 'python -m bankagent milestone 1–6']].forEach(([k, v]) => { facts.append(el('dt', null, k), el('dd', null, v)); });
+  const go = el('a', 'btn-primary', 'Open the project'); go.href = B.url; go.target = '_blank'; go.rel = 'noopener';
+  const setup = el('a', 'btn-quiet', 'Setup: Colab or local'); setup.href = B.setup; setup.target = '_blank'; setup.rel = 'noopener';
+  const btns = el('div', 'flagship-buttons'); btns.append(go, setup);
+  fxSide.append(facts, btns);
+  fx.append(fxMain, fxSide);
+  root.appendChild(fx);
+}
+
+function addPortfolio(root) {
   // Portfolio
   const proj = el('section', 'dash-block');
   proj.appendChild(el('h2', 'dash-h', 'Five portfolio projects'));
@@ -18080,7 +18207,9 @@ function renderDashboard() {
   });
   proj.appendChild(plist);
   root.appendChild(proj);
+}
 
+function addPractice(root, readyN, chapters) {
   // Interview practice
   const iv = el('section', 'dash-block');
   iv.appendChild(el('h2', 'dash-h', 'Interview practice'));
@@ -18088,7 +18217,7 @@ function renderDashboard() {
   const grid = el('div', 'practice');
   const items = [
     ['ch40', DASH.interview.questions + ' graded questions', 'Senior, Architect and Principal level, with model answers hidden until you try.'],
-    ['ch40', 'Live build and project deep dives', 'A 75-minute POC round and five-round drills on each portfolio project.'],
+    ['ch40/live-build-round', 'Live build and project deep dives', 'A 75-minute POC round and five-round drills on each portfolio project.'],
     ['ch41', DASH.interview.cases + ' design case studies', 'Banking, healthcare, retail, telecom — and the full bank AI platform.'],
     ['ch42', DASH.interview.decisions + ' decision challenges', 'Choose, justify, name the failure, defend it. Then write the ADR.'],
     ['ch22', 'Quick-recall answers', 'The 30-second answer to the questions that come up most.'],
@@ -18097,29 +18226,305 @@ function renderDashboard() {
   items.forEach(([id, t, d]) => {
     const b = el('button', 'practice-item'); b.type = 'button';
     b.append(el('span', 'practice-title', t), el('span', 'practice-desc', d));
-    b.onclick = () => show(idxOf(id));
+    b.onclick = () => { location.hash = id; };
     grid.appendChild(b);
   });
   iv.appendChild(grid);
   root.appendChild(iv);
-
-  // Author
-  const au = el('section', 'dash-author');
-  const t = el('div', 'author-text');
-  t.appendChild(el('h2', 'dash-h', 'Who wrote this'));
-  const p1 = el('p', null, 'Ajay Jangid — an AI architect with 7+ years of experience across AI/ML, NLP, search and information retrieval, specializing in designing production-grade generative AI, agentic workflows and multi-agent platforms.');
-  t.appendChild(p1);
-  const links = el('div', 'author-links');
-  [['LinkedIn', 'https://www.linkedin.com/in/ajayjangid21/'], ['Medium', 'https://medium.com/@jangidajay271'], ['Email', 'mailto:jangidajay271@gmail.com']].forEach(([l, h]) => {
-    const a = el('a', null, l); a.href = h; if (!h.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } links.appendChild(a);
-  });
-  t.appendChild(links);
-  au.appendChild(t);
-  root.appendChild(au);
 }
 
-show(fromHash(), false);
-jumpTo(hashFragment());
+// Keep navigation available while the optional diagram renderer loads.
+let diagramReady = false;
+function renderDiagrams(section) {
+  const nodes = section.querySelectorAll('.mermaid:not([data-processed])');
+  if (diagramReady && nodes.length) {
+    mermaid.run({nodes}).catch(error => console.warn('Diagram rendering failed', error));
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.mermaid) return;
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'dark',
+    themeVariables: {
+      fontFamily: 'IBM Plex Sans, sans-serif',
+      primaryColor: '#1f6f7f',
+      primaryTextColor: '#ffffff',
+      lineColor: '#5fb8c8',
+      secondaryColor: '#1b2a36',
+      tertiaryColor: '#171b26'
+    }
+  });
+  diagramReady = true;
+  if (portal.hidden) renderDiagrams(secs[cur]);
+});
+
+// Hash routes share the reader's chapter data, progress and search.
+const portal = document.getElementById('portal');
+const menu = document.getElementById('menuToggle');
+const nav = document.getElementById('siteNav');
+const catalog = META.filter(m => m.id.startsWith('ch'));
+const destinations = {
+  overview: ['Courses', 'Choose a reading path or explore the full curriculum.', 'M3 5Q8 3 12 6Q16 3 21 5V19Q16 17 12 20Q8 17 3 19ZM12 6V20'],
+  interview: ['Interview prep', 'Practise by level, reveal model answers and revisit difficult questions.', 'M3 4H21V17H10L5 21V17H3ZM7 9H17M7 13H13'],
+  projects: ['Projects', 'Build a banking agent in six milestones or choose a portfolio project.', 'M3 6H10L12 8H21V20H3ZM9 12L7 14L9 16M15 12L17 14L15 16'],
+  design: ['System design', 'Work through architecture cases across banking, voice AI, healthcare and retail.', 'M9 3H15V9H9ZM12 9V13M5 16V13H19V16M2 16H8V21H2ZM16 16H22V21H16Z'],
+  labs: ['Hands-on labs', 'Run Python examples or jump straight to a chapter exercise.', 'M8 3H16M10 3V10L4 20H20L14 10V3M8 14H16'],
+  challenges: ['Architecture challenges', 'Choose an approach, test your assumptions and defend the trade-offs.', 'M12 3L21 12L12 21L3 12ZM12 8V13M12 16V16.2'],
+  resources: ['Resources', 'Browse diagrams, review key concepts and plan your interview practice.'],
+  diagrams: ['Architecture library', 'Open a diagram in the chapter that explains it.'],
+  plan: ['30-day interview plan', 'Allow 30–45 minutes a day. Explain your answer aloud before opening the solution.']
+};
+function closeMenu() {
+  nav.classList.remove('open');
+  menu.setAttribute('aria-expanded','false');
+}
+menu.onclick = () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
+document.addEventListener('click', e => { if (e.target !== menu) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+function markNav(key) {
+  for (const a of nav.children) {
+    if (a.hash === '#' + key) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+}
+function link(href, label, cls) {
+  const a = el('a', cls, label);
+  a.href = href;
+  if (href.startsWith('https:')) { a.target = '_blank'; a.rel = 'noopener'; }
+  return a;
+}
+function tiles(keys) {
+  const box = el('div','tiles');
+  keys.forEach(key => {
+    const [name,desc,path] = destinations[key];
+    const a = link('#'+key,'','tile');
+    a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg><span aria-hidden="true">↗</span>`;
+    a.append(el('h3',null,name),el('p',null,desc));
+    box.append(a);
+  });
+  return box;
+}
+
+// Exploded isometric view of a request moving through the banking agent.
+function stackArt() {
+  const layer = (y, color, label, id, content) => `
+    <a href="#${id}" aria-label="Explore ${label}" transform="translate(0 ${y})" style="color:${color}">
+      <path d="M36 62L176 126L316 62V73L176 137L36 73Z" fill="currentColor" opacity=".75"/>
+      <path d="M36 62L176 0L316 62L176 126Z" fill="var(--panel)" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M36 62L176 0L316 62L176 126Z" fill="currentColor" opacity=".08"/>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${content}</g>
+      <path d="M317 62H344" stroke="currentColor"/><circle cx="344" cy="62" r="3" fill="currentColor"/>
+      <text x="355" y="67" fill="var(--ink)">${label}</text>
+    </a>`;
+  return `<svg class="stack" viewBox="0 0 490 330" role="group" aria-label="Explore three architecture layers">
+    <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--border-strong)"/></pattern></defs>
+    <rect width="485" height="330" fill="url(#dots)" opacity=".52"/>
+    ${layer(174,'var(--teal)','Data & tools','ch13',[120,176,232].map(x=>`<g transform="translate(${x} 61)"><ellipse rx="20" ry="9"/><path d="M-20 0V17A20 9 0 0 0 20 17V0M-20 8A20 9 0 0 0 20 8"/></g>`).join(''))}
+    ${layer(94,'var(--amber)','Policy','ch14','<path d="M176 34L221 50Q220 78 176 93Q132 78 131 50ZM156 62L173 72L198 51"/>')}
+    ${layer(14,'var(--accent)','Routing','ch12','<path d="M106 62H246M176 32V92" stroke-dasharray="4 3"/>'+[[106,62],[246,62],[176,32],[176,92],[176,62]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="var(--panel)"/>`).join(''))}
+    </svg>`;
+}
+function renderHome() {
+  const last = META[idxOf(localStorage.getItem('lastChapter'))];
+  const hero = el('section','welcome');
+  const intro = el('div');
+  intro.append(el('small',null,'Enterprise AI architecture'), el('h1',null,'Design, build and defend AI systems.'));
+  intro.append(el('p',null,'Follow one banking agent from its first tool call to deployment. Practise the design decisions you’ll face in production and interviews.'));
+  const actions = el('div','actions');
+  actions.append(link(last ? '#'+last.id : '#overview',last ? 'Resume '+last.label+' →' : 'Start learning →','btn-primary'),link('#projects','Explore projects','btn-quiet'),link('#interview','Interview prep','btn-quiet'));
+  intro.append(actions);
+  if (last) intro.append(el('p','resume',last.title));
+  hero.append(intro);
+  hero.insertAdjacentHTML('beforeend',stackArt());
+  const counts = el('div','counts');
+  [[catalog.length-1,'chapters + primer'],[DASH.paths.length,'reading paths'],[DASH.interview.questions,'interview questions'],[DASH.projects.length,'portfolio projects']].forEach(([n,t])=>{
+    const stat = el('div'); stat.append(el('strong',null,n), t); counts.append(stat);
+  });
+  portal.append(hero,counts,el('h2',null,'What would you like to do today?'),tiles(['overview','interview','projects','design','labs','challenges']));
+  const feature = el('section','feature');
+  feature.append(el('small',null,'Architecture challenge  /  10 min'),el('h2',null,'One customer, two requests, 50 agents'),
+    el('p',null,'“I was charged twice. Can you check and convert the purchase to EMI?” Sketch the routing and decide when a financial action can proceed.'));
+  const solution = el('details');
+  solution.append(el('summary',null,'Compare your approach'),el('p',null,'Split the two intents. Let the model propose routes, then use a policy step to run the read-only lookup first. Hold conversion while the charge is disputed or ambiguous. Verify eligibility and obtain confirmation for the exact transaction and terms. Use an idempotency key and reconcile uncertain results before retrying.'),link('#ch40/simulation-4','Practise the 50-agent review →'));
+  feature.append(solution);
+  portal.append(feature,el('h2',null,'Choose your reading path'));
+  const paths = el('div','tiles');
+  DASH.paths.forEach(p=>{
+    const a = link('#'+(nextUnread(p.chapters)||p.chapters[0]),'','tile');
+    a.append(el('h3',null,p.label+' →'),el('p',null,p.blurb));
+    a.onclick = e => { if (!e.metaKey && !e.ctrlKey) setTrack(p.id); };
+    paths.append(a);
+  });
+  portal.append(paths);
+  const project = el('section','feature');
+  project.append(el('small',null,'Featured project  /  Python'),el('h2',null,'Build the Enterprise Banking Agent'),el('p',null,'Run locally or in Colab. Reproduce a failure, fix it and verify the result at each of six milestones.'),link('#projects','See the milestones →'));
+  portal.append(project);
+}
+
+function chapter(id) { return secs[idxOf(id)]; }
+function choices(rows) {
+  const box = el('div','choices');
+  for (const [href,title,desc] of rows) {
+    const a = link(href,'');
+    a.append(el('strong',null,title),el('span',null,desc || 'Open →'));
+    box.append(a);
+  }
+  portal.append(box);
+}
+function cases(id) {
+  return [...chapter(id).querySelectorAll('h2')].filter(h=>/^(Case|Challenge|Decision) \d+\b/.test(h.textContent))
+    .map(h=>['#'+id+'/'+slugify(h.textContent),h.textContent]);
+}
+function interview() {
+  const bank = [];
+  for (const strong of chapter('ch40').querySelectorAll('p > strong:first-child')) {
+    const match = strong.textContent.match(/^(L\d\.\d+|[A-Z]\d{1,2}) \[(Senior|Architect|Principal)\] (?:\[[^\]]+\] )?(.*)/s);
+    const answer = strong.parentElement.nextElementSibling;
+    if (match && answer?.matches('details')) bank.push({id:match[1],level:match[2],prompt:match[3],answer});
+  }
+  const box = el('section','feature');
+  const controls = el('div','actions');
+  const filter = el('select','btn-quiet');
+  filter.setAttribute('aria-label','Interview level');
+  ['All levels','Senior','Architect','Principal','Needs review'].forEach(label=>filter.add(new Option(label,label)));
+  const again = el('button','btn-primary','Shuffle question');
+  const card = el('div');
+  card.setAttribute('aria-live','polite');
+  controls.append(filter,again);
+  box.append(controls,card);
+  const review = loadSet('reviewQuestions');
+  const confident = loadSet('confidentQuestions');
+  let current;
+  function draw() {
+    const pool = bank.filter(q=>!filter.selectedIndex || (filter.value==='Needs review' ? review.has(q.id) : q.level===filter.value));
+    card.replaceChildren();
+    if (!pool.length) {
+      card.append(el('p',null,'No questions marked for review. Choose another level to practise.'));
+      return;
+    }
+    const available = pool.length>1 ? pool.filter(q=>q!==current) : pool;
+    current = available[Math.floor(Math.random()*available.length)];
+    const answer = current.answer.cloneNode(true);
+    answer.open = false;
+    answer.querySelector('summary').textContent = 'Reveal model answer';
+    const status = el('p');
+    const buttons = el('div','actions');
+    function report() {
+      status.textContent = confident.size+' confident · '+review.size+' to review · '+bank.length+' total. Saved in this browser.';
+      [...buttons.children].forEach((b,i)=>b.setAttribute('aria-pressed',String((i?review:confident).has(current.id))));
+    }
+    [confident,review].forEach((set,i)=>{
+      const b = el('button','btn-quiet',i?'Needs review':'Confident');
+      b.onclick = () => {
+        const was = set.has(current.id);
+        confident.delete(current.id); review.delete(current.id);
+        if (!was) set.add(current.id);
+        localStorage.setItem('reviewQuestions',JSON.stringify([...review]));
+        localStorage.setItem('confidentQuestions',JSON.stringify([...confident]));
+        report();
+      };
+      buttons.append(b);
+    });
+    report();
+    card.append(el('small',null,current.level+' / '+current.id),el('h2',null,current.prompt),answer,buttons,status);
+  }
+  filter.onchange = again.onclick = draw;
+  draw();
+  portal.append(box);
+  choices([['#plan','30-day interview plan'],['#design','System design cases'],['#challenges','Architecture challenges']]);
+  addPractice(portal,catalog.filter(m=>readySet.has(m.id)).length,catalog);
+}
+function plan() {
+  const tasks = [
+    ['ch40/the-system-design-framework','Rehearse the design framework'],['ch01','Explain when a workflow is enough'],
+    ['ch03','Compare two agent patterns'],['ch04','Sketch the execution graph'],['ch08','Set a context budget'],
+    ['ch11','Defend a retrieval strategy'],['ch12','Design a router'],['ch13','Write a tool contract'],
+    ['ch14','Draw the authorization boundary'],['ch16','Trace a failed request'],
+    ...cases('ch41').map(([url,title])=>[url.slice(1),title]),
+    ...cases('ch42').map(([url,title])=>[url.slice(1),title]),
+    ['ch40/timed-round','Run a timed mock interview']
+  ];
+  const done = loadSet('interviewDays');
+  const list = el('div','schedule');
+  tasks.forEach(([url,title],i)=>{
+    const row = el('div');
+    const check = el('input');
+    check.type='checkbox'; check.checked=done.has(url);
+    check.setAttribute('aria-label','Day '+(i+1)+' completed');
+    check.onchange = () => {
+      if (check.checked) done.add(url); else done.delete(url);
+      localStorage.setItem('interviewDays', JSON.stringify([...done]));
+    };
+    row.append(check,link('#'+url,'Day '+(i+1)+' · '+title));
+    list.append(row);
+  });
+  portal.append(list);
+}
+function resources() {
+  choices([['#diagrams','Architecture library'],['#plan','30-day interview plan'],['#labs','Hands-on labs'],['#ch22','Quick-recall answers'],['#whats-new','What’s new']]);
+  portal.append(el('h2',null,'Chapter cheat sheets'));
+  for (const m of catalog) {
+    const takeaway = chapter(m.id).querySelector('.section-interview .section-card-body');
+    if (!takeaway) continue;
+    const d = el('details','recap');
+    d.append(el('summary',null,m.label+' · '+m.title),takeaway.cloneNode(true),link('#'+m.id,'Read chapter →'));
+    portal.append(d);
+  }
+}
+function labs() {
+  choices(['agent-routing','dispute-workflow','green-spans'].map(name=>[
+    DASH.build.url.replace('/tree/','/blob/').replace('/bank-agent','/labs/')+name+'.py',name+'.py','View on GitHub ↗']));
+  portal.append(el('h2',null,'Chapter exercises'));
+  choices(catalog.flatMap(m=>{
+    const exercises = [...chapter(m.id).querySelectorAll('.section-lab .section-card-title')];
+    return exercises.map(lab=>['#'+m.id+'/'+slugify(lab.textContent),m.label+' · '+m.title,
+      (labSet.has(m.id)?'Chapter lab done ✓ · ':'') + lab.textContent+' →']);
+  }));
+}
+function route() {
+  const key = location.hash.slice(1).split('/')[0] || 'home';
+  if (key !== 'home' && (key === 'overview' || !Object.hasOwn(destinations,key))) {
+    show(fromHash(),false);
+    jumpTo(hashFragment());
+    return;
+  }
+  closeMenu();
+  closeTocPop();
+  tocState = null;
+  document.body.classList.add('in-portal');
+  document.body.classList.remove('is-home');
+  document.getElementById('sidebar').classList.remove('open');
+  markNav(({plan:'interview',diagrams:'resources',design:'interview',challenges:'interview',labs:'projects'})[key] || key);
+  portal.hidden = false;
+  portal.replaceChildren();
+  document.title = 'Enterprise AI Architect';
+  if (key === 'home') renderHome();
+  else {
+    const [title,desc] = destinations[key];
+    document.title = title+' · '+document.title;
+    portal.append(link('#home','← Home'),el('h1',null,title),el('p','lead',desc));
+    switch (key) {
+      case 'projects': addFlagship(portal); addPortfolio(portal); break;
+      case 'interview': interview(); break;
+      case 'design': choices(cases('ch41')); break;
+      case 'challenges': choices(cases('ch42')); break;
+      case 'resources': resources(); break;
+      case 'plan': plan(); break;
+      case 'labs': labs(); break;
+      case 'diagrams':
+        choices(META.flatMap((m,i)=>[...secs[i].querySelectorAll('.svg-figure')].map((fig,j)=>
+          ['#'+m.id+'/visual-'+j,fig.querySelector('title')?.textContent || m.title,m.label+' →'])));
+        break;
+    }
+  }
+  const footer = el('footer');
+  footer.append(link('#home','Enterprise AI Architect'),link('https://medium.com/@jangidajay271','By Ajay Jangid ↗'),link('#whats-new','What’s new'));
+  portal.append(footer);
+  window.scrollTo(0,0);
+}
+
+route();
 </script>
 
 </body>

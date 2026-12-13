@@ -498,21 +498,6 @@ def build():
         "const clone = currentSec.cloneNode(true);\n  clone.querySelectorAll('.visual-diagram-card, .diagram-box').forEach(n => n.remove());\n  const text = clone.innerText || '';\n  const wordCount = text.split(/\\s+/).filter(Boolean).length;",
     )
 
-    # Robustness: if the Mermaid CDN is blocked/slow/ad-blocked, don't let
-    # that ReferenceError take down the entire reader (sidebar, nav, search).
-    orig_script = orig_script.replace(
-        "mermaid.initialize({",
-        "window.__mermaidReady = (typeof mermaid !== 'undefined');\nif (window.__mermaidReady) { try { mermaid.initialize({",
-    )
-    orig_script = orig_script.replace(
-        "    tertiaryColor: '#171b26'\n  }\n});",
-        "    tertiaryColor: '#171b26'\n  }\n}); } catch (e) { window.__mermaidReady = false; console.warn('Mermaid init failed:', e); } }",
-    )
-    orig_script = orig_script.replace(
-        "  try {\n    mermaid.init(undefined, currentSec.querySelectorAll('.mermaid'));\n  } catch (err) {\n    console.log('Mermaid init:', err);\n  }",
-        "  try {\n    if (window.__mermaidReady) mermaid.init(undefined, currentSec.querySelectorAll('.mermaid'));\n  } catch (err) {\n    console.log('Mermaid init:', err);\n  }",
-    )
-
     extra_css = """
 /* ============ v2 additions: section callout cards ============ */
 .section-card {
@@ -684,6 +669,10 @@ blockquote.freshness p { margin: 0; }
 
     with open(f"{SCRIPT_DIR}/reader-theme.css", "r", encoding="utf-8") as f:
         theme_css = f.read()
+    with open(f"{SCRIPT_DIR}/portal.css", encoding="utf-8") as f:
+        theme_css += "\n" + f.read()
+    with open(f"{SCRIPT_DIR}/portal.js", encoding="utf-8") as f:
+        orig_script = orig_script.replace("// Portal entry", f.read())
     full_css = "<style>\n" + orig_css_body.rstrip() + "\n" + extra_css + "\n" + theme_css + "\n</style>"
 
     # Build META for JS + sections HTML
@@ -734,7 +723,7 @@ blockquote.freshness p { margin: 0; }
 
     n_chapters = sum(1 for c in CHAPTER_ORDER if c[1].startswith("Ch "))
     doc = f"""<!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -742,7 +731,7 @@ blockquote.freshness p { margin: 0; }
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 {full_css}
 </head>
 <body>
@@ -751,12 +740,20 @@ blockquote.freshness p { margin: 0; }
 
 <header>
   <button class="mobile-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">☰</button>
-  <a href="#overview" class="brand" aria-label="Enterprise AI Architect — course home">
+  <a href="#home" class="brand" aria-label="Enterprise AI Architect — course home">
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16.5" width="11" height="4" rx="1"/></svg>
     <span class="brand-text">Enterprise AI Architect</span>
   </a>
 
-  <button class="search-btn" id="openSearch">
+  <button id="menuToggle" aria-controls="siteNav" aria-expanded="false">Menu</button>
+  <nav id="siteNav" aria-label="Main">
+    <a href="#overview">Courses</a>
+    <a href="#projects">Projects</a>
+    <a href="#interview">Interview prep</a>
+    <a href="#resources">Resources</a>
+    <a href="https://github.com/Mrjaggu/agentic-ai-architect-learning" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <button class="search-btn" id="openSearch" aria-label="Search the course">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
     <span>Search the course</span>
     <kbd>/</kbd>
@@ -767,6 +764,7 @@ blockquote.freshness p { margin: 0; }
   </div>
 </header>
 
+<main id="portal" hidden></main>
 <div class="app-container">
   <aside class="sidebar" id="sidebar">
     <div class="progress-card">

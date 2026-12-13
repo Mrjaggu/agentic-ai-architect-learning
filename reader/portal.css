@@ -1,0 +1,95 @@
+html.light {
+  --bg:#faf9f6; --panel:#fff; --panel-2:#f6f6fc; --ink:#172033; --muted:#475569;
+  --border:#e0e2e8; --panel-border:var(--border); --accent:#4338ca; --accent-hover:#3527aa;
+  --accent-light:#eeecff; --teal:#0f766e; --amber:#a94b08;
+}
+html.dark {
+  --bg:#0f1219; --panel:#171c26; --panel-2:#1d2330; --ink:#f1f5f9; --muted:#b4bfd0;
+  --border:#30384a; --panel-border:var(--border); --accent:#a5b4fc; --accent-hover:#c5ceff;
+  --accent-light:#292b49; --teal:#5eead4; --amber:#fbbf24; --accent-ink:#101429;
+  color-scheme:dark;
+}
+.in-portal :is(.app-container,.bottom-nav,#reading-progress,#sidebarToggle), #menuToggle { display:none }
+.in-portal { padding:0 }
+.in-portal header { padding-inline:max(5%, (100% - 1140px)/2); height:74px }
+#siteNav { display:flex; gap:clamp(14px,2vw,30px); margin:auto; font-size:.92rem; font-weight:500 }
+#siteNav a, #portal a { text-decoration:none }
+#siteNav a { color:var(--muted); white-space:nowrap }
+#siteNav a:is(:hover,[aria-current]) { color:var(--accent) }
+header .search-btn { flex:0 0 auto; padding:8px }
+header .search-btn span { display:none }
+header .header-right { margin:0 }
+#portal { width:min(90%,1140px); margin:0 auto; padding-top:34px; line-height:1.55; color:var(--ink) }
+#portal a:not([class]) { color:var(--accent); font-weight:500 }
+#portal a:not([class]):hover { text-decoration:underline }
+#portal h1,#portal>h2,#portal .feature h2 { font-family:'IBM Plex Serif',Georgia,serif!important; letter-spacing:-.038em; font-weight:600; line-height:1.1 }
+#portal h1 { font-size:clamp(2.45rem,4.7vw,4.2rem); margin:18px 0 }
+#portal>h2 { font-size:clamp(1.75rem,3vw,2.35rem); margin:48px 0 24px }
+.welcome { display:grid; grid-template-columns:1.17fr 1fr; align-items:center; gap:4%; padding:30px 0 48px }
+#portal .welcome h1 { max-width:17ch; text-wrap:balance }
+#portal p { color:var(--muted) }
+#portal .lead,.welcome p { max-width:62ch; font-size:1.12rem; line-height:1.6; margin:12px 0 24px }
+#portal small { display:block; color:var(--teal); font:600 .78rem var(--mono); text-transform:uppercase; letter-spacing:.095em }
+.actions { display:flex; gap:12px; flex-wrap:wrap; margin:20px 0 0 }
+.actions>* { line-height:1.45 }
+#portal .resume { font-size:.92rem; margin-bottom:0 }
+.stack { width:100%; font:500 14px var(--mono) }
+.stack a:hover path:first-child { opacity:1 }
+.stack a:hover text { fill:var(--accent) }
+.counts { display:grid; grid-template-columns:repeat(4,1fr); padding:22px 0; border-block:1px solid var(--border); color:var(--muted) }
+.counts div { display:flex; gap:12px; align-items:center; justify-content:center; font-size:.96rem }
+.counts div+div { border-left:1px solid var(--border) }
+.counts strong { font:600 1.85rem var(--font); color:var(--ink) }
+.tiles,.choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+.tile,.choices a,.recap { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:24px; color:var(--ink); transition:border-color .16s,box-shadow .16s }
+.tile:hover,.choices a:hover { border-color:var(--accent); box-shadow:0 5px 18px #141c4310 }
+.tile svg { width:28px; height:28px; fill:none; stroke:var(--accent); stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
+.tile:nth-child(3n+2) svg { stroke:var(--teal) }
+.tile:nth-child(3n) svg { stroke:var(--amber) }
+.tile span { float:right; color:var(--muted); font-size:1.18rem }
+.tile h3 { margin:0; font-size:1.22rem; font-weight:600 }
+.tile svg~h3 { margin-top:14px }
+.tile p { margin:6px 0 0; font-size:.98rem }
+.feature { margin:38px 0 24px; border-radius:16px; background:var(--panel-2); border:1px solid var(--border); padding:clamp(20px,4vw,44px) }
+#portal .feature h2 { font-size:clamp(1.45rem,2.7vw,2rem); margin:16px 0; line-height:1.3; max-width:50ch }
+.feature p { max-width:76ch }
+.feature .actions:first-child { margin:0 0 24px }
+.feature button[aria-pressed=true] { color:var(--accent); border-color:currentColor; background:var(--accent-light) }
+#portal summary { cursor:pointer; color:var(--accent); font-weight:600 }
+#portal .choices { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:26px }
+#portal .choices a { color:var(--ink); display:flex; flex-direction:column; justify-content:space-between; gap:10px; padding:20px; overflow-wrap:anywhere }
+.choices span { color:var(--accent); font-size:.9rem }
+.recap { margin:8px 0; padding:16px }
+.schedule>div { display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid var(--border) }
+.schedule input { width:20px; height:20px; flex-shrink:0; accent-color:var(--teal) }
+.schedule input:checked+a { text-decoration:line-through!important }
+#portal footer { margin-top:56px; border-top:1px solid var(--border); padding:28px 0; display:flex; gap:20px; flex-wrap:wrap; font-size:.9rem }
+#portal footer a:first-child { margin-right:auto; color:var(--ink) }
+.svg-figure { scroll-margin-top:90px }
+@media(max-width:1000px) {
+  #menuToggle { display:block; margin-left:auto; padding:6px 8px; color:var(--ink); font:500 .9rem var(--font); background:transparent; border:0; cursor:pointer }
+  #siteNav { display:none }
+  #siteNav.open { display:grid; position:absolute; top:100%; left:0; right:0; background:var(--panel); padding:12px 5%; border-block:1px solid var(--border); gap:0; box-shadow:0 12px 22px #1112 }
+  #siteNav a { padding:12px }
+  .counts div { flex-direction:column; gap:0 }
+  .tiles { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:760px) {
+  .welcome { display:block; padding:10px 0 26px }
+  .stack { display:block; width:min(92%,360px); margin:24px auto 0 }
+  #portal { padding-top:22px }
+  #portal .welcome h1 { max-width:21ch }
+  .in-portal header { height:60px; gap:6px; padding-inline:3% }
+  .in-portal .brand-text { display:block; font-size:.92rem; white-space:normal; line-height:1.1 }
+  .in-portal .brand-mark { flex-shrink:0 }
+  header .search-btn kbd { display:none }
+  header .search-btn { width:34px; margin:0 }
+  .counts { grid-template-columns:repeat(2,1fr); row-gap:18px }
+  .counts div:nth-child(3) { border:0 }
+  .counts div { font-size:.85rem }
+  .tiles,#portal .choices { grid-template-columns:1fr; gap:12px }
+  .tile { padding:18px }
+  .actions>* { font-size:.89rem; padding:10px 12px }
+  .welcome p { font-size:1rem }
+  #portal>h2 { margin-top:32px }
+}

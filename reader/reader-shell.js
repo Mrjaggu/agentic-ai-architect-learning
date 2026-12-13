@@ -1,17 +1,4 @@
 <script>
-mermaid.initialize({
-  startOnLoad: false,
-  theme: 'dark',
-  themeVariables: {
-    fontFamily: 'IBM Plex Sans, sans-serif',
-    primaryColor: '#1f6f7f',
-    primaryTextColor: '#ffffff',
-    lineColor: '#5fb8c8',
-    secondaryColor: '#1b2a36',
-    tertiaryColor: '#171b26'
-  }
-});
-
 const META = [
   {"label": "Overview", "title": "Curriculum Overview", "module": "Foundations"},
   {"label": "Ch 1", "title": "The Evolution of AI Systems", "module": "Module A — Foundations"},
@@ -65,7 +52,7 @@ function setTheme(isDark) {
   themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
   localStorage.setItem('pref_theme', isDark ? 'dark' : 'light');
 }
-setTheme(localStorage.getItem('pref_theme') !== 'light');
+setTheme(localStorage.getItem('pref_theme') === 'dark');
 themeToggle.onclick = () => setTheme(!document.documentElement.classList.contains('dark'));
 
 // Sidebar Construction — collapsible module groups with progress counts
@@ -200,6 +187,13 @@ document.getElementById('toggleCompleteBtn').onclick = () => toggleComplete(cur)
 
 // Show Chapter Function
 function show(i, push) {
+  closeMenu();
+  closeTocPop();
+  portal.hidden = true;
+  document.body.classList.remove('in-portal');
+  markNav('overview');
+  document.title = META[i]?.title + ' · Enterprise AI Architect';
+  if (META[i]?.id.startsWith('ch')) localStorage.setItem('lastChapter', META[i].id);
   cur = Math.max(0, Math.min(META.length - 1, i));
   secs.forEach((s, j) => { s.hidden = j !== cur; });
 
@@ -228,11 +222,7 @@ function show(i, push) {
   window.scrollTo(0, 0);
 
   // Re-run Mermaid rendering for current visible section
-  try {
-    mermaid.init(undefined, currentSec.querySelectorAll('.mermaid'));
-  } catch (err) {
-    console.log('Mermaid init:', err);
-  }
+  renderDiagrams(currentSec);
 
   // Close sidebar on mobile
   document.getElementById('sidebar').classList.remove('open');
@@ -248,6 +238,15 @@ function hashFragment() {
 function jumpTo(frag) {
   if (!frag) return;
   const sec = secs[cur];
+  if (/^visual-\d+$/.test(frag)) {
+    const figure = sec.querySelectorAll('.svg-figure')[Number(frag.slice(7))];
+    if (figure) {
+      figure.closest('.track-block')?.classList.remove('track-collapsed');
+      figure.closest('details')?.setAttribute('open', '');
+      figure.scrollIntoView();
+    }
+    return;
+  }
   const want = slugify(frag);
   const target = [...sec.querySelectorAll('.section-card-title, h2, h3')].find(h => slugify(h.textContent).includes(want));
   if (!target) return;
@@ -323,7 +322,7 @@ function applyTrack() {
 
 document.getElementById('prevBtn').onclick = () => show(cur - 1);
 document.getElementById('nextBtn').onclick = () => show(cur + 1);
-window.addEventListener('hashchange', () => { show(fromHash(), false); jumpTo(hashFragment()); });
+window.addEventListener('hashchange', route);
 
 // Wrap Code blocks with Copy Buttons
 secs.forEach(sec => {
@@ -429,7 +428,7 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     openSearchModal();
   }
-  if (document.activeElement.tagName === 'INPUT') return;
+  if (!portal.hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === 'ArrowLeft') show(cur - 1);
   if (e.key === 'ArrowRight') show(cur + 1);
 });
@@ -746,7 +745,7 @@ function renderDashboard() {
   const hero = el('section', 'dash-hero');
   const heroText = el('div', 'dash-hero-text');
   heroText.appendChild(el('h1', 'dash-title', 'Learn to design, build, run and defend enterprise AI systems.'));
-  heroText.appendChild(el('p', 'dash-lede', DASH.chapters + ' chapters in ' + (DASH.modules.length - 1) +
+  heroText.appendChild(el('p', 'dash-lede', (DASH.chapters - 1) + ' chapters and a primer in ' + (DASH.modules.length - 1) +
     ' modules, built around one running design: an AI platform for a regulated bank. Each chapter ends with something you can build and defend in an interview.'));
   const ctas = el('div', 'dash-ctas');
   const nextId = nextUnread(path ? path.chapters : null) || nextUnread();
@@ -764,40 +763,7 @@ function renderDashboard() {
   hero.append(heroText, stats);
   root.appendChild(hero);
 
-  // The flagship project: one application, six milestones
-  const B = DASH.build;
-  const fx = el('section', 'flagship');
-  const fxMain = el('div', 'flagship-main');
-  fxMain.appendChild(el('div', 'flagship-label', 'The project you build'));
-  fxMain.appendChild(el('h2', 'flagship-title', 'Build the Enterprise Banking Agent'));
-  fxMain.appendChild(el('p', 'flagship-what', 'One Python application, grown over six milestones — from a designed workflow to a deployed service. Each milestone has a design decision, a failure you reproduce on purpose, and a result a command checks for you.'));
-  const steps = el('ol', 'build-steps');
-  B.milestones.forEach(m => {
-    const li = el('li', 'build-step');
-    const txt = el('div', 'build-text');
-    txt.append(el('span', 'build-title', m.title), el('span', 'build-result', m.result));
-    const chs = el('div', 'build-chapters');
-    m.chapters.forEach(id => {
-      const i = idxOf(id);
-      if (i < 0) return;
-      const b = el('button', 'mini' + (isDone(i) ? ' done' : ''), META[i].label); b.type = 'button';
-      b.title = META[i].title; b.onclick = () => show(i);
-      chs.appendChild(b);
-    });
-    li.append(txt, chs);
-    steps.appendChild(li);
-  });
-  fxMain.appendChild(steps);
-  const fxSide = el('div', 'flagship-side');
-  const facts = el('dl', 'flagship-facts');
-  [['Code', 'Python 3.10+, standard library'], ['Runs', 'Offline, in Colab or locally'], ['Model', 'Deterministic, or any OpenAI-compatible LLM'],
-   ['Deploys to', 'AWS ECS or Azure Container Apps'], ['Checks', 'python -m bankagent milestone 1–6']].forEach(([k, v]) => { facts.append(el('dt', null, k), el('dd', null, v)); });
-  const go = el('a', 'btn-primary', 'Open the project'); go.href = B.url; go.target = '_blank'; go.rel = 'noopener';
-  const setup = el('a', 'btn-quiet', 'Setup: Colab or local'); setup.href = B.setup; setup.target = '_blank'; setup.rel = 'noopener';
-  const btns = el('div', 'flagship-buttons'); btns.append(go, setup);
-  fxSide.append(facts, btns);
-  fx.append(fxMain, fxSide);
-  root.appendChild(fx);
+  addFlagship(root);
 
   // Reading paths
   const paths = el('section', 'dash-block'); paths.id = 'dash-paths';
@@ -866,6 +832,63 @@ function renderDashboard() {
   map.appendChild(stack);
   root.appendChild(map);
 
+  addPortfolio(root);
+
+  addPractice(root, readyN, chapters);
+
+  // Author
+  const au = el('section', 'dash-author');
+  const t = el('div', 'author-text');
+  t.appendChild(el('h2', 'dash-h', 'Who wrote this'));
+  const p1 = el('p', null, 'Ajay Jangid — an AI architect with 7+ years of experience across AI/ML, NLP, search and information retrieval, specializing in designing production-grade generative AI, agentic workflows and multi-agent platforms.');
+  t.appendChild(p1);
+  const links = el('div', 'author-links');
+  [['LinkedIn', 'https://www.linkedin.com/in/ajayjangid21/'], ['Medium', 'https://medium.com/@jangidajay271'], ['Email', 'mailto:jangidajay271@gmail.com']].forEach(([l, h]) => {
+    const a = el('a', null, l); a.href = h; if (!h.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } links.appendChild(a);
+  });
+  t.appendChild(links);
+  au.appendChild(t);
+  root.appendChild(au);
+}
+
+function addFlagship(root) {
+  // The flagship project: one application, six milestones
+  const B = DASH.build;
+  const fx = el('section', 'flagship');
+  const fxMain = el('div', 'flagship-main');
+  fxMain.appendChild(el('div', 'flagship-label', 'The project you build'));
+  fxMain.appendChild(el('h2', 'flagship-title', 'Build the Enterprise Banking Agent'));
+  fxMain.appendChild(el('p', 'flagship-what', 'One Python application, grown over six milestones — from a designed workflow to a deployed service. Each milestone has a design decision, a failure you reproduce on purpose, and a result a command checks for you.'));
+  const steps = el('ol', 'build-steps');
+  B.milestones.forEach(m => {
+    const li = el('li', 'build-step');
+    const txt = el('div', 'build-text');
+    txt.append(el('span', 'build-title', m.title), el('span', 'build-result', m.result));
+    const chs = el('div', 'build-chapters');
+    m.chapters.forEach(id => {
+      const i = idxOf(id);
+      if (i < 0) return;
+      const b = el('button', 'mini' + (isDone(i) ? ' done' : ''), META[i].label); b.type = 'button';
+      b.title = META[i].title; b.onclick = () => show(i);
+      chs.appendChild(b);
+    });
+    li.append(txt, chs);
+    steps.appendChild(li);
+  });
+  fxMain.appendChild(steps);
+  const fxSide = el('div', 'flagship-side');
+  const facts = el('dl', 'flagship-facts');
+  [['Code', 'Python 3.10+, standard library'], ['Runs', 'Offline, in Colab or locally'], ['Model', 'Deterministic, or any OpenAI-compatible LLM'],
+   ['Deploys to', 'AWS ECS or Azure Container Apps'], ['Checks', 'python -m bankagent milestone 1–6']].forEach(([k, v]) => { facts.append(el('dt', null, k), el('dd', null, v)); });
+  const go = el('a', 'btn-primary', 'Open the project'); go.href = B.url; go.target = '_blank'; go.rel = 'noopener';
+  const setup = el('a', 'btn-quiet', 'Setup: Colab or local'); setup.href = B.setup; setup.target = '_blank'; setup.rel = 'noopener';
+  const btns = el('div', 'flagship-buttons'); btns.append(go, setup);
+  fxSide.append(facts, btns);
+  fx.append(fxMain, fxSide);
+  root.appendChild(fx);
+}
+
+function addPortfolio(root) {
   // Portfolio
   const proj = el('section', 'dash-block');
   proj.appendChild(el('h2', 'dash-h', 'Five portfolio projects'));
@@ -886,7 +909,9 @@ function renderDashboard() {
   });
   proj.appendChild(plist);
   root.appendChild(proj);
+}
 
+function addPractice(root, readyN, chapters) {
   // Interview practice
   const iv = el('section', 'dash-block');
   iv.appendChild(el('h2', 'dash-h', 'Interview practice'));
@@ -894,7 +919,7 @@ function renderDashboard() {
   const grid = el('div', 'practice');
   const items = [
     ['ch40', DASH.interview.questions + ' graded questions', 'Senior, Architect and Principal level, with model answers hidden until you try.'],
-    ['ch40', 'Live build and project deep dives', 'A 75-minute POC round and five-round drills on each portfolio project.'],
+    ['ch40/live-build-round', 'Live build and project deep dives', 'A 75-minute POC round and five-round drills on each portfolio project.'],
     ['ch41', DASH.interview.cases + ' design case studies', 'Banking, healthcare, retail, telecom — and the full bank AI platform.'],
     ['ch42', DASH.interview.decisions + ' decision challenges', 'Choose, justify, name the failure, defend it. Then write the ADR.'],
     ['ch22', 'Quick-recall answers', 'The 30-second answer to the questions that come up most.'],
@@ -903,27 +928,39 @@ function renderDashboard() {
   items.forEach(([id, t, d]) => {
     const b = el('button', 'practice-item'); b.type = 'button';
     b.append(el('span', 'practice-title', t), el('span', 'practice-desc', d));
-    b.onclick = () => show(idxOf(id));
+    b.onclick = () => { location.hash = id; };
     grid.appendChild(b);
   });
   iv.appendChild(grid);
   root.appendChild(iv);
-
-  // Author
-  const au = el('section', 'dash-author');
-  const t = el('div', 'author-text');
-  t.appendChild(el('h2', 'dash-h', 'Who wrote this'));
-  const p1 = el('p', null, 'Ajay Jangid — an AI architect with 7+ years of experience across AI/ML, NLP, search and information retrieval, specializing in designing production-grade generative AI, agentic workflows and multi-agent platforms.');
-  t.appendChild(p1);
-  const links = el('div', 'author-links');
-  [['LinkedIn', 'https://www.linkedin.com/in/ajayjangid21/'], ['Medium', 'https://medium.com/@jangidajay271'], ['Email', 'mailto:jangidajay271@gmail.com']].forEach(([l, h]) => {
-    const a = el('a', null, l); a.href = h; if (!h.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } links.appendChild(a);
-  });
-  t.appendChild(links);
-  au.appendChild(t);
-  root.appendChild(au);
 }
 
-show(fromHash(), false);
-jumpTo(hashFragment());
+// Keep navigation available while the optional diagram renderer loads.
+let diagramReady = false;
+function renderDiagrams(section) {
+  const nodes = section.querySelectorAll('.mermaid:not([data-processed])');
+  if (diagramReady && nodes.length) {
+    mermaid.run({nodes}).catch(error => console.warn('Diagram rendering failed', error));
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.mermaid) return;
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'dark',
+    themeVariables: {
+      fontFamily: 'IBM Plex Sans, sans-serif',
+      primaryColor: '#1f6f7f',
+      primaryTextColor: '#ffffff',
+      lineColor: '#5fb8c8',
+      secondaryColor: '#1b2a36',
+      tertiaryColor: '#171b26'
+    }
+  });
+  diagramReady = true;
+  if (portal.hidden) renderDiagrams(secs[cur]);
+});
+
+// Portal entry
+route();
 </script>
