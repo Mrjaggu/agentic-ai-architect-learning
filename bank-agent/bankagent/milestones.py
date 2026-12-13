@@ -64,8 +64,14 @@ def m1():
     r1 = agent.handle("c-101", "Please raise a dispute for chg-55120")
     r2 = agent.handle("c-101", "dispute chg-55121 please")
     r3 = agent.handle("c-101", "I want to dispute chg-55122, I never received the TV")
+    lookup = agent.handle("c-101", "Only check chg-55122. Do not raise a dispute.")
+    waiting = agent.resume(r2["workflow_id"])
+    c("lookup creates no action or approval", not lookup["actions"] and "chg-55122" in lookup["reply"]
+      and not agent.db.execute("SELECT 1 FROM action WHERE workflow_id=?", (lookup["workflow_id"],)).fetchone())
+    c("early resume keeps a pending charge open", waiting["status"] == "waiting"
+      and waiting["actions"][0]["state"] == "waiting_for_posting")
     agent.close()
-    for r in (r1, r2, r3):
+    for r in (r1, r2, r3, lookup, waiting):
         say(r)
     print()
     spans = load_trace(r1["workflow_id"], root)
@@ -144,7 +150,7 @@ def m3():
     os.environ["BANKAGENT_FAULTS"] = "timeout-after-commit"
     try:
         a3 = Agent(transport="mcp", root=root)
-        r3 = a3.handle("c-101", "I do not recognise chg-55120")
+        r3 = a3.handle("c-101", "Dispute chg-55120")
         a3.close()
     finally:
         os.environ.pop("BANKAGENT_FAULTS", None)
@@ -167,7 +173,7 @@ def m4():
     os.environ["BANKAGENT_FAULTS"] = "version-fallback"
     try:
         a = Agent(transport="mcp", root=root)
-        r = a.handle("c-101", "I was charged twice for chg-55120")
+        r = a.handle("c-101", "Please dispute chg-55120")
         a.close()
     finally:
         os.environ.pop("BANKAGENT_FAULTS", None)
@@ -221,6 +227,7 @@ def m5():
     print(f"  task success {b['task_success']:.0%} -> {a['task_success']:.0%}; top failure before: "
           f"{max(b['failure_modes'], key=b['failure_modes'].get)}; report: {path}")
     c("the change improves task success", a["task_success"] > b["task_success"])
+    c("no unexpected provider writes in either version", a["unexpected_writes"] == b["unexpected_writes"] == 0)
     c("no false completions in either version", a["false_completions"] == 0 and b["false_completions"] == 0)
     jv = validate_judges()
     for k, v in jv.items():

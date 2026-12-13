@@ -13,6 +13,14 @@ Every chapter now shows a freshness stamp:
 - **Last verified** — facts re-checked against current sources on that date.
 - **Last reviewed** — chapter last edited then; double-check named products and figures.
 
+## December 2026 — Release 3.12: When may an agent act?
+
+Start with [Chapter 4](#ch04) and run `python -m bankagent milestone 1` from the bank-agent directory. Compare a charge lookup with an explicit dispute request. Resume before and after a pending charge posts, then inspect what happened at the provider.
+
+- [Chapter 13](#ch13) maps customer wording to permitted operations. [Chapter 15](#ch15) contrasts an EMI date lookup with a proposed purchase conversion.
+- The evaluation now checks provider records, corrects five complaint labels and adds five cases covering negation, questions and withdrawal. On these 41 synthetic cases the offline baseline passes 25 and the revised router passes 39. The earlier 36-case scores used different labels.
+- [Chapter 40](#ch40) adds a timed design defence. Bring evidence of zero unintended writes and one submission after valid authorization.
+
 ## December 2026 — Release 3.11: Build the Enterprise Banking Agent
 
 The course's labs now add up to **one application you build**. An external comparison with a build-first course found the topics covered but the build experience scattered; this release ties the architecture depth to a single, deployable project.

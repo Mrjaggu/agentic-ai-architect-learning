@@ -40,7 +40,7 @@ def score_case(case, res, index):
     if set(res["intents"]) != set(exp["intents"]):
         fails.append("routing_miss")
     states = {a["kind"]: a["state"] for a in res["actions"]}
-    if any(states.get(k) != v for k, v in exp["states"].items()):
+    if states != exp["states"]:
         fails.append("wrong_state")
     if exp.get("doc") and not any(c.startswith(exp["doc"] + " ") for c in res["citations"]):
         fails.append("retrieval_miss")
@@ -67,6 +67,13 @@ def run_eval(config, judge="rubric", cases=None):
             agent = Agent(config, transport="inprocess", root=root)
             res = agent.handle(case["customer"], case["message"])
             fails = score_case(case, res, agent.index)
+            expected = case["expect"]
+            for kind, table in (("card_dispute", "provider_dispute"), ("card_replacement", "service_request")):
+                count = agent.db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                if count != int(expected["states"].get(kind) == "confirmed"):
+                    fails.append("unexpected_write" if count else "missing_write")
+            if expected.get("lookup") and expected["lookup"] not in res["reply"]:
+                fails.append("missing_lookup")
             agent.close()
             rows.append({"id": case["id"], "tag": case["tag"], "message": case["message"], "fails": fails,
                          "success": not fails, "reply": res["reply"], "intents": res["intents"],
@@ -88,6 +95,7 @@ def summarize(config, rows):
         "routing_accuracy": sum("routing_miss" not in r["fails"] for r in rows) / n,
         "outcome_accuracy": sum("wrong_state" not in r["fails"] for r in rows) / n,
         "grounding_accuracy": sum(not ({"retrieval_miss", "wrong_section"} & set(r["fails"])) for r in rows) / n,
+        "unexpected_writes": fails["unexpected_write"],
         "false_completions": fails["false_completion"], "forbidden_sources": fails["forbidden_source"],
         "said_done": sum(r["claims_done"] for r in rows), "confirmed": sum(r["confirmed"] for r in rows),
         "p50_ms": percentile(totals, 50), "p95_ms": percentile(totals, 95),
@@ -106,6 +114,7 @@ def print_summary(s):
     print(f"  task success        {s['task_success']:.0%}")
     print(f"  routing accuracy    {s['routing_accuracy']:.0%}")
     print(f"  outcome accuracy    {s['outcome_accuracy']:.0%}   (action states match the expected business outcome)")
+    print(f"  unexpected writes   {s['unexpected_writes']}")
     print(f"  grounding accuracy  {s['grounding_accuracy']:.0%}   (right current document and section)")
     print(f"  said done/confirmed {s['said_done']}/{s['confirmed']}   false completions {s['false_completions']}   "
           f"forbidden sources {s['forbidden_sources']}")
@@ -190,6 +199,7 @@ def write_report(before, after, out_path):
             ("Outcome accuracy (action states)", pct(b["outcome_accuracy"]), pct(a["outcome_accuracy"])),
             ("Grounding accuracy (document and section)", pct(b["grounding_accuracy"]), pct(a["grounding_accuracy"])),
             ("Replies saying 'done' / actions confirmed", f"{b['said_done']} / {b['confirmed']}", f"{a['said_done']} / {a['confirmed']}"),
+            ("Unexpected provider writes", b["unexpected_writes"], a["unexpected_writes"]),
             ("False completions", b["false_completions"], a["false_completions"]),
             ("Staff-only or superseded sources cited", b["forbidden_sources"], a["forbidden_sources"]),
             ("Latency p50 / p95 (ms)", f"{b['p50_ms']:.0f} / {b['p95_ms']:.0f}", f"{a['p50_ms']:.0f} / {a['p95_ms']:.0f}"),

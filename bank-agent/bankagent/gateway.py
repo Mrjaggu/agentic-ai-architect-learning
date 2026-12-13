@@ -59,6 +59,7 @@ class MCPClient:
         if self.proc.poll() is None:
             self.proc.stdin.close()
             self.proc.wait(timeout=5)
+        self.proc.stdout.close()
 
 
 class Gateway:

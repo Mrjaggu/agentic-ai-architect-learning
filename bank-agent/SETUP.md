@@ -20,7 +20,7 @@ You need Python 3.10 or newer and git. Nothing else for the core.
 git clone https://github.com/Mrjaggu/agentic-ai-architect-learning.git
 cd agentic-ai-architect-learning/bank-agent
 python3 --version                              # 3.10+
-python3 -m unittest discover -s tests          # 9 tests, about 3 seconds
+python3 -m unittest discover -s tests          # milestone and workflow tests
 python3 -m bankagent milestone 1
 ```
 

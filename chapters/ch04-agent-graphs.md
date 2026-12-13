@@ -109,6 +109,33 @@ Use one evolving dispute workflow and revise it as the world changes. Five steps
 
 **Parallel branches need a partial-completion rule.** If three branches run and one exceeds the response deadline, decide in advance whether a partial answer is valid, which branch may continue in the background, and how its eventual result reaches the customer — correlated by the workflow ID and the branch's action ID, not by hoping the conversation is still open.
 
+## 3c. When a complaint sounds like an instruction
+
+A customer says, “I was charged twice for chg-55120. Only check it. Do not raise a dispute.” The router recognizes a dispute. What may the system actually do?
+
+Run these from the bank-agent directory with the offline model, using a fresh practice bank. Compare the operations and receipts in the two traces.
+
+```bash
+python -m bankagent run "I was charged twice for chg-55120. Only check it. Do not raise a dispute." --trace
+python -m bankagent run "Please dispute chg-55120 and tell me when my EMI is due" --trace
+python -m unittest -v tests.test_workflow
+```
+
+The first trace should contain **policy.operation = lookup** and a charge read. Checking one record establishes its status. Proving a duplicate would require a second transaction and matching evidence. The second request permits a write in this simulator. The independent EMI lookup runs first, then the handler checks ownership, posting status and the review threshold.
+
+### Resume from the last durable fact
+
+| Last recorded fact | On resume | Evidence required to advance |
+|---|---|---|
+| Charge pending | Fetch the charge again. Keep the request open while pending. | Same customer, posted charge, current policy and fresh amount check |
+| Reviewer approval pending | Wait for a reviewer, then revalidate the inputs and expiry. | Matching approval digest and valid approval window |
+| Provider accepted | Poll the existing request ID. | Confirmed status and dispute ID |
+| Dispute confirmed | Return the saved result. | Original receipt, with no second write |
+
+**Break it.** Open the test named `test_resume_preserves_independent_lookup`. Predict the number of EMI reads and dispute submissions across the initial request, early resume, posting event and final replay. The expected totals are one each. Now change the posted amount to INR 50,000. The next state should be awaiting approval and the provider should have zero disputes. The companion approval test demonstrates this branch.
+
+**Design review.** The lab accepts a small set of complete English commands. A real application can present an authenticated confirmation screen showing the operation, charge, amount and expiry. Bind the confirmation to that exact payload. A new amount should trigger a fresh customer decision where the agreed scope changes. Operations approval is a separate check.
+
 ## 4. The durability layer — what turns a diagram into a system
 
 Four features separate a graph on a whiteboard from a graph in production, and each solves a specific failure you will hit without it.

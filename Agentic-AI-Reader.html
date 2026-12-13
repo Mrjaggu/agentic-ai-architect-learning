@@ -1708,7 +1708,15 @@ ul.learn-list li::before { content: '✓'; position: absolute; left: 4px; top: 0
 <li><strong>Last verified</strong> — facts re-checked against current sources on that date.</li>
 <li><strong>Last reviewed</strong> — chapter last edited then; double-check named products and figures.</li>
 </ul>
-</div></div><div class="track-block" data-title="December 2026 — Release 3.11: Build the Enterprise Banking Agent" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.11: Build the Enterprise Banking Agent</h2>
+</div></div><div class="track-block" data-title="December 2026 — Release 3.12: When may an agent act?" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.12: When may an agent act?</h2>
+<p>Start with <a href="#ch04">Chapter 4</a> and run <code>python -m bankagent milestone 1</code> from the bank-agent directory. Compare a charge lookup with an explicit dispute request. Resume before and after a pending charge posts, then inspect what happened at the provider.</p>
+<ul>
+<li><a href="#ch13">Chapter 13</a> maps customer wording to permitted operations. <a href="#ch15">Chapter 15</a> contrasts an EMI date lookup with a proposed purchase conversion.</li>
+<li>The evaluation now checks provider records, corrects five complaint labels and adds five cases covering negation, questions and withdrawal. On these 41 synthetic cases the offline baseline passes 25 and the revised router passes 39. The earlier 36-case scores used different labels.</li>
+<li><a href="#ch40">Chapter 40</a> adds a timed design defence. Bring evidence of zero unintended writes and one submission after valid authorization.</li>
+</ul>
+</div>
+<div class="track-block" data-title="December 2026 — Release 3.11: Build the Enterprise Banking Agent" data-tracks="beginner engineer senior principal architect manager"><h2>December 2026 — Release 3.11: Build the Enterprise Banking Agent</h2>
 <p>The course's labs now add up to <strong>one application you build</strong>. An external comparison with a build-first course found the topics covered but the build experience scattered; this release ties the architecture depth to a single, deployable project.</p>
 <ul>
 <li><strong><a href="https://github.com/Mrjaggu/agentic-ai-architect-learning/tree/main/bank-agent"><code>bank-agent/</code></a></strong> — a Python application grown over six milestones: design the workflow, ground it in policy, add tools, memory and approval, trace and break it, evaluate and tune it, deploy and defend it. Each milestone has a starting point, a design decision, a failure to reproduce and an observable result that <code>python -m bankagent milestone N</code> checks. Nine acceptance tests run in about three seconds.</li>
@@ -3602,7 +3610,50 @@ return fail_closed("iteration budget exhausted")   # never loop on hope
 <p><strong>Constraints live in state, not in the context window.</strong> "The customer approved disputing only charge chg-55120" belongs in a typed field that the dispatch step enforces — not in a transcript that context compaction (Ch 8) may summarize away after a long transaction history. Record which context items were included or dropped for each model call, by ID and hash rather than full text, so a reviewer can tell whether an answer changed because state was lost, retrieval differed or the model changed — without logging the customer's full prompt.</p>
 <p><strong>In-flight runs need a version policy.</strong> Pin the workflow version and every tool contract version to the run when it starts. When tool v2 ships while 300 runs are paused for approval, decide per change: let them <strong>drain</strong> on v1, <strong>migrate at a safe point</strong> (only between steps, only when the v2 contract accepts the run's state), or <strong>re-plan</strong> (start a new run and close the old one with a reason). Record the contract version each execution actually used — the trace is how you prove which runs took which path.</p>
 <p><strong>Parallel branches need a partial-completion rule.</strong> If three branches run and one exceeds the response deadline, decide in advance whether a partial answer is valid, which branch may continue in the background, and how its eventual result reaches the customer — correlated by the workflow ID and the branch's action ID, not by hoping the conversation is still open.</p>
-</div><div class="track-block" data-title="4. The durability layer — what turns a diagram into a system" data-tracks="beginner engineer senior principal architect"><h2>4. The durability layer — what turns a diagram into a system</h2>
+</div><div class="track-block" data-title="3c. When a complaint sounds like an instruction" data-tracks="beginner engineer senior principal architect"><h2>3c. When a complaint sounds like an instruction</h2>
+<p>A customer says, “I was charged twice for chg-55120. Only check it. Do not raise a dispute.” The router recognizes a dispute. What may the system actually do?</p>
+<p>Run these from the bank-agent directory with the offline model, using a fresh practice bank. Compare the operations and receipts in the two traces.</p>
+<pre><code class="language-bash">python -m bankagent run &quot;I was charged twice for chg-55120. Only check it. Do not raise a dispute.&quot; --trace
+python -m bankagent run &quot;Please dispute chg-55120 and tell me when my EMI is due&quot; --trace
+python -m unittest -v tests.test_workflow
+</code></pre>
+<p>The first trace should contain <strong>policy.operation = lookup</strong> and a charge read. Checking one record establishes its status. Proving a duplicate would require a second transaction and matching evidence. The second request permits a write in this simulator. The independent EMI lookup runs first, then the handler checks ownership, posting status and the review threshold.</p>
+<h3>Resume from the last durable fact</h3>
+<table>
+<thead>
+<tr>
+<th>Last recorded fact</th>
+<th>On resume</th>
+<th>Evidence required to advance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Charge pending</td>
+<td>Fetch the charge again. Keep the request open while pending.</td>
+<td>Same customer, posted charge, current policy and fresh amount check</td>
+</tr>
+<tr>
+<td>Reviewer approval pending</td>
+<td>Wait for a reviewer, then revalidate the inputs and expiry.</td>
+<td>Matching approval digest and valid approval window</td>
+</tr>
+<tr>
+<td>Provider accepted</td>
+<td>Poll the existing request ID.</td>
+<td>Confirmed status and dispute ID</td>
+</tr>
+<tr>
+<td>Dispute confirmed</td>
+<td>Return the saved result.</td>
+<td>Original receipt, with no second write</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Break it.</strong> Open the test named <code>test_resume_preserves_independent_lookup</code>. Predict the number of EMI reads and dispute submissions across the initial request, early resume, posting event and final replay. The expected totals are one each. Now change the posted amount to INR 50,000. The next state should be awaiting approval and the provider should have zero disputes. The companion approval test demonstrates this branch.</p>
+<p><strong>Design review.</strong> The lab accepts a small set of complete English commands. A real application can present an authenticated confirmation screen showing the operation, charge, amount and expiry. Bind the confirmation to that exact payload. A new amount should trigger a fresh customer decision where the agreed scope changes. Operations approval is a separate check.</p>
+</div>
+<div class="track-block" data-title="4. The durability layer — what turns a diagram into a system" data-tracks="beginner engineer senior principal architect"><h2>4. The durability layer — what turns a diagram into a system</h2>
 <p>Four features separate a graph on a whiteboard from a graph in production, and each solves a specific failure you will hit without it.</p>
 <ul>
 <li><strong>Checkpoints.</strong> State persists after every node. Without this, a crash between <code>fetch_profile</code> and <code>check_policy</code> means the <em>entire</em> run — including the transaction fetch that already succeeded and cost tokens and an API call — is lost and must restart from zero. With checkpointing, resume picks up exactly at <code>check_policy</code> with <code>transaction</code> and <code>profile</code> already populated. For a run that touches paid APIs or expensive retrieval, this is not a nicety; it's the difference between a five-second resume and a five-minute re-run that also duplicates any side effects the first attempt already caused (which is why Chapter 6's idempotency matters even inside a single graph run).</li>
@@ -5544,7 +5595,47 @@ if not grade(evidence, q).sufficient:   # self-correction: check before generati
 <p>With <code>reason</code>, <code>retryable</code> and <code>valid_next</code>, the orchestrator — not the model — chooses between waiting, collecting missing information, escalating and stopping. The model can still explain the situation to the customer, but it no longer decides whether a payment-adjacent action is retried.</p>
 <p><strong>3. Separate acknowledgement from completion.</strong> Many enterprise APIs accept a request and process it later. <code>accepted</code> with a request ID means "queued", not "done". Return the state explicitly — <code>accepted</code>, <code>pending</code>, <code>confirmed</code>, <code>rejected</code> — with the authoritative identifier for each, and never let a customer-facing "done" depend on anything weaker than <code>confirmed</code> plus the provider's record ID (Ch 4 §3b).</p>
 <p>All three are exercised, broken and fixed, in <a href="#ch04/green-spans">Ch 4's green-spans lab</a>: the tool-version, typed-error and false-confirmation scenarios.</p>
-</div><div class="track-block" data-title="4. Structured outputs at the boundary" data-tracks="beginner engineer senior principal architect"><h2>4. Structured outputs at the boundary</h2>
+</div><div class="track-block" data-title="3d. Decide which effects a request permits" data-tracks="beginner engineer senior principal architect"><h2>3d. Decide which effects a request permits</h2>
+<p>A tool can declare that it writes data. The workflow must still establish whether this customer requested that particular change. Read the tool specifications in <code>bankagent/tools.py</code>, then find <code>permitted_operation</code> in <code>bankagent/workflow.py</code>. Compare these decisions before opening the tests.</p>
+<table>
+<thead>
+<tr>
+<th>Customer message</th>
+<th>Permitted effect in the lab</th>
+<th>What to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check chg-55120</td>
+<td>Read the customer's charge</td>
+<td>No action row or provider dispute</td>
+</tr>
+<tr>
+<td>Dispute chg-55120, actually cancel that</td>
+<td>Withhold the proposed write</td>
+<td>No provider receipt</td>
+</tr>
+<tr>
+<td>Dispute chg-55120</td>
+<td>Submit after validation</td>
+<td>One action key and one provider receipt</td>
+</tr>
+<tr>
+<td>Dispute chg-55122</td>
+<td>Request staff review</td>
+<td>Pending approval and zero submissions</td>
+</tr>
+<tr>
+<td>Do not replace my card</td>
+<td>Hold the replacement</td>
+<td>Zero service requests</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extend the contract.</strong> Model a cancellation that arrives in a later message. Give it a target action ID and compare its state atomically before allowing cancellation. Before dispatch, mark the action cancelled. After dispatch, reconcile the provider outcome and explain whether a separate reversal is available. The same-message example above tests withdrawal before dispatch. Cross-message cancellation is a design exercise.</p>
+</div>
+<div class="track-block" data-title="4. Structured outputs at the boundary" data-tracks="beginner engineer senior principal architect"><h2>4. Structured outputs at the boundary</h2>
 <p>The same schema machinery, pointed at final answers: constrain outputs to a typed schema (native structured-output modes or grammar-constrained decoding) so downstream systems consume types, not prose (Ch6's workers persist typed results). Validate at the boundary; on failure, one repair pass with the validation error, then fail closed. Schema-first output design is what makes agents composable with ordinary software.</p>
 </div><div class="track-block" data-title="4b. Skills — the other half of capability" data-tracks="beginner engineer senior principal architect"><h2>4b. Skills — the other half of capability</h2>
 <p>Tools give an agent the ability to <em>act</em>; <strong>Agent Skills</strong> give it the knowledge of <em>how to do a job well</em>. A skill is a folder — <code>SKILL.md</code> (instructions, conventions, checklists) plus optional scripts and reference files — that the agent loads <strong>progressively</strong>: at startup it sees only each skill's name and one-line description (a few dozen tokens); when a task matches, it reads the full instructions; scripts run only if needed. Anthropic open-sourced the format in late 2025 and it spread across the ecosystem through 2026 — treat it as a standard, like MCP.</p>
@@ -5950,7 +6041,33 @@ shortlist clear        n=100 exact= 98.0% wrong=  0.0% candidate_recall=100.0% p
 </code></pre>
 <p><strong>What to notice.</strong> The rules router misses the paraphrase ("when is my instalment due") with candidate recall 0% — a <em>discovery</em> failure: the right agent never reached the shortlist. The overlap run is a different failure: recall stays at 100%, but the two duplicate-charge requests now match two capabilities and end in clarification — a <em>selection</em> failure caused by an ambiguous registry, not by search. Wrong invocations stay at 0% because every dispatch is checked against the shortlist. The 100 template-generated clear cases check coverage only; add independently written paraphrases and held-out ambiguous requests before drawing quality conclusions.</p>
 <p><strong>Deliverable.</strong> Explain which route failed and why. Extend the comparison with a flat 50-definition model prompt and a constrained model selector over the same shortlist. Use the same held-out queries and model settings, record input and output tokens, and include model and handler latency when calculating cost per successful task. Choose a design based on the measured trade-off.</p>
-</div></div><div class="track-block section-card section-architect" data-title="9. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">9. Architect's take: the banking read</span></div><div class="section-card-body">
+</div></div><div class="track-block" data-title="8c. Who decides execution order?" data-tracks="beginner engineer senior principal architect"><h2>8c. Who decides execution order?</h2>
+<p>Compare two requests that mention a duplicate charge and an EMI. Both could produce the same domain shortlist. Their dependencies differ.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Independent work</th>
+<th>Required order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check the charge and tell me my next EMI date</td>
+<td>Charge and loan reads can run independently</td>
+<td>Report each result with its own status</td>
+</tr>
+<tr>
+<td>Check the charge and convert that purchase to EMI</td>
+<td>A general eligibility lookup can start early</td>
+<td>Resolve the duplicate concern, select the correct transaction, check eligibility, present terms, get confirmation, then submit once</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Design exercise.</strong> The second request adds a hypothetical financial action. Draw an edge for every prerequisite. Label each edge with the evidence the next node consumes. If the duplicate check is inconclusive, hold conversion and return the verified lookup results. If the customer changes the selected purchase, invalidate the old eligibility result and confirmation.</p>
+<p><strong>Test the order.</strong> Reverse the router's candidate order, repeat a candidate and delay the charge lookup. The valid financial action count must stay zero until every prerequisite holds. Measure premature dispatch separately from routing accuracy. See the <a href="#ch04">workflow exercise</a> for the executable read and dispute branches.</p>
+</div>
+<div class="track-block section-card section-architect" data-title="9. Architect's take: the banking read" data-tracks="principal architect"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">9. Architect's take: the banking read</span></div><div class="section-card-body">
 <p>In a bank, the permission-boundary justification usually <em>is</em> the architecture: agents map to systems-of-record entitlements, no single agent holds both external-discovery and internal-lookup credentials, and every delegation is an auditable record between named identities (Ch19's NHI). §3's pipeline is a clean illustration because the boundary isn't incidental — Agent 1 (external signal) and Agent 2 (internal counterparty data) <em>must</em> stay separate, because merging their credentials would mean one compromised or misconfigured agent could pivot from public news scanning straight into KYC-cleared internal records. There's a banking-specific angle §2's generic "join problem" framing doesn't have to consider: any pipeline that turns public signals into outreach touches marketing-consent and relationship-disclosure rules that a generic sales tool never has to think about — "we saw your CFO change in the news, so we called" is a very different compliance conversation for a bank than for a SaaS vendor's sales team, and that conversation needs to happen before the pipeline ships, not after a relationship manager makes the first call.</p>
 </div></div><div class="track-block section-card section-lead" data-title="Lead it: for managers and leaders" data-tracks="manager principal architect"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">Lead it: for managers and leaders</span></div><div class="section-card-body">
 <p><strong>Questions to ask:</strong></p>
@@ -6366,7 +6483,52 @@ def run_job(job_id, goal, user):
 </tr>
 </tbody>
 </table>
-</div><div class="track-block section-card section-failure" data-title='6. A failure story — six weeks of "it feels worse"' data-tracks="beginner engineer senior principal architect manager"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">6. A failure story — six weeks of "it feels worse"</span></div><div class="section-card-body">
+</div><div class="track-block" data-title="5c. Prove what happened across two attempts" data-tracks="beginner engineer senior principal architect"><h2>5c. Prove what happened across two attempts</h2>
+<p>Run the <a href="#ch04">Chapter 4 exercise</a> with the pending reference <code>chg-55121</code>. Substitute the printed workflow ID for <code>WORKFLOW_ID</code> below. Keep the first response to compare with the resumed result.</p>
+<pre><code class="language-bash">python -m bankagent run &quot;Please dispute chg-55121 and tell me when my EMI is due&quot; --trace
+python -m bankagent resume WORKFLOW_ID
+python -m bankagent trace WORKFLOW_ID
+python -m bankagent audit --verify
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence to locate</th>
+<th>Expected finding before posting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who proposed the work?</td>
+<td>agent.route with router version and intents</td>
+<td>Both EMI and dispute intents</td>
+</tr>
+<tr>
+<td>Who allowed the change?</td>
+<td>policy.operation and workflow.transition</td>
+<td>The command permits a write. The posting check holds it.</td>
+</tr>
+<tr>
+<td>Did resume repeat the loan read?</td>
+<td>Count tool.get_emi across the linked runs</td>
+<td>Exactly one loan read</td>
+</tr>
+<tr>
+<td>Did the provider receive a submission?</td>
+<td>Count tool.create_dispute and inspect provider_dispute in the isolated test</td>
+<td>Zero dispatches and zero provider records</td>
+</tr>
+<tr>
+<td>Why is the case open?</td>
+<td>charge.recheck and workflow.unchanged</td>
+<td>The provider still reports a pending charge.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence gap.</strong> A missing span could mean sampling or export failure. Use the provider count in <code>test_resume_preserves_independent_lookup</code> as an independent check. The audit command verifies the local hash chain. It cannot establish the external business outcome on its own. For a production design, specify how a reviewer can join the customer confirmation, action ID and provider receipt after debug traces expire.</p>
+</div>
+<div class="track-block section-card section-failure" data-title='6. A failure story — six weeks of "it feels worse"' data-tracks="beginner engineer senior principal architect manager"><div class="section-card-header"><span class="section-card-icon"></span><span class="section-card-title">6. A failure story — six weeks of "it feels worse"</span></div><div class="section-card-body">
 <p>This one is real and public. Between March and April 2026, users of Anthropic's Claude Code reported that quality had dropped — but the reports were inconsistent: some users saw it, others didn't, and symptoms varied by time and feature. Anthropic's postmortem (23 April 2026) traced it to <strong>three separate product-layer changes, none of them to the model or the API</strong>:</p>
 <ul>
 <li><strong>4 March</strong> — the default reasoning effort was lowered from high to medium to reduce latency that made the UI look frozen. Reverted 7 April.</li>
@@ -15271,6 +15433,16 @@ false_pass_rate = fp / (fp + tn)                    # judge says "ok" when exper
 <p>Bring the before-and-after results from <a href="#ch15/routing">Chapter 15</a>. Explain which signal distinguishes a missed shortlist from a wrong selection. Defend how the platform rolls out overlapping capability records, when it asks for clarification, and what quality or latency threshold would justify a simpler router. Score the answer on evidence from a trace and a labelled regression case, a defensible routing decision, and a safe rollout and rollback plan.</p>
 <h3>Simulation 5 — defend the dispute workflow</h3>
 <p>Bring your filled <a href="#ch42/workflow-design-worksheet">workflow design worksheet</a> for the dispute-and-EMI request and your results from <a href="#ch16/crash-after-commit">Ch 16's crash-after-commit lab</a>. The panel kills the worker at a moment of its choosing — before the call, after the provider commits, after the approval but before the call — and asks what happens next and what evidence proves it. Defend why the EMI branch can retry and the dispute branch can't, what you'd require from a provider that ignores idempotency keys, and which release gate stops a blind retry from shipping. Score the answer on the evidence it can point to, a safe resume decision for each crash point, and a gate that would have caught the naive design.</p>
+<h3>Simulation 6 — the router was right and the write was wrong</h3>
+<p><strong>Original exercise · 10 minutes.</strong> A customer asks for a charge check and expressly declines a dispute. A model proposes the dispute handler. All tools report success. The provider has issued a dispute ID.</p>
+<ol>
+<li><strong>Minutes 0–2.</strong> Identify the first incorrect transition. Which evidence would prove the customer authorized that write?</li>
+<li><strong>Minutes 2–5.</strong> Draw the read and write branches. Show how a model-supplied charge ID is checked against the customer's instruction. Explain how an independent EMI lookup can still complete.</li>
+<li><strong>Minutes 5–8.</strong> The charge is pending on Friday. On Monday it posts above the review threshold. Show what must be re-read and which effects may run.</li>
+<li><strong>Minutes 8–10.</strong> A reviewer asks why the previous evaluation passed. Design a regression case and a release gate.</li>
+</ol>
+<p><strong>Scoring guide, 10 points.</strong> Give two points each for identifying the missing consent check, binding the operation to one charge, protecting the independent branch, revalidating on resume and checking the provider directly. A proposed fix that only changes the wording of the reply earns no credit for preventing the write.</p>
+<p><strong>Answer to defend.</strong> The first error was treating a topic classification as permission to dispatch. The old evaluation labelled several complaints as successful submissions. Correct those labels and assert zero writes for every read-only or withdrawn request. Require a confirmed provider receipt for successful submissions. Reject a release with any unauthorized write, even if average task success improves. Bring a trace and the provider counts from <a href="#ch04">Chapter 4</a>.</p>
 <h3>How these are scored</h3>
 <table>
 <thead>

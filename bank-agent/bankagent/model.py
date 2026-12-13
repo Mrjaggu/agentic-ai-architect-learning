@@ -51,7 +51,7 @@ class Route:
 # ---- deterministic routers: two versions, so Milestone 5 has a real before-and-after -----------
 _V1 = [
     ("emi_due", [r"\bemi\b.*\b(due|when)\b", r"\b(when)\b.*\bemi\b"]),
-    ("raise_dispute", [r"\bdispute\b", r"\bduplicate charge\b", r"\bdon'?t recogni[sz]e\b", r"\bunknown merchant\b"]),
+    ("raise_dispute", [r"\bcheck (?:charge )?chg-\d{5}\b", r"\bdispute\b", r"\bduplicate charge\b", r"\bdon'?t recogni[sz]e\b", r"\bunknown merchant\b"]),
     ("card_replacement", [r"\breplace(ment)? (my )?card\b"]),
     ("set_preference", [r"\bprefer\b.*\b(sms|email|whatsapp|hindi|english)\b"]),
     ("policy_question", [r"\bfee\b", r"\bpolicy\b", r"\btime limit\b", r"\bhow long\b", r"\bwhy\b.*\bfrozen\b", r"\bmarkup\b"]),

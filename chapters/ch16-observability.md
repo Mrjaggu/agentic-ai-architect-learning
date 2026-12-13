@@ -187,6 +187,27 @@ If support only has the provider's dispute ID and the request's trace was sample
 | **Observable evidence** | A `tool.loan_emi_lookup` span with tool version and outcome | Audit: approval, intent, outcome, receipt. Trace: one span per attempt, a `reconcile` span on resume, and a link from the resumed trace to the first |
 | **Failure test** | The loans API returns 503 twice, then succeeds; the dispute branch is unaffected | Kill the worker after the provider commits and before the result is saved; resume; exactly one dispute exists ([§12b lab](#ch16/crash-after-commit)) |
 
+## 5c. Prove what happened across two attempts
+
+Run the [Chapter 4 exercise](#ch04) with the pending reference `chg-55121`. Substitute the printed workflow ID for `WORKFLOW_ID` below. Keep the first response to compare with the resumed result.
+
+```bash
+python -m bankagent run "Please dispute chg-55121 and tell me when my EMI is due" --trace
+python -m bankagent resume WORKFLOW_ID
+python -m bankagent trace WORKFLOW_ID
+python -m bankagent audit --verify
+```
+
+| Question | Evidence to locate | Expected finding before posting |
+|---|---|---|
+| Who proposed the work? | agent.route with router version and intents | Both EMI and dispute intents |
+| Who allowed the change? | policy.operation and workflow.transition | The command permits a write. The posting check holds it. |
+| Did resume repeat the loan read? | Count tool.get_emi across the linked runs | Exactly one loan read |
+| Did the provider receive a submission? | Count tool.create_dispute and inspect provider_dispute in the isolated test | Zero dispatches and zero provider records |
+| Why is the case open? | charge.recheck and workflow.unchanged | The provider still reports a pending charge. |
+
+**Evidence gap.** A missing span could mean sampling or export failure. Use the provider count in `test_resume_preserves_independent_lookup` as an independent check. The audit command verifies the local hash chain. It cannot establish the external business outcome on its own. For a production design, specify how a reviewer can join the customer confirmation, action ID and provider receipt after debug traces expire.
+
 ## 6. A failure story — six weeks of "it feels worse"
 
 This one is real and public. Between March and April 2026, users of Anthropic's Claude Code reported that quality had dropped — but the reports were inconsistent: some users saw it, others didn't, and symptoms varied by time and feature. Anthropic's postmortem (23 April 2026) traced it to **three separate product-layer changes, none of them to the model or the API**:

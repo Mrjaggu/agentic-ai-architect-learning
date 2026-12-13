@@ -167,6 +167,19 @@ shortlist clear        n=100 exact= 98.0% wrong=  0.0% candidate_recall=100.0% p
 
 **Deliverable.** Explain which route failed and why. Extend the comparison with a flat 50-definition model prompt and a constrained model selector over the same shortlist. Use the same held-out queries and model settings, record input and output tokens, and include model and handler latency when calculating cost per successful task. Choose a design based on the measured trade-off.
 
+## 8c. Who decides execution order?
+
+Compare two requests that mention a duplicate charge and an EMI. Both could produce the same domain shortlist. Their dependencies differ.
+
+| Request | Independent work | Required order |
+|---|---|---|
+| Check the charge and tell me my next EMI date | Charge and loan reads can run independently | Report each result with its own status |
+| Check the charge and convert that purchase to EMI | A general eligibility lookup can start early | Resolve the duplicate concern, select the correct transaction, check eligibility, present terms, get confirmation, then submit once |
+
+**Design exercise.** The second request adds a hypothetical financial action. Draw an edge for every prerequisite. Label each edge with the evidence the next node consumes. If the duplicate check is inconclusive, hold conversion and return the verified lookup results. If the customer changes the selected purchase, invalidate the old eligibility result and confirmation.
+
+**Test the order.** Reverse the router's candidate order, repeat a candidate and delay the charge lookup. The valid financial action count must stay zero until every prerequisite holds. Measure premature dispatch separately from routing accuracy. See the [workflow exercise](#ch04) for the executable read and dispute branches.
+
 ## 9. Architect's take: the banking read
 
 In a bank, the permission-boundary justification usually *is* the architecture: agents map to systems-of-record entitlements, no single agent holds both external-discovery and internal-lookup credentials, and every delegation is an auditable record between named identities (Ch19's NHI). §3's pipeline is a clean illustration because the boundary isn't incidental — Agent 1 (external signal) and Agent 2 (internal counterparty data) *must* stay separate, because merging their credentials would mean one compromised or misconfigured agent could pivot from public news scanning straight into KYC-cleared internal records. There's a banking-specific angle §2's generic "join problem" framing doesn't have to consider: any pipeline that turns public signals into outreach touches marketing-consent and relationship-disclosure rules that a generic sales tool never has to think about — "we saw your CFO change in the news, so we called" is a very different compliance conversation for a bank than for a SaaS vendor's sales team, and that conversation needs to happen before the pipeline ships, not after a relationship manager makes the first call.

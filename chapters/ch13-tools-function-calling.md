@@ -82,6 +82,20 @@ With `reason`, `retryable` and `valid_next`, the orchestrator — not the model 
 
 All three are exercised, broken and fixed, in [Ch 4's green-spans lab](#ch04/green-spans): the tool-version, typed-error and false-confirmation scenarios.
 
+## 3d. Decide which effects a request permits
+
+A tool can declare that it writes data. The workflow must still establish whether this customer requested that particular change. Read the tool specifications in `bankagent/tools.py`, then find `permitted_operation` in `bankagent/workflow.py`. Compare these decisions before opening the tests.
+
+| Customer message | Permitted effect in the lab | What to inspect |
+|---|---|---|
+| Check chg-55120 | Read the customer's charge | No action row or provider dispute |
+| Dispute chg-55120, actually cancel that | Withhold the proposed write | No provider receipt |
+| Dispute chg-55120 | Submit after validation | One action key and one provider receipt |
+| Dispute chg-55122 | Request staff review | Pending approval and zero submissions |
+| Do not replace my card | Hold the replacement | Zero service requests |
+
+**Extend the contract.** Model a cancellation that arrives in a later message. Give it a target action ID and compare its state atomically before allowing cancellation. Before dispatch, mark the action cancelled. After dispatch, reconcile the provider outcome and explain whether a separate reversal is available. The same-message example above tests withdrawal before dispatch. Cross-message cancellation is a design exercise.
+
 ## 4. Structured outputs at the boundary
 
 The same schema machinery, pointed at final answers: constrain outputs to a typed schema (native structured-output modes or grammar-constrained decoding) so downstream systems consume types, not prose (Ch6's workers persist typed results). Validate at the boundary; on failure, one repair pass with the validation error, then fail closed. Schema-first output design is what makes agents composable with ordinary software.

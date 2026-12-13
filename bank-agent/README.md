@@ -4,18 +4,31 @@ The course's flagship project: **one Python application you grow over six milest
 
 The request the agent is built around, from start to finish:
 
-> *"I was charged twice for chg-55120 — raise a dispute — and when is my instalment due?"*
+> *"Please dispute chg-55120 and tell me when my EMI is due"*
 
 One part only reads (the EMI date). The other changes another system's state, may need a reviewer's approval, and must happen exactly once. That difference drives every design decision below.
 
 ```bash
 cd bank-agent
 python -m bankagent reset
-python -m bankagent run "I was charged twice for chg-55120 and when is my instalment due?" --trace
+python -m bankagent run "Please dispute chg-55120 and tell me when my EMI is due" --trace
 python -m unittest discover -s tests          # all six milestones' acceptance tests, ~3 seconds
 ```
 
 Python 3.10+ and nothing else: the core uses only the standard library and runs offline with a deterministic model. Optional extras (DSPy, a cross-encoder) and a real LLM are switched on with environment variables. New to Python environments? Start with **[SETUP.md](SETUP.md)** — a Colab path and a local path.
+
+## Reproduce the two workflow failures from Chapter 4
+
+From this directory, run `python -m unittest -v tests.test_workflow`. Each test gets its own synthetic bank. To inspect the decision trace yourself, try these commands.
+
+```bash
+python -m bankagent run "Only check chg-55120. Do not raise a dispute." --trace
+python -m bankagent run "Please dispute chg-55121 and tell me when my EMI is due" --trace
+```
+
+Look for `policy.operation` and the actual tool calls. The first command reads a charge without creating a dispute. For the second, use `python -m bankagent resume WORKFLOW_ID` with the printed ID. The workflow stays open while the charge is pending. The regression tests simulate posting and verify that the EMI lookup runs only once.
+
+The offline simulator recognizes a small set of explicit commands such as `Dispute chg-55120` and `Please replace my card`. Unrecognized dispute phrasing with one valid reference permits a lookup only. In a deployed service, bind a separate authenticated confirmation to the selected transaction and terms. A lookup here checks one charge and cannot establish that two charges are duplicates.
 
 ## The six milestones
 

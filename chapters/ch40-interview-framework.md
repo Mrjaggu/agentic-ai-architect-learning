@@ -402,6 +402,19 @@ Bring the before-and-after results from [Chapter 15](#ch15/routing). Explain whi
 
 Bring your filled [workflow design worksheet](#ch42/workflow-design-worksheet) for the dispute-and-EMI request and your results from [Ch 16's crash-after-commit lab](#ch16/crash-after-commit). The panel kills the worker at a moment of its choosing — before the call, after the provider commits, after the approval but before the call — and asks what happens next and what evidence proves it. Defend why the EMI branch can retry and the dispute branch can't, what you'd require from a provider that ignores idempotency keys, and which release gate stops a blind retry from shipping. Score the answer on the evidence it can point to, a safe resume decision for each crash point, and a gate that would have caught the naive design.
 
+### Simulation 6 — the router was right and the write was wrong
+
+**Original exercise · 10 minutes.** A customer asks for a charge check and expressly declines a dispute. A model proposes the dispute handler. All tools report success. The provider has issued a dispute ID.
+
+1. **Minutes 0–2.** Identify the first incorrect transition. Which evidence would prove the customer authorized that write?
+2. **Minutes 2–5.** Draw the read and write branches. Show how a model-supplied charge ID is checked against the customer's instruction. Explain how an independent EMI lookup can still complete.
+3. **Minutes 5–8.** The charge is pending on Friday. On Monday it posts above the review threshold. Show what must be re-read and which effects may run.
+4. **Minutes 8–10.** A reviewer asks why the previous evaluation passed. Design a regression case and a release gate.
+
+**Scoring guide, 10 points.** Give two points each for identifying the missing consent check, binding the operation to one charge, protecting the independent branch, revalidating on resume and checking the provider directly. A proposed fix that only changes the wording of the reply earns no credit for preventing the write.
+
+**Answer to defend.** The first error was treating a topic classification as permission to dispatch. The old evaluation labelled several complaints as successful submissions. Correct those labels and assert zero writes for every read-only or withdrawn request. Require a confirmed provider receipt for successful submissions. Reject a release with any unauthorized write, even if average task success improves. Bring a trace and the provider counts from [Chapter 4](#ch04).
+
 ### How these are scored
 
 | Signal | Weak | Strong |
