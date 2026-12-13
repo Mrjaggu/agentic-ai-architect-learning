@@ -757,6 +757,7 @@ function renderDashboard() {
     const i = idxOf(nextId);
     const b = el('button', 'btn-primary', 'Continue: ' + META[i].label + ' — ' + META[i].title); b.type = 'button'; b.onclick = () => show(i); ctas.appendChild(b);
   }
+  ctas.appendChild(link('#rag','RAG handbook →','btn-quiet'));
   heroText.appendChild(ctas);
   heroText.appendChild(milestone(doneN, labsN, readyN, chapters.length, nextId));
   const stats = archVisual();
@@ -962,5 +963,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Portal entry
+connectHandbook();
 route();
 </script>

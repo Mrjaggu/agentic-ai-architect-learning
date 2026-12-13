@@ -748,6 +748,7 @@ blockquote.freshness p { margin: 0; }
   <button id="menuToggle" aria-controls="siteNav" aria-expanded="false">Menu</button>
   <nav id="siteNav" aria-label="Main">
     <a href="#overview">Courses</a>
+    <a href="#rag">RAG handbook</a>
     <a href="#projects">Projects</a>
     <a href="#interview">Interview prep</a>
     <a href="#resources">Resources</a>

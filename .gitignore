@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
+
+# Machine-specific companion repository locations
+/course-paths.local.md
