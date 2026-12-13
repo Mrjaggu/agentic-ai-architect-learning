@@ -96,7 +96,7 @@ function courseHome(course) {
   if (course.source) actions.append(link(course.source,'Original reader ↗'));
   status.append(actions);
   intro.append(copy,status);
-  portal.append(intro);
+  coursePage.append(intro);
   const modules = [...new Set(course.lessons.map(l=>l.module))];
   const filter = el('div','course-filter');
   const query = el('input');
@@ -161,7 +161,7 @@ function courseHome(course) {
   clear.onclick = ()=>{query.value='';select.value='';mode='All';refresh();};
   query.oninput=select.onchange=refresh;
   filter.append(query,select,clear);
-  portal.append(filter,tags,total,list);
+  coursePage.append(filter,tags,total,list);
   refresh();
 }
 function loadCourse(course) {
@@ -213,46 +213,166 @@ function prepareTopic(article) {
   });
   renderDiagrams(article);
 }
+// The shared shell owns the sidebar, reading column, outline and bottom bar.
+// Course-specific content lives in slots so the original chapter DOM stays intact.
+const coursePage = document.getElementById('coursePage');
+const courseNav = document.getElementById('courseNav');
+const openGroups = new Map();
+let topicNavigation = null;
+
+function leaveCourse() {
+  if (!topicNavigation) return;
+  topicNavigation = null;
+  coursePage.replaceChildren();
+  courseNav.replaceChildren();
+  document.body.classList.remove('topic-reader');
+  tocBtn.textContent = 'On this page';
+  toc.setAttribute('aria-label','On this page');
+  tocPop.setAttribute('aria-label','On this page');
+}
+function stepReader(delta) {
+  if (!topicNavigation) return show(cur+delta);
+  const url = delta<0 ? topicNavigation.prev : topicNavigation.next;
+  if (url) location.hash=url;
+}
+function courseSidebar(course,item,done,all) {
+  const base='#'+course.id;
+  const stats=el('div','progress-card');
+  const title=el('div','progress-card-title');
+  const pct=el('span');
+  title.append(el('span',null,'Curriculum Progress'),pct);
+  const track=el('div','progress-meter');
+  const fill=el('div','progress-meter-fill');
+  track.append(fill);
+  const sub=el('div','progress-sub');
+  stats.append(title,track,sub);
+  const home=link(base,'Overview','nav-link'+(item?'':' active'));
+  courseNav.replaceChildren(stats,home);
+  courseNav.onclick=e=>{
+    if (e.target.closest('a')) document.getElementById('sidebar').classList.remove('open');
+  };
+  const opened=openGroups.get(course.id) || new Set();
+  openGroups.set(course.id,opened);
+  const counters=[];
+  let active=home;
+  for (const module of new Set(course.lessons.map(l=>l.module))) {
+    const lessons=course.lessons.filter(l=>l.module===module);
+    const group=el('div','module-group');
+    const heading=el('button','module-header');
+    const count=el('span','module-count');
+    heading.append(el('span','module-name',module),count);
+    const list=el('div','module-list');
+    function expand(on) {
+      group.classList.toggle('open',on);
+      heading.setAttribute('aria-expanded',String(on));
+    }
+    expand(opened.has(module) || module===item?.lesson.module || (!item && lessons[0]===course.lessons[0]));
+    heading.onclick=()=>{
+      const on=heading.getAttribute('aria-expanded')!=='true';
+      if(on) opened.add(module); else opened.delete(module);
+      expand(on);
+    };
+    const entries=lessons.map(lesson=>{
+      const current=lesson===item?.lesson;
+      const a=link(base+'/'+lesson.id,'','nav-link'+(current?' active':''));
+      if(current) {active=a; a.setAttribute('aria-current','page');}
+      const check=el('span','nav-checkbox');
+      a.append(check,el('span',null,lesson.id+' · '+lesson.title));
+      list.append(a);
+      return {check,lesson};
+    });
+    counters.push(()=>{
+      let n=0;
+      entries.forEach(({check,lesson})=>{
+        const complete=lesson.topics.every(t=>done.has(base+'/'+lesson.id+'/'+t.id));
+        check.classList.toggle('checked',complete);
+        check.textContent=complete?'✓':'';
+        if(complete) n++;
+      });
+      count.textContent=n+'/'+lessons.length;
+    });
+    group.append(heading,list);
+    courseNav.append(group);
+  }
+  const sidebar=document.getElementById('sidebar');
+  sidebar.scrollTop=Math.max(0,active.offsetTop-sidebar.clientHeight/2);
+  return ()=>{
+    const n=all.filter(t=>done.has(t.url)).length;
+    pct.textContent=Math.round(n/all.length*100)+'%';
+    fill.style.width=pct.textContent;
+    sub.textContent=n+' of '+all.length+' topics completed';
+    counters.forEach(refresh=>refresh());
+  };
+}
 function renderCourse(course,[lessonId,topicId]) {
-  const all = topicIndex.filter(t=>t.course===course);
-  const item = all.find(t=>String(t.lesson.id)===lessonId && (!topicId || t.topic.id===topicId));
-  document.title=course.title+' · Enterprise AI Architect';
-  if (!item) {courseHome(course);return;}
-  const {lesson,topic,url}=item;
+  const all=topicIndex.filter(t=>t.course===course);
+  const item=all.find(t=>String(t.lesson.id)===lessonId && (!topicId || t.topic.id===topicId));
   const pos=all.indexOf(item);
   const base='#'+course.id;
-  document.title=topic.title+' · '+course.title;
   const key=courseKey(course,'topics');
   const done=loadSet(key);
-  const layout=el('div','topic-layout');
-  const side=el('aside','topic-side');
-  const body=el('div','topic-main');
-  const article=el('article','chapter topic-article');
-  const contents=el('details','lesson-outline');
-  contents.open=!window.matchMedia('(max-width: 800px)').matches;
-  const select=el('select');
-  select.setAttribute('aria-label','Jump to lesson');
-  course.lessons.forEach(l=>select.add(new Option(l.id+' · '+l.title,l.id)));
-  select.value=String(lesson.id);
-  select.onchange=()=>{location.hash=base+'/'+select.value;};
-  const meter=el('div');
-  side.append(link(base,'← Course overview'),meter,select,contents);
-  const complete=el('button','btn-quiet');
   const next=all[pos+1];
-  const advance=el('button','btn-primary',next?'Complete and continue →':'Complete course topic');
-  const controls=el('div','actions');
-  controls.append(complete,advance);
+  topicNavigation={prev:item ? (all[pos-1]?.url || base) : null,next:next?.url};
+  portal.hidden=true;
+  portal.replaceChildren();
+  document.body.classList.remove('in-portal');
+  document.body.classList.add('topic-reader');
+  document.body.classList.toggle('is-home',!item);
+  document.body.classList.toggle('has-toc',!!item);
+  toc.hidden=!item;
+  toc.replaceChildren();
+  tocPop.replaceChildren();
+  tocBtn.textContent='In this lesson';
+  toc.setAttribute('aria-label','In this lesson');
+  tocPop.setAttribute('aria-label','In this lesson');
+  document.getElementById('prevBtn').disabled=!topicNavigation.prev;
+  document.getElementById('nextBtn').disabled=!topicNavigation.next;
+  document.getElementById('posIndicator').textContent=item?'Lesson '+item.lesson.id:'Overview';
+  document.title=course.title+' · Enterprise AI Architect';
+  const refreshSidebar=courseSidebar(course,item,done,all);
+  if (!item) {refreshSidebar();courseHome(course);return;}
+  const {lesson,topic,url}=item;
+  const topics=all.filter(t=>t.lesson===lesson);
+  document.title=topic.title+' · '+course.title;
+  const body=el('section','chapter topic-main');
+  const article=el('article','topic-article');
+  const complete=el('button','meta-toggle');
+  const advance=el('button','btn-primary up-next-btn');
+  const controls=el('div','chapter-meta-bar');
+  const status=el('span','crumb-pos');
+  controls.append(link(base,'← Course overview'),status,complete);
+  const crumb=el('div','chapter-crumb');
+  crumb.append(el('span','crumb-module',lesson.module),el('span','crumb-pos','Lesson '+lesson.id+' · '+lesson.title));
+  const segments=el('div','mod-segs');
+  const head=el('div','chapter-head');
+  head.append(crumb,segments);
+  const up=el('div','up-next');
+  const info=el('div');
+  info.append(el('div','up-next-label',next?'Up next':'End of course'),el('div','up-next-title',next?.topic.title || 'Course overview'));
+  if(next && next.lesson!==lesson) info.append(el('div','up-next-module',next.lesson.title));
+  up.append(info,advance);
   complete.disabled=advance.disabled=true;
   function update() {
-    const topics=all.filter(t=>t.lesson===lesson);
-    meter.replaceChildren(progressMeter(topics.filter(t=>done.has(t.url)).length,topics.length,'topics in this lesson'));
-    contents.replaceChildren(el('summary',null,'In this lesson'));
+    refreshSidebar();
+    status.textContent=topics.filter(t=>done.has(t.url)).length+' of '+topics.length+' topics completed';
+    segments.replaceChildren();
+    toc.replaceChildren(el('div','toc-title','In this lesson'));
+    tocPop.replaceChildren();
     topics.forEach(t=>{
-      const a=link(t.url,(done.has(t.url)?'✓ ':'')+t.topic.title,'topic-link');
-      if (t===item) a.setAttribute('aria-current','page');
-      contents.append(a);
+      const selected=t===item;
+      const seg=link(t.url,'','mod-seg'+(done.has(t.url)?' done':'')+(selected?' current':''));
+      seg.title=t.topic.title;
+      seg.setAttribute('aria-label',t.topic.title);
+      segments.append(seg);
+      for (const target of [toc,tocPop]) {
+        const a=link(t.url,(done.has(t.url)?'✓ ':'')+t.topic.title,selected?'active':'');
+        if (selected) a.setAttribute('aria-current','page');
+        a.onclick=()=>{closeTocPop(); if(selected) window.scrollTo(0,0);};
+        target.append(a);
+      }
     });
     complete.textContent=done.has(url)?'Completed ✓ · Undo':'Mark complete';
+    complete.classList.toggle('on',done.has(url));
     complete.setAttribute('aria-pressed',String(done.has(url)));
     advance.textContent=next?(done.has(url)?'Continue →':'Complete and continue →'):'Finish and view progress';
   }
@@ -264,10 +384,7 @@ function renderCourse(course,[lessonId,topicId]) {
   complete.onclick=()=>save(!done.has(url));
   advance.onclick=()=>{save(true);location.hash=next?.url || base;};
   update();
-  const neighbors=el('nav','topic-nav');
-  if (pos) neighbors.append(link(all[pos-1].url,'← Previous topic'));
-  if (next) neighbors.append(link(next.url,'Next topic →'));
-  body.append(el('small',null,lesson.module+' / Lesson '+lesson.id),el('p','lesson-title',lesson.title),el('h1',null,topic.title),article,controls,neighbors);
+  body.append(head,el('h1',null,topic.title),article);
   const related=Object.entries(course.connections || {}).filter(([,ids])=>ids.includes(lesson.id));
   if (related.length) {
     const links=el('aside','related-course');
@@ -275,11 +392,11 @@ function renderCourse(course,[lessonId,topicId]) {
     related.forEach(([id])=>links.append(link('#'+id,META[idxOf(id)].title)));
     body.append(links);
   }
-  layout.append(side,body);
-  portal.append(layout);
+  body.append(up);
+  coursePage.append(controls,body);
   article.textContent='Loading topic…';
   loadCourse(course).then(lessons=>{
-    if (!layout.isConnected || portal.hidden) return;
+    if (!body.isConnected) return;
     const selected=lessons.find(l=>l.id===lesson.id)?.topics.find(t=>t.id===topic.id);
     if (!selected) throw new Error('Topic unavailable');
     article.innerHTML=selected.body;
@@ -288,7 +405,7 @@ function renderCourse(course,[lessonId,topicId]) {
     localStorage.setItem(courseKey(course,'last'),url);
     localStorage.setItem('learning:lastCourse',course.id);
   }).catch(()=>{
-    if (!layout.isConnected) return;
+    if (!body.isConnected) return;
     const retry=el('button','btn-quiet','Retry');
     retry.onclick=route;
     article.replaceChildren(el('p',null,'Unable to load this topic. For offline reading, open Agentic-AI-Reader.html.'),retry);

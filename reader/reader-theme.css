@@ -94,7 +94,7 @@ header { background: var(--bg); border-bottom: 1px solid var(--border); }
 .nav-checkbox.checked { background: var(--amber); border-color: var(--amber); color: #1a1205; }
 
 /* ---------- chapter page ---------- */
-main.content-area { max-width: 880px; padding: 32px 44px 120px; }
+main.content-area { min-width:0; max-width:none; padding:32px clamp(24px,3vw,56px) 96px; }
 .chapter-meta-bar { background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 0 0 12px; margin-bottom: 26px; gap: 14px; }
 .chapter-meta-bar button { border-radius: 6px; font-family: var(--font); font-weight: 500; background: none; color: var(--muted); border: 1px solid var(--border); }
 .chapter-meta-bar button:hover { color: var(--ink); border-color: var(--border-strong); }
@@ -124,7 +124,18 @@ main.content-area { max-width: 880px; padding: 32px 44px 120px; }
 
 /* ---------- home / dashboard ---------- */
 body.is-home .chapter-meta-bar, body.is-home .track-banner { display: none; }
-body.is-home main.content-area { max-width: 1120px; }
+/* Both course readers share one full-window frame and a single pair of navigation rails. */
+body:not(.topic-reader) :is(#courseNav,#coursePage),
+.topic-reader #sidebar > :not(#courseNav),
+.topic-reader main.content-area > :not(#coursePage) { display:none }
+html, body { overflow-x:clip }
+aside.sidebar { padding-bottom:72px; overscroll-behavior:contain }
+header { flex-shrink:0 }
+@media(max-width:900px) {
+  aside.sidebar { max-width:92vw }
+  aside.sidebar:not(.open) { visibility:hidden }
+}
+.toc-pop a.active { color:var(--accent); background:var(--accent-light) }
 .dashboard { margin-bottom: 40px; }
 .dash-hero { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 48px; align-items: end; padding: 28px 0 40px; border-bottom: 1px solid var(--border); }
 .dash-title { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; margin: 0 0 18px; max-width: 17ch; }
@@ -248,7 +259,7 @@ details.full-curriculum[open] > summary { padding-left: 0; }
 /* the page clips horizontal overflow, which disables position:sticky — pin the rail instead */
 @media (min-width: 1300px) {
   .page-toc:not([hidden]) { position: fixed; top: 88px; right: 20px; width: 228px; padding: 0 8px 0 0; max-height: calc(100vh - 190px); }
-  body:not(.is-home) .app-container { padding-right: 252px; }
+  body.has-toc:not(.is-home) .app-container { padding-right: 252px; }
 }
 .module-group.open .module-header .module-name::before { transform: none; content: '▾'; }
 
@@ -317,9 +328,9 @@ main.content-area { padding-bottom: 96px; }
 html.light { --warn: #b14a32; --takeaway-bg: #13212c; --takeaway-ink: #eef3f6; }
 
 /* serif for reading, sans for everything you operate */
-main.content-area { max-width: 820px; }
+
 .chapter p, .chapter li, .chapter blockquote, .chapter dd {
-  font-family: var(--serif); font-size: 17.5px; line-height: 1.72; max-width: 66ch;
+  font-family: var(--serif); font-size: 17.5px; line-height: 1.72; max-width: 82ch;
 }
 .chapter li { margin-bottom: 0.35em; }
 .chapter td, .chapter th, .chapter td p, .chapter td li, .dashboard, .dashboard p, .dashboard li,

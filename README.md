@@ -149,6 +149,8 @@ python3 reader/import_course.py rag /path/to/RAG-learning/index.html
 python3 reader/build_reader_v2.py --catalog-only
 ```
 
+All courses use the same full-width reading layout. The left sidebar lists modules, the center holds the reading material, and the right outline links to sections or topics. On smaller screens, use the sidebar menu and the outline button in the bottom bar. Keep new course content inside this shared frame.
+
 To add another course, add a catalog entry with a unique lowercase ID, title, description and highlights. Optional fields include the original source URL, related Agentic chapter IDs mapped to lesson numbers, and an interview practice link. Use the importer for trusted local HTML with the same chapter format. For other formats, supply `reader/content/<id>.json` with the same lesson and topic structure as the RAG snapshot. Topic bodies are rendered as HTML, so review imported markup before publishing.
 
 Use a full build after editing Agentic Markdown or diagrams. The catalog-only build reuses the existing Agentic chapter HTML. Publish the updated JSON with both reader outputs. GitHub Pages loads the selected course on demand. For local file use, open `Agentic-AI-Reader.html`, which embeds lesson bodies. Mermaid diagrams and web fonts still use external resources.

@@ -837,9 +837,11 @@ blockquote.freshness p { margin: 0; }
       <div class="progress-sub" id="progressSub">Labs 0%, interview-ready 0%</div>
     </div>
     <div id="sidebarNav"></div>
+    <div id="courseNav"></div>
   </aside>
 
   <main class="content-area">
+    <div id="coursePage"></div>
     <div class="chapter-meta-bar" id="chapterMetaBar">
       <span id="readTime">~5 min read</span>
       <label class="track-picker" for="trackSelect"><span class="track-picker-label">Reading path</span>

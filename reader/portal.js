@@ -232,6 +232,7 @@ function route() {
   closeMenu();
   closeTocPop();
   tocState = null;
+  leaveCourse();
   document.body.classList.add('in-portal');
   document.body.classList.remove('is-home');
   document.getElementById('sidebar').classList.remove('open');
@@ -239,7 +240,11 @@ function route() {
   portal.hidden = false;
   portal.replaceChildren();
   document.title = 'Enterprise AI Architect';
-  if (course) renderCourse(course,location.hash.slice(1).split('/').slice(1));
+  if (course) {
+    renderCourse(course,location.hash.slice(1).split('/').slice(1));
+    window.scrollTo(0,0);
+    return;
+  }
   else if (key === 'home') renderHome();
   else {
     const [title,desc] = destinations[key];

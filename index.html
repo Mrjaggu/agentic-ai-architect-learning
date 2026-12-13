@@ -927,7 +927,7 @@ header { background: var(--bg); border-bottom: 1px solid var(--border); }
 .nav-checkbox.checked { background: var(--amber); border-color: var(--amber); color: #1a1205; }
 
 /* ---------- chapter page ---------- */
-main.content-area { max-width: 880px; padding: 32px 44px 120px; }
+main.content-area { min-width:0; max-width:none; padding:32px clamp(24px,3vw,56px) 96px; }
 .chapter-meta-bar { background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 0 0 12px; margin-bottom: 26px; gap: 14px; }
 .chapter-meta-bar button { border-radius: 6px; font-family: var(--font); font-weight: 500; background: none; color: var(--muted); border: 1px solid var(--border); }
 .chapter-meta-bar button:hover { color: var(--ink); border-color: var(--border-strong); }
@@ -957,7 +957,18 @@ main.content-area { max-width: 880px; padding: 32px 44px 120px; }
 
 /* ---------- home / dashboard ---------- */
 body.is-home .chapter-meta-bar, body.is-home .track-banner { display: none; }
-body.is-home main.content-area { max-width: 1120px; }
+/* Both course readers share one full-window frame and a single pair of navigation rails. */
+body:not(.topic-reader) :is(#courseNav,#coursePage),
+.topic-reader #sidebar > :not(#courseNav),
+.topic-reader main.content-area > :not(#coursePage) { display:none }
+html, body { overflow-x:clip }
+aside.sidebar { padding-bottom:72px; overscroll-behavior:contain }
+header { flex-shrink:0 }
+@media(max-width:900px) {
+  aside.sidebar { max-width:92vw }
+  aside.sidebar:not(.open) { visibility:hidden }
+}
+.toc-pop a.active { color:var(--accent); background:var(--accent-light) }
 .dashboard { margin-bottom: 40px; }
 .dash-hero { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 48px; align-items: end; padding: 28px 0 40px; border-bottom: 1px solid var(--border); }
 .dash-title { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; margin: 0 0 18px; max-width: 17ch; }
@@ -1081,7 +1092,7 @@ details.full-curriculum[open] > summary { padding-left: 0; }
 /* the page clips horizontal overflow, which disables position:sticky — pin the rail instead */
 @media (min-width: 1300px) {
   .page-toc:not([hidden]) { position: fixed; top: 88px; right: 20px; width: 228px; padding: 0 8px 0 0; max-height: calc(100vh - 190px); }
-  body:not(.is-home) .app-container { padding-right: 252px; }
+  body.has-toc:not(.is-home) .app-container { padding-right: 252px; }
 }
 .module-group.open .module-header .module-name::before { transform: none; content: '▾'; }
 
@@ -1150,9 +1161,9 @@ main.content-area { padding-bottom: 96px; }
 html.light { --warn: #b14a32; --takeaway-bg: #13212c; --takeaway-ink: #eef3f6; }
 
 /* serif for reading, sans for everything you operate */
-main.content-area { max-width: 820px; }
+
 .chapter p, .chapter li, .chapter blockquote, .chapter dd {
-  font-family: var(--serif); font-size: 17.5px; line-height: 1.72; max-width: 66ch;
+  font-family: var(--serif); font-size: 17.5px; line-height: 1.72; max-width: 82ch;
 }
 .chapter li { margin-bottom: 0.35em; }
 .chapter td, .chapter th, .chapter td p, .chapter td li, .dashboard, .dashboard p, .dashboard li,
@@ -1401,7 +1412,7 @@ header .header-right { margin:0 }
 /* Shared course catalog and lesson reader */
 .course-grid,.lesson-grid { display:grid; gap:20px; grid-template-columns:repeat(2,minmax(0,1fr)) }
 .course-grid { margin-top:36px }
-.course-card,.lesson-card,.course-status,.topic-side { padding:clamp(18px,2vw,30px); background:var(--panel); border:1px solid var(--border); border-radius:16px; min-width:0 }
+.course-card,.lesson-card,.course-status { padding:clamp(18px,2vw,30px); background:var(--panel); border:1px solid var(--border); border-radius:16px; min-width:0 }
 .course-card,.lesson-card { display:flex; flex-direction:column; position:relative; transition:border-color .18s }
 .course-card { border-top:4px solid var(--accent) }
 .course-card:nth-child(even) { border-top-color:var(--teal) }
@@ -1412,7 +1423,7 @@ header .header-right { margin:0 }
 .course-card .course-name::after { content:''; position:absolute; inset:0; border-radius:16px }
 .course-card .actions,.course-card progress { position:relative }
 .course-card .course-tags { margin-bottom:30px }
-.course-tags,.course-tabs,.course-filter,.topic-nav { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+.course-tags,.course-tabs,.course-filter { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
 .course-tags span,.course-tags .feature-link,.course-tabs button { color:var(--muted); border-radius:20px; padding:4px 11px; font-size:.84rem; background:var(--panel-2); border:1px solid var(--border) }
 .course-tabs button,.feature-link { cursor:pointer; font-family:var(--font); font-weight:500 }
 .course-tabs button { padding:8px 14px; font-size:.92rem; background:var(--panel) }
@@ -1423,11 +1434,26 @@ header .header-right { margin:0 }
 .course-progress progress::-webkit-progress-value { background:var(--teal) }
 .course-progress b { color:var(--teal) }
 .course-intro { display:grid; grid-template-columns:1.4fr 1fr; align-items:center; gap:5%; margin-bottom:26px }
-#portal .course-intro h1 { font-size:clamp(2rem,3.5vw,3.1rem) }
+#coursePage a { text-decoration:none }
+#coursePage a:not([class]) { color:var(--accent); font-weight:500 }
+#coursePage a:not([class]):hover { text-decoration:underline }
+#coursePage .course-intro h1 { font-size:clamp(1.8rem,3vw,2.65rem); line-height:1.16; letter-spacing:-.025em; margin:18px 0 }
+#coursePage .course-intro p { color:var(--muted) }
+#coursePage small { color:var(--teal); display:block; font:600 .78rem var(--mono); letter-spacing:.06em; text-transform:uppercase }
+#coursePage .lesson-card summary { color:var(--accent); cursor:pointer }
+#coursePage .topic-main .mod-seg { height:5px }
+#coursePage .topic-main .mod-seg:hover { background:var(--teal) }
+#coursePage .chapter-meta-bar { flex-wrap:wrap }
+#coursePage .chapter-meta-bar button { margin-left:auto }
+#courseNav .nav-checkbox { flex-shrink:0; cursor:inherit }
+#courseNav .nav-link { overflow-wrap:anywhere }
+#courseNav .module-count { flex-shrink:0 }
+#courseNav .progress-card { margin-bottom:12px }
+#coursePage .topic-article p { color:var(--ink) }
 .course-status .actions { align-items:center; gap:16px }
 .course-status small { margin-bottom:18px }
 .course-filter { margin:18px 0 12px }
-.course-filter input,.course-filter select,.topic-side select { min-width:0; max-width:100%; font:inherit; padding:10px 14px; border-radius:8px; background:var(--panel); border:1px solid var(--border-strong); color:var(--ink) }
+.course-filter input,.course-filter select { min-width:0; max-width:100%; font:inherit; padding:10px 14px; border-radius:8px; background:var(--panel); border:1px solid var(--border-strong); color:var(--ink) }
 .course-filter input { flex:1 1 250px }
 .result-count { display:block; margin-top:14px; font-size:.9rem; color:var(--muted) }
 .lesson-groups h2 { display:flex; align-items:center; gap:16px; letter-spacing:-.025em; font-size:1.55rem; margin:28px 0 14px }
@@ -1437,12 +1463,7 @@ header .header-right { margin:0 }
 .lesson-card summary { padding-top:12px; margin-top:18px; border-top:1px solid var(--border); font-size:.92rem }
 .topic-link { display:block; padding:10px 6px; font-size:.94rem; color:var(--muted); line-height:1.42; overflow-wrap:anywhere }
 .topic-link:hover,.topic-link[aria-current] { color:var(--accent); background:var(--accent-light); border-radius:6px }
-.topic-layout { display:grid; grid-template-columns:minmax(240px,300px) minmax(0,1fr); align-items:start; gap:clamp(24px,4vw,64px) }
-.topic-side { position:sticky; top:94px; max-height:calc(100vh - 120px); overflow:auto; display:grid; gap:20px; grid-template-columns:minmax(0,1fr); padding:20px }
-.topic-side select { font-size:.92rem; width:100%; text-overflow:ellipsis }
 .topic-main { min-width:0; overflow-wrap:anywhere }
-#portal .topic-main h1 { font-size:clamp(1.85rem,3vw,2.8rem); line-height:1.18; margin-bottom:26px }
-#portal .topic-article p { color:var(--ink) }
 .topic-article { min-height:110px }
 .topic-article table { display:block; max-width:100%; overflow:auto }
 .topic-article pre,.topic-article .visual-diagram-card { overflow:auto; max-width:100% }
@@ -1451,11 +1472,11 @@ header .header-right { margin:0 }
 .interview-practice .section-card-body { display:grid; gap:12px; grid-template-columns:minmax(0,1fr) }
 .interview-practice .practice-question { padding:0; margin:0; background:var(--panel); border:1px solid var(--border); border-radius:12px }
 .practice-question:hover,.practice-question[open] { border-color:var(--accent) }
-#portal .practice-question > summary {
+#coursePage .practice-question > summary {
   display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:14px;
   padding:18px 20px; color:var(--ink); font:600 1.03rem/1.5 var(--font); border-radius:12px;
 }
-#portal .practice-question > summary::before { content:none }
+#coursePage .practice-question > summary::before { content:none }
 .practice-question > summary::after {
   content:""; width:8px; height:8px; margin:6px 3px; color:var(--accent);
   border-right:2px solid; border-bottom:2px solid; transform:rotate(45deg);
@@ -1468,17 +1489,18 @@ header .header-right { margin:0 }
 .practice-takeaway > strong { margin-top:0 }
 .practice-takeaway > em { font-style:normal }
 @media(max-width:600px) {
-  #portal .practice-question > summary { gap:10px; padding:14px 12px; font-size:1rem }
+  #coursePage .practice-question > summary { gap:10px; padding:14px 12px; font-size:1rem }
   .practice-question > p { margin-inline:12px }
   .interview-practice .practice-takeaway { padding:14px }
 }
-.topic-nav { justify-content:space-between; border-top:1px solid var(--border); padding:18px 0; margin-top:26px }
 .topic-main button:disabled { opacity:.55; cursor:wait }
 .course-hit { display:block; width:100%; text-align:left; background:transparent; font:inherit; border:0; cursor:pointer }
 .course-hit span { display:block }
+@media(min-width:901px) and (max-width:1100px) {
+  .course-intro { grid-template-columns:minmax(0,1fr); gap:18px }
+}
 @media(max-width:800px) {
-  .course-grid,.course-intro,.topic-layout { grid-template-columns:minmax(0,1fr); gap:18px }
-  .topic-side { position:static; max-height:none; gap:12px; padding:16px }
+  .course-grid,.course-intro { grid-template-columns:minmax(0,1fr); gap:18px }
   .course-filter select { flex:1 1 160px }
   .course-tabs { gap:6px }
   .course-tabs button { padding:7px 10px }
@@ -1531,9 +1553,11 @@ header .header-right { margin:0 }
       <div class="progress-sub" id="progressSub">Labs 0%, interview-ready 0%</div>
     </div>
     <div id="sidebarNav"></div>
+    <div id="courseNav"></div>
   </aside>
 
   <main class="content-area">
+    <div id="coursePage"></div>
     <div class="chapter-meta-bar" id="chapterMetaBar">
       <span id="readTime">~5 min read</span>
       <label class="track-picker" for="trackSelect"><span class="track-picker-label">Reading path</span>
@@ -17579,6 +17603,7 @@ document.getElementById('toggleCompleteBtn').onclick = () => toggleComplete(cur)
 
 // Show Chapter Function
 function show(i, push) {
+  leaveCourse();
   closeMenu();
   closeTocPop();
   portal.hidden = true;
@@ -17715,8 +17740,8 @@ function applyTrack() {
   }
 }
 
-document.getElementById('prevBtn').onclick = () => show(cur - 1);
-document.getElementById('nextBtn').onclick = () => show(cur + 1);
+document.getElementById('prevBtn').onclick = () => stepReader(-1);
+document.getElementById('nextBtn').onclick = () => stepReader(1);
 window.addEventListener('hashchange', route);
 
 // Wrap Code blocks with Copy Buttons
@@ -17832,11 +17857,14 @@ document.addEventListener('keydown', e => {
     openSearchModal();
   }
   if (!portal.hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  if (e.key === 'ArrowLeft') show(cur - 1);
-  if (e.key === 'ArrowRight') show(cur + 1);
+  if (e.key === 'ArrowLeft') stepReader(-1);
+  if (e.key === 'ArrowRight') stepReader(1);
 });
 
 // Mobile Sidebar Toggle
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape') document.getElementById('sidebar').classList.remove('open');
+});
 document.getElementById('sidebarToggle').onclick = () => {
   document.getElementById('sidebar').classList.toggle('open');
 };
@@ -18362,7 +18390,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   diagramReady = true;
-  renderDiagrams(portal.hidden ? secs[cur] : portal);
+  renderDiagrams(topicNavigation ? coursePage : portal.hidden ? secs[cur] : portal);
 });
 
 const COURSES = [{"id": "agentic", "title": "Agentic AI", "description": "Design and deploy a banking agent. Practise orchestration, evaluation, governance and system design.", "reader": "enterprise", "route": "overview", "highlights": ["Banking project", "Role-based paths", "Interview practice"]}, {"id": "rag", "title": "Retrieval-Augmented Generation (RAG)", "description": "Follow a document from ingestion to a cited answer. Test retrieval quality and design a production system.", "source": "https://mrjaggu.github.io/RAG-learning/", "highlights": ["Retrieval pipelines", "Design rounds", "Agent memory"], "practice": {"lesson": 23, "title": "RAG interview practice", "label": "Debugging scenarios"}, "connections": {"ch08": [10, 11], "ch09": [28], "ch10": [3, 4, 7, 8], "ch11": [15], "ch12": [9, 14], "ch17": [17], "ch18": [20], "ch19": [21], "ch33": [17], "ch40": [23, 24], "ch41": [25, 26, 27]}, "lessons": [{"id": 1, "title": "Why RAG Exists — LLM Limitations and the RAG Answer", "module": "Part I — Foundations", "topics": [{"id": "1-1", "title": "1.1 The three problems with a bare LLM", "tags": []}, {"id": "1-2", "title": "1.2 What RAG actually does", "tags": ["Diagram"]}, {"id": "1-3", "title": "1.3 RAG vs fine-tuning vs long-context — the decision framework", "tags": ["Diagram", "Table"]}, {"id": "1-4", "title": "1.4 When NOT to use RAG", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 2, "title": "RAG Architecture — The Two Lifecycles", "module": "Part I — Foundations", "topics": [{"id": "2-1", "title": "2.1 One system, two pipelines", "tags": ["Diagram", "Table"]}, {"id": "2-2", "title": "2.2 Why the separation matters", "tags": []}, {"id": "2-3", "title": "2.3 The correctness rule that lives at the boundary", "tags": []}, {"id": "2-4", "title": "2.4 Anatomy of each stage", "tags": []}, {"id": "2-5", "title": "2.5 A minimal but honest skeleton", "tags": ["Code"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 3, "title": "Ingestion and Parsing — Where Production RAG Fails", "module": "Part II — The Indexing Pipeline", "topics": [{"id": "3-1", "title": "3.1 The industry one-liner", "tags": []}, {"id": "3-2", "title": "3.2 Why naive extraction destroys documents", "tags": []}, {"id": "3-3", "title": "3.3 Layout-aware parsing", "tags": ["Diagram"]}, {"id": "3-4", "title": "3.4 Data-quality checks and ingestion observability", "tags": []}, {"id": "3-5", "title": "3.5 Document diversity: one pipeline per document class", "tags": []}, {"id": "3-6", "title": "3.6 Ingestion resilience: backpressure and dead-letter queues", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 4, "title": "Chunking Strategies", "module": "Part II — The Indexing Pipeline", "topics": [{"id": "4-1", "title": "4.1 Why chunk at all — reason from the embedding mechanism", "tags": []}, {"id": "4-2", "title": "4.2 The core strategies", "tags": ["Diagram", "Code", "Table"]}, {"id": "4-3", "title": "4.3 Contextual chunk headers", "tags": []}, {"id": "4-4", "title": "4.4 Parent-child (small-to-big) retrieval", "tags": ["Code"]}, {"id": "4-5", "title": "4.5 Specialized chunking", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 5, "title": "Embeddings — Mechanism, Selection, and Fine-Tuning", "module": "Part II — The Indexing Pipeline", "topics": [{"id": "5-1", "title": "5.1 What an embedding is", "tags": []}, {"id": "5-2", "title": "5.2 Dense vs sparse — know the blind spot", "tags": ["Table"]}, {"id": "5-3", "title": "5.3 Distance metrics — and why cosine", "tags": []}, {"id": "5-4", "title": "5.4 Choosing an embedding model — the funnel", "tags": ["Diagram"]}, {"id": "5-5", "title": "5.5 Fine-tuning embeddings and dimensionality tricks", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 6, "title": "Vector Stores and ANN Search", "module": "Part II — The Indexing Pipeline", "topics": [{"id": "6-1", "title": "6.1 Why approximate search", "tags": ["Table"]}, {"id": "6-2", "title": "6.2 Filtered search — where naive setups break", "tags": ["Diagram"]}, {"id": "6-3", "title": "6.3 Choosing a vector store — framework, not product", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 7, "title": "Hybrid Search and Fusion", "module": "Part III — The Retrieval Pipeline", "topics": [{"id": "7-1", "title": "7.1 Two retrievers, two failure modes", "tags": []}, {"id": "7-2", "title": "7.2 The hard part is fusion", "tags": ["Diagram", "Code", "Table"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 8, "title": "Reranking and Two-Stage Retrieval", "module": "Part III — The Retrieval Pipeline", "topics": [{"id": "8-1", "title": "8.1 The recall-vs-precision split", "tags": ["Diagram"]}, {"id": "8-2", "title": "8.2 The precompute asymmetry — the part they push on", "tags": ["Diagram", "Code", "Table"]}, {"id": "8-3", "title": "8.3 \"Lost in the middle\"", "tags": []}, {"id": "8-4", "title": "8.4 LLM rerankers and choosing along the spectrum", "tags": []}, {"id": "8-5", "title": "8.5 When to skip the reranker", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 9, "title": "Query Transformation", "module": "Part III — The Retrieval Pipeline", "topics": [{"id": "9-1", "title": "9.1 The premise: the user's words are not the retrieval query", "tags": []}, {"id": "9-2", "title": "9.2 The techniques", "tags": ["Diagram", "Code", "Table"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 10, "title": "Context Assembly and Grounded Prompting", "module": "Part IV — Generation", "topics": [{"id": "10-1", "title": "10.1 The last mile before the LLM", "tags": ["Diagram"]}, {"id": "10-2", "title": "10.2 The grounded system prompt", "tags": []}, {"id": "10-3", "title": "10.3 Conversational context", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 11, "title": "Faithfulness, Hallucination, Abstention, and Citations", "module": "Part IV — Generation", "topics": [{"id": "11-1", "title": "11.1 First, verify the premise", "tags": ["Diagram"]}, {"id": "11-2", "title": "11.2 If context was present: the faithfulness levers", "tags": []}, {"id": "11-3", "title": "11.3 Abstention — engineering \"I don't know\"", "tags": ["Diagram"]}, {"id": "11-4", "title": "11.4 Citations end to end", "tags": ["Code"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 12, "title": "Self-RAG", "module": "Part V — Advanced RAG Patterns", "topics": [{"id": "12-1", "title": "12.1 The idea", "tags": []}, {"id": "12-2", "title": "12.2 What you build in practice", "tags": ["Diagram", "Code"]}, {"id": "12-3", "title": "12.3 Tradeoffs and failure modes", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 13, "title": "Corrective RAG (CRAG)", "module": "Part V — Advanced RAG Patterns", "topics": [{"id": "13-1", "title": "13.1 The idea", "tags": ["Diagram", "Code"]}, {"id": "13-2", "title": "13.2 CRAG vs Self-RAG — the comparison interviewers want", "tags": ["Table"]}, {"id": "13-3", "title": "13.3 Failure modes", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 14, "title": "Agentic RAG", "module": "Part V — Advanced RAG Patterns", "topics": [{"id": "14-1", "title": "14.1 From pipeline to agent", "tags": ["Code"]}, {"id": "14-2", "title": "14.2 The failure mode interviewers wait for: over-retrieval", "tags": ["Diagram"]}, {"id": "14-3", "title": "14.3 Evaluation gets harder", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 15, "title": "GraphRAG", "module": "Part V — Advanced RAG Patterns", "topics": [{"id": "15-1", "title": "15.1 The class of questions vector RAG cannot answer", "tags": []}, {"id": "15-2", "title": "15.2 Building the graph", "tags": ["Diagram", "Table"]}, {"id": "15-3", "title": "15.3 Querying", "tags": ["Code"]}, {"id": "15-4", "title": "15.4 When (not) to use it", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 16, "title": "Other Advanced Patterns — RAPTOR, Multi-hop, Multimodal, Memory, RAFT, CAG", "module": "Part V — Advanced RAG Patterns", "topics": [{"id": "16-1", "title": "16.1 RAPTOR — hierarchical summary trees", "tags": ["Diagram"]}, {"id": "16-2", "title": "16.2 Multi-hop / hierarchical RAG", "tags": []}, {"id": "16-3", "title": "16.3 Multimodal RAG", "tags": []}, {"id": "16-4", "title": "16.4 Conversational memory RAG", "tags": []}, {"id": "16-5", "title": "16.5 RAFT — fine-tuning the generator for RAG", "tags": []}, {"id": "16-6", "title": "16.6 CAG and the long-context-vs-RAG debate", "tags": []}, {"id": "16-7", "title": "16.7 Choosing among all Part-V patterns — the decision reflex", "tags": ["Table"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 17, "title": "Evaluating RAG — Metrics, Golden Sets, LLM-as-Judge, CI", "module": "Part VI — Evaluation", "topics": [{"id": "17-1", "title": "17.1 The single biggest senior filter", "tags": []}, {"id": "17-2", "title": "17.2 Retrieval metrics — measured independently of the LLM", "tags": []}, {"id": "17-3", "title": "17.3 Generation metrics — given the retrieved context", "tags": ["Table"]}, {"id": "17-4", "title": "17.4 The golden set", "tags": []}, {"id": "17-5", "title": "17.5 LLM-as-judge — and calibrating it", "tags": []}, {"id": "17-6", "title": "17.6 Regression in CI + online evaluation", "tags": ["Diagram"]}, {"id": "17-7", "title": "17.7 The diagnostic funnel — walk it in order", "tags": ["Diagram"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 18, "title": "System Design — Production RAG Architecture", "module": "Part VII — Production", "topics": [{"id": "18-1", "title": "18.1 The architectural thesis", "tags": []}, {"id": "18-2", "title": "18.2 The five stages", "tags": ["Diagram"]}, {"id": "18-3", "title": "18.3 Structured + unstructured: route by data type", "tags": ["Diagram"]}, {"id": "18-4", "title": "18.4 Scaling levers, in ROI order", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 19, "title": "Index Operations — Freshness, Incremental Updates, Blue/Green, Drift", "module": "Part VII — Production", "topics": [{"id": "19-1", "title": "19.1 The index is mutable state", "tags": []}, {"id": "19-2", "title": "19.2 Incremental partial update — and the delete trap", "tags": ["Diagram", "Code"]}, {"id": "19-3", "title": "19.3 Model/strategy change → blue/green re-index", "tags": ["Diagram", "Table"]}, {"id": "19-4", "title": "19.4 \"It worked at launch, hallucinates a month later\" — drift", "tags": []}, {"id": "19-5", "title": "19.5 Distributed index architecture — sharding, replication, backups, and the multi-tenant view", "tags": ["Diagram", "Table"]}, {"id": "19-6", "title": "19.6 Freshness architecture", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 20, "title": "Latency, Cost, Caching, and Routing", "module": "Part VII — Production", "topics": [{"id": "20-1", "title": "20.1 Percentiles, not averages", "tags": []}, {"id": "20-2", "title": "20.2 Where RAG latency lives", "tags": []}, {"id": "20-3", "title": "20.3 Holding the median vs holding the tail", "tags": ["Table"]}, {"id": "20-4", "title": "20.4 The cost model", "tags": []}, {"id": "20-5", "title": "20.5 Cost attribution: instrumenting the per-unit numbers", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 21, "title": "Security, Access Control, and Compliance", "module": "Part VII — Production", "topics": [{"id": "21-1", "title": "21.1 Access control — at the data layer, never the prompt", "tags": ["Diagram"]}, {"id": "21-2", "title": "21.2 Prompt injection — RAG's expanded attack surface", "tags": ["Diagram"]}, {"id": "21-3", "title": "21.3 Air-gapped / data-localization deployments", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 22, "title": "Multilingual and Multi-Region RAG", "module": "Part VII — Production", "topics": [{"id": "22-1", "title": "22.1 The governing idea: silent per-segment degradation", "tags": []}, {"id": "22-2", "title": "22.2 Architecture: centralize config, regionalize data + compute", "tags": ["Diagram", "Table"]}, {"id": "22-3", "title": "22.3 Cross-lingual retrieval and the translate-vs-native decision", "tags": []}, {"id": "22-4", "title": "22.4 Latency is language-dependent", "tags": []}, {"id": "22-5", "title": "22.5 Evaluation across languages you don't speak", "tags": []}, {"id": "22-6", "title": "22.6 Observability", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 23, "title": "The Scenario/Debug Playbook", "module": "Part VIII — Interview Mastery", "topics": [{"id": "introduction", "title": "Introduction", "tags": ["Table"]}, {"id": "23-1", "title": "23.1 The playbook", "tags": []}, {"id": "23-2", "title": "23.2 The \"Seven Failure Points\" crosswalk", "tags": ["Table"]}, {"id": "23-3", "title": "23.3 The meta-move", "tags": []}]}, {"id": 24, "title": "Why Candidates Fail, the Build Order, and the Rapid-Fire Glossary", "module": "Part VIII — Interview Mastery", "topics": [{"id": "24-1", "title": "24.1 Why candidates fail — the seven meta-patterns", "tags": []}, {"id": "24-2", "title": "24.2 The hands-on build order — learn by measuring", "tags": ["Diagram"]}, {"id": "24-3", "title": "24.3 Rapid-fire glossary — say these by name", "tags": []}, {"id": "24-4", "title": "24.4 The collected spoken compressions", "tags": []}]}, {"id": 25, "title": "Enterprise RAG — Case Study and the Design Round", "module": "Part VIII — Interview Mastery", "topics": [{"id": "introduction", "title": "Introduction", "tags": []}, {"id": "25-1", "title": "25.1 The case study: \"Design a RAG assistant for a bank\"", "tags": ["Diagram", "Case study"]}, {"id": "25-2", "title": "25.2 Identity integration — how \"who is asking\" reaches retrieval", "tags": []}, {"id": "25-3", "title": "25.3 Connectors and permission sync — the hidden hard problem", "tags": ["Diagram"]}, {"id": "25-4", "title": "25.4 Governance — audit, human-in-the-loop, model risk", "tags": []}, {"id": "25-5", "title": "25.5 Build vs buy, and phased rollout", "tags": []}, {"id": "25-6", "title": "25.6 The pre-production red-team checklist", "tags": ["Table"]}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}, {"id": 26, "title": "Case Study Workbook — Four Design Rounds, Worked", "module": "Part VIII — Interview Mastery", "topics": [{"id": "introduction", "title": "Introduction", "tags": []}, {"id": "case-study-a-multilingual-customer-chatbot-for-10-countries", "title": "Case Study A: Multilingual customer chatbot for 10+ countries", "tags": ["Diagram", "Case study"]}, {"id": "case-study-b-internal-knowledge-assistant-over-sharepoint-confluence-and-tickets", "title": "Case Study B: Internal knowledge assistant over SharePoint, Confluence, and tickets", "tags": ["Diagram", "Case study"]}, {"id": "case-study-c-fraud-aml-investigation-assistant-graphrag", "title": "Case Study C: Fraud/AML investigation assistant (GraphRAG)", "tags": ["Diagram", "Case study"]}, {"id": "case-study-d-e-commerce-support-over-a-high-churn-catalog", "title": "Case Study D: E-commerce support over a high-churn catalog", "tags": ["Diagram", "Case study"]}, {"id": "the-pattern-across-all-four", "title": "The pattern across all four", "tags": []}]}, {"id": 27, "title": "Production Case Study — How We Built an Enterprise Multilingual Support Chatbot on AWS", "module": "Part VIII — Interview Mastery", "topics": [{"id": "introduction", "title": "Introduction", "tags": []}, {"id": "27-1", "title": "27.1 The problem", "tags": []}, {"id": "27-2", "title": "27.2 The architecture as deployed", "tags": ["Diagram"]}, {"id": "27-3", "title": "27.3 Ingestion and chunking", "tags": []}, {"id": "27-4", "title": "27.4 Embeddings and the per-language decision", "tags": []}, {"id": "27-5", "title": "27.5 Hybrid search and metadata", "tags": []}, {"id": "27-6", "title": "27.6 Evaluation", "tags": []}, {"id": "27-7", "title": "27.7 Cost", "tags": ["Table"]}, {"id": "27-8", "title": "27.8 Latency", "tags": ["Table"]}, {"id": "27-9", "title": "27.9 Lessons learned", "tags": []}, {"id": "closing", "title": "Closing", "tags": []}]}, {"id": 28, "title": "Building an AI Agent Memory Platform", "module": "Bonus", "topics": [{"id": "introduction", "title": "Introduction", "tags": []}, {"id": "28-1", "title": "28.1 The problem: agents that forget", "tags": []}, {"id": "28-2", "title": "28.2 Scoping the product before the architecture", "tags": []}, {"id": "28-3", "title": "28.3 Memory extraction: unstructured interaction into structured fact", "tags": ["Code"]}, {"id": "28-4", "title": "28.4 Storage architecture: polyglot persistence, on AWS", "tags": ["Diagram"]}, {"id": "28-5", "title": "28.5 Retrieval: beyond cosine similarity", "tags": ["Table"]}, {"id": "28-6", "title": "28.6 Conflict detection and memory versioning", "tags": []}, {"id": "28-7", "title": "28.7 Multi-tenancy and the security model", "tags": []}, {"id": "28-8", "title": "28.8 Cost, evaluation, and observability at scale", "tags": []}, {"id": "28-9", "title": "28.9 From architecture to MVP", "tags": []}, {"id": "28-10", "title": "28.10 Deploying and serving the platform", "tags": []}, {"id": "28-11", "title": "28.11 The first real customer", "tags": []}, {"id": "interview-corner", "title": "Interview Corner", "tags": ["Interview"]}]}]}];
@@ -18601,6 +18629,7 @@ function route() {
   closeMenu();
   closeTocPop();
   tocState = null;
+  leaveCourse();
   document.body.classList.add('in-portal');
   document.body.classList.remove('is-home');
   document.getElementById('sidebar').classList.remove('open');
@@ -18608,7 +18637,11 @@ function route() {
   portal.hidden = false;
   portal.replaceChildren();
   document.title = 'Enterprise AI Architect';
-  if (course) renderCourse(course,location.hash.slice(1).split('/').slice(1));
+  if (course) {
+    renderCourse(course,location.hash.slice(1).split('/').slice(1));
+    window.scrollTo(0,0);
+    return;
+  }
   else if (key === 'home') renderHome();
   else {
     const [title,desc] = destinations[key];
@@ -18733,7 +18766,7 @@ function courseHome(course) {
   if (course.source) actions.append(link(course.source,'Original reader ↗'));
   status.append(actions);
   intro.append(copy,status);
-  portal.append(intro);
+  coursePage.append(intro);
   const modules = [...new Set(course.lessons.map(l=>l.module))];
   const filter = el('div','course-filter');
   const query = el('input');
@@ -18798,7 +18831,7 @@ function courseHome(course) {
   clear.onclick = ()=>{query.value='';select.value='';mode='All';refresh();};
   query.oninput=select.onchange=refresh;
   filter.append(query,select,clear);
-  portal.append(filter,tags,total,list);
+  coursePage.append(filter,tags,total,list);
   refresh();
 }
 function loadCourse(course) {
@@ -18850,46 +18883,166 @@ function prepareTopic(article) {
   });
   renderDiagrams(article);
 }
+// The shared shell owns the sidebar, reading column, outline and bottom bar.
+// Course-specific content lives in slots so the original chapter DOM stays intact.
+const coursePage = document.getElementById('coursePage');
+const courseNav = document.getElementById('courseNav');
+const openGroups = new Map();
+let topicNavigation = null;
+
+function leaveCourse() {
+  if (!topicNavigation) return;
+  topicNavigation = null;
+  coursePage.replaceChildren();
+  courseNav.replaceChildren();
+  document.body.classList.remove('topic-reader');
+  tocBtn.textContent = 'On this page';
+  toc.setAttribute('aria-label','On this page');
+  tocPop.setAttribute('aria-label','On this page');
+}
+function stepReader(delta) {
+  if (!topicNavigation) return show(cur+delta);
+  const url = delta<0 ? topicNavigation.prev : topicNavigation.next;
+  if (url) location.hash=url;
+}
+function courseSidebar(course,item,done,all) {
+  const base='#'+course.id;
+  const stats=el('div','progress-card');
+  const title=el('div','progress-card-title');
+  const pct=el('span');
+  title.append(el('span',null,'Curriculum Progress'),pct);
+  const track=el('div','progress-meter');
+  const fill=el('div','progress-meter-fill');
+  track.append(fill);
+  const sub=el('div','progress-sub');
+  stats.append(title,track,sub);
+  const home=link(base,'Overview','nav-link'+(item?'':' active'));
+  courseNav.replaceChildren(stats,home);
+  courseNav.onclick=e=>{
+    if (e.target.closest('a')) document.getElementById('sidebar').classList.remove('open');
+  };
+  const opened=openGroups.get(course.id) || new Set();
+  openGroups.set(course.id,opened);
+  const counters=[];
+  let active=home;
+  for (const module of new Set(course.lessons.map(l=>l.module))) {
+    const lessons=course.lessons.filter(l=>l.module===module);
+    const group=el('div','module-group');
+    const heading=el('button','module-header');
+    const count=el('span','module-count');
+    heading.append(el('span','module-name',module),count);
+    const list=el('div','module-list');
+    function expand(on) {
+      group.classList.toggle('open',on);
+      heading.setAttribute('aria-expanded',String(on));
+    }
+    expand(opened.has(module) || module===item?.lesson.module || (!item && lessons[0]===course.lessons[0]));
+    heading.onclick=()=>{
+      const on=heading.getAttribute('aria-expanded')!=='true';
+      if(on) opened.add(module); else opened.delete(module);
+      expand(on);
+    };
+    const entries=lessons.map(lesson=>{
+      const current=lesson===item?.lesson;
+      const a=link(base+'/'+lesson.id,'','nav-link'+(current?' active':''));
+      if(current) {active=a; a.setAttribute('aria-current','page');}
+      const check=el('span','nav-checkbox');
+      a.append(check,el('span',null,lesson.id+' · '+lesson.title));
+      list.append(a);
+      return {check,lesson};
+    });
+    counters.push(()=>{
+      let n=0;
+      entries.forEach(({check,lesson})=>{
+        const complete=lesson.topics.every(t=>done.has(base+'/'+lesson.id+'/'+t.id));
+        check.classList.toggle('checked',complete);
+        check.textContent=complete?'✓':'';
+        if(complete) n++;
+      });
+      count.textContent=n+'/'+lessons.length;
+    });
+    group.append(heading,list);
+    courseNav.append(group);
+  }
+  const sidebar=document.getElementById('sidebar');
+  sidebar.scrollTop=Math.max(0,active.offsetTop-sidebar.clientHeight/2);
+  return ()=>{
+    const n=all.filter(t=>done.has(t.url)).length;
+    pct.textContent=Math.round(n/all.length*100)+'%';
+    fill.style.width=pct.textContent;
+    sub.textContent=n+' of '+all.length+' topics completed';
+    counters.forEach(refresh=>refresh());
+  };
+}
 function renderCourse(course,[lessonId,topicId]) {
-  const all = topicIndex.filter(t=>t.course===course);
-  const item = all.find(t=>String(t.lesson.id)===lessonId && (!topicId || t.topic.id===topicId));
-  document.title=course.title+' · Enterprise AI Architect';
-  if (!item) {courseHome(course);return;}
-  const {lesson,topic,url}=item;
+  const all=topicIndex.filter(t=>t.course===course);
+  const item=all.find(t=>String(t.lesson.id)===lessonId && (!topicId || t.topic.id===topicId));
   const pos=all.indexOf(item);
   const base='#'+course.id;
-  document.title=topic.title+' · '+course.title;
   const key=courseKey(course,'topics');
   const done=loadSet(key);
-  const layout=el('div','topic-layout');
-  const side=el('aside','topic-side');
-  const body=el('div','topic-main');
-  const article=el('article','chapter topic-article');
-  const contents=el('details','lesson-outline');
-  contents.open=!window.matchMedia('(max-width: 800px)').matches;
-  const select=el('select');
-  select.setAttribute('aria-label','Jump to lesson');
-  course.lessons.forEach(l=>select.add(new Option(l.id+' · '+l.title,l.id)));
-  select.value=String(lesson.id);
-  select.onchange=()=>{location.hash=base+'/'+select.value;};
-  const meter=el('div');
-  side.append(link(base,'← Course overview'),meter,select,contents);
-  const complete=el('button','btn-quiet');
   const next=all[pos+1];
-  const advance=el('button','btn-primary',next?'Complete and continue →':'Complete course topic');
-  const controls=el('div','actions');
-  controls.append(complete,advance);
+  topicNavigation={prev:item ? (all[pos-1]?.url || base) : null,next:next?.url};
+  portal.hidden=true;
+  portal.replaceChildren();
+  document.body.classList.remove('in-portal');
+  document.body.classList.add('topic-reader');
+  document.body.classList.toggle('is-home',!item);
+  document.body.classList.toggle('has-toc',!!item);
+  toc.hidden=!item;
+  toc.replaceChildren();
+  tocPop.replaceChildren();
+  tocBtn.textContent='In this lesson';
+  toc.setAttribute('aria-label','In this lesson');
+  tocPop.setAttribute('aria-label','In this lesson');
+  document.getElementById('prevBtn').disabled=!topicNavigation.prev;
+  document.getElementById('nextBtn').disabled=!topicNavigation.next;
+  document.getElementById('posIndicator').textContent=item?'Lesson '+item.lesson.id:'Overview';
+  document.title=course.title+' · Enterprise AI Architect';
+  const refreshSidebar=courseSidebar(course,item,done,all);
+  if (!item) {refreshSidebar();courseHome(course);return;}
+  const {lesson,topic,url}=item;
+  const topics=all.filter(t=>t.lesson===lesson);
+  document.title=topic.title+' · '+course.title;
+  const body=el('section','chapter topic-main');
+  const article=el('article','topic-article');
+  const complete=el('button','meta-toggle');
+  const advance=el('button','btn-primary up-next-btn');
+  const controls=el('div','chapter-meta-bar');
+  const status=el('span','crumb-pos');
+  controls.append(link(base,'← Course overview'),status,complete);
+  const crumb=el('div','chapter-crumb');
+  crumb.append(el('span','crumb-module',lesson.module),el('span','crumb-pos','Lesson '+lesson.id+' · '+lesson.title));
+  const segments=el('div','mod-segs');
+  const head=el('div','chapter-head');
+  head.append(crumb,segments);
+  const up=el('div','up-next');
+  const info=el('div');
+  info.append(el('div','up-next-label',next?'Up next':'End of course'),el('div','up-next-title',next?.topic.title || 'Course overview'));
+  if(next && next.lesson!==lesson) info.append(el('div','up-next-module',next.lesson.title));
+  up.append(info,advance);
   complete.disabled=advance.disabled=true;
   function update() {
-    const topics=all.filter(t=>t.lesson===lesson);
-    meter.replaceChildren(progressMeter(topics.filter(t=>done.has(t.url)).length,topics.length,'topics in this lesson'));
-    contents.replaceChildren(el('summary',null,'In this lesson'));
+    refreshSidebar();
+    status.textContent=topics.filter(t=>done.has(t.url)).length+' of '+topics.length+' topics completed';
+    segments.replaceChildren();
+    toc.replaceChildren(el('div','toc-title','In this lesson'));
+    tocPop.replaceChildren();
     topics.forEach(t=>{
-      const a=link(t.url,(done.has(t.url)?'✓ ':'')+t.topic.title,'topic-link');
-      if (t===item) a.setAttribute('aria-current','page');
-      contents.append(a);
+      const selected=t===item;
+      const seg=link(t.url,'','mod-seg'+(done.has(t.url)?' done':'')+(selected?' current':''));
+      seg.title=t.topic.title;
+      seg.setAttribute('aria-label',t.topic.title);
+      segments.append(seg);
+      for (const target of [toc,tocPop]) {
+        const a=link(t.url,(done.has(t.url)?'✓ ':'')+t.topic.title,selected?'active':'');
+        if (selected) a.setAttribute('aria-current','page');
+        a.onclick=()=>{closeTocPop(); if(selected) window.scrollTo(0,0);};
+        target.append(a);
+      }
     });
     complete.textContent=done.has(url)?'Completed ✓ · Undo':'Mark complete';
+    complete.classList.toggle('on',done.has(url));
     complete.setAttribute('aria-pressed',String(done.has(url)));
     advance.textContent=next?(done.has(url)?'Continue →':'Complete and continue →'):'Finish and view progress';
   }
@@ -18901,10 +19054,7 @@ function renderCourse(course,[lessonId,topicId]) {
   complete.onclick=()=>save(!done.has(url));
   advance.onclick=()=>{save(true);location.hash=next?.url || base;};
   update();
-  const neighbors=el('nav','topic-nav');
-  if (pos) neighbors.append(link(all[pos-1].url,'← Previous topic'));
-  if (next) neighbors.append(link(next.url,'Next topic →'));
-  body.append(el('small',null,lesson.module+' / Lesson '+lesson.id),el('p','lesson-title',lesson.title),el('h1',null,topic.title),article,controls,neighbors);
+  body.append(head,el('h1',null,topic.title),article);
   const related=Object.entries(course.connections || {}).filter(([,ids])=>ids.includes(lesson.id));
   if (related.length) {
     const links=el('aside','related-course');
@@ -18912,11 +19062,11 @@ function renderCourse(course,[lessonId,topicId]) {
     related.forEach(([id])=>links.append(link('#'+id,META[idxOf(id)].title)));
     body.append(links);
   }
-  layout.append(side,body);
-  portal.append(layout);
+  body.append(up);
+  coursePage.append(controls,body);
   article.textContent='Loading topic…';
   loadCourse(course).then(lessons=>{
-    if (!layout.isConnected || portal.hidden) return;
+    if (!body.isConnected) return;
     const selected=lessons.find(l=>l.id===lesson.id)?.topics.find(t=>t.id===topic.id);
     if (!selected) throw new Error('Topic unavailable');
     article.innerHTML=selected.body;
@@ -18925,7 +19075,7 @@ function renderCourse(course,[lessonId,topicId]) {
     localStorage.setItem(courseKey(course,'last'),url);
     localStorage.setItem('learning:lastCourse',course.id);
   }).catch(()=>{
-    if (!layout.isConnected) return;
+    if (!body.isConnected) return;
     const retry=el('button','btn-quiet','Retry');
     retry.onclick=route;
     article.replaceChildren(el('p',null,'Unable to load this topic. For offline reading, open Agentic-AI-Reader.html.'),retry);

@@ -187,6 +187,7 @@ document.getElementById('toggleCompleteBtn').onclick = () => toggleComplete(cur)
 
 // Show Chapter Function
 function show(i, push) {
+  leaveCourse();
   closeMenu();
   closeTocPop();
   portal.hidden = true;
@@ -323,8 +324,8 @@ function applyTrack() {
   }
 }
 
-document.getElementById('prevBtn').onclick = () => show(cur - 1);
-document.getElementById('nextBtn').onclick = () => show(cur + 1);
+document.getElementById('prevBtn').onclick = () => stepReader(-1);
+document.getElementById('nextBtn').onclick = () => stepReader(1);
 window.addEventListener('hashchange', route);
 
 // Wrap Code blocks with Copy Buttons
@@ -439,11 +440,14 @@ document.addEventListener('keydown', e => {
     openSearchModal();
   }
   if (!portal.hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  if (e.key === 'ArrowLeft') show(cur - 1);
-  if (e.key === 'ArrowRight') show(cur + 1);
+  if (e.key === 'ArrowLeft') stepReader(-1);
+  if (e.key === 'ArrowRight') stepReader(1);
 });
 
 // Mobile Sidebar Toggle
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape') document.getElementById('sidebar').classList.remove('open');
+});
 document.getElementById('sidebarToggle').onclick = () => {
   document.getElementById('sidebar').classList.toggle('open');
 };
@@ -969,7 +973,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   diagramReady = true;
-  renderDiagrams(portal.hidden ? secs[cur] : portal);
+  renderDiagrams(topicNavigation ? coursePage : portal.hidden ? secs[cur] : portal);
 });
 
 // Portal entry
