@@ -36,7 +36,7 @@ def render(data,n,title,steps,shock,recovery):
 <div class="trace-readout" aria-live="polite"><div>{trace}</div><div hidden><strong>{escape(shock)}</strong> {escape(recovery)}</div></div>
 </figure>
 <h3>Trade-off to defend</h3><p>{trade}</p>
-<h3>Implementation exercise</h3>
-<p>Predict the output, then run this isolated Python 3.10+ example with synthetic inputs. Change one input to trigger the other branch. The example tests one decision in the architecture.</p>
+<h3>Decision logic</h3>
+<p>This Python example illustrates one decision with synthetic inputs. The expected behavior is shown below.</p><p>{accept}</p>
 <pre><code class="language-python">{escape(examples[n])}</code></pre>
-<p><strong>Acceptance test</strong> · {accept}</p>"""
+"""

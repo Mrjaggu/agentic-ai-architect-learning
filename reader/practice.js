@@ -23,7 +23,7 @@ function mountRound(root) {
   const board=!!box.dataset.board;
   const key='practice:'+id+(board?':board':':design');
   const duration=(board?15:60)*60;
-  const state=JSON.parse(localStorage.getItem(key)||'null') || {seconds:duration,ratings:[],notes:''};
+  const state=JSON.parse(localStorage.getItem(key)||'null') || {seconds:duration,ratings:[]};
   const persist=()=>localStorage.setItem(key,JSON.stringify(state));
   const clock=el('strong','clock');
   const remaining=()=>state.end?Math.max(0,Math.ceil((state.end-Date.now())/1000)):state.seconds;
@@ -42,12 +42,7 @@ function mountRound(root) {
   const interval=setInterval(()=>{if(!box.isConnected)clearInterval(interval);else tick();},1000);
   const tools=el('div','actions');
   tools.append(clock,start,action('Reset timer',()=>{state.end=null;state.seconds=duration;persist();tick();}),link('#calculators','Capacity tools'));
-  const notes=el('textarea');
-  notes.rows=5; notes.value=state.notes;
-  notes.placeholder='Assumptions, architecture, trade-offs and evidence. Use synthetic data only.';
-  notes.setAttribute('aria-label','Practice notes');
-  notes.oninput=()=>{state.notes=notes.value;persist();};
-  box.append(el('h3',null,board?'15-minute review board':'60-minute design round'),tools,notes,el('p',null,'Draft saved in this browser. Score each dimension from 1 (missing) to 3 (explained) to 5 (quantified and defended).'));
+  box.append(el('h3',null,board?'15-minute review board':'60-minute design round'),tools,el('p',null,'Optional self-check. Rate each dimension from 1 (missing) to 3 (explained) to 5 (quantified and defended).'));
   const result=el('strong');
   const save=action('Record attempt',()=>{
     const history=practiceHistory();
@@ -75,8 +70,8 @@ function mountRound(root) {
   refresh();
   const end=el('div','actions');
   end.append(result,save,action('New attempt',()=>{
-    if(!confirm('Clear this draft and its ratings? Saved scores will remain.'))return;
-    state.notes=notes.value='';state.ratings=[];state.seconds=duration;state.end=null;
+    if(!confirm('Reset the timer and ratings? Saved scores will remain.'))return;
+    state.ratings=[];state.seconds=duration;state.end=null;
     inputs.forEach(i=>i.value='');persist();refresh();tick();
   }),link('#readiness','View progress →'));
   box.append(end);

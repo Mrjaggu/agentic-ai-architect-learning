@@ -14,10 +14,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Prefill and decode budgets",
-        "body": "<p><strong>Scenario</strong> · A service sees 80 requests/s with 3,000 input and 150 output tokens each.</p><h3>Your task</h3><p>A GPU reaches 30k prefill or 1.5k decode tokens/s in isolated tests. Are eight enough?</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Eight is an isolated lower bound per stage. Dedicated pools need eight each at full utilization before headroom. For shared GPUs replay the mixed workload and verify both latency targets.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>When split the pools?</summary><p>When interference dominates and measured KV transfer and operational overhead are smaller than the benefit.</p></details><p><a href=\"#ch32\">Related Agentic AI chapter 32</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Prefill and decode budgets",
+        "body": "<p><strong>Scenario</strong> · A service sees 80 requests/s with 3,000 input and 150 output tokens each.</p><h3>Worked example</h3><p>A GPU reaches 30k prefill or 1.5k decode tokens/s in isolated tests. Are eight enough?</p><p>Eight is an isolated lower bound per stage. Dedicated pools need eight each at full utilization before headroom. For shared GPUs replay the mixed workload and verify both latency targets.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>When split the pools?</summary><p>When interference dominates and measured KV transfer and operational overhead are smaller than the benefit.</p></details><p><a href=\"#ch32\">Related Agentic AI chapter 32</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -38,10 +38,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · KV cache and continuous batching",
-        "body": "<p><strong>Scenario</strong> · A decoder has 32 layers, eight KV heads, head dimension 128 and two-byte cache elements.</p><h3>Your task</h3><p>Estimate 4,096 live tokens per request and 12 GiB free for cache.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Each request consumes 512 MiB. The ideal ceiling is 24 requests before block rounding, transient allocations or safety margin. Cap by measured latency too.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Do grouped-query heads matter?</summary><p>Use KV heads rather than total query heads. Check replication and sharding before claiming per-device capacity.</p></details><p><a href=\"#ch32\">Related Agentic AI chapter 32</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · KV cache and continuous batching",
+        "body": "<p><strong>Scenario</strong> · A decoder has 32 layers, eight KV heads, head dimension 128 and two-byte cache elements.</p><h3>Worked example</h3><p>The scenario assumes 4,096 live tokens per request and 12 GiB free for cache.</p><p>Each request consumes 512 MiB. The ideal ceiling is 24 requests before block rounding, transient allocations or safety margin. Cap by measured latency too.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Do grouped-query heads matter?</summary><p>Use KV heads rather than total query heads. Check replication and sharding before claiming per-device capacity.</p></details><p><a href=\"#ch32\">Related Agentic AI chapter 32</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -62,10 +62,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Speculative decoding and prefix reuse",
-        "body": "<p><strong>Scenario</strong> · A draft model proposes four tokens per round. The verifier emits an average of three useful tokens including any correction.</p><h3>Your task</h3><p>Ordinary decode takes 24 ms per token. A speculative round takes 54 ms.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Three ordinary tokens take 72 ms. Speedup is 72/54 or 1.33×. At two tokens per round the change slows decoding. Track acceptance by language and workload.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Does higher acceptance guarantee lower p95?</summary><p>No. Added memory pressure and queueing can erase the gain at peak concurrency.</p></details><p><a href=\"#ch32\">Related Agentic AI chapter 32</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Speculative decoding and prefix reuse",
+        "body": "<p><strong>Scenario</strong> · A draft model proposes four tokens per round. The verifier emits an average of three useful tokens including any correction.</p><h3>Worked example</h3><p>Ordinary decode takes 24 ms per token. A speculative round takes 54 ms.</p><p>Three ordinary tokens take 72 ms. Speedup is 72/54 or 1.33×. At two tokens per round the change slows decoding. Track acceptance by language and workload.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Does higher acceptance guarantee lower p95?</summary><p>No. Added memory pressure and queueing can erase the gain at peak concurrency.</p></details><p><a href=\"#ch32\">Related Agentic AI chapter 32</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -86,10 +86,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Model cascades and token budgets",
-        "body": "<p><strong>Scenario</strong> · A small model costs ₹0.20 per call and the fallback costs ₹1.20. One in four requests escalates.</p><h3>Your task</h3><p>Compare a cascade with 80% verified success to a direct large model with 95%.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Expected cascade cost is ₹0.50 per request or ₹0.625 per verified success. Direct costs about ₹1.26 per success. Reject the cascade if critical errors exceed tolerance regardless of average cost.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>How do you detect silent failures?</summary><p>Audit a sample of accepted low-cost results. Looking only at escalations hides false accepts.</p></details><p><a href=\"#ch24\">Related Agentic AI chapter 24</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Model cascades and token budgets",
+        "body": "<p><strong>Scenario</strong> · A small model costs ₹0.20 per call and the fallback costs ₹1.20. One in four requests escalates.</p><h3>Worked example</h3><p>The cascade achieves 80% verified success. The direct large model achieves 95%.</p><p>Expected cascade cost is ₹0.50 per request or ₹0.625 per verified success. Direct costs about ₹1.26 per success. Reject the cascade if critical errors exceed tolerance regardless of average cost.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>How do you detect silent failures?</summary><p>Audit a sample of accepted low-cost results. Looking only at escalations hides false accepts.</p></details><p><a href=\"#ch24\">Related Agentic AI chapter 24</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -110,10 +110,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Context compaction and agent memory",
-        "body": "<p><strong>Scenario</strong> · A 16,000-token window needs 2,000 output tokens, 3,000 for instructions and 4,000 for evidence.</p><h3>Your task</h3><p>An earlier address survives in a summary after a correction.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Invalidate stale memory and derived caches. Retrieve the current canonical record and compare the proposed action against it. Add a multi-turn regression that crosses a compaction boundary.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>What should the test score?</summary><p>Current fact selection, stale fact leakage, citation integrity and whether old permissions are rejected.</p></details><p><a href=\"#ch09\">Related Agentic AI chapter 9</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Context compaction and agent memory",
+        "body": "<p><strong>Scenario</strong> · A 16,000-token window needs 2,000 output tokens, 3,000 for instructions and 4,000 for evidence.</p><h3>Worked example</h3><p>An earlier address survives in a summary after a correction.</p><p>Invalidate stale memory and derived caches. Retrieve the current canonical record and compare the proposed action against it. Add a multi-turn regression that crosses a compaction boundary.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>What should the test score?</summary><p>Current fact selection, stale fact leakage, citation integrity and whether old permissions are rejected.</p></details><p><a href=\"#ch09\">Related Agentic AI chapter 9</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -134,10 +134,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Distributed state and model migration",
-        "body": "<p><strong>Scenario</strong> · Two workers resume the same task during a model upgrade.</p><h3>Your task</h3><p>A 5% canary passes aggregate checks but one language loses 12 points.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Halt promotion, inspect paired examples and route the affected cohort back to the prior version. Keep the old index and encoder compatible. Verify rollback using completed business outcomes.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Can compensation undo a disclosure?</summary><p>No. Identify irreversible effects before launch. Limit access up front and handle residual harm through incident response.</p></details><p><a href=\"#ch38\">Related Agentic AI chapter 38</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Distributed state and model migration",
+        "body": "<p><strong>Scenario</strong> · Two workers resume the same task during a model upgrade.</p><h3>Worked example</h3><p>A 5% canary passes aggregate checks but one language loses 12 points.</p><p>Halt promotion, inspect paired examples and route the affected cohort back to the prior version. Keep the old index and encoder compatible. Verify rollback using completed business outcomes.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Can compensation undo a disclosure?</summary><p>No. Identify irreversible effects before launch. Limit access up front and handle residual harm through incident response.</p></details><p><a href=\"#ch38\">Related Agentic AI chapter 38</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }

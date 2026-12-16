@@ -401,7 +401,7 @@ function renderCourse(course,[lessonId,topicId]) {
   if(course.id==='system' && lesson.id>0){
     const modes=el('nav','design-modes');
     modes.setAttribute('aria-label','Design mode');
-    for(const [id,label] of [['learn','Learn Design'],['practice','Practice Design'],['brief','Mock Interview']]){
+    for(const [id,label] of [['learn','Learn Design'],['practice','Knowledge Check'],['brief','Mock Interview']]){
       const a=link('#system/'+lesson.id+'/'+id,label);
       if(topic.id===id)a.setAttribute('aria-current','page');
       modes.append(a);
@@ -446,10 +446,15 @@ function renderCourse(course,[lessonId,topicId]) {
 }
 
 function mountDesign(article,url,completed,save) {
-  const draft=article.querySelector('[data-draft]');
-  if(draft){
-    draft.value=localStorage.getItem(url+':draft')||'';
-    draft.oninput=()=>saveReaderValue(url+':draft',draft.value);
+  const quiz=article.querySelector('.case-check');
+  if(quiz){
+    const answers=quiz.querySelectorAll('button');
+    answers.forEach(button=>button.onclick=()=>{
+      answers.forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
+      quiz.querySelector('[role=status]').textContent=button.dataset.correct==='True'
+        ? 'Correct. Here’s why.' : 'That choice misses a constraint. Here’s why.';
+      quiz.querySelector('details').open=true;
+    });
   }
   const guide=article.querySelector('[data-guide]');
   if(!guide)return;

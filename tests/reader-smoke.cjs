@@ -22,7 +22,6 @@ demand.value=1500;pool.oninput()
 assert(pool.textContent.includes('27 active'))
 q('[data-stage]').click()
 await go('system/5/practice')
-q('[data-draft]').value='turn revision';q('[data-draft]').oninput()
 await go('system/5/learn')
 assert(q('[data-stage]').checked && !all('[data-stage]')[1].checked)
 q('#coursePage .meta-toggle').click()
@@ -30,7 +29,6 @@ assert(all('[data-stage]').every(s=>s.checked))
 q('#coursePage .meta-toggle').click()
 assert(all('[data-stage]').every(s=>!s.checked))
 await go('system/5/practice')
-assert.equal(q('[data-draft]').value,'turn revision')
 await go('technical')
 for(let i=0;i<3;i++)q('#portal .feature button').click()
 assert(q('#portal .feature').textContent.includes('strong answer'))
@@ -39,17 +37,26 @@ all('#portal .recap').forEach((card,i)=>card.querySelectorAll('button')[[1,0,1,0
 assert(q('#portal').textContent.includes('6 of 6'))
 await go('plan');for(let i=0;i<4;i++){let s=q('.plan-track');s.selectedIndex=i;s.onchange();assert.equal(all('.schedule input').length,30);assert.equal(new Set(all('.schedule a').map(a=>a.hash)).size,30)}
 await go('calculators');assert(q('.calc-results').textContent.includes('62,500'));q('.calc-grid input').value=0;q('.calc-grid input').oninput();assert(q('.calc-results').textContent.includes('Check'))
-await go('system/1/brief');button('Start timer').click();button('Pause').click();q('[data-round] textarea').value='example';q('[data-round] textarea').oninput()
+await go('system/1/brief');button('Start timer').click();button('Pause').click()
 for(const input of all('.rating-line select')){input.value='5';input.onchange()}
 button('Record attempt').click()
 await go('readiness');assert(q('#portal').textContent.includes('100/100'))
-await go('system/1/brief');assert.equal(q('[data-round] textarea').value,'example')
 for(const c of ['system','governance','inference','rag']){
 const lessons=JSON.parse(fs.readFileSync('reader/content/'+c+'.json'))
 for(const l of lessons)for(const t of l.topics){
  const url=c+'/'+l.id+'/'+t.id;await go(url)
  assert(q('.topic-article')?.textContent.length>30 && !q('.topic-article').textContent.includes('Unable to load this topic'),url)
  assert(!q('#coursePage .meta-toggle').disabled,url)
+ assert(!q('.topic-article textarea'),url)
+ if(c==='system' && t.id==='practice'){
+   const answer=q('.case-check details')
+   assert(!answer.open)
+   for(const choice of ['False','True']){
+     q('[data-correct="'+choice+'"]').click()
+     assert(answer.open)
+     assert.equal(q('.case-check [role=status]').textContent.startsWith('Correct.'),choice==='True')
+   }
+ }
  if(c==='system' && t.id==='learn'){
    assert.equal(all('[data-stage]').length,17)
    assert.equal(all('.design-modes a').length,3)

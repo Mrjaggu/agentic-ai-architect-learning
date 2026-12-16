@@ -2,10 +2,10 @@
 [data-round] h3 { margin:0 }
 [data-round] .actions,#portal .recap .actions { align-items:center }
 [data-round] .clock { font:600 1.5rem var(--mono); color:var(--teal) }
-[data-round] textarea,.rating-line select,.calc-grid input,.case-search,#portal .plan-track {
+.rating-line select,.calc-grid input,.case-search,#portal .plan-track {
   display:block; background:var(--bg); color:var(--ink); border:1px solid var(--border-strong); padding:10px; border-radius:8px; font:1rem var(--font); min-width:0; max-width:100%
 }
-[data-round] textarea,.case-search { width:100%; margin-top:18px; resize:vertical }
+.case-search { width:100%; margin-top:18px; resize:vertical }
 [data-round] button:disabled { opacity:.55; cursor:default }
 .rating-line { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--border) }
 .rating-line span span { display:block; color:var(--muted); font-size:.91rem }
@@ -63,8 +63,12 @@
 [data-evolution] li { border-left:3px solid var(--border); padding-left:14px }
 [data-evolution] li[hidden] { display:none }
 [data-evolution] li:has(+li[hidden]),[data-evolution] li:last-child { border-color:var(--teal); background:var(--bg); padding:12px }
-textarea[data-draft] { display:block; width:100%; padding:14px; font:1rem/1.6 var(--font); color:var(--ink); background:var(--panel); border:1px solid var(--border); border-radius:10px; resize:vertical }
 .version-map { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 }
 .version-map span { padding:8px 12px; border:1px solid var(--border); border-radius:8px; font:600 .9rem var(--font) }
 .version-map .added { border-color:var(--teal); color:var(--teal) }
 .version-map .added::before { content:'+ ' }
+.case-check { margin:24px 0; padding:clamp(16px,3vw,28px); background:var(--panel); border:1px solid var(--border); border-radius:14px }
+.case-check .actions { display:flex; gap:10px; flex-wrap:wrap }
+.case-check button { white-space:normal; text-align:left }
+.case-check button[aria-pressed=true] { background:var(--accent-light); color:var(--accent); border-color:var(--accent) }
+.case-check [role=status]:empty { display:none }

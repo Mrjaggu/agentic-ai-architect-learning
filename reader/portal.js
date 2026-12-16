@@ -14,7 +14,7 @@ const destinations = {
   interview: ['Interview prep', 'Practise by level, reveal model answers and revisit difficult questions.', 'M3 4H21V17H10L5 21V17H3ZM7 9H17M7 13H13'],
   projects: ['Projects', 'Build a banking agent in six milestones or choose a portfolio project.', 'M3 6H10L12 8H21V20H3ZM9 12L7 14L9 16M15 12L17 14L15 16'],
   design: ['System design', 'Practise 30 cases across five domains. Compare your solution and defend a change of constraints.', 'M9 3H15V9H9ZM12 9V13M5 16V13H19V16M2 16H8V21H2ZM16 16H22V21H16Z'],
-  labs: ['Hands-on labs', 'Run Python examples or jump straight to a chapter exercise.', 'M8 3H16M10 3V10L4 20H20L14 10V3M8 14H16'],
+  labs: ['Hands-on labs', 'Explore Python examples and chapter walkthroughs.', 'M8 3H16M10 3V10L4 20H20L14 10V3M8 14H16'],
   challenges: ['Architecture challenges', 'Choose an approach, test your assumptions and defend the trade-offs.', 'M12 3L21 12L12 21L3 12ZM12 8V13M12 16V16.2'],
   resources: ['Resources', 'Browse diagrams, review key concepts and plan your interview practice.'],
   diagrams: ['Architecture library', 'Open a diagram in the chapter that explains it.'],
@@ -103,7 +103,7 @@ function renderHome() {
   });
   portal.append(paths);
   const project = el('section','feature');
-  project.append(el('small',null,'Featured project  /  Python'),el('h2',null,'Build the Enterprise Banking Agent'),el('p',null,'Run locally or in Colab. Reproduce a failure, fix it and verify the result at each of six milestones.'),link('#projects','See the milestones →'));
+  project.append(el('small',null,'Featured project  /  Python'),el('h2',null,'Build the Enterprise Banking Agent'),el('p',null,'Six milestones explain how a banking agent handles failures and verifies outcomes.'),link('#projects','See the milestones →'));
   portal.append(project);
 }
 
@@ -185,11 +185,11 @@ function plan() {
   const tasks = [
     ['ch40/the-system-design-framework','Rehearse the design framework'],['ch01','Explain when a workflow is enough'],
     ['ch03','Compare two agent patterns'],['ch04','Sketch the execution graph'],['ch08','Set a context budget'],
-    ['ch11','Defend a retrieval strategy'],['ch12','Design a router'],['ch13','Write a tool contract'],
-    ['ch14','Draw the authorization boundary'],['ch16','Trace a failed request'],
+    ['ch11','Defend a retrieval strategy'],['ch12','Design a router'],['ch13','Tool contracts'],
+    ['ch14','Authorization boundaries'],['ch16','Trace a failed request'],
     ...cases('ch41').slice(0,8).map(([url,title])=>[url.slice(1),title]),
     ...cases('ch42').slice(0,11).map(([url,title])=>[url.slice(1),title]),
-    ['ch40/timed-round','Run a timed mock interview']
+    ['ch40/timed-round','Timed interview questions']
   ];
   const track=el('select','plan-track');
   track.setAttribute('aria-label','30-day track');

@@ -14,10 +14,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Regulatory scope and source hierarchy",
-        "body": "<p><strong>Scenario</strong> · A bank buys a chatbot and a fixed eligibility calculator. The vendor calls both AI.</p><h3>Your task</h3><p>Create a register for both services with issuer, date, scope, status, owner and next review.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>The chatbot infers outputs. A calculator applying fixed thresholds alone can fall outside the MRM model definition. Keep both in the system dependency inventory and document the determination.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Does a deterministic tool escape oversight?</summary><p>No. Its access, correctness, change control and operational risk remain relevant even if it is not a model.</p></details><p><a href=\"#ch20\">Related Agentic AI chapter 20</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Regulatory scope and source hierarchy",
+        "body": "<p><strong>Scenario</strong> · A bank buys a chatbot and a fixed eligibility calculator. The vendor calls both AI.</p><h3>Worked example</h3><p>A register for both services includes issuer, date, scope, status, owner and next review.</p><p>The chatbot infers outputs. A calculator applying fixed thresholds alone can fall outside the MRM model definition. Keep both in the system dependency inventory and document the determination.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Does a deterministic tool escape oversight?</summary><p>No. Its access, correctness, change control and operational risk remain relevant even if it is not a model.</p></details><p><a href=\"#ch20\">Related Agentic AI chapter 20</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -38,10 +38,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Model inventory and independent validation",
-        "body": "<p><strong>Scenario</strong> · A classifier used for internal triage is proposed for adverse credit recommendations.</p><h3>Your task</h3><p>Define a challenger study for a new language cohort.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Freeze a time-separated sample, compare errors by language, check calibration and appeal outcomes, document limitations and name the person who can stop rollout.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Can a provider benchmark replace validation?</summary><p>It gives an external baseline. The bank still needs evidence on its own data, controls and intended use.</p></details><p><a href=\"#ch33\">Related Agentic AI chapter 33</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Model inventory and independent validation",
+        "body": "<p><strong>Scenario</strong> · A classifier used for internal triage is proposed for adverse credit recommendations.</p><h3>Worked example</h3><p>A new language cohort needs an independent comparison.</p><p>Freeze a time-separated sample, compare errors by language, check calibration and appeal outcomes, document limitations and name the person who can stop rollout.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Can a provider benchmark replace validation?</summary><p>It gives an external baseline. The bank still needs evidence on its own data, controls and intended use.</p></details><p><a href=\"#ch33\">Related Agentic AI chapter 33</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -62,10 +62,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Agent identity and delegated authority",
-        "body": "<p><strong>Scenario</strong> · A support agent delegates a transaction lookup to a specialist after the customer session expires.</p><h3>Your task</h3><p>Trace a permitted lookup followed by revocation and resume.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Record principal IDs, resource, decision, policy version and time. The resumed lookup must obtain fresh authority or stop. Keep credentials out of traces.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Why not share the parent token?</summary><p>A child could inherit unrelated powers. Scope each grant to its own audience and action.</p></details><p><a href=\"#ch37\">Related Agentic AI chapter 37</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Agent identity and delegated authority",
+        "body": "<p><strong>Scenario</strong> · A support agent delegates a transaction lookup to a specialist after the customer session expires.</p><h3>Worked example</h3><p>A permitted lookup is followed by revocation before the workflow resumes.</p><p>Record principal IDs, resource, decision, policy version and time. The resumed lookup must obtain fresh authority or stop. Keep credentials out of traces.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Why not share the parent token?</summary><p>A child could inherit unrelated powers. Scope each grant to its own audience and action.</p></details><p><a href=\"#ch37\">Related Agentic AI chapter 37</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -86,10 +86,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Tool governance and financial actions",
-        "body": "<p><strong>Scenario</strong> · A customer reports a duplicate charge and asks for EMI conversion on the same purchase.</p><h3>Your task</h3><p>Define registry entries for get_transactions, create_dispute and convert_emi.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Classify as sensitive read, external write and financial action. Record owner, schema version, scope, confirmation rule, retry contract and receipt. For an unknown posting outcome, query the action ledger before retrying.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Does the RBI require this exact registry?</summary><p>No. It is an implementation pattern for controlling scope, authorizations, traceability and periodic review. Confirm product-specific obligations separately.</p></details><p><a href=\"#ch13\">Related Agentic AI chapter 13</a> · <a href=\"#failures\">Failure drills</a></p><h3>Run a synthetic approval gate</h3><p>Copy into approval-gate.py and run with Python 3.10+. The simulator assumes trusted inputs and a single process. Extend it with durable compare-and-set state and an external authorization service before considering concurrent workflows.</p><pre><code class=\"language-python\">&quot;&quot;&quot;Offline teaching simulation. All data and ledger effects are synthetic.&quot;&quot;&quot;\nfrom dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Terms:\n    customer: str\n    transaction: str\n    amount_paise: int\n    months: int\n    quote: str\n\n# The test harness supplies trusted state. A real service must independently\n# authenticate approvals, check expiry and persist state across workers.\nclass Gate:\n    def __init__(self):\n        self.actions = {}\n        self.ledger = {}\n        self.events = []\n\n    def request(self, terms, approval, *, dispute, scopes, eligible=True, stopped=False, timeout=False):\n        key = (terms.customer, terms.transaction)\n        def finish(reason):\n            self.events.append((key, reason))\n            return reason\n        if stopped or &#x27;lookup&#x27; not in scopes:\n            return finish(&#x27;blocked&#x27;)\n        self.events.append((key, &#x27;lookup&#x27;))\n        if key in self.actions:\n            if self.actions[key] != terms:\n                return finish(&#x27;conflicting request&#x27;)\n            return finish(&#x27;posted&#x27; if key in self.ledger else &#x27;reconcile&#x27;)\n        if dispute != &#x27;clear&#x27; or not eligible:\n            return finish(&#x27;hold&#x27;)\n        if &#x27;convert&#x27; not in scopes or approval != terms:\n            return finish(&#x27;authorization required&#x27;)\n        self.actions[key] = terms\n        self.ledger[key] = terms\n        return finish(&#x27;unknown&#x27; if timeout else &#x27;posted&#x27;)\n\nif __name__ == &#x27;__main__&#x27;:\n    gate = Gate()\n    terms = Terms(&#x27;synthetic-A&#x27;,&#x27;charge-7&#x27;,120000,6,&#x27;offer-v1&#x27;)\n    allowed = {&#x27;lookup&#x27;,&#x27;convert&#x27;}\n    def attempt(**kwargs):\n        return gate.request(terms, kwargs.pop(&#x27;approval&#x27;, terms),\n                            dispute=kwargs.pop(&#x27;dispute&#x27;,&#x27;clear&#x27;),\n                            scopes=kwargs.pop(&#x27;scopes&#x27;,allowed), **kwargs)\n    assert attempt(dispute=&#x27;open&#x27;) == &#x27;hold&#x27;\n    assert attempt(dispute=&#x27;unavailable&#x27;) == &#x27;hold&#x27;\n    assert attempt(eligible=False) == &#x27;hold&#x27;\n    assert attempt(approval=None) == &#x27;authorization required&#x27;\n    assert attempt(approval=replace(terms, months=9)) == &#x27;authorization required&#x27;\n    assert attempt(scopes={&#x27;lookup&#x27;}) == &#x27;authorization required&#x27;\n    assert attempt(stopped=True) == &#x27;blocked&#x27;\n    assert not gate.ledger\n    assert attempt(timeout=True) == &#x27;unknown&#x27;\n    assert attempt() == &#x27;posted&#x27;\n    assert len(gate.ledger) == 1\n    assert gate.request(replace(terms,quote=&#x27;v2&#x27;),terms,dispute=&#x27;clear&#x27;,scopes=allowed)==&#x27;conflicting request&#x27;\n    print(gate.events)\n    print(&#x27;PASS: one simulated posting after approval and reconciliation&#x27;)\n</code></pre>",
+        "title": "Worked example · Tool governance and financial actions",
+        "body": "<p><strong>Scenario</strong> · A customer reports a duplicate charge and asks for EMI conversion on the same purchase.</p><h3>Worked example</h3><p>The registry covers get_transactions, create_dispute and convert_emi.</p><p>Classify as sensitive read, external write and financial action. Record owner, schema version, scope, confirmation rule, retry contract and receipt. For an unknown posting outcome, query the action ledger before retrying.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Does the RBI require this exact registry?</summary><p>No. It is an implementation pattern for controlling scope, authorizations, traceability and periodic review. Confirm product-specific obligations separately.</p></details><p><a href=\"#ch13\">Related Agentic AI chapter 13</a> · <a href=\"#failures\">Failure drills</a></p><h3>How the approval gate works</h3><p>A request without approval returns “authorization required”. A timeout leaves the outcome unknown. Reconciliation finds the original posting, so the retry leaves just one ledger entry. The example assumes trusted inputs and a single process.</p><pre><code class=\"language-python\">&quot;&quot;&quot;Offline teaching simulation. All data and ledger effects are synthetic.&quot;&quot;&quot;\nfrom dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Terms:\n    customer: str\n    transaction: str\n    amount_paise: int\n    months: int\n    quote: str\n\n# The test harness supplies trusted state. A real service must independently\n# authenticate approvals, check expiry and persist state across workers.\nclass Gate:\n    def __init__(self):\n        self.actions = {}\n        self.ledger = {}\n        self.events = []\n\n    def request(self, terms, approval, *, dispute, scopes, eligible=True, stopped=False, timeout=False):\n        key = (terms.customer, terms.transaction)\n        def finish(reason):\n            self.events.append((key, reason))\n            return reason\n        if stopped or &#x27;lookup&#x27; not in scopes:\n            return finish(&#x27;blocked&#x27;)\n        self.events.append((key, &#x27;lookup&#x27;))\n        if key in self.actions:\n            if self.actions[key] != terms:\n                return finish(&#x27;conflicting request&#x27;)\n            return finish(&#x27;posted&#x27; if key in self.ledger else &#x27;reconcile&#x27;)\n        if dispute != &#x27;clear&#x27; or not eligible:\n            return finish(&#x27;hold&#x27;)\n        if &#x27;convert&#x27; not in scopes or approval != terms:\n            return finish(&#x27;authorization required&#x27;)\n        self.actions[key] = terms\n        self.ledger[key] = terms\n        return finish(&#x27;unknown&#x27; if timeout else &#x27;posted&#x27;)\n\nif __name__ == &#x27;__main__&#x27;:\n    gate = Gate()\n    terms = Terms(&#x27;synthetic-A&#x27;,&#x27;charge-7&#x27;,120000,6,&#x27;offer-v1&#x27;)\n    allowed = {&#x27;lookup&#x27;,&#x27;convert&#x27;}\n    def attempt(**kwargs):\n        return gate.request(terms, kwargs.pop(&#x27;approval&#x27;, terms),\n                            dispute=kwargs.pop(&#x27;dispute&#x27;,&#x27;clear&#x27;),\n                            scopes=kwargs.pop(&#x27;scopes&#x27;,allowed), **kwargs)\n    assert attempt(dispute=&#x27;open&#x27;) == &#x27;hold&#x27;\n    assert attempt(dispute=&#x27;unavailable&#x27;) == &#x27;hold&#x27;\n    assert attempt(eligible=False) == &#x27;hold&#x27;\n    assert attempt(approval=None) == &#x27;authorization required&#x27;\n    assert attempt(approval=replace(terms, months=9)) == &#x27;authorization required&#x27;\n    assert attempt(scopes={&#x27;lookup&#x27;}) == &#x27;authorization required&#x27;\n    assert attempt(stopped=True) == &#x27;blocked&#x27;\n    assert not gate.ledger\n    assert attempt(timeout=True) == &#x27;unknown&#x27;\n    assert attempt() == &#x27;posted&#x27;\n    assert len(gate.ledger) == 1\n    assert gate.request(replace(terms,quote=&#x27;v2&#x27;),terms,dispute=&#x27;clear&#x27;,scopes=allowed)==&#x27;conflicting request&#x27;\n    print(gate.events)\n    print(&#x27;PASS: one simulated posting after approval and reconciliation&#x27;)\n</code></pre>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -110,10 +110,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Human oversight and reviewer capacity",
-        "body": "<p><strong>Scenario</strong> · An approval queue receives 600 items per hour. Reviewers spend 90 seconds per item.</p><h3>Your task</h3><p>Size reviewers at a planning utilization of 75%. Then halve staffing.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>600 × 90 / 3,600 = 15 busy reviewers. Plan 20 at 75%. Ten reviewers can sustain only 300 per hour at that target. Queue or restrict operations and publish wait times.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Can timeout imply approval?</summary><p>No in this design. Expire the request and recheck authority before any later action.</p></details><p><a href=\"#ch20\">Related Agentic AI chapter 20</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Human oversight and reviewer capacity",
+        "body": "<p><strong>Scenario</strong> · An approval queue receives 600 items per hour. Reviewers spend 90 seconds per item.</p><h3>Worked example</h3><p>The planning target is 75% utilization. Staffing then falls by half.</p><p>600 × 90 / 3,600 = 15 busy reviewers. Plan 20 at 75%. Ten reviewers can sustain only 300 per hour at that target. Queue or restrict operations and publish wait times.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Can timeout imply approval?</summary><p>No in this design. Expire the request and recheck authority before any later action.</p></details><p><a href=\"#ch20\">Related Agentic AI chapter 20</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -134,10 +134,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Reconstructing an AI-assisted decision",
-        "body": "<p><strong>Scenario</strong> · A customer challenges a reversal three weeks after the provider changed its model.</p><h3>Your task</h3><p>Reconstruct a case with an absent sampled trace.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Use the durable operation ID to join the approval record and ledger posting. Identify missing evidence explicitly. Keep business records independent of sampled telemetry.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Do you need private chain-of-thought?</summary><p>Use decision inputs, observed steps, verified sources and the recorded business rationale. Hidden reasoning is neither a receipt nor an audit dependency.</p></details><p><a href=\"#ch16\">Related Agentic AI chapter 16</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Reconstructing an AI-assisted decision",
+        "body": "<p><strong>Scenario</strong> · A customer challenges a reversal three weeks after the provider changed its model.</p><h3>Worked example</h3><p>The sampled trace is missing.</p><p>Use the durable operation ID to join the approval record and ledger posting. Identify missing evidence explicitly. Keep business records independent of sampled telemetry.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Do you need private chain-of-thought?</summary><p>Use decision inputs, observed steps, verified sources and the recorded business rationale. Hidden reasoning is neither a receipt nor an audit dependency.</p></details><p><a href=\"#ch16\">Related Agentic AI chapter 16</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -158,10 +158,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Third-party models and cloud dependencies",
-        "body": "<p><strong>Scenario</strong> · A fallback provider changes its processing location and starts retaining prompts.</p><h3>Your task</h3><p>Run a tabletop where both eligible endpoints fail.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Disable disallowed routes. Continue a limited deterministic service, queue eligible tasks and record affected requests. Validate deletion evidence and exportability before an exit.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Does a private endpoint prove residency?</summary><p>It describes network connectivity. Processing, logging, backup and support locations need separate evidence.</p></details><p><a href=\"#ch24\">Related Agentic AI chapter 24</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Third-party models and cloud dependencies",
+        "body": "<p><strong>Scenario</strong> · A fallback provider changes its processing location and starts retaining prompts.</p><h3>Worked example</h3><p>Both eligible endpoints fail.</p><p>Disable disallowed routes. Continue a limited deterministic service, queue eligible tasks and record affected requests. Validate deletion evidence and exportability before an exit.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Does a private endpoint prove residency?</summary><p>It describes network connectivity. Processing, logging, backup and support locations need separate evidence.</p></details><p><a href=\"#ch24\">Related Agentic AI chapter 24</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -182,10 +182,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Independent intervention and continuity",
-        "body": "<p><strong>Scenario</strong> · An agent keeps issuing writes after a release is withdrawn.</p><h3>Your task</h3><p>Run a suspension drill while one payment is in flight.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Measure stop propagation, prove that no new writes passed after enforcement, reconcile the in-flight operation and test a supervised restart. Route reporting decisions through applicable incident rules.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Why is stopping the model insufficient?</summary><p>Workers, cached permissions and provider requests may outlive the model call.</p></details><p><a href=\"#ch29\">Related Agentic AI chapter 29</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Independent intervention and continuity",
+        "body": "<p><strong>Scenario</strong> · An agent keeps issuing writes after a release is withdrawn.</p><h3>Worked example</h3><p>A suspension takes effect while one payment is in flight.</p><p>Measure stop propagation, prove that no new writes passed after enforcement, reconcile the in-flight operation and test a supervised restart. Route reporting decisions through applicable incident rules.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>Why is stopping the model insufficient?</summary><p>Workers, cached permissions and provider requests may outlive the model call.</p></details><p><a href=\"#ch29\">Related Agentic AI chapter 29</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -206,10 +206,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Fairness, transparency and recourse",
-        "body": "<p><strong>Scenario</strong> · An assistant resolves fewer complaints in one language and repeatedly sends those users back to the bot.</p><h3>Your task</h3><p>One cohort resolves 90 of 100 cases and another 45 of 60. What can you infer?</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>The observed gap is 15 percentage points. Investigate case mix, recognition errors, sample size and routing before assigning cause. Provide recourse while investigating.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>What if escalation improves bot containment metrics?</summary><p>Measure end-to-end resolution and repeat contacts. A bot-only metric can reward blocking the customer.</p></details><p><a href=\"#ch17\">Related Agentic AI chapter 17</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Fairness, transparency and recourse",
+        "body": "<p><strong>Scenario</strong> · An assistant resolves fewer complaints in one language and repeatedly sends those users back to the bot.</p><h3>Worked example</h3><p>One cohort resolves 90 of 100 cases and another 45 of 60. What can you infer?</p><p>The observed gap is 15 percentage points. Investigate case mix, recognition errors, sample size and routing before assigning cause. Provide recourse while investigating.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>What if escalation improves bot containment metrics?</summary><p>Measure end-to-end resolution and repeat contacts. A bot-only metric can reward blocking the customer.</p></details><p><a href=\"#ch17\">Related Agentic AI chapter 17</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }
@@ -230,10 +230,10 @@
       },
       {
         "id": "exercise",
-        "title": "Exercise · Bank architecture review board",
-        "body": "<p><strong>Scenario</strong> · A bank proposes 50 agents sharing a gateway, vector store and two providers.</p><h3>Your task</h3><p>Present a launch packet with one refused action, one corrected answer and one interrupted transaction.</p><details class=\"recap\"><summary>Expected evidence and worked answer</summary><p>Show inventory, validation results, tool matrix, source lineage, reviewer capacity, customer recourse and a tested fallback. Assign a control owner and a verification test to every material risk. Record open issues and release authority.</p></details>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>What blocks launch even with high accuracy?</summary><p>An unbounded write path, inability to stop execution or unverified transaction outcomes are example internal release blockers. Do not describe them as a universal statutory checklist.</p></details><p><a href=\"#ch41\">Related Agentic AI chapter 41</a> · <a href=\"#failures\">Failure drills</a></p>",
+        "title": "Worked example · Bank architecture review board",
+        "body": "<p><strong>Scenario</strong> · A bank proposes 50 agents sharing a gateway, vector store and two providers.</p><h3>Worked example</h3><p>A launch review covers one refused action, one corrected answer and one interrupted transaction.</p><p>Show inventory, validation results, tool matrix, source lineage, reviewer capacity, customer recourse and a tested fallback. Assign a control owner and a verification test to every material risk. Record open issues and release authority.</p>\n<h3>Interview follow-up</h3><details class=\"recap\"><summary>What blocks launch even with high accuracy?</summary><p>An unbounded write path, inability to stop execution or unverified transaction outcomes are example internal release blockers. Do not describe them as a universal statutory checklist.</p></details><p><a href=\"#ch41\">Related Agentic AI chapter 41</a> · <a href=\"#failures\">Failure drills</a></p>",
         "tags": [
-          "Lab",
+          "Example",
           "Interview"
         ]
       }

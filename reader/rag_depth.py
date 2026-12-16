@@ -38,7 +38,7 @@ def enrich(lessons):
         '<h3>Where context enters the vector</h3>',
         'With early chunking, encode each span separately. With late chunking, encode the larger document first. Map character boundaries to token offsets, exclude padding and special tokens, then average contextual token states within each span. Normalize if your similarity metric needs it. A hosted API that returns only one pooled vector per document cannot perform this operation for you.',
         'Suppose the two token states in a toy span are (1, 0) and (0, 1). Their mean is (0.5, 0.5). If surrounding text changes the second state to (1, 1), the mean becomes (1, 0.5) even though the span text is unchanged. That is why a heading edit can invalidate several neighboring vectors.',
-        '<h3>Run a controlled comparison</h3>',
+        '<h3>How a controlled comparison works</h3>',
         'Freeze the corpus, chunk boundaries and query set. Compare independent chunks, title-prefixed chunks and late pooling. Score pronoun-heavy queries separately from exact product codes. Track evidence recall, refresh time and cost per changed document. Preserve the parent heading in displayed evidence because contextual vectors alone cannot resolve the pronoun for the generator.'
     ],'What if the document exceeds the encoder window?', 'Encode overlapping windows within a single permission boundary. Assign each span to one window with adequate surrounding context, record its offsets and test boundary cases. Compare against the cheaper title-prefix baseline.',('Late Chunking','https://arxiv.org/abs/2409.04701'))
     add(8,'maxsim','ColBERT and MaxSim · score two candidates by hand',[

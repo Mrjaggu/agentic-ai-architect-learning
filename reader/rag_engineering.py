@@ -55,7 +55,7 @@ Compare Flat, IVFFlat and IVFPQ using the same training sample and coarse centro
     topic('shards','Lab · merging distributed top-k',"""
 With comparable exact scores, the global top k must be inside the union of each shard’s local top k. A missing item would have at least k better items on its own shard. Use a stable tie-breaker and apply the same eligibility rules before selection.
 
-Run this example. The two strongest results live on the same shard. A coordinator that splits k evenly across shards loses one of them. Replicas can also return duplicate IDs, so deduplicate before final ranking and refill when necessary.
+The two strongest results live on the same shard. A coordinator that splits k evenly across shards loses one of them. Replicas can also return duplicate IDs, so deduplicate before final ranking and refill when necessary.
 
 At scale, compare routing by tenant with scatter-gather. Measure the slowest shard per request. A missing shard makes the result partial. For a fee decision, return an explicit incomplete result if the missing partition could contain a governing exception.
 """,'Can increasing the merge size repair an unvisited shard?', 'No. Route to a healthy replica or return a partial result. Approximate local search also weakens the exact top-k guarantee.',code="""
@@ -193,9 +193,9 @@ If a zone failure removes one third of capacity, 15 workers in each of three zon
     topic('tail','Lab · why shard p95 is not request p95',"""
 A request waits for the slowest of four independent shards. If each shard finishes within 80 ms with probability 0.95, all four do so with probability 0.95 raised to the fourth power, about 81.45%. This is already below a 95% request target before network and merge time.
 
-Run the calculation for 1, 4 and 16 shards. Shared queues, network events and cache invalidation violate independence. Use actual end-to-end traces for the production estimate.
+The chance of meeting the deadline drops from 95% for one shard to 81.45% for four and 44.01% for sixteen. Shared queues, network events and cache invalidation violate independence. Use actual end-to-end traces for the production estimate.
 
-<strong>Load-test deliverable.</strong> Replay normal, hot-product, selective-filter and ingestion-burst workloads. For each, record p50, p95, p99, timeout rate, complete evidence coverage, cost per supported answer and index lag. Repeat after losing one replica. Find where latency or coverage first breaches the agreed target.
+<strong>Load-test results.</strong> Useful comparisons cover normal, hot-product, selective-filter and ingestion-burst workloads. The key measures are p50, p95, p99, timeout rate, complete evidence coverage, cost per supported answer and index lag. Losing one replica can expose a latency or coverage problem that normal traffic hides.
 """,'Can you add the individual stage p95 values to obtain end-to-end p95?', 'No. The slowest observations need not occur on the same requests. Measure the distribution of request-level totals.',code="""
 for shards in (1, 4, 16):
     print(shards, round(.95**shards, 4), round(.95**(1/shards), 5))
@@ -209,22 +209,22 @@ A synthetic bank receives “What is the P7 replacement fee and when is it waive
 
 <strong>Expected behavior.</strong> Return an extractive answer with a versioned citation per required fact. If the selected evidence is missing or contradictory, return REVIEW. The lab takes a validated product and required fact list as inputs. It uses token-set overlap, measured as intersection divided by union, so every decision can be inspected.
 
-Before running the code, predict the output at k=2 and k=3. The index contains two identical fee passages and one waiver. Inspect which query terms give the duplicates a higher score. Then ask whether increasing k always solves this failure.
+At k=2 the fee appears twice and the waiver is missing. At k=3 the waiver enters the result set. The index contains two identical fee passages and one waiver. A larger k helps here, but duplicates can fill any fixed shortlist.
 """,'Where is the generation step?', 'The program assembles exact evidence sentences and citations. This deterministic generator establishes a baseline against which to test a later LLM.')
     source=(Path(__file__).resolve().parents[1]/'labs'/'rag-platform.py').read_text()
-    topic('run','Lab · run the complete Python reference implementation',"""
-Copy the code into <code>rag-platform.py</code> and run <code>python3 rag-platform.py</code> with Python 3.10 or later. It uses only the standard library and synthetic records. The repository also contains <code>labs/rag-platform.py</code>.
+    topic('run','Walkthrough · Python reference implementation',"""
+This example uses synthetic records and the Python standard library. The repository also contains <code>labs/rag-platform.py</code>.
 
 The first lines reproduce Lessons 30 and 33. At k=2 expect REVIEW. At k=3 expect INR 200 and the first-replacement waiver with separate citations. After deleting the waiver, a replay of its earlier revision must leave the answer incomplete.
 
 Read the returned IDs before reading the answer. A correct amount from the wrong product is a retrieval failure even if the text sounds convincing.
 """,'Why keep the failed k=2 case in the tests?', 'It captures the baseline failure. After implementing deduplication, update the expected behavior and retain a test that still requires REVIEW when the waiver truly is absent.',code=source)
-    topic('release','Extend the lab and defend a release decision',"""
-<strong>Experiment 1 · duplicates.</strong> Overfetch, collapse exact duplicates within a product and version, then take the first k distinct passages. Preserve all provenance IDs. Verify the fee and waiver now fit at k=2. Repeat with near-duplicates that differ by a negation. A similarity threshold alone can discard the exception.
+    topic('release','How evidence changes the release decision',"""
+<strong>Experiment 1 · duplicates.</strong> Collapsing exact duplicates within each product version before selection leaves room for both the fee and the waiver at k=2. The original source IDs preserve provenance. A similarity threshold alone can discard the exception.
 
-<strong>Experiment 2 · contradiction.</strong> Add a second active fee of INR 250 under a different document ID. Set k high enough to expose both. The current answer function should return REVIEW. Shrink k until the conflicting passage falls outside the window. This demonstrates why absence of contradiction in top-k cannot certify the truth of a policy. Consult the authoritative version registry.
+<strong>Experiment 2 · contradiction.</strong> A second active fee of INR 250 conflicts with INR 200. When both passages are visible, the result is REVIEW. A smaller window can hide the conflict. This demonstrates why absence of contradiction in top-k cannot certify the truth of a policy. Consult the authoritative version registry.
 
-<strong>Experiment 3 · production path.</strong> Replace the toy retriever with lexical and vector candidates, combine rankings and rescore the shortlist. Enforce permissions before retrieval and verify source versions at answer time. Keep the extractive path as a control. Add an LLM only after defining claim-level citation checks, timeout handling and an abstention path.
+<strong>Experiment 3 · production path.</strong> A production retriever can merge lexical and vector results and rescore the shortlist. Enforce permissions before retrieval and verify source versions at answer time. Keep the extractive path as a control. Add an LLM only after defining claim-level citation checks, timeout handling and an abstention path.
 
-<strong>Submit a design review.</strong> Include the index and model versions, replay tests, unsupported-answer counts, coverage by language, latency percentiles, capacity assumptions and a rollback trigger. The toy corpus cannot establish production quality or throughput.
+<strong>Release evidence.</strong> A review covers the index and model versions, replay tests, unsupported-answer counts, coverage by language, latency percentiles, capacity assumptions and a rollback trigger. The toy corpus cannot establish production quality or throughput.
 """,'What should trigger an immediate investigation?', 'Examples include a revoked clause still being returned, conflicting policy versions being silently combined or a citation pointing to a different product. Reproduce the exact trace and add a regression case before release.')

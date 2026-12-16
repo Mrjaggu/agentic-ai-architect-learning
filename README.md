@@ -169,8 +169,9 @@ Run `python3 labs/rag-platform.py` with Python 3.10+ for the synthetic, package-
 
 ## Interview academy
 
-The [design library](https://mrjaggu.github.io/agentic-ai-architect-learning/#system) has 30 scenario briefs. Each has a 60-minute mock, worked design and 15-minute review board. Use synthetic notes only. Drafts, scores, learning progress and checklists stay in browser storage on the current device. Clearing site data removes them. The rubric is self-assessed.
+The [design library](https://mrjaggu.github.io/agentic-ai-architect-learning/#system) has 30 scenario briefs. Each has a 60-minute mock, worked design and 15-minute review board. Each knowledge check includes two choices and an explanation that can be opened directly. Scores, learning progress and checklists stay in browser storage on the current device. Clearing site data removes them. The rubric is self-assessed.
 
+- Maintain the matching scenario in `reader/design-checks.txt` with the case title, correct branch (yes or no), question and explanation. Two optional final fields override the yes and no labels for that scenario.
 - Edit the ordered rows of `reader/design-cases.txt` to maintain cases. The ten pipe-separated fields are title, brief, clarification, flow, design, sizing, constraint change, recovery, measures and related chapter. Append new cases to preserve numeric bookmarks and update the count check in `reader/academy.py`.
 - Edit `reader/academy.py` for governance and inference lessons. The build embeds `labs/approval-gate.py` and regenerates the three JSON snapshots. Commit the snapshots and both HTML outputs.
 - The tracker is editorial. Check sources, document changes and update the review date and checklist key in `reader/practice.js` at each review. Confirm entity-specific applicability with your compliance team.
