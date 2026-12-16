@@ -53,3 +53,18 @@
   .decision-pair>div,.decision-gate { padding:9px; font-size:.86rem }
   .trace-tabs button { padding:10px 6px; font-size:.85rem }
 }
+.design-modes,[data-evolution] .actions { display:flex; gap:6px; flex-wrap:wrap; margin:16px 0 }
+.design-modes a { padding:9px 14px; border-radius:9px; background:var(--panel); font:600 .95rem var(--font); text-decoration:none }
+.design-modes [aria-current], [data-evolution] [aria-pressed=true] { color:var(--accent); background:var(--accent-light); box-shadow:inset 0 0 0 1px var(--accent) }
+[data-guide]>strong,[data-sizing] output,[data-guide] label { display:block; margin:16px 0; color:var(--teal); font:600 1rem/1.55 var(--font) }
+[data-guide]>details.recap { margin:12px 0; padding:16px; border:1px solid var(--border); border-radius:12px; background:var(--panel); overflow-wrap:anywhere }
+[data-guide]>details.recap>summary { cursor:pointer; font:600 1.08rem/1.5 var(--font); color:var(--accent) }
+[data-guide] input[type=checkbox] { accent-color:var(--teal); width:18px; height:18px; vertical-align:middle }
+[data-evolution] li { border-left:3px solid var(--border); padding-left:14px }
+[data-evolution] li[hidden] { display:none }
+[data-evolution] li:has(+li[hidden]),[data-evolution] li:last-child { border-color:var(--teal); background:var(--bg); padding:12px }
+textarea[data-draft] { display:block; width:100%; padding:14px; font:1rem/1.6 var(--font); color:var(--ink); background:var(--panel); border:1px solid var(--border); border-radius:10px; resize:vertical }
+.version-map { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 }
+.version-map span { padding:8px 12px; border:1px solid var(--border); border-radius:8px; font:600 .9rem var(--font) }
+.version-map .added { border-color:var(--teal); color:var(--teal) }
+.version-map .added::before { content:'+ ' }

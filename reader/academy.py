@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 import json
 import design_views
+import design_lessons
 
 ROOT=Path(__file__).resolve().parent
 MRM='https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240'
@@ -22,6 +23,7 @@ def reveal(prompt,answer):
 
 def design():
     data=design_views.load()
+    starts=design_lessons.rows('starts',30)
     stress=(ROOT/'design-stress.txt').read_text().splitlines()
     if len(stress)!=len(data[0]):
         raise ValueError('Missing design stress scenario')
@@ -43,9 +45,9 @@ def design():
 <p><a href="#ch{int(chapter):02}">Engineering background · Chapter {chapter}</a> · <a href="#calculators">Open capacity calculators</a></p>'''
         defense=f'''<p><strong>Change of constraints</strong> · {shock}</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p>{reveal('Compare recovery plans',recovery)}
 <p>Show how to reconstruct one request across {steps.split(' > ')[1]} and {steps.split(' > ')[-1]}. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round="{n}" data-board="true"></div>'''
-        out.append(dict(id=n,module=domain,title=title,topics=[topic('brief','Interview brief · '+title,prompt,'Mock interview'),topic('solution',title+' · architecture and sizing',solution,'Diagram','Capacity','Code'),topic('defense','Architecture review · change of constraints',defense,'Review board')]))
+        out.append(dict(id=n,module=domain,title=title,topics=design_lessons.case(topic,reveal,data,n,starts[n-1],line,stress[n-1])+[topic('brief','Interview brief · '+title,prompt,'Mock interview'),topic('solution',title+' · architecture and sizing',solution,'Diagram','Capacity','Code'),topic('defense','Architecture review · change of constraints',defense,'Review board')]))
     assert len(out)==30
-    save('system',out)
+    save('system',[design_lessons.foundations(topic,reveal),*out])
 
 def series(key,rows):
     result=[]

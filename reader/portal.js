@@ -122,7 +122,7 @@ function cases(id) {
     .map(h=>['#'+id+'/'+slugify(h.textContent),h.textContent]);
 }
 function interview() {
-  choices([['#ch22','Quick revision','Short answers by chapter'],['#technical','Deep technical round','Progressive follow-ups and reference answers'],['#system','System design round','30 timed case studies'],['#board','Architecture review board','Defend a change in constraints'],['#readiness','Readiness dashboard','Scores and gaps'],['#plan','30-day interview plan','Choose a practice track']]);
+  choices([['#ch22','Quick revision','Short answers by chapter'],['#technical','Deep technical round','Progressive follow-ups and reference answers'],['#design','System design round','30 timed case studies'],['#board','Architecture review board','Defend a change in constraints'],['#readiness','Readiness dashboard','Scores and gaps'],['#plan','30-day interview plan','Choose a practice track']]);
   const bank = [];
   for (const strong of chapter('ch40').querySelectorAll('p > strong:first-child')) {
     const match = strong.textContent.match(/^(L\d\.\d+|[A-Z]\d{1,2}) \[(Senior|Architect|Principal)\] (?:\[[^\]]+\] )?(.*)/s);
@@ -197,7 +197,7 @@ function plan() {
   track.value=localStorage.getItem('practice:plan')||'Original plan';
   track.onchange=()=>{localStorage.setItem('practice:plan',track.value);route();};
   portal.append(track);
-  const library=COURSES.find(c=>c.id==='system').lessons;
+  const library=COURSES.find(c=>c.id==='system').lessons.filter(l=>l.id>0);
   const pick=ids=>ids.map(id=>['system/'+id+'/brief',library.find(c=>c.id===id).title]);
   if(track.selectedIndex===3) tasks.splice(0,tasks.length,...pick(library.map(c=>c.id).slice(0,30)));
   else if(track.selectedIndex>0){

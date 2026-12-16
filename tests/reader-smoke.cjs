@@ -7,6 +7,27 @@ const w=dom.window,d=w.document,q=s=>d.querySelector(s),all=s=>[...d.querySelect
 const go=async hash=>{w.history.replaceState(null,'','#'+hash);w.route();await new Promise(r=>setImmediate(r))}
 assert.equal(all('.course-card').length,5)
 for(const page of ['home','resources','design','board','interview','plan','tracker','labs','failures','calculators','governance','system','inference','rag','ch20','ch41']) await go(page)
+await go('design')
+assert.equal(all('#portal a[href$="/brief"]').length,30)
+await go('board')
+assert.equal(all('#portal a[href$="/defense"]').length,30)
+await go('system/5')
+assert(q('[data-guide]'))
+const pool=q('[data-sizing]'), demand=pool.querySelector('input')
+assert(pool.textContent.includes('11 active'))
+demand.value=1500;pool.oninput()
+assert(pool.textContent.includes('27 active'))
+q('[data-stage]').click()
+await go('system/5/practice')
+q('[data-draft]').value='turn revision';q('[data-draft]').oninput()
+await go('system/5/learn')
+assert(q('[data-stage]').checked && !all('[data-stage]')[1].checked)
+q('#coursePage .meta-toggle').click()
+assert(all('[data-stage]').every(s=>s.checked))
+q('#coursePage .meta-toggle').click()
+assert(all('[data-stage]').every(s=>!s.checked))
+await go('system/5/practice')
+assert.equal(q('[data-draft]').value,'turn revision')
 await go('technical')
 for(let i=0;i<3;i++)q('#portal .feature button').click()
 assert(q('#portal .feature').textContent.includes('strong answer'))
@@ -26,6 +47,15 @@ for(const l of lessons)for(const t of l.topics){
  const url=c+'/'+l.id+'/'+t.id;await go(url)
  assert(q('.topic-article')?.textContent.length>30 && !q('.topic-article').textContent.includes('Unable to load this topic'),url)
  assert(!q('#coursePage .meta-toggle').disabled,url)
+ if(c==='system' && t.id==='learn'){
+   assert.equal(all('[data-stage]').length,17)
+   assert.equal(all('.design-modes a').length,3)
+   assert(q('.decision-map') && q('[data-sizing] output').textContent.includes('active'))
+   const versions=all('[data-evolution] button')
+   assert.equal(versions.length,7)
+   assert.equal(all('.version-map span').length,7)
+   versions.forEach((v,i)=>{v.click();assert.equal(all('[data-evolution] li:not([hidden])').length,i+1)})
+ }
  if(c==='system' && t.id==='solution'){
    assert(q('.decision-map') && q('.topic-article pre code'))
    assert.equal(all('.outcomes strong').length,2)
@@ -36,7 +66,7 @@ for(const l of lessons)for(const t of l.topics){
      assert.equal(tabs[i].getAttribute('aria-pressed'),'true')
    }
  }
- if(c==='system' && t.id!=='solution')assert.equal(all('.rating-line').length,8)
+ if(c==='system' && ['brief','defense'].includes(t.id))assert.equal(all('.rating-line').length,8)
 }
 console.log(file,c,lessons.length)}
 assert.equal(errors.length,0);w.close()

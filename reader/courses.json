@@ -80,9 +80,9 @@
   {
     "id": "system",
     "title": "LLM System Design",
-    "description": "Practise 30 design interviews across five domains. Start with a brief, defend the architecture and score your answer.",
+    "description": "Start with 18 foundations. Build 30 systems step by step across five domains, practise independently and defend your design in a timed interview.",
     "highlights": [
-      "Timed mocks",
+      "Guided designs",
       "Review board",
       "Scorecards"
     ],

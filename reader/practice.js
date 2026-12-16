@@ -9,7 +9,7 @@ const rubric=[
   ['Evaluation',10,'Check the external outcome and define a release gate.'],
   ['Cost and trade-offs',10,'Price a successful outcome and reject an alternative.']
 ];
-const caseLibrary=COURSES.find(c=>c.id==='system').lessons;
+const caseLibrary=COURSES.find(c=>c.id==='system').lessons.filter(l=>l.id>0);
 const practiceHistory=()=>JSON.parse(localStorage.getItem('practice:history')||'[]');
 function action(label,handler,cls='btn-quiet') {
   const b=el('button',cls,label);
@@ -99,9 +99,10 @@ function readiness() {
   choices([['#design','Choose a mock interview'],['#interview','Review questions'],['#plan','30-day plan']]);
 }
 function designLibrary() {
-  choices([['#system','Browse all 30 designs'],['#board','Architecture review board'],['#ch41','Original eight worked cases'],['#readiness','My scorecards']]);
+  choices([['#system','Learn system design'],['#system/5/learn','Guided voice assistant'],['#board','Architecture review board'],['#ch41','Original eight worked cases'],['#readiness','My scorecards']]);
+  boardLibrary(true);
 }
-function boardLibrary(){
+function boardLibrary(mock=false){
   const search=el('input','case-search');
   search.type='search';search.placeholder='Search domains and cases';search.setAttribute('aria-label',search.placeholder);
   const list=el('div','choices');
@@ -110,8 +111,8 @@ function boardLibrary(){
     const matches=caseLibrary.filter(c=>(c.module+' '+c.title).toLowerCase().includes(search.value.trim().toLowerCase()));
     if(!matches.length)list.append(el('p',null,'No matching cases.'));
     matches.forEach(c=>{
-      const a=link('#system/'+c.id+'/defense','');
-      a.append(el('strong',null,c.title),el('span',null,c.module+' · 15 min →'));list.append(a);
+      const a=link('#system/'+c.id+(mock?'/brief':'/defense'),'');
+      a.append(el('strong',null,c.title),el('span',null,c.module+(mock?' · 60 min →':' · 15 min →')));list.append(a);
     });
   };
   portal.append(search,list);search.oninput();

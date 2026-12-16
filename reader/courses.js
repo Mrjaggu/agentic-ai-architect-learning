@@ -94,6 +94,7 @@ function courseHome(course) {
   const resume = last && !done.has(last.url) ? last.url : first?.url;
   actions.append(link(resume || all[0].url,!resume?'Review course':last?'Continue →':'Start learning →','btn-primary'));
   if (course.source) actions.append(link(course.source,'Original reader ↗'));
+  if(course.id==='system')actions.append(link('#system/5/learn','Guided voice case →'),link('#design','Mock interviews'));
   status.append(actions);
   intro.append(copy,status);
   coursePage.append(intro);
@@ -386,7 +387,9 @@ function renderCourse(course,[lessonId,topicId]) {
     complete.setAttribute('aria-pressed',String(done.has(url)));
     advance.textContent=next?(done.has(url)?'Continue →':'Complete and continue →'):'Finish and view progress';
   }
-  function save(value) {
+  let syncSteps;
+  function save(value, fromStep=false) {
+    if (!fromStep) syncSteps?.(value);
     if (value) done.add(url); else done.delete(url);
     localStorage.setItem(key,JSON.stringify([...done]));
     update();
@@ -394,7 +397,18 @@ function renderCourse(course,[lessonId,topicId]) {
   complete.onclick=()=>save(!done.has(url));
   advance.onclick=()=>{save(true);location.hash=next?.url || base;};
   update();
-  body.append(head,el('h1',null,topic.title),article);
+  body.append(head);
+  if(course.id==='system' && lesson.id>0){
+    const modes=el('nav','design-modes');
+    modes.setAttribute('aria-label','Design mode');
+    for(const [id,label] of [['learn','Learn Design'],['practice','Practice Design'],['brief','Mock Interview']]){
+      const a=link('#system/'+lesson.id+'/'+id,label);
+      if(topic.id===id)a.setAttribute('aria-current','page');
+      modes.append(a);
+    }
+    body.append(modes);
+  }
+  body.append(el('h1',null,topic.title),article);
   const related=Object.entries(course.connections || {}).filter(([,ids])=>ids.includes(lesson.id));
   if (related.length) {
     const links=el('aside','related-course');
@@ -413,6 +427,7 @@ function renderCourse(course,[lessonId,topicId]) {
     enhanceTopicFlows(article,item);
     prepareTopic(article);
     mountRound(article);
+    if(course.id==='system')syncSteps=mountDesign(article,url,done.has(url),value=>save(value,true));
     complete.disabled=advance.disabled=false;
     localStorage.setItem(courseKey(course,'last'),url);
     localStorage.setItem('learning:lastCourse',course.id);
@@ -423,4 +438,60 @@ function renderCourse(course,[lessonId,topicId]) {
     article.replaceChildren(el('p',null,'Unable to load this topic. For offline reading, open Agentic-AI-Reader.html.'),retry);
     if (course.source && lesson.id <= (course.sourceLessons ?? Infinity)) article.append(link(course.source+'#ch'+String(lesson.id).padStart(2,'0'),' Open original lesson ↗'));
   });
+}
+
+function mountDesign(article,url,completed,save) {
+  const draft=article.querySelector('[data-draft]');
+  if(draft){
+    draft.value=localStorage.getItem(url+':draft')||'';
+    draft.oninput=()=>localStorage.setItem(url+':draft',draft.value);
+  }
+  const guide=article.querySelector('[data-guide]');
+  if(!guide)return;
+  const stages=[...guide.querySelectorAll('[data-stage]')];
+  const stored=loadSet(url+':steps');
+  function refresh(){
+    const checked=stages.filter(s=>s.checked).map(s=>s.dataset.stage);
+    guide.firstElementChild.textContent=checked.length+' / '+stages.length+' steps explained';
+    localStorage.setItem(url+':steps',JSON.stringify(checked));
+    return checked.length===stages.length;
+  }
+  stages.forEach((s,i)=>{
+    s.checked=completed||stored.has(s.dataset.stage);
+    s.onchange=()=>{
+      save(refresh());
+      if(s.checked && stages[i+1])stages[i+1].closest('details').open=true;
+    };
+  });
+  (stages.find(s=>!s.checked)||stages[0]).closest('details').open=true;
+  refresh();
+  const versions=guide.querySelector('[data-evolution]');
+  const layers=versions.querySelectorAll('li');
+  const buttons=versions.querySelectorAll('button');
+  const nodes=versions.querySelectorAll('.version-map span');
+  function chooseVersion(i){
+    nodes.forEach((node,j)=>{
+      node.hidden=j>i;
+      node.classList.toggle('added',j===i);
+    });
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    layers.forEach((layer,j)=>layer.hidden=j>i);
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>chooseVersion(i));
+  chooseVersion(0);
+  const pool=guide.querySelector('[data-sizing]');
+  const fields=[...pool.querySelectorAll('input')];
+  const result=pool.querySelector('output');
+  pool.oninput=()=>{
+    if(fields.some(f=>!f.validity.valid)){
+      result.textContent='Use positive capacity and demand, 0–100% utilization above zero, whole nonnegative spares and nonnegative cost.';
+      return;
+    }
+    const [demand,rate,target,spare,cost,hours]=fields.map(f=>f.valueAsNumber);
+    const usable=rate*target/100;
+    const active=Math.ceil(demand/usable);
+    result.textContent=usable.toLocaleString()+' usable per worker · '+active+' active + '+spare+' spare = '+(active+spare)+' total · '+((active+spare)*hours*cost).toLocaleString()+' cost units';
+  };
+  pool.oninput();
+  return value=>{stages.forEach(s=>s.checked=value);refresh();};
 }
