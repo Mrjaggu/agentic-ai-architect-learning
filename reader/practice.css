@@ -17,3 +17,39 @@
 #portal .recap h3 { margin:8px 0 14px }
 #portal .choices { margin-bottom:22px }
 #portal .choices a:hover { background:var(--panel-2) }
+
+/* System design: the branch map uses native text so it scales without a CDN. */
+.decision-map {
+  container-type:inline-size; margin:24px 0; padding:clamp(14px,2vw,28px);
+  background:var(--panel); border:1px solid var(--border); border-radius:16px;
+  font:400 .94rem/1.48 var(--font); color:var(--ink);
+}
+.decision-map figcaption { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px; padding-bottom:14px; border-bottom:1px solid var(--border) }
+.decision-map figcaption strong { font-size:1.16rem }
+.decision-map figcaption span,.map-label { color:var(--muted); font:500 .76rem var(--mono); letter-spacing:.06em; text-transform:uppercase }
+.map-label { margin:18px 0 10px }
+.request-path { display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); gap:20px; margin:0; padding:0; list-style:none }
+.chapter .request-path li { position:relative; padding:12px 6px; margin:0; border-radius:8px; background:var(--accent-light); color:var(--accent); display:grid; place-items:center; text-align:center; font:600 .9rem/1.35 var(--font); min-width:0 }
+.request-path li+li::before { content:'→'; position:absolute; width:20px; left:-20px; top:50%; transform:translateY(-50%); color:var(--muted) }
+.decision-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.decision-pair>div,.decision-gate { display:flex; flex-direction:column; justify-content:center; padding:12px 16px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg); gap:3px }
+.decision-map span { color:var(--muted) }
+.decision-gate { text-align:center; border-color:var(--accent); width:fit-content; margin:auto; max-width:100%; padding-inline:24px }
+.map-join { width:50%; height:14px; border:solid var(--border-strong); border-width:0 1px 1px; margin:0 auto 14px; position:relative }
+.map-join::after { position:absolute; content:''; left:50%; top:100%; height:15px; border-left:1px solid var(--border-strong) }
+.map-join.split { transform:rotate(180deg); margin:14px auto 0 }
+.outcomes b { color:var(--teal); font:600 .8rem var(--mono); text-transform:uppercase }
+.outcomes div:last-child b { color:var(--amber) }
+.trace-tabs { display:flex; margin-top:22px; border-bottom:1px solid var(--border) }
+.trace-tabs button { font:600 .9rem var(--font); color:var(--muted); padding:10px 12px; border:none; border-bottom:2px solid transparent; background:transparent; cursor:pointer }
+.trace-tabs button[aria-pressed=true] { color:var(--accent); border-bottom-color:currentColor }
+.trace-tabs button:last-child[aria-pressed=true] { color:var(--amber) }
+.trace-readout { padding:14px 0 0; line-height:1.6 }
+@container (max-width:620px) {
+  .request-path { grid-template-columns:1fr; gap:14px }
+  .chapter .request-path li { padding:8px }
+  .request-path li+li::before { content:'↓'; left:calc(50% - 10px); top:-7px }
+  .decision-pair { gap:8px }
+  .decision-pair>div,.decision-gate { padding:9px; font-size:.86rem }
+  .trace-tabs button { padding:10px 6px; font-size:.85rem }
+}

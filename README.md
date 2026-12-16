@@ -176,3 +176,9 @@ The [design library](https://mrjaggu.github.io/agentic-ai-architect-learning/#sy
 - The tracker is editorial. Check sources, document changes and update the review date and checklist key in `reader/practice.js` at each review. Confirm entity-specific applicability with your compliance team.
 - Run `python3 reader/build_reader_v2.py` with Markdown and Beautiful Soup installed. Run `python3 labs/approval-gate.py` for the offline synthetic exercise.
 - For DOM regression checks, install jsdom 26 in a development environment and run `node tests/reader-smoke.cjs` from the repository root. The checks exercise both builds without network or live model calls. Browser layout and Mermaid rendering require separate visual checks.
+
+### System design walkthroughs
+
+Each reference solution combines a request path, a decision map, a worked scenario, a failure view, a runnable Python exercise and a capacity challenge. The map is rendered with HTML and CSS, including in the standalone reader.
+
+Keep the case order aligned in `reader/design-cases.txt`, `reader/design-decisions.txt`, `reader/design-stress.txt` and the numbered examples in `labs/design-examples.py`. The build checks the case names, counts and example IDs. Run `python3 labs/design-examples.py` for all 30 synthetic examples and the normal reader build to publish the updated exercises.

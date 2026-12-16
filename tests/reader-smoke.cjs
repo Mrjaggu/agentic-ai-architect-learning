@@ -26,6 +26,16 @@ for(const l of lessons)for(const t of l.topics){
  const url=c+'/'+l.id+'/'+t.id;await go(url)
  assert(q('.topic-article')?.textContent.length>30 && !q('.topic-article').textContent.includes('Unable to load this topic'),url)
  assert(!q('#coursePage .meta-toggle').disabled,url)
+ if(c==='system' && t.id==='solution'){
+   assert(q('.decision-map') && q('.topic-article pre code'))
+   assert.equal(all('.outcomes strong').length,2)
+   const tabs=all('.trace-tabs button'),panels=all('.trace-readout > div')
+   for(const i of [1,0]){
+     tabs[i].click()
+     assert(!panels[i].hidden && panels[1-i].hidden)
+     assert.equal(tabs[i].getAttribute('aria-pressed'),'true')
+   }
+ }
  if(c==='system' && t.id!=='solution')assert.equal(all('.rating-line').length,8)
 }
 console.log(file,c,lessons.length)}

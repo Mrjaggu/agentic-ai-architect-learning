@@ -176,6 +176,16 @@ function loadCourse(course) {
   return courseCache.get(course.id);
 }
 function prepareTopic(article) {
+  article.querySelectorAll('.decision-map').forEach(figure=>{
+    const tabs=figure.querySelectorAll('.trace-tabs button');
+    const panels=figure.querySelectorAll('.trace-readout > div');
+    tabs.forEach((tab,index)=>{
+      tab.onclick=()=>{
+        tabs.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
+        panels.forEach((panel,i)=>{panel.hidden=i!==index;});
+      };
+    });
+  });
   // Interview practice is a list of disclosures, separate from Agentic takeaway banners.
   article.querySelectorAll('.section-interview').forEach(section=>{
     section.classList.replace('section-interview','interview-practice');

@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 import json
+import design_views
 
 ROOT=Path(__file__).resolve().parent
 MRM='https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240'
@@ -20,22 +21,29 @@ def reveal(prompt,answer):
     return f'<details class="recap"><summary>{prompt}</summary><p>{answer}</p></details>'
 
 def design():
+    data=design_views.load()
+    stress=(ROOT/'design-stress.txt').read_text().splitlines()
+    if len(stress)!=len(data[0]):
+        raise ValueError('Missing design stress scenario')
     out=[]
     for n,line in enumerate((ROOT/'design-cases.txt').read_text().splitlines(),1):
         title,brief,questions,steps,architecture,math,shock,recovery,metrics,chapter=line.split('|')
         domain=next(name for end,name in [(8,'Banking and finance'),(14,'Consumer platforms'),(20,'Enterprise software'),(25,'Healthcare and industry'),(30,'AI infrastructure')] if n<=end)
         link=f'#system/{n}/'
+        question,worked=stress[n-1].split('|')
         prompt=f'''<p>{brief}</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>
 <p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>
 {reveal('Questions to ask the interviewer',questions)}
 <div data-round="{n}"></div><p><a href="{link}solution">Compare your design with the reference →</a></p>'''
-        solution=f'''<p>{architecture}</p>{flow(steps)}
-<h3>Capacity calculation</h3><p>{math}</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>
+        solution=f'''<p>{architecture}</p>{design_views.render(data,n,title,steps,shock,recovery)}
+<h3>Capacity calculation</h3><p>{math}</p>
+{reveal('Stress test · '+question,worked)}
+<p><small>Illustrative assumptions. Validate with representative traffic before sizing a deployment.</small></p>
 <h3>Evaluation contract</h3><p>{metrics}. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>
 <p><a href="#ch{int(chapter):02}">Engineering background · Chapter {chapter}</a> · <a href="#calculators">Open capacity calculators</a></p>'''
         defense=f'''<p><strong>Change of constraints</strong> · {shock}</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p>{reveal('Compare recovery plans',recovery)}
 <p>Show how to reconstruct one request across {steps.split(' > ')[1]} and {steps.split(' > ')[-1]}. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round="{n}" data-board="true"></div>'''
-        out.append(dict(id=n,module=domain,title=title,topics=[topic('brief','Interview brief · '+title,prompt,'Mock interview'),topic('solution','Reference architecture and sizing',solution,'Diagram','Capacity'),topic('defense','Architecture review · change of constraints',defense,'Review board')]))
+        out.append(dict(id=n,module=domain,title=title,topics=[topic('brief','Interview brief · '+title,prompt,'Mock interview'),topic('solution',title+' · architecture and sizing',solution,'Diagram','Capacity','Code'),topic('defense','Architecture review · change of constraints',defense,'Review board')]))
     assert len(out)==30
     save('system',out)
 

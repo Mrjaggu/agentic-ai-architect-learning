@@ -236,7 +236,7 @@ function resources() {
 }
 function labs() {
   choices([["#failures","Production failure labs"],["#calculators","Capacity calculators"]]);
-  choices(['agent-routing','dispute-workflow','green-spans','rag-platform','approval-gate'].map(name=>[
+  choices(['agent-routing','dispute-workflow','green-spans','rag-platform','approval-gate','design-examples'].map(name=>[
     DASH.build.url.replace('/tree/','/blob/').replace('/bank-agent','/labs/')+name+'.py',name+'.py','View on GitHub ↗']));
   portal.append(el('h2',null,'Chapter exercises'));
   choices(catalog.flatMap(m=>{

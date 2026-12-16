@@ -1,0 +1,30 @@
+What if the turn interval falls to 25 seconds?|5,000 ÷ 25 × 2.5 = 500 calls/s. At 200 output tokens each, decode demand rises to 100,000 tokens/s. Replay shorter turns before raising concurrency limits.
+What if 15% of pages need a second pass?|160,000 × 1.15 = 184,000 page passes in eight hours, or 6.39/s. Track queue age for the slow OCR pool separately.
+What if the average branching factor doubles?|40 + 1,600 + 64,000 = 65,640 potential visits, nearly 7.8 times the original. Bound visits per query and report truncated paths.
+Can a full replay finish in 15 minutes?|30 million ÷ 900 ≈ 33,334 events/s. At 20,000/s, a scan takes 25 minutes. Partition the affected accounts or restore a verified snapshot.
+What if half of the 20 peak GPUs disappear?|Ten GPUs at 75 streams each serve 750 simultaneous streams. That covers the assumed mean but leaves 750 streams unserved at full concurrency. Use admission control and measure affected calls by language.
+What if the uncertain outcome rate rises to 8%?|640 cases/day at six minutes each need 64 reviewer-hours. At six productive hours per reviewer, schedule at least 11 reviewer shifts if all require manual review.
+What happens when a new template doubles referrals?|6,000 reviews × 90 seconds = 150 hours/day. At 7.5 productive hours per shift, plan 20 shifts while measuring which fields fail.
+What if each version yields 12 chunks?|2.4 million chunks × 768 components × 4 bytes is 7.37 GB of raw vectors in decimal units. Add index overhead, replication and historical metadata separately.
+What if sale traffic reaches one turn every 30 seconds?|40,000 ÷ 30 × 2 ≈ 2,667 calls/s. With a ceiling of 2,000 calls/s, remove at least 25% of model calls through caching or deterministic paths.
+What if the ambiguous share grows from 8% to 20%?|400,000 escalations over 36,000 seconds need 11.11 calls/s. A provider limited to 8/s leaves 112,000 escalations queued after ten hours.
+How much load does polling add?|If 10,000 active users poll every 10 seconds, that adds 1,000 reads/s to the existing 150. Coalesce updates by order and measure event lag.
+What if one supplier limits requests to 2/s?|Five candidate checks per booking mean 50,000 calls to that supplier per day. If half arrive in two hours, demand reaches 3.47/s. Cache indicative prices and confirm live quotes only for shortlisted trips.
+What if the reranker can process only 12,000 pairs/s?|At 500 reranked queries/s, allow at most 24 candidates each before headroom. Compare nDCG at 24 and 40 on ambiguous queries.
+Can we generate a summary per impression?|At an assumed 100 output tokens each, 400 million impressions require 40 billion tokens/day. One million distinct content-language versions require 100 million tokens if each is summarized once.
+How much storage does a blue-green migration need?|Two generations with two copies each require 737.28 GB for raw vectors. Include text, ACL postings and ANN structures before selecting machines.
+What if mean execution rises to 12 seconds?|At 8.33 requests/s, mean concurrency approaches 100. A pool with 60 slots can sustain only 5 requests/s at that service time. Reduce scans or queue controlled work.
+What if an agent retries every patch twice?|Three attempts per task raise hourly input to 4.32 million tokens at fixed prompt length. Reuse verified context and cap retries when tests repeat the same failure.
+What if requests arrive in five minutes instead of thirty?|8,000 ÷ 300 = 26.67 requests/s. If half require a live balance, reserve at least 13.34 balance reads/s before retries.
+What if alert grouping fails for an hour?|At 500 alerts/hour and one summary per alert, the hourly demand is 30 times the grouped average. Defer duplicate summaries and keep urgent incident alerts visible.
+What if only 5% of pages need a second pass?|200,000 initial pages plus 10,000 repeat pages = 210,000 passes. Validate sampled single-pass pages before assuming the lower cost is safe.
+What if 10% of packets need extra review?|2,000 packets × 12 minutes = 400 additional reviewer-hours/month. Model staffing using peak arrival days and turnaround targets.
+What if 15% of images need another model?|4,500 extra evaluations/day raise the total to 34,500. At 2 images/s the second stage needs 37.5 minutes of uninterrupted processing per day.
+How much context can edge aggregation remove?|Replacing 60 raw readings with one hourly summary gives 4.8 million summaries/day. Preserve outliers separately so an average cannot hide a short excursion.
+What if 90% of routes can be eliminated before optimization?|Only 25,000 candidates remain. Check that the filter never drops a feasible route by comparing sampled orders with an exhaustive baseline.
+What if a storm reduces grouping to 10 alarms per cluster?|6,000 summaries/hour require 1.67 summaries/s on average. Reserve capacity for high-impact regions and defer routine reports.
+What if every fifth development request needs one retry?|At 7,200 expected tokens per original request, 300,000 tokens/minute supports about 41 completed requests/minute before safety margin. Limit retries within the same budget.
+What if 10% of prompts grow to 64,000 tokens?|Average input becomes 0.9 × 3,000 + 0.1 × 64,000 = 9,100 tokens. At 120 requests/s, prefill demand rises to 1,092,000 tokens/s. Check memory separately from throughput.
+How many reviewers are needed at three minutes per rating?|1,200 ratings require 60 hours/week. With 25 productive hours per reviewer, plan three reviewers. Reserve an independent adjudication sample.
+What if each policy decision takes 40 ms on average?|600 checks/s × 0.04 s = 24 checks in flight on average. Provision for bursts and test revocation propagation before caching grants.
+What if 15% of tasks repeat the entire plan once?|1,200 × 1.15 = 1,380 calls/s. Reserve room for 180 extra calls/s or bound replanning by domain and task budget.
