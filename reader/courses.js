@@ -52,7 +52,7 @@ function renderCatalog() {
     title.append(link(route,course.title,'course-name'));
     const groups = course.lessons ? new Set(course.lessons.map(l=>l.module)).size : DASH.modules.length-1;
     const count = course.lessons ? course.lessons.length+' lessons' : (catalog.length-1)+' chapters + primer';
-    card.append(el('small',null,count+' · '+groups+' modules'),title,el('p',null,course.description));
+    card.append(el('small',null,count+' · '+groups+(groups===1?' module':' modules')),title,el('p',null,course.description));
     const tags = el('div','course-tags');
     course.highlights.forEach(label=>tags.append(el('span',null,label)));
     const actions = el('div','actions');
@@ -138,7 +138,7 @@ function courseHome(course) {
         const progress = lesson.topics.filter(t=>done.has(base+'/'+lesson.id+'/'+t.id)).length;
         const name = el('h3');
         name.append(link(hits[0].url,lesson.title,'course-name'));
-        const meta = el('small',null,'Lesson '+lesson.id+' · '+progress+'/'+lesson.topics.length+' done'+(progress===lesson.topics.length?' ✓':''));
+        const meta = el('small',null,(course.id==='governance'?'Chapter ':'Lesson ')+lesson.id+' · '+progress+'/'+lesson.topics.length+' done'+(progress===lesson.topics.length?' ✓':''));
         const links = el('details');
         links.open = Boolean(q || mode!=='All' || select.value);
         links.append(el('summary',null,'Browse '+hits.length+(hits.length===1?' topic':' topics')));
@@ -342,7 +342,7 @@ function renderCourse(course,[lessonId,topicId]) {
   const status=el('span','crumb-pos');
   controls.append(link(base,'← Course overview'),status,complete);
   const crumb=el('div','chapter-crumb');
-  crumb.append(el('span','crumb-module',lesson.module),el('span','crumb-pos','Lesson '+lesson.id+' · '+lesson.title));
+  crumb.append(el('span','crumb-module',lesson.module),el('span','crumb-pos',(course.id==='governance'?'Chapter ':'Lesson ')+lesson.id+' · '+lesson.title));
   const segments=el('div','mod-segs');
   const head=el('div','chapter-head');
   head.append(crumb,segments);
@@ -402,6 +402,7 @@ function renderCourse(course,[lessonId,topicId]) {
     article.innerHTML=selected.body;
     enhanceTopicFlows(article,item);
     prepareTopic(article);
+    mountRound(article);
     complete.disabled=advance.disabled=false;
     localStorage.setItem(courseKey(course,'last'),url);
     localStorage.setItem('learning:lastCourse',course.id);

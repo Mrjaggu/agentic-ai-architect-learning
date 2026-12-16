@@ -4,10 +4,16 @@ const menu = document.getElementById('menuToggle');
 const nav = document.getElementById('siteNav');
 const catalog = META.filter(m => m.id.startsWith('ch'));
 const destinations = {
+  technical: ['Deep technical round','Explain your approach aloud. Reveal the next constraint before comparing your answer.'],
+  board: ['Architecture review board','Choose a scenario. Defend the revised design in 15 minutes and record your score.'],
+  readiness: ['Interview readiness','Self-assessments saved on this device. The breakdown averages your last five scored rounds.'],
+  calculators: ['Capacity calculators','Change any assumption to recalculate. All defaults are illustrative.'],
+  failures: ['Production failure labs','Choose the next action, then check what evidence would prove recovery.'],
+  tracker: ['Regulatory and research tracker','Editorial review · 16 December 2026. This is a dated reading list. Confirm current applicability against the original sources before a deployment.'],
   courses: ['Courses', 'Choose a course or pick up where you left off. Progress is saved in this browser.', 'M3 5Q8 3 12 6Q16 3 21 5V19Q16 17 12 20Q8 17 3 19ZM12 6V20'],
   interview: ['Interview prep', 'Practise by level, reveal model answers and revisit difficult questions.', 'M3 4H21V17H10L5 21V17H3ZM7 9H17M7 13H13'],
   projects: ['Projects', 'Build a banking agent in six milestones or choose a portfolio project.', 'M3 6H10L12 8H21V20H3ZM9 12L7 14L9 16M15 12L17 14L15 16'],
-  design: ['System design', 'Work through architecture cases across banking, voice AI, healthcare and retail.', 'M9 3H15V9H9ZM12 9V13M5 16V13H19V16M2 16H8V21H2ZM16 16H22V21H16Z'],
+  design: ['System design', 'Practise 30 cases across five domains. Compare your solution and defend a change of constraints.', 'M9 3H15V9H9ZM12 9V13M5 16V13H19V16M2 16H8V21H2ZM16 16H22V21H16Z'],
   labs: ['Hands-on labs', 'Run Python examples or jump straight to a chapter exercise.', 'M8 3H16M10 3V10L4 20H20L14 10V3M8 14H16'],
   challenges: ['Architecture challenges', 'Choose an approach, test your assumptions and defend the trade-offs.', 'M12 3L21 12L12 21L3 12ZM12 8V13M12 16V16.2'],
   resources: ['Resources', 'Browse diagrams, review key concepts and plan your interview practice.'],
@@ -69,7 +75,7 @@ function renderHome() {
   const hero = el('section','welcome');
   const intro = el('div');
   intro.append(el('small',null,'Enterprise AI architecture'), el('h1',null,'Design, build and defend AI systems.'));
-  intro.append(el('p',null,'Build a banking agent or explore how retrieval systems turn documents into grounded answers. Practise the design decisions you’ll face in production and interviews.'));
+  intro.append(el('p',null,'Build agents and retrieval systems, size inference infrastructure and govern financial workflows. Test your decisions in 30 design interviews.'));
   const actions = el('div','actions');
   actions.append(link(last ? last.url : '#courses',last ? 'Resume '+last.label+' →' : 'Browse courses →','btn-primary'),link('#projects','Explore projects','btn-quiet'),link('#interview','Interview prep','btn-quiet'));
   intro.append(actions);
@@ -116,6 +122,7 @@ function cases(id) {
     .map(h=>['#'+id+'/'+slugify(h.textContent),h.textContent]);
 }
 function interview() {
+  choices([['#ch22','Quick revision','Short answers by chapter'],['#technical','Deep technical round','Progressive follow-ups and reference answers'],['#system','System design round','30 timed case studies'],['#board','Architecture review board','Defend a change in constraints'],['#readiness','Readiness dashboard','Scores and gaps'],['#plan','30-day interview plan','Choose a practice track']]);
   const bank = [];
   for (const strong of chapter('ch40').querySelectorAll('p > strong:first-child')) {
     const match = strong.textContent.match(/^(L\d\.\d+|[A-Z]\d{1,2}) \[(Senior|Architect|Principal)\] (?:\[[^\]]+\] )?(.*)/s);
@@ -171,7 +178,7 @@ function interview() {
   filter.onchange = again.onclick = draw;
   draw();
   portal.append(box);
-  choices([...COURSES.flatMap(c=>c.practice ? [['#'+c.id+'/'+c.practice.lesson,c.practice.title,c.practice.label+' →']] : []),['#plan','30-day interview plan'],['#design','System design cases'],['#challenges','Architecture challenges']]);
+  choices([...COURSES.flatMap(c=>c.practice ? [['#'+c.id+'/'+c.practice.lesson,c.practice.title,c.practice.label+' →']] : []),['#design','System design cases'],['#challenges','Architecture challenges']]);
   addPractice(portal,catalog.filter(m=>readySet.has(m.id)).length,catalog);
 }
 function plan() {
@@ -180,10 +187,25 @@ function plan() {
     ['ch03','Compare two agent patterns'],['ch04','Sketch the execution graph'],['ch08','Set a context budget'],
     ['ch11','Defend a retrieval strategy'],['ch12','Design a router'],['ch13','Write a tool contract'],
     ['ch14','Draw the authorization boundary'],['ch16','Trace a failed request'],
-    ...cases('ch41').map(([url,title])=>[url.slice(1),title]),
-    ...cases('ch42').map(([url,title])=>[url.slice(1),title]),
+    ...cases('ch41').slice(0,8).map(([url,title])=>[url.slice(1),title]),
+    ...cases('ch42').slice(0,11).map(([url,title])=>[url.slice(1),title]),
     ['ch40/timed-round','Run a timed mock interview']
   ];
+  const track=el('select','plan-track');
+  track.setAttribute('aria-label','30-day track');
+  ['Original plan','Banking and governance','Platform engineering','30 design interviews'].forEach(t=>track.add(new Option(t,t)));
+  track.value=localStorage.getItem('practice:plan')||'Original plan';
+  track.onchange=()=>{localStorage.setItem('practice:plan',track.value);route();};
+  portal.append(track);
+  const library=COURSES.find(c=>c.id==='system').lessons;
+  const pick=ids=>ids.map(id=>['system/'+id+'/brief',library.find(c=>c.id===id).title]);
+  if(track.selectedIndex===3) tasks.splice(0,tasks.length,...pick(library.map(c=>c.id).slice(0,30)));
+  else if(track.selectedIndex>0){
+    const bank=track.selectedIndex===1;
+    const extra=COURSES.find(c=>c.id===(bank?'governance':'inference')).lessons;
+    const practice=extra.flatMap(l=>l.topics.map(t=>[(bank?'governance':'inference')+'/'+l.id+'/'+t.id,t.title]));
+    tasks.splice(10,19,...pick(bank?[1,2,3,4,5,6,7,8]:[16,17,19,26,27,28,29,30]),...practice.filter((_,i)=>i%2===0 || i===practice.length-1 || !bank).slice(0,11));
+  }
   const done = loadSet('interviewDays');
   const list = el('div','schedule');
   tasks.forEach(([url,title],i)=>{
@@ -201,6 +223,7 @@ function plan() {
   portal.append(list);
 }
 function resources() {
+  choices([['#calculators','Capacity calculators'],['#tracker','Regulatory and research tracker'],['#failures','Production failure labs'],['#readiness','Readiness dashboard']]);
   choices([['#courses','Browse courses'],['#diagrams','Architecture library'],['#plan','30-day interview plan'],['#labs','Hands-on labs'],['#ch22','Quick-recall answers'],['#whats-new','What’s new']]);
   portal.append(el('h2',null,'Chapter cheat sheets'));
   for (const m of catalog) {
@@ -212,7 +235,8 @@ function resources() {
   }
 }
 function labs() {
-  choices(['agent-routing','dispute-workflow','green-spans','rag-platform'].map(name=>[
+  choices([["#failures","Production failure labs"],["#calculators","Capacity calculators"]]);
+  choices(['agent-routing','dispute-workflow','green-spans','rag-platform','approval-gate'].map(name=>[
     DASH.build.url.replace('/tree/','/blob/').replace('/bank-agent','/labs/')+name+'.py',name+'.py','View on GitHub ↗']));
   portal.append(el('h2',null,'Chapter exercises'));
   choices(catalog.flatMap(m=>{
@@ -236,7 +260,7 @@ function route() {
   document.body.classList.add('in-portal');
   document.body.classList.remove('is-home');
   document.getElementById('sidebar').classList.remove('open');
-  markNav(course ? 'courses' : ({plan:'interview',diagrams:'resources',design:'interview',challenges:'interview',labs:'projects'})[key] || key);
+  markNav(course ? 'courses' : ({technical:'interview',board:'interview',readiness:'interview',tracker:'resources',calculators:'resources',failures:'projects',plan:'interview',diagrams:'resources',design:'interview',challenges:'interview',labs:'projects'})[key] || key);
   portal.hidden = false;
   portal.replaceChildren();
   document.title = 'Enterprise AI Architect';
@@ -254,7 +278,13 @@ function route() {
       case 'courses': renderCatalog(); break;
       case 'projects': addFlagship(portal); addPortfolio(portal); break;
       case 'interview': interview(); break;
-      case 'design': choices(cases('ch41')); break;
+      case 'design': designLibrary(); break;
+      case 'technical': technicalRound(); break;
+      case 'board': boardLibrary(); break;
+      case 'readiness': readiness(); break;
+      case 'calculators': calculators(); break;
+      case 'tracker': sourceTracker(); break;
+      case 'failures': failureDrills(); break;
       case 'challenges': choices(cases('ch42')); break;
       case 'resources': resources(); break;
       case 'plan': plan(); break;

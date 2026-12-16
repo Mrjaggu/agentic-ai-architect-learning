@@ -1,0 +1,19 @@
+[data-round] { margin:26px 0; padding:clamp(14px,3vw,28px); background:var(--panel); border:1px solid var(--border); border-radius:14px; font:1rem/1.5 var(--font) }
+[data-round] h3 { margin:0 }
+[data-round] .actions,#portal .recap .actions { align-items:center }
+[data-round] .clock { font:600 1.5rem var(--mono); color:var(--teal) }
+[data-round] textarea,.rating-line select,.calc-grid input,.case-search,#portal .plan-track {
+  display:block; background:var(--bg); color:var(--ink); border:1px solid var(--border-strong); padding:10px; border-radius:8px; font:1rem var(--font); min-width:0; max-width:100%
+}
+[data-round] textarea,.case-search { width:100%; margin-top:18px; resize:vertical }
+[data-round] button:disabled { opacity:.55; cursor:default }
+.rating-line { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--border) }
+.rating-line span span { display:block; color:var(--muted); font-size:.91rem }
+.rating-line select { flex-shrink:0 }
+.calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:16px }
+.calc-grid input { margin-top:5px; width:100% }
+.calc-grid input:invalid { border-color:var(--warn) }
+.calc-results { display:flex; flex-wrap:wrap; gap:14px; color:var(--teal); font-weight:600; margin:22px 0 8px }
+#portal .recap h3 { margin:8px 0 14px }
+#portal .choices { margin-bottom:22px }
+#portal .choices a:hover { background:var(--panel-2) }

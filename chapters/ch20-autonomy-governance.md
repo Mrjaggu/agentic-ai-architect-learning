@@ -2,7 +2,7 @@
 
 > Autonomy is not a property of the agent. It is a property you assign, per action class, and can defend in writing.
 
-> Last reviewed: Sep 2026 · Ages fastest: RBI FREE-AI and MRM guidance status, EU AI Act timelines. The concepts are stable; check named products and figures against current sources.
+> Last reviewed: 16 Dec 2026 · Ages fastest: RBI FREE-AI and MRM guidance status, EU AI Act timelines. The concepts are stable; check named products and figures against current sources.
 
 ## 🟢 Start here: how much should the agent decide on its own?
 
@@ -68,11 +68,13 @@ Mechanics from Ch4 (interrupt + checkpoint + resume), design from here:
 
 ## 5. The regulatory anchor (India, and beyond)
 
-**RBI's FREE-AI framework** (Framework for Responsible and Ethical Enablement of AI, Aug 2025) sets the direction for Indian financial services: board-approved AI policies, governance structures, risk-based oversight, data governance, and consumer protection — its seven *sutras* (trust, people-first, innovation-with-integrity, fairness, accountability, understandability, safety) map remarkably cleanly onto this curriculum's chapters. **RBI's 2026 draft Model Risk Management guidance** goes further: board-level MRM frameworks, validation independence, third-party model accountability (you own the risk of vendor models), and **kill-switch expectations** for AI systems. Add **DPDP** (purpose limitation, minimization, erasure — Ch8/Ch9 implement these) and, for perspective, the **EU AI Act's** risk-tiering (credit scoring sits in high-risk; its conformity mindset is coming everywhere). The architect's advantage: build the governance machinery *as platform features* now — inventory, evals-as-validation, audit trails, kill switches — and regulation becomes a mapping exercise rather than a retrofit.
+**Start with applicability.** The August 2025 FREE-AI committee report informed RBI’s subsequent guidance. The [final Model Risk Management guidance](https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240) of 3 December 2026 sets expectations for covered entities, including commercial banks. Check scope and relevant directions first. Paragraphs 53–56 address deployment, tool use, customer-facing models and human oversight. Inventory the model and its use, document risk tier and validation, and review third-party dependencies.
+
+The [RAAI guidance](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0) of 10 December 2026 is voluntary and non-prescriptive. Paragraphs 137–144 address agent autonomy, connected tools and independent intervention. Existing obligations remain in force. The autonomy ladder and gateway patterns here are illustrative engineering choices. Review the [governance course](#governance) and [source tracker](#tracker) for worked examples.
 
 ## 5b. Trust, transparency & fairness — the user-facing layer
 
-Governance machinery convinces regulators; **trust design** convinces users, and FREE-AI's fairness and understandability sutras make it obligatory, not optional:
+Design for informed use, human assistance and review. Identify the legal or policy basis for each control separately.
 
 - **Explainability at the point of decision**: every recommendation carries its "because" — sources cited (Ch10/12), path shown (Ch11's graph traversals), factors named. Design outputs so the explanation is *generated from the actual evidence trail*, not confabulated after the fact — the trace (Ch16) is the ground truth the explanation must match.
 - **Uncertainty communication**: agents that always sound confident train users into automation bias — the costliest trust failure. Calibrate: hedge when evidence is thin, state what's missing, and make "I'm not sure — escalating" a first-class output (rewarded in evals, Ch17).
@@ -149,7 +151,7 @@ Treat the agent as a model-plus: it needs an inventory entry with purpose, owner
 
 **Q10: Design the autonomy governance for a new agentic lending-assistant deployment at an Indian bank, referencing RBI's FREE-AI framework.**
 
-Start with the matrix: reading applicant data and generating a draft eligibility recommendation can sit at L3 if evals clear your bar, because both are reversible and logged, but anything touching the actual credit decision or customer-facing communication about approval or rejection needs L2 with a named approver, given the reputational and regulatory exposure of getting a lending decision wrong. Map this directly to FREE-AI's seven sutras — accountability and understandability drive the audit trail and explainability requirements, fairness drives bias testing across protected segments as part of the eval suite and MRM validation evidence, and safety drives the kill-switch and MRM validation posture RBI's 2026 draft guidance calls out explicitly, including third-party accountability if the lending model is vendor-supplied. Layer DPDP on top for data minimization and purpose limitation on applicant data, and treat EU AI Act-style risk tiering as a preview of where India is headed, since credit scoring is squarely high-risk under that framework too. The deliverable a candidate should describe is exactly this chapter's lab artifact: a one-page matrix plus explicit FREE-AI and MRM mapping, because that turns "is this compliant" from an open question into a document a risk committee can sign off on.
+Start by scoping the entity, use case and impact. A sensitive lookup can disclose data irreversibly. A draft eligibility recommendation may strongly influence a reviewer. Authorize reads by purpose and subject, validate the recommendation independently and document how a reviewer can reject it. In this example a named officer owns the credit decision. Link policy, source versions, disclosures, override tests and outcome evidence to final MRM §§53–56 and RAAI §§137–144. Separate binding directions and internal credit policy from guidance. See the [tool governance exercise](#governance/47/exercise).
 
 **Q11: Who is accountable when an autonomous agent's decision turns out to be wrong, and how do you stop "the AI decided" from becoming the answer?**
 

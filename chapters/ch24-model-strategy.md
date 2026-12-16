@@ -147,7 +147,7 @@ Default to batch; go real-time only when the decision genuinely can't wait. Many
 
 ### Model governance and validation
 
-In banking, model risk management predates GenAI: independent validation, documentation, a model inventory with risk tiers, ongoing monitoring and periodic revalidation. The Federal Reserve's SR 11-7 shaped global practice; in India, RBI's 2026 draft model risk management guidance applies to all models, AI included (Ch 20). The practical consequence for an architect: design so that validation is possible — reproducible training, versioned data, explainability outputs (e.g. SHAP values for credit decisions where reasons must be given), and a challenger process.
+In banking, model risk management predates GenAI: independent validation, documentation, a model inventory with risk tiers, ongoing monitoring and periodic revalidation. The Federal Reserve's SR 11-7 shaped global practice; in India, RBI's 2026 final model risk management guidance applies to all models, AI included (Ch 20). The practical consequence for an architect: design so that validation is possible — reproducible training, versioned data, explainability outputs (e.g. SHAP values for credit decisions where reasons must be given), and a challenger process.
 
 ### Prompting, RAG or fine-tuning?
 

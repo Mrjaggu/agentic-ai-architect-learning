@@ -166,3 +166,13 @@ For a practical starting point, open the [evidence lab](https://mrjaggu.github.i
 Lessons 29–34 cover vector indexing, retriever training, GraphRAG, distributed ingestion, capacity planning and a policy assistant. The integrated reader adds them from `reader/rag_engineering.py` during import. The original companion repository stays independent.
 
 Run `python3 labs/rag-platform.py` with Python 3.10+ for the synthetic, package-free evidence and replay lab. The import embeds this file in Lesson 34. Re-import and rebuild after editing it. The sample sizes are assumptions, not measured production results.
+
+## Interview academy
+
+The [design library](https://mrjaggu.github.io/agentic-ai-architect-learning/#system) has 30 scenario briefs. Each has a 60-minute mock, worked design and 15-minute review board. Use synthetic notes only. Drafts, scores, learning progress and checklists stay in browser storage on the current device. Clearing site data removes them. The rubric is self-assessed.
+
+- Edit the ordered rows of `reader/design-cases.txt` to maintain cases. The ten pipe-separated fields are title, brief, clarification, flow, design, sizing, constraint change, recovery, measures and related chapter. Append new cases to preserve numeric bookmarks and update the count check in `reader/academy.py`.
+- Edit `reader/academy.py` for governance and inference lessons. The build embeds `labs/approval-gate.py` and regenerates the three JSON snapshots. Commit the snapshots and both HTML outputs.
+- The tracker is editorial. Check sources, document changes and update the review date and checklist key in `reader/practice.js` at each review. Confirm entity-specific applicability with your compliance team.
+- Run `python3 reader/build_reader_v2.py` with Markdown and Beautiful Soup installed. Run `python3 labs/approval-gate.py` for the offline synthetic exercise.
+- For DOM regression checks, install jsdom 26 in a development environment and run `node tests/reader-smoke.cjs` from the repository root. The checks exercise both builds without network or live model calls. Browser layout and Mermaid rendering require separate visual checks.

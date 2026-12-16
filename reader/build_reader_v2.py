@@ -483,7 +483,7 @@ def course_data():
         courses = json.load(f)
     reserved = {item[-1] for item in CHAPTER_ORDER} | {
         "home", "courses", "interview", "projects", "design", "labs", "challenges",
-        "resources", "diagrams", "plan"}
+        "resources", "diagrams", "plan", "technical", "board", "readiness", "calculators", "failures", "tracker"}
     offline = {}
     for course in courses:
         key = course["id"]
@@ -724,7 +724,11 @@ blockquote.freshness p { margin: 0; }
         theme_css = f.read()
     with open(f"{SCRIPT_DIR}/portal.css", encoding="utf-8") as f:
         theme_css += "\n" + f.read()
+    import academy
+    academy.build()
     course_index, offline_data = course_data()
+    with open(f"{SCRIPT_DIR}/practice.css", encoding="utf-8") as f:
+        theme_css += "\n" + f.read()
     with open(f"{SCRIPT_DIR}/courses.css", encoding="utf-8") as f:
         theme_css += "\n" + f.read()
     with open(f"{SCRIPT_DIR}/visuals.css", encoding="utf-8") as f:
@@ -735,6 +739,8 @@ blockquote.freshness p { margin: 0; }
         portal_js = f.read()
     with open(f"{SCRIPT_DIR}/courses.js", encoding="utf-8") as f:
         scripts = f"const COURSES = {course_index};\nconst embeddedCourses = {{}};\n" + portal_js + "\n" + f.read()
+    with open(f"{SCRIPT_DIR}/practice.js", encoding="utf-8") as f:
+        scripts += "\n" + f.read()
     orig_script = orig_script.replace("// Portal entry", scripts)
     full_css = "<style>\n" + orig_css_body.rstrip() + "\n" + extra_css + "\n" + theme_css + "\n</style>"
 

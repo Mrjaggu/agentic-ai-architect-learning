@@ -435,7 +435,7 @@ searchInput.oninput = () => {
 // Keyboard Shortcuts
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeSearchModal();
-  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+  if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
     e.preventDefault();
     openSearchModal();
   }
@@ -934,8 +934,9 @@ function addPractice(root, readyN, chapters) {
   const grid = el('div', 'practice');
   const items = [
     ['ch40', DASH.interview.questions + ' graded questions', 'Senior, Architect and Principal level, with model answers hidden until you try.'],
+    ['technical', 'Deep technical round', 'Answer three progressive questions before you see the reference.'],
     ['ch40/live-build-round', 'Live build and project deep dives', 'A 75-minute POC round and five-round drills on each portfolio project.'],
-    ['ch41', DASH.interview.cases + ' design case studies', 'Banking, healthcare, retail, telecom — and the full bank AI platform.'],
+    ['design', '30 design interviews and ' + DASH.interview.cases + ' worked cases', 'Banking, healthcare, retail, telecom — and the full bank AI platform.'],
     ['ch42', DASH.interview.decisions + ' decision challenges', 'Choose, justify, name the failure, defend it. Then write the ADR.'],
     ['ch22', 'Quick-recall answers', 'The 30-second answer to the questions that come up most.'],
     ['ch43', 'Leadership and strategy', 'ROI, board-level risk and the one-page executive memo.'],

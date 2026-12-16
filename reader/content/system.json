@@ -1,0 +1,962 @@
+[
+  {
+    "id": 1,
+    "module": "Banking and finance",
+    "title": "Banking assistant",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Banking assistant",
+        "body": "<p>Serve 5,000 chat sessions over web and messaging. Handle disputes and EMI requests in one turn.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Can a disputed charge be converted? Which channels support confirmation?</p></details>\n<div data-round=\"1\"></div><p><a href=\"#system/1/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Use a small classifier for routine intents and a larger planner for ambiguous combinations. Run the duplicate lookup before offering conversion. Bind confirmation to the amount and transaction ID.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Session identity&quot;] --&gt; N1[&quot;Intent splitter&quot;] --&gt; N2[&quot;Policy engine&quot;] --&gt; N3[&quot;Scoped tools&quot;] --&gt; N4[&quot;Reconciled receipt&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At one turn per 40 s, 125 turns/s × 2.5 calls × 200 output tokens gives 62,500 output tokens/s.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Duplicate bookings per 10,000 requests and complete intent coverage. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch13\">Engineering background · Chapter 13</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · The conversion timed out after posting.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Freeze retries, reconcile by operation ID and route unresolved outcomes to staff. A second confirmation alone cannot prove the first write failed.</p></details>\n<p>Show how to reconstruct one request across Intent splitter and Reconciled receipt. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"1\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "module": "Banking and finance",
+    "title": "Credit underwriting copilot",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Credit underwriting copilot",
+        "body": "<p>Prepare 20,000 application packs daily for credit officers. Documents may contradict declared income.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Who owns the decision? Which evidence can be stale?</p></details>\n<div data-round=\"2\"></div><p><a href=\"#system/2/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Use extraction with page references. Compute ratios in code. Keep the credit model independently validated. The LLM drafts a rationale only from verified features.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Application manifest&quot;] --&gt; N1[&quot;Document extraction&quot;] --&gt; N2[&quot;Evidence checks&quot;] --&gt; N3[&quot;Policy engine&quot;] --&gt; N4[&quot;Officer review&quot;]</div></div>\n<h3>Capacity calculation</h3><p>Eight pages per application gives 160,000 pages/day. An eight-hour window needs 5.56 pages/s before retries.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Field accuracy, override rate and error disparities by applicant cohort. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch20\">Engineering background · Chapter 20</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A revised salary slip arrives after review.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Invalidate the recommendation and approval hash, show a feature diff and require reassessment. Avoid silently overwriting the old record.</p></details>\n<p>Show how to reconstruct one request across Document extraction and Officer review. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"2\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "module": "Banking and finance",
+    "title": "Fraud investigation graph",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Fraud investigation graph",
+        "body": "<p>Summarize 60,000 flagged events/day across accounts and devices for investigators.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>How are identities resolved? Are shared devices sufficient evidence?</p></details>\n<div data-round=\"3\"></div><p><a href=\"#system/3/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Use graph traversal for relationships and an LLM to explain verified paths. Exclude common hubs from expansion unless independently relevant. Never treat a shared device as proof.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Event stream&quot;] --&gt; N1[&quot;Entity resolution&quot;] --&gt; N2[&quot;Time-bounded graph&quot;] --&gt; N3[&quot;Evidence packet&quot;] --&gt; N4[&quot;Investigator&quot;]</div></div>\n<h3>Capacity calculation</h3><p>With branching factor 20, three hops can touch 8,420 neighbors before deduplication. Cap fan-out by relation and time.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Verified paths per claim and investigator false-positive rate. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch11\">Engineering background · Chapter 11</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · One device links thousands of unrelated customers.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Quarantine the hub for review, recompute affected paths and flag prior reports. Retain original edges for provenance.</p></details>\n<p>Show how to reconstruct one request across Entity resolution and Investigator. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"3\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "module": "Banking and finance",
+    "title": "AML investigation workspace",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · AML investigation workspace",
+        "body": "<p>Build chronological case files from a million daily transactions and prior notes.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which event clock matters? Who may authorize a filing?</p></details>\n<div data-round=\"4\"></div><p><a href=\"#system/4/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Compute amounts and windows in SQL. Use retrieval for historical narratives. Keep filing authority with an authorized reviewer and preserve source versions.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Ledger snapshot&quot;] --&gt; N1[&quot;Window aggregation&quot;] --&gt; N2[&quot;Case retrieval&quot;] --&gt; N3[&quot;Cited timeline&quot;] --&gt; N4[&quot;Compliance review&quot;]</div></div>\n<h3>Capacity calculation</h3><p>A 30-day scan covers 30 million events. Preaggregate by account and day, then fetch supporting rows for selected cases.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Reconciled totals, missed material events and reviewer time. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch16\">Engineering background · Chapter 16</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A corrected event arrives after the case closes.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Version the timeline, identify changed totals and reopen affected reviews. Avoid rewriting signed history.</p></details>\n<p>Show how to reconstruct one request across Window aggregation and Compliance review. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"4\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "module": "Banking and finance",
+    "title": "Live RM voice assistant",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Live RM voice assistant",
+        "body": "<p>Handle 1,500 bilingual calls with recommendations within two seconds p95. Audio is 8 kHz.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Separate channels or mono? Which languages need product vocabulary?</p></details>\n<div data-round=\"5\"></div><p><a href=\"#system/5/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Separate customer and RM channels where available. Combine lexical product matching with semantic retrieval. Accept only stable evidence and withdraw suggestions on transcript revision.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Channel streams&quot;] --&gt; N1[&quot;Streaming ASR&quot;] --&gt; N2[&quot;Stable turns&quot;] --&gt; N3[&quot;Evidence retrieval&quot;] --&gt; N4[&quot;RM suggestion&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At 40% speech duty, 600 active streams are expected on average. At an assumed 75 active streams per GPU, eight cover the mean and 20 cover simultaneous speech before redundancy.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Product recall by language, false nudges per call and p95 speech-to-display time. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch32\">Engineering background · Chapter 32</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · Tamil ASR misses an English housing-loan phrase and half the GPUs disappear.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Prioritize active speech, offer a bounded second pass for uncertain segments, suppress unsupported nudges and defer batch scoring. Measure the added delay.</p></details>\n<p>Show how to reconstruct one request across Streaming ASR and RM suggestion. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"5\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "module": "Banking and finance",
+    "title": "Dispute resolution",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Dispute resolution",
+        "body": "<p>Resolve 8,000 daily cases with evidence upload and authorized fee reversals.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which actions are reversible? What is the ledger authority?</p></details>\n<div data-round=\"6\"></div><p><a href=\"#system/6/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Use an explicit state machine. Let the model summarize evidence. Use a single operation key per approved case version and persist intent before calling the ledger.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Case intake&quot;] --&gt; N1[&quot;Evidence snapshot&quot;] --&gt; N2[&quot;Approval&quot;] --&gt; N3[&quot;Action ledger&quot;] --&gt; N4[&quot;Settlement check&quot;]</div></div>\n<h3>Capacity calculation</h3><p>If 2% of writes have uncertain outcomes, size reconciliation for 160 cases/day assuming one write per case.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Unreconciled age, duplicate reversals and resolution accuracy. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch04\">Engineering background · Chapter 4</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A second channel opens the same dispute.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Link requests by customer and transaction, compare active case state and preserve separate evidence. Require review before merging ambiguous claims.</p></details>\n<p>Show how to reconstruct one request across Evidence snapshot and Settlement check. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"6\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "module": "Banking and finance",
+    "title": "KYC document intelligence",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · KYC document intelligence",
+        "body": "<p>Extract identity fields from 50,000 mixed-quality document sets/day with a review queue.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which fields require exact matches? Can staff see original pages?</p></details>\n<div data-round=\"7\"></div><p><a href=\"#system/7/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Prefer native text on digital pages. Route uncertain layouts to vision extraction. Store coordinates and reject unsupported digits. Separate extraction confidence from identity verification.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Page triage&quot;] --&gt; N1[&quot;Native text or OCR&quot;] --&gt; N2[&quot;Field extraction&quot;] --&gt; N3[&quot;Cross-document checks&quot;] --&gt; N4[&quot;Reviewer&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At 6% review and 90 seconds per set, reviewers need 75 productive hours/day.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Exact field match by template, false accepts and queue age. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch17\">Engineering background · Chapter 17</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A new template swaps issue and expiry dates.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Disable automatic acceptance for that template, inspect date order and reprocess affected records against saved page versions.</p></details>\n<p>Show how to reconstruct one request across Native text or OCR and Reviewer. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"7\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "module": "Banking and finance",
+    "title": "Regulatory research copilot",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Regulatory research copilot",
+        "body": "<p>Answer as-of questions across 40,000 circulars, corrections and internal policies.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which entity and activity? Is the question historical or current?</p></details>\n<div data-round=\"8\"></div><p><a href=\"#system/8/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Store publication, effective and supersession dates separately. Rank only eligible clauses and distinguish guidance from directions. Send unresolved conflicts to compliance.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Source register&quot;] --&gt; N1[&quot;Version graph&quot;] --&gt; N2[&quot;Applicability filters&quot;] --&gt; N3[&quot;Clause retrieval&quot;] --&gt; N4[&quot;Cited comparison&quot;]</div></div>\n<h3>Capacity calculation</h3><p>Five versions per circular create 200,000 version records before chunking. Cache by date, entity and corpus version.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Correct version, authority and paragraph support per claim. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch20\">Engineering background · Chapter 20</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A correction changes the rule retroactively.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Return both what was known then and the corrected position. Rebuild affected summaries and invalidate dependent answers.</p></details>\n<p>Show how to reconstruct one request across Version graph and Cited comparison. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"8\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "module": "Consumer platforms",
+    "title": "Shopping concierge",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Shopping concierge",
+        "body": "<p>Support 40,000 peak conversations and five million products during a six-hour sale.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>How long can prices be cached? Who owns checkout?</p></details>\n<div data-round=\"9\"></div><p><a href=\"#system/9/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Retrieve stable descriptions semantically. Fetch live price and inventory separately. Use the model for preferences and explanations. Bind checkout to a quote version.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Intent parser&quot;] --&gt; N1[&quot;Catalog search&quot;] --&gt; N2[&quot;Stock check&quot;] --&gt; N3[&quot;Ranked offers&quot;] --&gt; N4[&quot;Checkout service&quot;]</div></div>\n<h3>Capacity calculation</h3><p>One turn per 45 seconds gives 889 turns/s. Two model calls per turn approach 1,778 calls/s.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Stale offers, incorrect orders and conversion per eligible session. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch18\">Engineering background · Chapter 18</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · An item sells out while the user confirms.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Revalidate the reservation, present alternatives and require a fresh selection. Degrade to deterministic ranking during overload.</p></details>\n<p>Show how to reconstruct one request across Catalog search and Checkout service. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"9\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "module": "Consumer platforms",
+    "title": "Multilingual address intelligence",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Multilingual address intelligence",
+        "body": "<p>Normalize two million noisy Indian addresses daily. Apartment numbers and landmarks often conflict.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which components may be inferred? What is the cost of a wrong merge?</p></details>\n<div data-round=\"10\"></div><p><a href=\"#system/10/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Preserve original strings and flat numbers. Combine transliteration, PIN candidates and locality dictionaries. Ask about competing locations instead of fabricating missing units.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Raw address&quot;] --&gt; N1[&quot;Script normalization&quot;] --&gt; N2[&quot;Component extraction&quot;] --&gt; N3[&quot;Postal candidate ranking&quot;] --&gt; N4[&quot;Confirmation&quot;]</div></div>\n<h3>Capacity calculation</h3><p>A 10-hour batch needs 55.6 addresses/s. Routing 8% to an LLM averages 4.45 calls/s.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Unit preservation, locality accuracy and false merges by script. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch10\">Engineering background · Chapter 10</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · Two villages share a name and the PIN is missing.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Show the district alternatives, retain uncertainty and collect a disambiguating landmark. Prevent auto-merging distinct households.</p></details>\n<p>Show how to reconstruct one request across Script normalization and Confirmation. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"10\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "module": "Consumer platforms",
+    "title": "Food delivery support",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Food delivery support",
+        "body": "<p>Handle 3,000 order questions/minute while couriers and restaurants update state.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which event wins a race? When is cancellation still permitted?</p></details>\n<div data-round=\"11\"></div><p><a href=\"#system/11/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Use order events for facts. An LLM interprets complaints and drafts explanations. Compare the expected version on cancellation and link any refund to the accepted command.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Order identity&quot;] --&gt; N1[&quot;State snapshot&quot;] --&gt; N2[&quot;Intent resolver&quot;] --&gt; N3[&quot;Versioned command&quot;] --&gt; N4[&quot;Customer update&quot;]</div></div>\n<h3>Capacity calculation</h3><p>50 requests/s with three reads each creates 150 backend reads/s before cache hits.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Stale actions and incorrect refund rate. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch04\">Engineering background · Chapter 4</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · Pickup occurs between quote and cancellation.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Reject the stale command, fetch the latest status and explain remaining options. Preserve the original request time for review.</p></details>\n<p>Show how to reconstruct one request across State snapshot and Customer update. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"11\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "module": "Consumer platforms",
+    "title": "Travel booking agent",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Travel booking agent",
+        "body": "<p>Plan trips for 10,000 daily bookings across independent airline and hotel suppliers.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which reservations expire? What requires new consent?</p></details>\n<div data-round=\"12\"></div><p><a href=\"#system/12/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Let the planner propose combinations. Track each supplier hold, expiry and cancellation terms. Confirm total cost before execution. Keep an explicit partially booked state.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Itinerary planner&quot;] --&gt; N1[&quot;Live quotes&quot;] --&gt; N2[&quot;Temporary holds&quot;] --&gt; N3[&quot;Confirmed booking&quot;] --&gt; N4[&quot;Compensation&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At three suppliers and five candidate itineraries, naive fan-out reaches 150,000 quote calls/day.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Orphan bookings, price drift and time to resolution. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch04\">Engineering background · Chapter 4</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · Flight succeeds and hotel confirmation fails.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Reconcile hotel status before retrying. Release valid holds and offer approved alternatives. Escalate nonrefundable commitments rather than claiming an atomic rollback.</p></details>\n<p>Show how to reconstruct one request across Live quotes and Compensation. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"12\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "module": "Consumer platforms",
+    "title": "AI product search",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · AI product search",
+        "body": "<p>Return relevant results within 300 ms for 2,000 queries/s including exact model numbers.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>What fraction are identifiers? How fresh must stock be?</p></details>\n<div data-round=\"13\"></div><p><a href=\"#system/13/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Preserve exact product codes. Run retrieval branches concurrently and rerank only ambiguous queries. Precompute document representations. Keep a lexical fallback.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Query classifier&quot;] --&gt; N1[&quot;Lexical and vector search&quot;] --&gt; N2[&quot;Fusion&quot;] --&gt; N3[&quot;Reranker&quot;] --&gt; N4[&quot;Stock filter&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At 25% reranking and 40 candidates, budget for 20,000 query-document pairs/s.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Exact SKU hit rate, nDCG and p95 by query class. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch12\">Engineering background · Chapter 12</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · Semantic matches bury the exact SKU.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Pin verified exact matches, test spelling variants and compare impact on exploratory queries before rollout.</p></details>\n<p>Show how to reconstruct one request across Lexical and vector search and Stock filter. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"13\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "module": "Consumer platforms",
+    "title": "Personalized content feed",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Personalized content feed",
+        "body": "<p>Serve 20 million feed views/day with multilingual summaries and fresh recommendations.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>What can be personalized? Which feedback is biased by position?</p></details>\n<div data-round=\"14\"></div><p><a href=\"#system/14/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Use behavioral ranking for ordering and offline LLM summaries for eligible content. Preserve an unpersonalized path. Sample exploration traffic to estimate exposure bias.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Consent filter&quot;] --&gt; N1[&quot;Candidate retrieval&quot;] --&gt; N2[&quot;Ranker&quot;] --&gt; N3[&quot;Diversity constraints&quot;] --&gt; N4[&quot;Summary cache&quot;]</div></div>\n<h3>Capacity calculation</h3><p>Twenty items per view means 400 million impressions/day. Cache summaries by content version and language.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Long-term retention, topic diversity and hide rate. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch17\">Engineering background · Chapter 17</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · The ranker reinforces one topic after an accidental click.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Decay weak signals, cap repetitive exposure and provide topic reset. Compare with an exploration holdout.</p></details>\n<p>Show how to reconstruct one request across Candidate retrieval and Summary cache. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"14\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "module": "Enterprise software",
+    "title": "Enterprise permission-aware search",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Enterprise permission-aware search",
+        "body": "<p>Search ten million documents across SharePoint, Confluence and internal drives.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>How quickly must revoked permissions take effect?</p></details>\n<div data-round=\"15\"></div><p><a href=\"#system/15/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Resolve user groups at request time and apply permissions before retrieval. Recheck sources before display and key caches by authorization context.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Connector events&quot;] --&gt; N1[&quot;Versioned index&quot;] --&gt; N2[&quot;Entitlement filter&quot;] --&gt; N3[&quot;Rerank&quot;] --&gt; N4[&quot;Cited response&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At six chunks per document, 60 million embeddings of 768 FP32 dimensions need 184.32 GB before overhead.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Unauthorized citations, freshness lag and evidence coverage. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch10\">Engineering background · Chapter 10</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A group loses access while a summary is cached.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Invalidate derived entries using source lineage. Refuse restricted answers when permission freshness cannot be verified.</p></details>\n<p>Show how to reconstruct one request across Versioned index and Cited response. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"15\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "module": "Enterprise software",
+    "title": "Conversational analytics",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Conversational analytics",
+        "body": "<p>Answer 500 requests/minute over governed business metrics with a ten-second p95 target.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>What does active mean? Which metric version and grain apply?</p></details>\n<div data-round=\"16\"></div><p><a href=\"#system/16/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Map business measures to versioned definitions. Compile approved joins, enforce row scope and query limits and generate prose from verified aggregates.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Intent and schema linking&quot;] --&gt; N1[&quot;Semantic plan&quot;] --&gt; N2[&quot;SQL validation&quot;] --&gt; N3[&quot;Read-only engine&quot;] --&gt; N4[&quot;Result checks&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At 8.33 requests/s and six seconds mean execution, expect about 50 concurrent queries before queueing.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Result equivalence, scan volume and ambiguous requests clarified. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch12\">Engineering background · Chapter 12</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A one-to-many join doubles reported revenue.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Reject incompatible grains, aggregate before joining and reconcile against a control total. Execution success alone earns no correctness credit.</p></details>\n<p>Show how to reconstruct one request across Semantic plan and Result checks. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"16\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "module": "Enterprise software",
+    "title": "Repository coding assistant",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Repository coding assistant",
+        "body": "<p>Suggest changes across 600 repositories with branch-specific context.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Can code leave the tenant? Who approves edits?</p></details>\n<div data-round=\"17\"></div><p><a href=\"#system/17/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Index symbols and dependencies by commit. Retrieve definitions plus call sites. Generate a diff against a pinned base. Require review and use an isolated test environment.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Repository snapshot&quot;] --&gt; N1[&quot;Symbol search&quot;] --&gt; N2[&quot;Context selection&quot;] --&gt; N3[&quot;Patch proposal&quot;] --&gt; N4[&quot;Isolated tests&quot;]</div></div>\n<h3>Capacity calculation</h3><p>Twenty developers making six requests/hour at 12,000 input tokens consume 1.44 million input tokens/hour.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Tests passed, regressions and accepted changes per review hour. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch05\">Engineering background · Chapter 5</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A shared interface changes during generation.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Reject stale patches, re-fetch the signature and rerun dependent tests on the new base.</p></details>\n<p>Show how to reconstruct one request across Symbol search and Isolated tests. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"17\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "module": "Enterprise software",
+    "title": "HR policy assistant",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · HR policy assistant",
+        "body": "<p>Serve 80,000 employees across countries with different leave policies.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Is the user asking for policy or a personal balance?</p></details>\n<div data-round=\"18\"></div><p><a href=\"#system/18/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Resolve country, contract and effective date before retrieval. Fetch balances only for the authorized subject. Cite the clause separately from live numbers.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Identity context&quot;] --&gt; N1[&quot;Jurisdiction filter&quot;] --&gt; N2[&quot;Policy evidence&quot;] --&gt; N3[&quot;Balance API&quot;] --&gt; N4[&quot;Explanation&quot;]</div></div>\n<h3>Capacity calculation</h3><p>If 10% ask during a 30-minute peak, average traffic is 4.44 requests/s before follow-ups.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Policy-version accuracy, privacy failures and escalation quality. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch19\">Engineering background · Chapter 19</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · An employee transfers mid-year.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Split the entitlement period and request HR review for conflicting transition rules. Avoid blending two jurisdictions.</p></details>\n<p>Show how to reconstruct one request across Jurisdiction filter and Explanation. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"18\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "module": "Enterprise software",
+    "title": "IT incident copilot",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · IT incident copilot",
+        "body": "<p>Triage 12,000 daily alerts and propose actions to on-call engineers.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which services permit automation? What is the rollback trigger?</p></details>\n<div data-round=\"19\"></div><p><a href=\"#system/19/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Group alerts by service and deployment. Let the model propose a runbook with evidence. A controller checks scope and maintenance windows. Record pre-change metrics.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Alert grouping&quot;] --&gt; N1[&quot;Dependency graph&quot;] --&gt; N2[&quot;Runbook search&quot;] --&gt; N3[&quot;Change review&quot;] --&gt; N4[&quot;Health verification&quot;]</div></div>\n<h3>Capacity calculation</h3><p>Grouping 30 alerts per incident reduces 12,000 alerts to about 400 investigations/day.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Time to mitigation and unintended changes. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch29\">Engineering background · Chapter 29</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · Recovery checks look healthy in one region only.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Pause expansion and examine regional health independently. Revert only changes with verified rollback paths.</p></details>\n<p>Show how to reconstruct one request across Dependency graph and Health verification. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"19\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "module": "Enterprise software",
+    "title": "Contract intelligence",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Contract intelligence",
+        "body": "<p>Compare 4,000 contracts/month against approved terms and amendments.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which amendment takes priority? What must a reviewer verify?</p></details>\n<div data-round=\"20\"></div><p><a href=\"#system/20/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Keep section references, defined terms and amendment dates. Compare structured obligations first and use generation to explain deviations with citations to both versions.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Layout parser&quot;] --&gt; N1[&quot;Clause alignment&quot;] --&gt; N2[&quot;Precedence graph&quot;] --&gt; N3[&quot;Difference extraction&quot;] --&gt; N4[&quot;Legal review&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At 50 pages per document and two extraction passes, process 400,000 page passes/month.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Missed material changes and citation precision. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch10\">Engineering background · Chapter 10</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · An amendment changes one definition used in 14 clauses.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Invalidate the dependent analyses, re-evaluate scope and show every affected reference to the reviewer.</p></details>\n<p>Show how to reconstruct one request across Clause alignment and Legal review. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"20\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "module": "Healthcare and industry",
+    "title": "Clinical documentation assistant",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Clinical documentation assistant",
+        "body": "<p>Draft evidence packets for 20,000 prior-authorization submissions per month.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which statements need clinician attestation? Which payer policy applies?</p></details>\n<div data-round=\"21\"></div><p><a href=\"#system/21/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Bind evidence to the selected patient and encounter. Separate documented findings from missing information. Cite every claim and leave clinical decisions to the authorized professional.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Patient scope&quot;] --&gt; N1[&quot;Record retrieval&quot;] --&gt; N2[&quot;Criteria matching&quot;] --&gt; N3[&quot;Evidence draft&quot;] --&gt; N4[&quot;Clinician sign-off&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At 12 required criteria each, evaluate 240,000 criterion checks/month.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Unsupported statements and missing required evidence. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch17\">Engineering background · Chapter 17</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · Two records disagree on a critical date.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Show both dated sources and block automatic submission pending clinical review.</p></details>\n<p>Show how to reconstruct one request across Record retrieval and Clinician sign-off. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"21\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "module": "Healthcare and industry",
+    "title": "Insurance claims assistant",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Insurance claims assistant",
+        "body": "<p>Process 5,000 daily claims containing photos, invoices and policy documents.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>What changes by coverage date? Which decisions need an adjuster?</p></details>\n<div data-round=\"22\"></div><p><a href=\"#system/22/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Use page and image references, reconcile totals deterministically and flag contradictory evidence. Keep the model out of final coverage decisions.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Claim manifest&quot;] --&gt; N1[&quot;Multimodal extraction&quot;] --&gt; N2[&quot;Policy lookup&quot;] --&gt; N3[&quot;Evidence comparison&quot;] --&gt; N4[&quot;Adjuster&quot;]</div></div>\n<h3>Capacity calculation</h3><p>Six images per claim gives 30,000 image evaluations/day before retries.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Extraction accuracy, false referrals and adjuster corrections. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch17\">Engineering background · Chapter 17</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · Two claims contain the same invoice image.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Flag the overlap for review and preserve provenance. Do not infer wrongdoing solely from similarity.</p></details>\n<p>Show how to reconstruct one request across Multimodal extraction and Adjuster. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"22\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "module": "Healthcare and industry",
+    "title": "Maintenance knowledge copilot",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Maintenance knowledge copilot",
+        "body": "<p>Support technicians across 200 plants with manuals and live equipment readings.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which manual revision matches the asset? How stale are readings?</p></details>\n<div data-round=\"23\"></div><p><a href=\"#system/23/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Match serial and firmware versions before retrieval. Compute sensor trends in code. Separate observations from hypotheses and route decisions to qualified staff.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Asset register&quot;] --&gt; N1[&quot;Sensor window&quot;] --&gt; N2[&quot;Manual retrieval&quot;] --&gt; N3[&quot;Cited diagnosis draft&quot;] --&gt; N4[&quot;Engineer&quot;]</div></div>\n<h3>Capacity calculation</h3><p>1,000 sensors per plant at one sample/minute produce 288 million readings/day. Aggregate before prompting.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Version match, unsupported suggestions and escalation latency. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch12\">Engineering background · Chapter 12</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · The latest manual belongs to another equipment revision.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Exclude mismatched procedures and request the correct document. Surface the missing revision explicitly.</p></details>\n<p>Show how to reconstruct one request across Sensor window and Engineer. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"23\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "module": "Healthcare and industry",
+    "title": "Supply chain disruption planner",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Supply chain disruption planner",
+        "body": "<p>Plan alternatives for 50,000 daily orders when ports or suppliers become unavailable.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Are deadlines hard constraints? When can inventory be reserved?</p></details>\n<div data-round=\"24\"></div><p><a href=\"#system/24/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Use the LLM to interpret supplier messages. Run capacity, cost and time constraints in an optimizer. Cite data timestamps for each proposed alternative.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Event normalization&quot;] --&gt; N1[&quot;Dependency lookup&quot;] --&gt; N2[&quot;Constraint solver&quot;] --&gt; N3[&quot;Explanation&quot;] --&gt; N4[&quot;Planner approval&quot;]</div></div>\n<h3>Capacity calculation</h3><p>Five options per order generate 250,000 candidates before pruning infeasible routes.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Feasible proposals, late deliveries and inventory conflicts. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch04\">Engineering background · Chapter 4</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · Two planners allocate the same replacement stock.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Use versioned reservations and re-optimize losing proposals against the remaining quantity.</p></details>\n<p>Show how to reconstruct one request across Dependency lookup and Planner approval. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"24\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "module": "Healthcare and industry",
+    "title": "Telecom network operations",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Telecom network operations",
+        "body": "<p>Correlate 60,000 alarms/hour across regions and assist incident teams.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>How do you distinguish symptoms from independent outages?</p></details>\n<div data-round=\"25\"></div><p><a href=\"#system/25/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Use event windows and dependency links to identify common upstream changes. Retrieve recent tickets and separate supporting signals from speculation.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Alarm stream&quot;] --&gt; N1[&quot;Topology correlation&quot;] --&gt; N2[&quot;Incident clusters&quot;] --&gt; N3[&quot;Evidence summary&quot;] --&gt; N4[&quot;Review queue&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At 100 alarms per cluster, 600 summaries/hour replace 60,000 individual model requests.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>False merges, missed incidents and time to useful summary. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch16\">Engineering background · Chapter 16</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A stale topology snapshot merges unrelated incidents.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Separate low-confidence clusters, refresh topology and retain raw event links for manual investigation.</p></details>\n<p>Show how to reconstruct one request across Topology correlation and Review queue. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"25\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "module": "AI infrastructure",
+    "title": "Enterprise LLM gateway",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Enterprise LLM gateway",
+        "body": "<p>Allocate 1.2 million tokens/minute across research teams and production services.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>How much is reserved for production? Can workloads shift provider?</p></details>\n<div data-round=\"26\"></div><p><a href=\"#system/26/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Check data-processing eligibility before quality routing. Reserve estimated prompt plus bounded output tokens, then settle against actual use. Charge retries to the same request budget.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Tenant identity&quot;] --&gt; N1[&quot;Budget reservation&quot;] --&gt; N2[&quot;Eligible model pool&quot;] --&gt; N3[&quot;Provider call&quot;] --&gt; N4[&quot;Usage settlement&quot;]</div></div>\n<h3>Capacity calculation</h3><p>Reserve 75% for production. The remaining 300,000 tokens/minute allow 50 development calls/minute at 6,000 tokens each.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Cost per accepted result, throttle fairness and fallback success. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch24\">Engineering background · Chapter 24</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · The cheapest provider is unavailable and the backup costs triple.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Preserve critical quotas, defer batch work and require explicit spend headroom before switching. Report constrained traffic.</p></details>\n<p>Show how to reconstruct one request across Budget reservation and Usage settlement. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"26\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "module": "AI infrastructure",
+    "title": "Multi-tenant GPU inference",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Multi-tenant GPU inference",
+        "body": "<p>Serve 120 requests/s with a strict first-token objective and long prompts.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>What are the input and output distributions? Which requests share prefixes?</p></details>\n<div data-round=\"27\"></div><p><a href=\"#system/27/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Separate interactive and batch queues. Bound live KV blocks and benchmark mixed traffic before splitting prefill and decode. Isolate reusable prefixes by tenant.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Admission control&quot;] --&gt; N1[&quot;Length queues&quot;] --&gt; N2[&quot;Prefill&quot;] --&gt; N3[&quot;Decode scheduler&quot;] --&gt; N4[&quot;Streaming response&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At 3,000 input and 200 output tokens/request, demand is 360,000 input and 24,000 output tokens/s.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Time to first token, inter-token p99 and goodput per GPU. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch32\">Engineering background · Chapter 32</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A batch of 64k prompts arrives during peak.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Limit concurrent long prefills, delay batch admission and monitor inter-token gaps on existing sessions.</p></details>\n<p>Show how to reconstruct one request across Length queues and Streaming response. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"27\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "module": "AI infrastructure",
+    "title": "LLM evaluation platform",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · LLM evaluation platform",
+        "body": "<p>Evaluate 40 releases/week across 25 use cases with limited human reviewers.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>Which failures block release? What can be checked without a judge?</p></details>\n<div data-round=\"28\"></div><p><a href=\"#system/28/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Use frozen fixtures for external systems. Score final state, trajectory and answer separately. Blind the judge to release identity and sample disagreements for review.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Versioned datasets&quot;] --&gt; N1[&quot;Replay service&quot;] --&gt; N2[&quot;Deterministic checks&quot;] --&gt; N3[&quot;Calibrated judge&quot;] --&gt; N4[&quot;Release decision&quot;]</div></div>\n<h3>Capacity calculation</h3><p>500 examples per release with three repeats gives 60,000 runs/week. A 2% review sample needs 1,200 human ratings.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>False passes on critical errors and reviewer agreement. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch33\">Engineering background · Chapter 33</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A new judge rewards longer but less accurate answers.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Re-score a blind reference set with both judges and pause comparisons until calibration is restored.</p></details>\n<p>Show how to reconstruct one request across Replay service and Release decision. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"28\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "module": "AI infrastructure",
+    "title": "Agent control plane",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Agent control plane",
+        "body": "<p>Govern 300 agents owned by 40 teams with independently versioned tools.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>What happens if the policy service is unavailable?</p></details>\n<div data-round=\"29\"></div><p><a href=\"#system/29/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Separate deployment permissions from execution grants. Pin tool schemas and policy versions. Let the runtime reject stale high-impact grants independently.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Agent registry&quot;] --&gt; N1[&quot;Policy compiler&quot;] --&gt; N2[&quot;Signed configuration&quot;] --&gt; N3[&quot;Runtime gateway&quot;] --&gt; N4[&quot;Audit stream&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At 100 workflows/s and six checks each, sustain 600 policy decisions/s before retries.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Unversioned calls, revocation delay and reproducible traces. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch37\">Engineering background · Chapter 37</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A tool owner changes a parameter meaning without changing its type.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Quarantine the new version, run semantic contract fixtures and revalidate suspended workflows before resuming.</p></details>\n<p>Show how to reconstruct one request across Policy compiler and Audit stream. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"29\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "module": "AI infrastructure",
+    "title": "Thousand-agent platform",
+    "topics": [
+      {
+        "id": "brief",
+        "title": "Interview brief · Thousand-agent platform",
+        "body": "<p>Support 1,000 registered agents across 50 teams without one global prompt.</p><p><strong>Before revealing the design</strong> · Define the user, the decision owner, the authoritative data and a measurable service objective. Draw the shortest viable request path and mark any irreversible operation.</p>\n<p>Allow 5 minutes for scope, 5 for constraints, 10 for architecture, 10 for model choice, 10 for sizing, 10 for failure handling, 5 for evaluation and 5 for your defense.</p>\n<details class=\"recap\"><summary>Questions to ask the interviewer</summary><p>How many agents run simultaneously? Who owns shared dependencies?</p></details>\n<div data-round=\"30\"></div><p><a href=\"#system/30/solution\">Compare your design with the reference →</a></p>",
+        "tags": [
+          "Mock interview"
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Reference architecture and sizing",
+        "body": "<p>Partition by domain and owner. Retrieve a small candidate set, test intent coverage and use code to order dependent actions. Assign ownership for cross-team failures.</p><div class=\"visual-diagram-card\"><div class=\"mermaid\">flowchart TD\nN0[&quot;Domain registry&quot;] --&gt; N1[&quot;Candidate retrieval&quot;] --&gt; N2[&quot;Policy filtering&quot;] --&gt; N3[&quot;Bounded orchestration&quot;] --&gt; N4[&quot;Outcome ledger&quot;]</div></div>\n<h3>Capacity calculation</h3><p>At 200 tasks/s, four steps and 1.5 model calls/step, plan for 1,200 model calls/s independent of registry size.</p><p>These are exercise assumptions. Identify which inputs come from the brief, double one variable and state which service saturates first. Validate with representative traffic and a degraded dependency.</p>\n<h3>Evaluation contract</h3><p>Routing coverage, task success, blast radius and recovery time. Specify a denominator, an observation window and a release threshold. Compare with the existing process on the same requests.</p>\n<p><a href=\"#ch38\">Engineering background · Chapter 38</a> · <a href=\"#calculators\">Open capacity calculators</a></p>",
+        "tags": [
+          "Diagram",
+          "Capacity"
+        ]
+      },
+      {
+        "id": "defense",
+        "title": "Architecture review · change of constraints",
+        "body": "<p><strong>Change of constraints</strong> · A shared model update degrades only two languages.</p><p>Which assumption just failed? Give an immediate response, a recovery check and one reason to reject a simpler alternative.</p><details class=\"recap\"><summary>Compare recovery plans</summary><p>Freeze the rollout by cohort, pin affected domains to the previous version and compare outcome traces by language.</p></details>\n<p>Show how to reconstruct one request across Candidate retrieval and Outcome ledger. Which evidence would establish the outcome even if the model reported success incorrectly?</p><div data-round=\"30\" data-board=\"true\"></div>",
+        "tags": [
+          "Review board"
+        ]
+      }
+    ]
+  }
+]

@@ -578,7 +578,7 @@ Fraud at authorization is real-time: a decision in tens of milliseconds, feature
 
 <details markdown="1"><summary>Model answer</summary>
 
-One inventory and one risk-tiering scheme for all models and agents, with tier-proportionate validation. Classical models keep their established validation (performance, stability, fairness, explainability). LLM systems add what's specific to them — validation of the whole system (prompt, retrieval, tools) rather than the model alone, behavioural evals with pass^k, red-teaming, and monitoring of provider model changes. Shared: independent validation, documentation, version pinning, change control, ongoing monitoring and a named owner. RBI's draft model risk guidance treats AI models as models — so build one framework, not a parallel one for GenAI.
+One inventory and one risk-tiering scheme for all models and agents, with tier-proportionate validation. Classical models keep their established validation (performance, stability, fairness, explainability). LLM systems add what's specific to them — validation of the whole system (prompt, retrieval, tools) rather than the model alone, behavioural evals with pass^k, red-teaming, and monitoring of provider model changes. Shared: independent validation, documentation, version pinning, change control, ongoing monitoring and a named owner. RBI's final model risk guidance treats AI models as models — so build one framework, not a parallel one for GenAI.
 
 </details>
 

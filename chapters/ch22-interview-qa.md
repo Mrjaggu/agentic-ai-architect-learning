@@ -207,7 +207,7 @@ Guardrails filter; architecture prevents: least-privilege tool grants (injected 
 A human approval/edit point exactly where actions become irreversible — nowhere else, or you breed rubber-stamping. Measure override rates: 0% means decorative checkpoint, 40% means the agent isn't ready. Escalation ("I'm not confident") is rewarded behavior.
 
 **Q. How would you govern AI agents in a bank?**
-Autonomy assigned per action class (read L3, recommend L3, communicate L2, move money — humans), an inventory with named owners, evals as validation evidence, traces as audit records, graded kill switches — mapped to RBI's FREE-AI and the draft Model Risk Management guidance so regulation is a mapping exercise, not a retrofit.
+Autonomy assigned per action class (read L3, recommend L3, communicate L2, move money — humans), an inventory with named owners, evals as validation evidence, traces as audit records, graded kill switches — mapped to RBI's FREE-AI and the final Model Risk Management guidance so regulation is a mapping exercise, not a retrofit.
 
 **Q. What are your views on the ethics of agentic AI?** *(commonly asked, deceptively soft)*
 Concrete beats abstract: bias testing on protected segments in the eval suite, explanation generated from the actual evidence trail, uncertainty communicated honestly to prevent automation bias, accountability with a named human owner per agent. Ethics operationalized as controls, not sentiment.

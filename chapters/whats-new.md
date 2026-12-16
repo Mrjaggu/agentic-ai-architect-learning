@@ -2,7 +2,13 @@
 
 > The field moves monthly; this page is how the course keeps up. Newest release first.
 
-> Last verified: 9 Dec 2026 · Updated with every content release.
+> Last verified: 16 Dec 2026 · Updated with every content release.
+
+## 16 December 2026 — Architecture interview practice
+
+Choose from [30 design rounds](#system), [regulated AI architecture](#governance) and [inference engineering](#inference). Start with a brief, compare the reference design and defend a changed constraint. The [readiness dashboard](#readiness) stores self-assessments in your browser. Use [calculators](#calculators) for sizing and [incident drills](#failures) for recovery decisions.
+
+The [source tracker](#tracker) separates final RBI model-risk guidance from the voluntary RAAI reference. Check current applicability before using any example as policy.
 
 ## 🟢 Start here: how to read this page
 
