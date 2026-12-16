@@ -19156,7 +19156,18 @@ function route() {
 }
 
 // Shared catalog and topic reader. The enterprise course keeps its existing reader.
-const courseCache = new Map();
+function saveReaderValue(key,value) {
+  try { localStorage.setItem(key,value); }
+  catch (error) {
+    console.warn('Could not persist course progress',error);
+    if (!coursePage.querySelector('[data-save-warning]')) {
+      const warning=el('p',null,'Browser storage is unavailable. Changes may be lost when you leave this page.');
+      warning.dataset.saveWarning='';
+      warning.setAttribute('role','alert');
+      coursePage.prepend(warning);
+    }
+  }
+}
 const courseFilters = new Map();
 const topicIndex = COURSES.flatMap(course => (course.lessons || []).flatMap(lesson =>
   lesson.topics.map(topic => ({
@@ -19321,17 +19332,6 @@ function courseHome(course) {
   filter.append(query,select,clear);
   coursePage.append(filter,tags,total,list);
   refresh();
-}
-function loadCourse(course) {
-  if (embeddedCourses[course.id]) return Promise.resolve(embeddedCourses[course.id]);
-  if (!courseCache.has(course.id)) {
-    const request = fetch('reader/content/'+course.id+'.json').then(response=>{
-      if (!response.ok) throw new Error('Course unavailable');
-      return response.json();
-    }).catch(error=>{courseCache.delete(course.id);throw error;});
-    courseCache.set(course.id,request);
-  }
-  return courseCache.get(course.id);
 }
 function prepareTopic(article) {
   article.querySelectorAll('.decision-map').forEach(figure=>{
@@ -19548,7 +19548,7 @@ function renderCourse(course,[lessonId,topicId]) {
   function save(value, fromStep=false) {
     if (!fromStep) syncSteps?.(value);
     if (value) done.add(url); else done.delete(url);
-    localStorage.setItem(key,JSON.stringify([...done]));
+    saveReaderValue(key,JSON.stringify([...done]));
     update();
   }
   complete.onclick=()=>save(!done.has(url));
@@ -19576,7 +19576,7 @@ function renderCourse(course,[lessonId,topicId]) {
   body.append(up);
   coursePage.append(controls,body);
   article.textContent='Loading topic…';
-  loadCourse(course).then(lessons=>{
+  Promise.resolve(embeddedCourses[course.id]).then(lessons=>{
     if (!body.isConnected) return;
     const selected=lessons.find(l=>l.id===lesson.id)?.topics.find(t=>t.id===topic.id);
     if (!selected) throw new Error('Topic unavailable');
@@ -19586,10 +19586,15 @@ function renderCourse(course,[lessonId,topicId]) {
     mountRound(article);
     if(course.id==='system')syncSteps=mountDesign(article,url,done.has(url),value=>save(value,true));
     complete.disabled=advance.disabled=false;
-    localStorage.setItem(courseKey(course,'last'),url);
-    localStorage.setItem('learning:lastCourse',course.id);
-  }).catch(()=>{
+    saveReaderValue(courseKey(course,'last'),url);
+    saveReaderValue('learning:lastCourse',course.id);
+  }).catch(error=>{
     if (!body.isConnected) return;
+    console.error('Could not initialize topic',url,error);
+    if (article.querySelector('[data-guide]')) {
+      article.prepend(el('p',null,'Some interactive features could not start. You can still read the steps below.'));
+      return;
+    }
     const retry=el('button','btn-quiet','Retry');
     retry.onclick=route;
     article.replaceChildren(el('p',null,'Unable to load this topic. For offline reading, open Agentic-AI-Reader.html.'),retry);
@@ -19601,7 +19606,7 @@ function mountDesign(article,url,completed,save) {
   const draft=article.querySelector('[data-draft]');
   if(draft){
     draft.value=localStorage.getItem(url+':draft')||'';
-    draft.oninput=()=>localStorage.setItem(url+':draft',draft.value);
+    draft.oninput=()=>saveReaderValue(url+':draft',draft.value);
   }
   const guide=article.querySelector('[data-guide]');
   if(!guide)return;
@@ -19610,7 +19615,7 @@ function mountDesign(article,url,completed,save) {
   function refresh(){
     const checked=stages.filter(s=>s.checked).map(s=>s.dataset.stage);
     guide.firstElementChild.textContent=checked.length+' / '+stages.length+' steps explained';
-    localStorage.setItem(url+':steps',JSON.stringify(checked));
+    saveReaderValue(url+':steps',JSON.stringify(checked));
     return checked.length===stages.length;
   }
   stages.forEach((s,i)=>{

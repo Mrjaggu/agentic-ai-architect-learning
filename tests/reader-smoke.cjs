@@ -2,7 +2,7 @@ const fs=require('fs'),assert=require('assert'),{JSDOM,VirtualConsole}=require('
 (async()=>{
 for(const file of ['index.html','Agentic-AI-Reader.html']){
 const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>{errors.push(e);console.error(e.message.slice(0,200))})
-const dom=new JSDOM(fs.readFileSync(file,'utf8'),{url:'https://course.test/#courses',runScripts:'dangerously',virtualConsole:vc,beforeParse(w){w.ResizeObserver=class{observe(){}};w.fetch=async p=>({ok:true,json:()=>JSON.parse(fs.readFileSync(p))});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};w.confirm=()=>true}})
+const dom=new JSDOM(fs.readFileSync(file,'utf8'),{url:'https://course.test/#courses',runScripts:'dangerously',virtualConsole:vc,beforeParse(w){w.ResizeObserver=class{observe(){}};w.fetch=async()=>{throw Error('Unexpected network dependency')};w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};w.confirm=()=>true}})
 const w=dom.window,d=w.document,q=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)],button=t=>all('button').find(b=>b.textContent===t)
 const go=async hash=>{w.history.replaceState(null,'','#'+hash);w.route();await new Promise(r=>setImmediate(r))}
 assert.equal(all('.course-card').length,5)
@@ -11,6 +11,9 @@ await go('design')
 assert.equal(all('#portal a[href$="/brief"]').length,30)
 await go('board')
 assert.equal(all('#portal a[href$="/defense"]').length,30)
+await go('system/1/learn')
+assert.equal(all('[data-stage]').length,17)
+assert(!q('#coursePage .meta-toggle').disabled)
 await go('system/5')
 assert(q('[data-guide]'))
 const pool=q('[data-sizing]'), demand=pool.querySelector('input')

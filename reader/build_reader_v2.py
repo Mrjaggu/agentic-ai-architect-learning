@@ -738,7 +738,7 @@ blockquote.freshness p { margin: 0; }
     with open(f"{SCRIPT_DIR}/portal.js", encoding="utf-8") as f:
         portal_js = f.read()
     with open(f"{SCRIPT_DIR}/courses.js", encoding="utf-8") as f:
-        scripts = f"const COURSES = {course_index};\nconst embeddedCourses = {{}};\n" + portal_js + "\n" + f.read()
+        scripts = f"const COURSES = {course_index};\nconst embeddedCourses = {offline_data};\n" + portal_js + "\n" + f.read()
     with open(f"{SCRIPT_DIR}/practice.js", encoding="utf-8") as f:
         scripts += "\n" + f.read()
     orig_script = orig_script.replace("// Portal entry", scripts)
@@ -894,7 +894,7 @@ blockquote.freshness p { margin: 0; }
     with open(f"{REPO_ROOT}/index.html", "w", encoding="utf-8") as f:
         f.write(doc)
     with open(f"{REPO_ROOT}/Agentic-AI-Reader.html", "w", encoding="utf-8") as f:
-        f.write(doc.replace("const embeddedCourses = {};", "const embeddedCourses = " + offline_data + ";", 1))
+        f.write(doc)
 
     print("Built", len(doc), "bytes;", len(CHAPTER_ORDER), "sections")
 
