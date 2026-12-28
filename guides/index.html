@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beyond the Prompt: guides from the Shorts</title><meta name="description" content="Step-by-step guides for the Beyond the Prompt Shorts. Find the word you commented."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Inter:wght@400;600;700&display=swap"><style>
+:root{--bg:#120c09;--ink:#f6ece2;--mute:#c5b3a4;--or:#ff8a4a;--line:#3a2a20}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:400 18px/1.6 Inter,system-ui,sans-serif}main{max-width:720px;margin:0 auto;padding:36px 20px 80px}
+header p{color:var(--mute);margin:0 0 28px}h1{font:900 clamp(38px,10vw,64px)/1 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}.n{font-weight:700;color:var(--or);margin:0 0 26px}
+nav a{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:16px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}nav b{font:900 34px/1.05 Archivo,sans-serif;color:var(--or)}nav span{color:var(--mute)}nav a:hover b{color:#fff}
+section{padding-top:64px}h2{font:900 clamp(28px,7vw,40px)/1.08 Archivo,sans-serif;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}h3{font:800 23px/1.25 Archivo,sans-serif;margin:34px 0 8px}
+p{margin:0 0 14px}li{margin:0 0 8px}ol,ul{padding-left:24px;margin:0 0 16px}a{color:var(--or)}a:focus-visible,pre:focus-visible{outline:3px solid #fff;outline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.55 ui-monospace,Menlo,Consolas,monospace;background:#231811;border-radius:10px;padding:14px 16px;margin:0 0 16px;user-select:all}
+.play{display:inline-block;background:var(--or);color:#1b0f08;font:800 21px Archivo,sans-serif;padding:14px 26px;border-radius:10px;text-decoration:none}</style></head><body><main id="top"><header><p class="n">Beyond the Prompt</p><h1>Find the word you commented</h1><p>Each word opens the full steps from that Short.</p></header><nav aria-label="Guides"><a href="#files"><b>FILES</b><span>Ask your own files, free, on your laptop</span></a><a href="#limit"><b>LIMIT</b><span>When your Claude limit resets, and how to make it last</span></a><a href="#game"><b>GAME</b><span>Make the auto-rickshaw game with three prompts</span></a><a href="#interview"><b>INTERVIEW</b><span>12 AI engineer interview questions, with answers</span></a><a href="#design"><b>DESIGN</b><span>3 free plugins that stop Claude websites looking AI made</span></a></nav><section id="files"><h2>Ask your own files, free, on your laptop</h2><p>From the Short "Ask your own files". You need one free app, AnythingLLM. No account and no coding.</p>
+<h3>Before you start</h3>
+<ul>
+<li>A laptop with about 16 GB of memory is recommended. A smaller one can work with a small model, but slowly.</li>
+<li>Mac: macOS 13.3 or later. Windows: 10 or later. Linux also works.</li>
+<li>Keep a few GB of disk space free. The AI model is stored on your laptop.</li>
+</ul>
+<h3>Step 1: Install the app</h3>
+<ol>
+<li>Open <a href="https://anythingllm.com">anythingllm.com</a> and download the desktop app.</li>
+<li>Mac: pick the right file. M1 or newer is "Apple Silicon" (M-Series); older Macs are "Intel". Open the file and drag the app into Applications.</li>
+<li>Windows: run the installer and choose "Current User" only, not "all users".</li>
+<li>Linux: follow the installer script on <a href="https://docs.anythingllm.com">docs.anythingllm.com</a>.</li>
+</ol>
+<h3>Step 2: Pick a local model</h3>
+<ol>
+<li>Open the app. The first start can take a minute or two.</li>
+<li>It shows AI models you can download. Pick a small one first.</li>
+<li>Wait for the download. The progress shows at the top right.</li>
+</ol>
+<p>A local model runs on your laptop, so your files stay there. If you connect a cloud model instead, your text goes to that company.</p>
+<h3>Step 3: Add your files</h3>
+<ol>
+<li>Create a workspace, for example "Home papers".</li>
+<li>Drag a file into the chat, or click the + next to the message box.</li>
+<li>If the app says the file is too long, choose Embed. It then looks up only the parts it needs.</li>
+</ol>
+<p>Start with one file, such as your rent agreement.</p>
+<h3>Step 4: Ask</h3>
+<p>Try one of these:</p>
+<ul>
+<li>How much notice do I give before leaving my flat?</li>
+<li>Is my washing machine still under warranty in January 2027?</li>
+<li>What does this insurance policy not cover?</li>
+</ul>
+<h3>Step 5: Check the answer</h3>
+<p>AI can still get things wrong. Add this line under your question:</p>
+<pre tabindex="0">Answer only from this file. Quote the exact line. If it isn't there, say: not in the file.</pre>
+<p>Then open the file and check the line it quotes. Do this every time for money, health or legal papers.</p>
+<h3>If it reads the wrong page</h3>
+<p>With many embedded files, open the workspace settings (the gear icon), then Vector Database, and set Search Preference to "Accuracy Optimized". In our small test with 15 pages, it found the right page for 8 of 8 questions instead of 5 of 8.</p>
+<h3>If it is slow</h3>
+<p>Pick a smaller model, close other heavy apps, or ask about one file at a time.</p><p><a href="#top">Back to all words</a></p></section><section id="limit"><h2>When your Claude limit resets, and how to make it last</h2><p>From the Short "Claude limit over?". Checked against Anthropic's help pages on 28 December 2026.</p>
+<h3>The two limits</h3>
+<ul>
+<li><b>Five-hour limit.</b> It starts when you send your first message and resets five hours later. Send the first message at 9:00 and it resets at 2:00. The free plan also resets every five hours.</li>
+<li><b>Weekly limit (paid plans).</b> It resets on a fixed day and time that Claude sets for your account. Starting later in the week doesn't move it.</li>
+</ul>
+<p>Claude chat, Claude Code and the desktop app all use the same limit.</p>
+<h3>Step 1: Find your reset time</h3>
+<ol>
+<li>Open Claude and click your name.</li>
+<li>Open Settings, then Usage.</li>
+<li>Read both bars: how much you have used, and when each one resets.</li>
+</ol>
+<p>The Usage page is confirmed for paid plans. On the free plan, the limit message in the chat tells you when you can continue.</p>
+<h3>Step 2: Start the clock early</h3>
+<ol>
+<li>Send one tiny message, such as "hi", about two hours before you start work.</li>
+<li>Start work as usual.</li>
+<li>Example: "hi" at 7:00, work from 9:00, fresh limit at 12:00 instead of 2:00.</li>
+</ol>
+<p>This doesn't give you a bigger limit. It moves the reset closer to when you need it, and it doesn't change the weekly limit.</p>
+<h3>Step 3: Use less for the same work</h3>
+<ol>
+<li>Ask everything in one message. Three small questions sent one by one cost more than one message with all three.</li>
+<li>Give the full background first, so you need fewer corrections.</li>
+<li>Put files you use often in a Project. Project files are cached, so using them again counts less. After a long break they count in full once.</li>
+<li>Start a new chat for a new topic. Long chats use more of your limit.</li>
+<li>Use Low or Medium effort for simple jobs. Click the model name near the send button, then Effort.</li>
+<li>Pick a smaller model for quick tasks, and keep the biggest one for hard work.</li>
+</ol>
+<h3>Copy this message format</h3>
+<pre tabindex="0">Background: [who it is for and what you have]
+Do these three things: 1) ... 2) ... 3) ...
+Format: [table, list or email]. Ask me first if anything is unclear.</pre>
+<h3>Sources</h3>
+<ul>
+<li>How limits work: <a href="https://support.claude.com/en/articles/11647753">support.claude.com/en/articles/11647753</a></li>
+<li>Tips from Anthropic: <a href="https://support.claude.com/en/articles/9797557">support.claude.com/en/articles/9797557</a></li>
+</ul><p><a href="#top">Back to all words</a></p></section><section id="game"><h2>Make the auto-rickshaw game with three prompts</h2><p><a class="play" href="game.html">Play the game</a></p><p>From the Short "Claude made this game from three prompts".</p>
+<h3>Play it</h3>
+<p>Open the game link on your phone or laptop. Swipe or use the arrow keys to change lanes. Collect chai, and miss the potholes and cows.</p>
+<h3>Make your own</h3>
+<ol>
+<li>Open Claude and start a new chat.</li>
+<li>Paste prompt 1. Open the result and play it once.</li>
+<li>In the same chat, paste prompt 2, then prompt 3. Play after each one.</li>
+<li>Download the HTML file. It opens in any browser.</li>
+</ol>
+<p><b>Prompt 1</b></p>
+<pre tabindex="0">Make a game in one HTML file. An auto rickshaw drives on an Indian road. Swipe or use the arrow keys to change lanes and dodge potholes.</pre>
+<p><b>Prompt 2</b></p>
+<pre tabindex="0">Add cups of chai to collect, show the score, and make it faster every 10 seconds.</pre>
+<p><b>Prompt 3</b></p>
+<pre tabindex="0">Make it a night street with neon shop signs, string lights, headlights and cows on the road. Add engine, chai and crash sounds.</pre>
+<p>Your game will look different from ours, because Claude writes new code each time.</p>
+<h3>If something is wrong</h3>
+<ul>
+<li>Blank screen: tell Claude "The screen is blank. Here is the error:" and paste the red text from the browser console (F12).</li>
+<li>Too hard: "Make sure one lane is always free."</li>
+<li>Slow on a phone: "Make it lighter for a cheap phone. Fewer lights and shadows."</li>
+<li>Swipe doesn't work: "Swipe does nothing on my phone. Fix touch controls."</li>
+</ul>
+<h3>Make it yours</h3>
+<ul>
+<li>"Change the city to Jaipur, with pink buildings."</li>
+<li>"Add a high score that stays after I close the browser."</li>
+<li>"Add a second vehicle to choose: a scooter."</li>
+</ul><p><a href="#top">Back to all words</a></p></section><section id="interview"><h2>12 AI engineer interview questions, with answers</h2><p>From the Short "AI engineer interview". These are common topics from public interview guides and candidate write-ups, with short answers written by us. Swap in examples and numbers from your own project.</p>
+<h3>RAG</h3>
+<p><b>1. Your RAG bot gives a wrong answer. What do you check first?</b></p>
+<p>Retrieval, before the prompt. Look at the pages it fetched. If the right page isn't there, fix search. If it is there, fix the prompt or the model.</p>
+<p><i>They ask next:</i> how do you fix search? Better chunks, keyword plus vector search, then a reranker.</p>
+<p><b>2. How do you choose the chunk size?</b></p>
+<p>Start from how the document is built: split on headings and keep tables whole. Then test two or three sizes on real questions and keep the best one.</p>
+<p><b>3. When would you not use RAG?</b></p>
+<p>When the document is small enough to put in the prompt, or when the fact changes every minute. For live data, call an API.</p>
+<p><b>4. The answer isn't in your documents. What should the bot do?</b></p>
+<p>Say so. Tell it to answer only from the pages given, and include questions with no answer in your test set.</p>
+<h3>Testing</h3>
+<p><b>5. How do you know your bot is good?</b></p>
+<p>Take about 50 real questions with known answers. Score the bot, change one thing, score again. Keep the change only if the score goes up.</p>
+<p><b>6. What do you measure in RAG?</b></p>
+<p>Two things separately. Retrieval: was the right page in the top results (recall@k)? Answer: is every claim supported by those pages (faithfulness)?</p>
+<p><b>7. Can a model grade another model?</b></p>
+<p>Yes, if you check the grader against people first. Grade some answers by hand and compare. Watch for a bias toward long answers.</p>
+<h3>Agents</h3>
+<p><b>8. Your agent keeps looping. What do you do?</b></p>
+<p>Read the trace and find the step that repeats. Fix its tool or its error message. Then cap the number of steps and the cost per request.</p>
+<p><b>9. How do you stop an agent from doing something harmful?</b></p>
+<p>Give it only the tools it needs. Ask a person before it pays, sends or deletes. Log every action.</p>
+<p><b>10. When is an agent the wrong choice?</b></p>
+<p>When the steps never change. A fixed workflow is cheaper, faster and easier to test.</p>
+<h3>Cost and speed</h3>
+<p><b>11. Your bot is too expensive. What do you change?</b></p>
+<p>Send easy questions to a smaller model, cache repeated ones, and send fewer pages. Check the test score after each change.</p>
+<p><b>12. A customer says the bot "feels dumb". What do you do first?</b></p>
+<p>Ask for five real examples. Sort them: wrong page, wrong answer, slow, or bad tone. Fix the biggest group first.</p>
+<h3>How to answer any of these</h3>
+<ol>
+<li>Say what you would check first.</li>
+<li>Give one example from your own project, with a number.</li>
+<li>Say what you gave up by choosing it.</li>
+</ol>
+<h3>Practise with Claude</h3>
+<pre tabindex="0">You are interviewing me for an AI engineer job. Ask me one question at a time about RAG, testing and agents. After each answer, score it out of 5, tell me what was missing, then ask a harder follow-up.</pre><p><a href="#top">Back to all words</a></p></section><section id="design"><h2>3 free plugins that stop Claude websites looking AI made</h2><p>From the Short "Your Claude website looks AI made". You need Claude Code. The plugins are free, but using Claude counts toward your plan.</p>
+<h3>Step 1: Install the plugins</h3>
+<p>Open Claude Code and run these one at a time.</p>
+<p><b>Frontend Design, by Anthropic</b></p>
+<pre tabindex="0">/plugin install frontend-design@claude-plugins-official</pre>
+<p><b>Impeccable, by Paul Bakaus</b></p>
+<pre tabindex="0">/plugin marketplace add pbakaus/impeccable</pre>
+<p>Then type /plugin and install Impeccable from the list.</p>
+<p><b>Emil Kowalski's design skills</b></p>
+<pre tabindex="0">/plugin marketplace add emilkowalski/skills</pre>
+<pre tabindex="0">/plugin install emil@emilkowalski</pre>
+<p>Restart Claude Code after installing. A plugin can run code on your computer, so read its GitHub page first.</p>
+<h3>Step 2: Build the page</h3>
+<p>Say who it is for and what makes the business different.</p>
+<pre tabindex="0">Use the frontend-design skill. Build a one-page site for Tapri No. 9, a chai stall in Pune that brings a steel flask of 12 cutting chais to offices. The page has one job: book a flask. Choose colours and type from the world of a chai stall.</pre>
+<h3>Step 3: Find what looks AI made</h3>
+<pre tabindex="0">/impeccable critique the landing page</pre>
+<p>You can also scan a file in the normal terminal, without Claude:</p>
+<pre tabindex="0">npx impeccable detect index.html</pre>
+<p>On our plain page it found 10 problems: a cream background, a small caps label above the headline, an italic serif headline, icon tiles above headings, an overused font, low contrast and a skipped heading level. On the new page it found none.</p>
+<p>Zero problems doesn't mean the design is good. It only means the common signs are gone.</p>
+<h3>Step 4: Fix the motion</h3>
+<pre tabindex="0">Use the emil-design-eng skill. Check every button and hover effect on this page. Remove motion that isn't needed and make the rest feel quick.</pre>
+<p>In our example, the button went from a slow 400 ms to 140 ms.</p>
+<h3>Links</h3>
+<ul>
+<li><a href="https://github.com/anthropics/claude-plugins-official">github.com/anthropics/claude-plugins-official</a></li>
+<li><a href="https://github.com/pbakaus/impeccable">github.com/pbakaus/impeccable</a></li>
+<li><a href="https://github.com/emilkowalski/skills">github.com/emilkowalski/skills</a></li>
+</ul><p><a href="#top">Back to all words</a></p></section></main></body></html>
