@@ -6,7 +6,7 @@ nav a{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:16px 0;bo
 section{padding-top:64px}h2{font:900 clamp(28px,7vw,40px)/1.08 Archivo,sans-serif;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}h3{font:800 23px/1.25 Archivo,sans-serif;margin:34px 0 8px}
 p{margin:0 0 14px}li{margin:0 0 8px}ol,ul{padding-left:24px;margin:0 0 16px}a{color:var(--or)}a:focus-visible,pre:focus-visible{outline:3px solid #fff;outline-offset:3px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.55 ui-monospace,Menlo,Consolas,monospace;background:#231811;border-radius:10px;padding:14px 16px;margin:0 0 16px;user-select:all}
-.play{display:inline-block;background:var(--or);color:#1b0f08;font:800 21px Archivo,sans-serif;padding:14px 26px;border-radius:10px;text-decoration:none}</style></head><body><main id="top"><header><p class="n">Beyond the Prompt</p><h1>Find the word you commented</h1><p>Each word opens the full steps from that Short.</p></header><nav aria-label="Guides"><a href="#files"><b>FILES</b><span>Ask your own files, free, on your laptop</span></a><a href="#limit"><b>LIMIT</b><span>When your Claude limit resets, and how to make it last</span></a><a href="#game"><b>GAME</b><span>Make the auto-rickshaw game with three prompts</span></a><a href="#interview"><b>INTERVIEW</b><span>12 AI engineer interview questions, with answers</span></a><a href="#design"><b>DESIGN</b><span>3 free plugins that stop Claude websites looking AI made</span></a><a href="#move"><b>MOVE</b><span>Move a long Claude chat with one message</span></a><a href="#excel"><b>EXCEL</b><span>Turn a pile of bills into one Excel sheet</span></a><a href="#build"><b>BUILD</b><span>Design a phone stand with Claude and 3D print it</span></a><a href="#ask"><b>ASK</b><span>Six lines that stop Claude guessing</span></a><a href="#private"><b>PRIVATE</b><span>Hide these 5 things before you upload a file to AI</span></a><a href="#quiz"><b>QUIZ</b><span>Temperature 0: is the answer always the same?</span></a></nav><section id="files"><h2>Ask your own files, free, on your laptop</h2><p>From the Short "Ask your own files". You need one free app, AnythingLLM. No account and no coding.</p>
+.play{display:inline-block;background:var(--or);color:#1b0f08;font:800 21px Archivo,sans-serif;padding:14px 26px;border-radius:10px;text-decoration:none}</style></head><body><main id="top"><header><p class="n">Beyond the Prompt</p><h1>Find the word you commented</h1><p>Each word opens the full steps from that Short.</p></header><nav aria-label="Guides"><a href="#files"><b>FILES</b><span>Ask your own files, free, on your laptop</span></a><a href="#limit"><b>LIMIT</b><span>When your Claude limit resets, and how to make it last</span></a><a href="#game"><b>GAME</b><span>Make the auto-rickshaw game with three prompts</span></a><a href="#interview"><b>INTERVIEW</b><span>12 AI engineer interview questions, with answers</span></a><a href="#design"><b>DESIGN</b><span>3 free plugins that stop Claude websites looking AI made</span></a><a href="#move"><b>MOVE</b><span>Move a long Claude chat with one message</span></a><a href="#excel"><b>EXCEL</b><span>Turn a pile of bills into one Excel sheet</span></a><a href="#build"><b>BUILD</b><span>Design a phone stand with Claude and 3D print it</span></a><a href="#ask"><b>ASK</b><span>Six lines that stop Claude guessing</span></a><a href="#private"><b>PRIVATE</b><span>Hide these 5 things before you upload a file to AI</span></a><a href="#quiz"><b>QUIZ</b><span>Temperature 0: is the answer always the same?</span></a><a href="#gap"><b>GAP</b><span>Find the 3 gaps between you and a job post</span></a><a href="#slides"><b>SLIDES</b><span>Turn messy notes into slides you can edit</span></a><a href="#setup"><b>SETUP</b><span>Stop explaining yourself to Claude every day</span></a></nav><section id="files"><h2>Ask your own files, free, on your laptop</h2><p>From the Short "Ask your own files". You need one free app, AnythingLLM. No account and no coding.</p>
 <h3>Before you start</h3>
 <ul>
 <li>A laptop with about 16 GB of memory is recommended. A smaller one can work with a small model, but slowly.</li>
@@ -284,4 +284,64 @@ Format: [table, list or email]. Ask me first if anything is unclear.</pre>
 <li><b>When would you use a higher temperature?</b> For ideas and creative writing, where different answers help.</li>
 </ol>
 <h3>Twelve more questions with answers</h3>
-<p>They are on this page under <a href="#interview">INTERVIEW</a>.</p><p><a href="#top">Back to all words</a></p></section></main></body></html>
+<p>They are on this page under <a href="#interview">INTERVIEW</a>.</p><p><a href="#top">Back to all words</a></p></section><section id="gap"><h2>Find the 3 gaps between you and a job post</h2><h3>The prompt</h3>
+<pre tabindex="0">Here is my profile and a job post. Compare them line by line. Show me the 3 biggest gaps that could get me rejected, with the exact line from the job post for each. For each gap, give me one small project I can finish this week to close it. Don't invent any experience for me.</pre>
+<h3>Steps</h3>
+<ol>
+<li>Copy the full job post into a text file, or paste it into the chat.</li>
+<li>Add your resume. Remove your phone number, address and ID numbers first.</li>
+<li>Paste the prompt.</li>
+<li>Check each gap yourself. If you have done that work but forgot to write it, tell Claude and add it to your resume.</li>
+<li>Pick the gap that appears in the job's daily work. Close that one first.</li>
+</ol>
+<h3>When you finish a project</h3>
+<ul>
+<li>List it under Projects, not Experience.</li>
+<li>Write what you built and what you measured, in one line.</li>
+<li>Put the code or the result where a recruiter can open it.</li>
+</ul>
+<h3>What I tested</h3>
+<p>A made-up data analyst and a made-up AI job. Claude matched 4 of the 7 needs and found the other 3: testing AI answers, using an AI API, and handling private data. It suggested three projects, about four days of work in all. It also said fake data is not the same as real private data, so the third gap only closes partly.</p>
+<p>No tool can promise an interview. This shows you what is missing before a recruiter does.</p><p><a href="#top">Back to all words</a></p></section><section id="slides"><h2>Turn messy notes into slides you can edit</h2><h3>The prompt</h3>
+<pre tabindex="0">Turn these messy notes into 5 slides for the founders on Monday. One message per slide, in the title. Keep every number exactly as in my notes, and list anything you were not sure about. Give me a PowerPoint file.</pre>
+<p>Change "founders on Monday" to your own audience and day.</p>
+<h3>Steps</h3>
+<ol>
+<li>Paste your notes, or attach them as a file. Take out private details first.</li>
+<li>Paste the prompt.</li>
+<li>Download the .pptx file from the chat and open it in PowerPoint or Google Slides.</li>
+<li>Read the "not sure" list before you look at the design.</li>
+</ol>
+<p>If Claude doesn't make a file, open Settings, then Capabilities, and turn on file creation. Anthropic's help page says it works on all plans, including free.</p>
+<h3>Check before the meeting</h3>
+<ul>
+<li>Compare every number and date with your notes.</li>
+<li>Look up each date on a calendar.</li>
+<li>Check every name.</li>
+<li>Remove any slide that doesn't help the decision.</li>
+</ul>
+<h3>What I tested</h3>
+<p>Made-up notes about a cafe app launch. Claude made five editable slides and kept the numbers. It fixed three titles that were too long after looking at its first version. It also listed nine things it was not sure about, and one was useful: the new launch date, 24 January 2027, is a Sunday. Your slides will look different.</p>
+<p>Source: [<a href="https://support.claude.com">support.claude.com</a>](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)</p><p><a href="#top">Back to all words</a></p></section><section id="setup"><h2>Stop explaining yourself to Claude every day</h2><h3>The setup to copy</h3>
+<pre tabindex="0">Who I am: I run a small sweet shop in Jaipur.
+Who reads it: families, 30 to 60 years old.
+My rules: write in simple Hinglish. Keep messages under 40 words. Always end with my shop hours, 9 AM to 9 PM.</pre>
+<p>Change every line to match you.</p>
+<h3>Steps</h3>
+<ol>
+<li>On claude.ai, open Projects on the left.</li>
+<li>Click New Project and give it a name.</li>
+<li>Click "Set project instructions", paste your setup and save.</li>
+<li>Start your chats inside that project. Every chat there follows the instructions.</li>
+</ol>
+<p>Projects are on all plans. The free plan allows up to five.</p>
+<h3>What to put in yours</h3>
+<ul>
+<li>Student: your course, your level, and "explain with one example, then ask me a question".</li>
+<li>Job seeker: your target role, years of work, and "never invent experience for me".</li>
+<li>Office work: your team, who reads your emails, and the length you like.</li>
+</ul>
+<p>Don't save passwords, ID numbers or bank details in it.</p>
+<h3>What I tested</h3>
+<p>The same question with and without a setup, for a made-up shop: "Write a WhatsApp message telling my customers the shop is closed on Monday." Without it, the message could be from any shop. With it, Claude used the shop's name, Hinglish and the hours. I gave Claude the setup as text for this test.</p>
+<p>Source: [<a href="https://support.claude.com">support.claude.com</a>](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)</p><p><a href="#top">Back to all words</a></p></section></main></body></html>
