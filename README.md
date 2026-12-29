@@ -2,7 +2,7 @@
 
 ### 🚀 AI Architect | GenAI | Agentic AI | Enterprise AI Systems
 
-An **AI Architect** with **7+ years of experience** across Artificial Intelligence, Machine Learning, NLP, Search, and Information Retrieval. Specializing in designing, architecting, and scaling production-grade **Generative AI, Agentic Workflows, and Multi-Agent Systems** for enterprise platforms.
+An **AI Architect** with **8+ years of experience** across Artificial Intelligence, Machine Learning, NLP, Search, and Information Retrieval. Specializing in designing, architecting, and scaling production-grade **Generative AI, Agentic Workflows, and Multi-Agent Systems** for enterprise platforms.
 
 * 🧠 **Core Focus:** Agentic AI Systems, Multi-Agent Orchestration, RAG Architecture, Knowledge Graphs, Model Context Protocol (MCP), and LLM Observability & Evals.
 * 🎯 **Mission:** Building deterministic, reliable, and enterprise-ready AI platforms that solve real-world problems.
