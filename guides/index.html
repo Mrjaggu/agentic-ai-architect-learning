@@ -6,7 +6,7 @@ nav a{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:16px 0;bo
 section{padding-top:64px}h2{font:900 clamp(28px,7vw,40px)/1.08 Archivo,sans-serif;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}h3{font:800 23px/1.25 Archivo,sans-serif;margin:34px 0 8px}
 p{margin:0 0 14px}li{margin:0 0 8px}ol,ul{padding-left:24px;margin:0 0 16px}a{color:var(--or)}a:focus-visible,pre:focus-visible{outline:3px solid #fff;outline-offset:3px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.55 ui-monospace,Menlo,Consolas,monospace;background:#231811;border-radius:10px;padding:14px 16px;margin:0 0 16px;user-select:all}
-.play{display:inline-block;background:var(--or);color:#1b0f08;font:800 21px Archivo,sans-serif;padding:14px 26px;border-radius:10px;text-decoration:none}</style></head><body><main id="top"><header><p class="n">Beyond the Prompt</p><h1>Find the word you commented</h1><p>Each word opens the full steps from that Short.</p></header><nav aria-label="Guides"><a href="#files"><b>FILES</b><span>Ask your own files, free, on your laptop</span></a><a href="#limit"><b>LIMIT</b><span>When your Claude limit resets, and how to make it last</span></a><a href="#game"><b>GAME</b><span>Make the auto-rickshaw game with three prompts</span></a><a href="#interview"><b>INTERVIEW</b><span>12 AI engineer interview questions, with answers</span></a><a href="#design"><b>DESIGN</b><span>3 free plugins that stop Claude websites looking AI made</span></a><a href="#move"><b>MOVE</b><span>Move a long Claude chat with one message</span></a><a href="#excel"><b>EXCEL</b><span>Turn a pile of bills into one Excel sheet</span></a><a href="#build"><b>BUILD</b><span>Design a phone stand with Claude and 3D print it</span></a><a href="#ask"><b>ASK</b><span>Six lines that stop Claude guessing</span></a><a href="#private"><b>PRIVATE</b><span>Hide these 5 things before you upload a file to AI</span></a><a href="#quiz"><b>QUIZ</b><span>Temperature 0: is the answer always the same?</span></a><a href="#gap"><b>GAP</b><span>Find the 3 gaps between you and a job post</span></a><a href="#slides"><b>SLIDES</b><span>Turn messy notes into slides you can edit</span></a><a href="#setup"><b>SETUP</b><span>Stop explaining yourself to Claude every day</span></a><a href="#code"><b>CODE</b><span>Use Claude Code with a free model</span></a><a href="#project"><b>PROJECT</b><span>Build an AI agent that proves its answers</span></a><a href="#free"><b>FREE</b><span>What free ChatGPT really gives you</span></a></nav><section id="files"><h2>Ask your own files, free, on your laptop</h2><p>From the Short "Ask your own files". You need one free app, AnythingLLM. No account and no coding.</p>
+.play{display:inline-block;background:var(--or);color:#1b0f08;font:800 21px Archivo,sans-serif;padding:14px 26px;border-radius:10px;text-decoration:none}</style></head><body><main id="top"><header><p class="n">Beyond the Prompt</p><h1>Find the word you commented</h1><p>Each word opens the full steps from that Short.</p></header><nav aria-label="Guides"><a href="#files"><b>FILES</b><span>Ask your own files, free, on your laptop</span></a><a href="#limit"><b>LIMIT</b><span>When your Claude limit resets, and how to make it last</span></a><a href="#game"><b>GAME</b><span>Make the auto-rickshaw game with three prompts</span></a><a href="#interview"><b>INTERVIEW</b><span>12 AI engineer interview questions, with answers</span></a><a href="#design"><b>DESIGN</b><span>3 free plugins that stop Claude websites looking AI made</span></a><a href="#move"><b>MOVE</b><span>Move a long Claude chat with one message</span></a><a href="#excel"><b>EXCEL</b><span>Turn a pile of bills into one Excel sheet</span></a><a href="#build"><b>BUILD</b><span>Design a phone stand with Claude and 3D print it</span></a><a href="#ask"><b>ASK</b><span>Six lines that stop Claude guessing</span></a><a href="#private"><b>PRIVATE</b><span>Hide these 5 things before you upload a file to AI</span></a><a href="#quiz"><b>QUIZ</b><span>Temperature 0: is the answer always the same?</span></a><a href="#gap"><b>GAP</b><span>Find the 3 gaps between you and a job post</span></a><a href="#slides"><b>SLIDES</b><span>Turn messy notes into slides you can edit</span></a><a href="#setup"><b>SETUP</b><span>Stop explaining yourself to Claude every day</span></a><a href="#code"><b>CODE</b><span>Use Claude Code with a free model</span></a><a href="#project"><b>PROJECT</b><span>Build an AI agent that proves its answers</span></a><a href="#free"><b>FREE</b><span>What free ChatGPT really gives you</span></a><a href="#test"><b>TEST</b><span>Same prompt: GPT-6.3 Astra and Opus 5.6</span></a></nav><section id="files"><h2>Ask your own files, free, on your laptop</h2><p>From the Short "Ask your own files". You need one free app, AnythingLLM. No account and no coding.</p>
 <h3>Before you start</h3>
 <ul>
 <li>A laptop with about 16 GB of memory is recommended. A smaller one can work with a small model, but slowly.</li>
@@ -466,4 +466,34 @@ def quote_page(quote, pages):
 <li>Ads may appear on the free plan in some countries.</li>
 <li>OpenAI's two pages don't agree on the model name for free users: one says GPT-6, the other says GPT-5.6 Luna. That is why the Short doesn't name it.</li>
 </ul>
-<p>Sources: chatgpt.com/pricing and help.openai.com (search "ChatGPT Free Tier FAQ").</p><p><a href="#top">Back to all words</a></p></section></main></body></html>
+<p>Sources: chatgpt.com/pricing and help.openai.com (search "ChatGPT Free Tier FAQ").</p><p><a href="#top">Back to all words</a></p></section><section id="test"><h2>Same prompt: GPT-6.3 Astra and Opus 5.6</h2><p>I gave both the same prompt, one try each. Opus 5.6's page ran. GPT-6.3 Astra's page froze on the first frame because one number was missing.</p>
+<h3>The prompt</h3>
+<pre tabindex="0">Write one HTML file with no libraries: an auto-rickshaw driving through a rainy Indian street at night, animated, seen from the side.</pre>
+<h3>Open the pages yourself</h3>
+<ul>
+<li><a href="test-opus.html">Opus 5.6, untouched</a></li>
+<li><a href="test-astra.html">GPT-6.3 Astra, untouched (it stays frozen)</a></li>
+<li><a href="test-astra-fixed.html">GPT-6.3 Astra with one number added</a></li>
+</ul>
+<h3>What went wrong</h3>
+<p>Astra's code draws its circles with a browser command called ellipse. That command needs 7 values. The code gave it 6, so the browser stopped with this error:</p>
+<pre tabindex="0">Failed to execute 'ellipse' on 'CanvasRenderingContext2D': 7 arguments required, but only 6 present.</pre>
+<p>The line as Astra wrote it:</p>
+<pre tabindex="0">c.ellipse(x,y,r,h,0,2*PI)</pre>
+<p>The line that works:</p>
+<pre tabindex="0">c.ellipse(x,y,r,h,0,0,2*PI)</pre>
+<p>With that one extra 0, the auto, the shops and the rain all appear.</p>
+<h3>If your AI page is blank or frozen</h3>
+<ol>
+<li>Open the page in Chrome and press F12 (on a Mac: Cmd + Option + J).</li>
+<li>Click Console and look for the red line.</li>
+<li>Copy that line, paste it into the same chat, and add: "This is the error. Fix it and give me the full file again."</li>
+<li>Open the new file and check that it moves.</li>
+</ol>
+<h3>What this test does and doesn't show</h3>
+<ul>
+<li>Astra was set to Light effort in ChatGPT and worked for 1 minute 54 seconds. A higher setting may do better.</li>
+<li>Opus 5.6 ran inside Claude Code, not the Claude chat app, and took about 3 minutes.</li>
+<li>It was one try each. Another try can turn out differently, so this is not a ranking of the two models.</li>
+<li>Tested on 30 December 2026.</li>
+</ul><p><a href="#top">Back to all words</a></p></section></main></body></html>
